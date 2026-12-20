@@ -20,47 +20,69 @@ typedef struct {
 
 static void detect_reader_draw_callback(Canvas* canvas, void* model) {
     DetectReaderViewModel* m = model;
-    char text[32] = {};
+    FuriString* text = furi_string_alloc();
+    const size_t screen_width = canvas_width(canvas);
+    const int32_t status_x = 51;
+    const size_t status_width = screen_width - status_x - 3;
 
-    // Draw header and icon
     canvas_draw_icon(canvas, 0, 16, &I_Modern_reader_18x34);
     if(m->state == DetectReaderStateStart) {
-        snprintf(text, sizeof(text), "%s", L10N(NfcTouchTheReader));
+        furi_string_set_str(text, L10N(NfcTouchTheReader));
         canvas_draw_icon(canvas, 21, 13, &I_Move_flipper_26x39);
         if(furi_string_size(m->uid_str)) {
             elements_multiline_text_aligned(
                 canvas, 64, 64, AlignCenter, AlignBottom, furi_string_get_cstr(m->uid_str));
         }
     } else if(m->state == DetectReaderStateReaderDetected) {
-        snprintf(text, sizeof(text), "%s", L10N(NfcMoveTheFlipperAway));
+        furi_string_set_str(text, L10N(NfcMoveTheFlipperAway));
         canvas_draw_icon(canvas, 24, 25, &I_Release_arrow_18x15);
     } else if(m->state == DetectReaderStateReaderLost) {
-        snprintf(text, sizeof(text), "%s", L10N(NfcTouchTheReaderAgain));
+        furi_string_set_str(text, L10N(NfcTouchTheReaderAgain));
         canvas_draw_icon(canvas, 21, 13, &I_Move_flipper_26x39);
     }
 
-    canvas_draw_str_aligned(canvas, 64, 0, AlignCenter, AlignTop, text);
+    canvas_set_font(canvas, FontSecondary);
+    const int32_t secondary_ascent = canvas_get_font_params(canvas, FontSecondary)->height;
+    elements_scrollable_text_line_centered(
+        canvas,
+        screen_width / 2,
+        secondary_ascent,
+        screen_width - 6,
+        text,
+        ELEMENTS_TEXT_SCROLL_AUTO,
+        false,
+        true);
 
-    // Draw collected nonces
     if(m->state == DetectReaderStateStart) {
-        canvas_set_font(canvas, FontPrimary);
-        canvas_draw_str_aligned(canvas, 51, 22, AlignLeft, AlignTop, L10N(NfcEmulating));
-        canvas_set_font(canvas, FontSecondary);
-        canvas_draw_str_aligned(canvas, 51, 35, AlignLeft, AlignTop, L10N(NfcMIFAREMFkey32));
+        furi_string_set_str(text, L10N(NfcEmulating));
+    } else if(m->state == DetectReaderStateDone) {
+        furi_string_set_str(text, L10N(NfcCompleted));
+        canvas_draw_icon(canvas, 24, 23, &I_check_big_20x17);
     } else {
-        if(m->state == DetectReaderStateDone) {
-            canvas_set_font(canvas, FontPrimary);
-            canvas_draw_str_aligned(canvas, 51, 22, AlignLeft, AlignTop, L10N(NfcCompleted));
-            canvas_draw_icon(canvas, 24, 23, &I_check_big_20x17);
-        } else {
-            canvas_set_font(canvas, FontPrimary);
-            canvas_draw_str_aligned(canvas, 51, 22, AlignLeft, AlignTop, L10N(NfcCollecting));
-        }
-        canvas_set_font(canvas, FontSecondary);
-        snprintf(text, sizeof(text), L10N(NfcNoncePairsDD), m->nonces, m->nonces_max);
-        canvas_draw_str_aligned(canvas, 51, 35, AlignLeft, AlignTop, text);
+        furi_string_set_str(text, L10N(NfcCollecting));
     }
-    // Draw button
+
+    canvas_set_font(canvas, FontPrimary);
+    const int32_t primary_ascent = canvas_get_font_params(canvas, FontPrimary)->height;
+    elements_scrollable_text_line(
+        canvas, status_x, 22 + primary_ascent, status_width, text, ELEMENTS_TEXT_SCROLL_AUTO, false);
+
+    if(m->state == DetectReaderStateStart) {
+        furi_string_set_str(text, L10N(NfcMIFAREMFkey32));
+    } else {
+        furi_string_printf(text, L10N(NfcNoncePairsDD), m->nonces, m->nonces_max);
+    }
+    canvas_set_font(canvas, FontSecondary);
+    elements_scrollable_text_line(
+        canvas,
+        status_x,
+        35 + secondary_ascent,
+        status_width,
+        text,
+        ELEMENTS_TEXT_SCROLL_AUTO,
+        false);
+    furi_string_free(text);
+
     if(m->nonces > 0) {
         elements_button_center(canvas, L10N(CommonDone));
     }

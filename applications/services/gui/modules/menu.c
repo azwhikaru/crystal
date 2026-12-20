@@ -419,6 +419,7 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
             }
 
             // Display OTG state
+            canvas_set_font(canvas, FontBatteryPercent);
             furi_string_printf(
                 name, L10N(GuiOtgState), ext5v ? L10N(GuiOtgOn) : L10N(GuiOtgOff));
             elements_string_fit_width(canvas, name, 36);

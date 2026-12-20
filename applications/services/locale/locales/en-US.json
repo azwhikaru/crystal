@@ -134,7 +134,7 @@
     "GuiMoveUpForAlternateInput": "Move up for alternate input",
     "GuiOtgOff": "Off",
     "GuiOtgOn": "On",
-    "GuiOtgState": "5v: %s",
+    "GuiOtgState": "5V %s",
     "GuiPM": "PM",
     "GuiRightArrow": ">",
     "GuiSelectedIndex": "Selected index",

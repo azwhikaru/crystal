@@ -33,32 +33,22 @@ static void hid_mouse_jiggler_stealth_draw_callback(Canvas* canvas, void* contex
     }
 #endif
 
-    // Title "Mouse Jiggler"
-    canvas_set_font(canvas, FontPrimary);
-#ifdef HID_TRANSPORT_BLE
-    elements_multiline_text_aligned(canvas, 17, 4, AlignLeft, AlignTop, L10N(HidAppMouseJigglerStealth));
-#else
-    elements_multiline_text_aligned(canvas, 10, 2, AlignLeft, AlignTop, L10N(HidAppMouseJigglerStealth));
-#endif
-
-    // Display the current min interval in minutes
-    canvas_set_font(canvas, FontCompact);
-    FuriString* min_interval_str = furi_string_alloc_printf(L10N(HidStealthMinInterval), model->min_interval);
-    elements_multiline_text_aligned(
-        canvas, 0, 16, AlignLeft, AlignTop, furi_string_get_cstr(min_interval_str));
-    furi_string_free(min_interval_str);
-
-    // Display the current max interval in minutes
-    FuriString* max_interval_str = furi_string_alloc_printf(L10N(HidStealthMaxInterval), model->max_interval);
-    elements_multiline_text_aligned(
-        canvas, 0, 28, AlignLeft, AlignTop, furi_string_get_cstr(max_interval_str));
-    furi_string_free(max_interval_str);
-
-    // "Press Start to jiggle"
-    canvas_set_font(canvas, FontPrimary);
     elements_text_box(
-        canvas, 1, 48, 126, 16, AlignLeft, AlignTop, L10N(HidAppPressStartToJiggle), true);
+        canvas, 17, 1, 110, 12, AlignLeft, AlignTop, L10N(HidAppMouseJigglerStealth), true);
 
+    canvas_set_font(canvas, FontCompact);
+    FuriString* interval = furi_string_alloc_printf(L10N(HidStealthMinInterval), model->min_interval);
+    elements_string_fit_width(canvas, interval, 60);
+    canvas_draw_str(canvas, 1, 24, furi_string_get_cstr(interval));
+    furi_string_printf(interval, L10N(HidStealthMaxInterval), model->max_interval);
+    elements_string_fit_width(canvas, interval, 60);
+    canvas_draw_str(canvas, 1, 36, furi_string_get_cstr(interval));
+    furi_string_free(interval);
+
+    elements_text_box(
+        canvas, 1, 39, 69, 24, AlignLeft, AlignTop, L10N(HidStealthStartHelp), true);
+
+    canvas_set_font(canvas, FontCompact);
     // Ok
     canvas_draw_icon(canvas, 63, 30, &I_Space_65x18);
     if(model->running) {

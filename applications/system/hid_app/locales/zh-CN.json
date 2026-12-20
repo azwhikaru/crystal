@@ -56,6 +56,7 @@
     "HidPttHelpTeams": "Teams：\n在「设置 > 隐私」中启用取消静音的快捷键。\n\n",
     "HidPttHelpZoomGlobal": "Zoom（全局）：\n1. 打开「设置 > 键盘快捷键」。\n2. 编辑静音或取消静音的快捷键。\n3. 在 Flipper 上按静音键完成绑定。\n4. 启用全局快捷键。\n5. 为摄像头和举手重复上述步骤。\n\n",
     "HidStealthMaxInterval": "最长 %d 分",
-    "HidStealthMinInterval": "最短 %d 分"
+    "HidStealthMinInterval": "最短 %d 分",
+    "HidStealthStartHelp": "按开始\n晃动鼠标"
   }
 }

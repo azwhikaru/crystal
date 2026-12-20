@@ -56,6 +56,7 @@
     "HidPttHelpTeams": "Teams:\nIn Settings > Privacy, enable Keyboard shortcut to unmute.\n\n",
     "HidPttHelpZoomGlobal": "Zoom (Global):\n1. Go to Settings > Keyboard Shortcuts.\n2. Edit the Mute/Unmute shortcut.\n3. Press Mute on Flipper to bind it.\n4. Enable the global shortcut.\n5. Repeat for the camera and raise-hand shortcuts.\n\n",
     "HidStealthMaxInterval": "Max: %d min",
-    "HidStealthMinInterval": "Min: %d min"
+    "HidStealthMinInterval": "Min: %d min",
+    "HidStealthStartHelp": "Press Start\nto jiggle"
   }
 }

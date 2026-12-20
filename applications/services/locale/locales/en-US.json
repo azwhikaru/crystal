@@ -104,6 +104,8 @@
     "DesktopNoInfo": "No info",
     "DesktopSecureEnclaveIsDamagedSomeAppsWill": "Secure Enclave is damaged.\nSome apps will not work.",
     "DesktopTimeoutLus": "Timeout: %lus",
+    "DesktopUnlockHint": "Unlock:",
+    "DesktopUnlockHintThrice": "Unlock: 3×",
     "DesktopUnmute": "Unmute",
     "DesktopUptimeLuhLumLus": "Uptime: %luh%lum%lus",
     "DesktopWrongAttemptsLu": "Wrong Attempts: %lu",

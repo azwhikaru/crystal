@@ -104,6 +104,8 @@
     "DesktopNoInfo": "无信息",
     "DesktopSecureEnclaveIsDamagedSomeAppsWill": "安全区已损坏\n部分应用不可用。",
     "DesktopTimeoutLus": "超时：%lus",
+    "DesktopUnlockHint": "解锁：",
+    "DesktopUnlockHintThrice": "解锁：按 3 次",
     "DesktopUnmute": "取消静音",
     "DesktopUptimeLuhLumLus": "运行时间：%luh%lum%lus",
     "DesktopWrongAttemptsLu": "错误次数：%lu",

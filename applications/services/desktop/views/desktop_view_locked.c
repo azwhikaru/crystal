@@ -117,16 +117,19 @@ void desktop_view_locked_draw_lockscreen(Canvas* canvas, void* m) {
     }
     if(model->view_state == DesktopViewLockedStateLockedHintShown &&
        momentum_settings.lockscreen_prompt) {
-        canvas_set_font(canvas, FontSecondary);
-        if(model->pin_locked) {
-            elements_bubble_str(
-                canvas, 12, 14 + y, "  Press   \nto unlock!", AlignRight, AlignBottom);
-            canvas_draw_icon(canvas, 45, 16 + y, &I_Pin_arrow_up_7x9);
-        } else {
-            elements_bubble_str(
-                canvas, 2, 14 + y, "Press 3x      \n  to unlock!", AlignRight, AlignBottom);
-            canvas_draw_icon(canvas, 43, 17 + y, &I_Pin_back_arrow_10x8);
-        }
+        canvas_set_font(canvas, FontCompact);
+        const Icon* arrow = model->pin_locked ? &I_Pin_arrow_up_7x9 : &I_Pin_back_arrow_10x8;
+        FuriString* hint = furi_string_alloc_set_str(
+            model->pin_locked ? L10N(DesktopUnlockHint) : L10N(DesktopUnlockHintThrice));
+        elements_string_fit_width(canvas, hint, 76);
+        const int32_t arrow_x = 9 + canvas_string_width(canvas, furi_string_get_cstr(hint));
+        canvas_set_color(canvas, ColorWhite);
+        canvas_draw_box(canvas, 3, 15 + y, arrow_x + 11, 14);
+        canvas_set_color(canvas, ColorBlack);
+        canvas_draw_rframe(canvas, 3, 15 + y, arrow_x + 11, 14, 2);
+        canvas_draw_str(canvas, 6, 25 + y, furi_string_get_cstr(hint));
+        canvas_draw_icon(canvas, arrow_x, 17 + y, arrow);
+        furi_string_free(hint);
     }
 }
 

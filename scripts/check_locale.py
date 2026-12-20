@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Validate localization catalogs and audit direct UI text arguments."""
+"""Validate locale catalogs and audit literal text that reaches known UI APIs."""
 
 import re
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 from generate_zpix import read_bdf
@@ -65,6 +66,9 @@ UI_TEXT_ARGUMENTS = {
     "widget_element_text_box_set_text": (1,),
     "widget_add_button_element": (2,),
     "elements_multiline_text_aligned": (5,),
+    "elements_bubble_str": (3,),
+    "elements_scrollable_text_line": (4,),
+    "elements_scrollable_text_line_centered": (4,),
     "elements_multiline_text": (3,),
     "elements_multiline_text_framed": (3,),
     "elements_text_box": (7,),
@@ -106,6 +110,42 @@ UI_TEXT_ARGUMENTS.update({
     }
 })
 UI_TEXT_ARGUMENTS["variable_item_set_current_value_ref"] = (1,)
+
+
+# Text assembled by these writers may subsequently be passed to a GUI call.
+TEXT_WRITERS = {
+    "snprintf": 2,
+    "sprintf": 1,
+    "strcpy": 1,
+    "strncpy": 1,
+    "strlcpy": 1,
+    "strcat": 1,
+    "strlcat": 1,
+    "furi_string_printf": 1,
+    "furi_string_cat_printf": 1,
+    "furi_string_set": 1,
+    "furi_string_set_str": 1,
+    "furi_string_cat": 1,
+    "furi_string_cat_str": 1,
+}
+IDENTIFIER = r"[A-Za-z_]\w*"
+TEXT_NAME = re.compile(
+    rf"(?:furi_string_get_cstr\()?&?({IDENTIFIER}(?:(?:->|\.){IDENTIFIER})*)"
+    r"(?:\[[^\[\]]*\])?\)?$"
+)
+TEXT_DECLARATION = re.compile(
+    rf"(?:(?:static|const|volatile)\s+)*(?:char|FuriString)\b\s*(?:\*\s*(?:const\s+)?)?"
+    rf"({IDENTIFIER})(?:\s*\[[^\[\]]*\])?\s*$"
+)
+INDIRECT_WORD = re.compile(r"[A-Za-z]{2,}|" + HAN)
+
+# The protocol selection table contains model names with their frequencies.
+# The other two literals are the short Momentum brand and a CLI status.
+PROTOCOL_SOURCE = Path("applications/main/subghz/scenes/subghz_scene_set_type.c")
+VERBATIM = {
+    (Path("applications/services/gui/modules/menu.c"), "name", "MNTM"),
+    (Path("applications/services/loader/loader.c"), "error_message", "App started"),
+}
 
 
 def collect_catalogs(errors):
@@ -182,40 +222,120 @@ def source_files():
         "applications/services",
         "applications/system",
         "applications/drivers",
+        "applications/debug/battery_test_app",
         "applications/examples/example_locale",
         "lib/toolbox/settings_helpers",
     ):
         yield from (ROOT / name).rglob("*.c")
 
 
+def text_name(tokens, span):
+    expression = "".join(token.group() for token in tokens[slice(*span)])
+    match = TEXT_NAME.fullmatch(expression)
+    return match[1] if match else None
+
+
+def assignment_value(source, tokens, index):
+    # Assignments and initialized char buffers, pointers, and string tables.
+    start = index - 1
+    while start >= 0 and tokens[start].group() not in (";", "{", "}", ",", "(", ")"):
+        start -= 1
+    start += 1
+    target = text_name(tokens, (start, index))
+    if not target:
+        declaration = source[tokens[start].start():tokens[index].start()].strip()
+        match = TEXT_DECLARATION.fullmatch(declaration)
+        if not match:
+            return None, None
+        target = match[1]
+
+    depth = 0
+    for end in range(index + 1, len(tokens)):
+        token = tokens[end].group()
+        if token in ("(", "[", "{"):
+            depth += 1
+        elif token in (")", "]", "}"):
+            if not depth:
+                return target, (index + 1, end)
+            depth -= 1
+        elif not depth and token in (";", ","):
+            return target, (index + 1, end)
+    return None, None
+
+
+def indirect_literal(path, name, value):
+    if (path, name, value) in VERBATIM:
+        return False
+    if path == PROTOCOL_SOURCE and name == "submenu_names" and value.lower().endswith("mhz"):
+        return False
+    # Hex strings, layout delimiters and numeric templates do not carry prose.
+    visible = STYLE.sub("", re.sub(FORMAT, "", value)).strip()
+    return bool(INDIRECT_WORD.search(visible))
+
+
 def check_source(path, resources, errors):
     source = path.read_text(encoding="utf-8")
+    relative = path.relative_to(ROOT)
     for key in re.findall(r"\bL10N(?:_RESOURCE|_REF)?\((\w+)\)", source):
         if key not in resources:
-            errors.append(f"{path.relative_to(ROOT)}: unknown locale resource {key}")
+            errors.append(f"{relative}: unknown locale resource {key}")
 
     tokens = [token for token in TOKENS.finditer(source) if token.lastgroup != "skip"]
+    literals = defaultdict(list)
+    aliases = defaultdict(set)
+    displayed = {}
     reported = set()
+
+    def report(position, function, value):
+        if position not in reported:
+            line = source.count("\n", 0, position) + 1
+            errors.append(f"{relative}:{line}: literal UI text in {function}: {value!r}")
+            reported.add(position)
+
+    def record_assignment(name, span):
+        literals[name].extend(string_groups(tokens, *span))
+        alias = text_name(tokens, span)
+        if alias and alias != name:
+            aliases[name].add(alias)
+
     for index, token in enumerate(tokens[:-1]):
         function = token.group()
-        if function not in UI_TEXT_ARGUMENTS or tokens[index + 1].group() != "(":
+        following = tokens[index + 1].group()
+        if function == "=" and (
+            index > 0 and following != "=" and tokens[index - 1].group() not in ("=", "!", "<", ">")
+        ):
+            name, span = assignment_value(source, tokens, index)
+            if name:
+                record_assignment(name, span)
+
+        if following != "(" or (function not in UI_TEXT_ARGUMENTS and function not in TEXT_WRITERS):
             continue
         args = argument_spans(tokens, index + 1)
-        for text_arg in UI_TEXT_ARGUMENTS[function]:
-            if text_arg >= len(args):
+        for arg in UI_TEXT_ARGUMENTS.get(function, ()):
+            if arg >= len(args):
                 continue
-            for position, value in string_groups(tokens, *args[text_arg]):
-                # Empty structural strings and formatting-only templates are
-                # independent of the current language.
-                if not value.strip() or not re.sub(FORMAT, "", value).strip():
-                    continue
-                if position in reported:
-                    continue
-                reported.add(position)
-                line = source.count("\n", 0, position) + 1
-                errors.append(
-                    f"{path.relative_to(ROOT)}:{line}: literal UI text in {function}: {value!r}"
-                )
+            for position, value in string_groups(tokens, *args[arg]):
+                if re.sub(FORMAT, "", value).strip():
+                    report(position, function, value)
+            name = text_name(tokens, args[arg])
+            if name:
+                displayed.setdefault(name, function)
+        writer_arg = TEXT_WRITERS.get(function)
+        if writer_arg is not None and writer_arg < len(args):
+            name = text_name(tokens, args[0])
+            if name:
+                for span in args[writer_arg:]:
+                    record_assignment(name, span)
+
+    pending = list(displayed.items())
+    for name, function in pending:
+        for alias in sorted(aliases[name]):
+            if alias not in displayed:
+                displayed[alias] = function
+                pending.append((alias, function))
+        for position, value in literals[name]:
+            if indirect_literal(relative, name, value):
+                report(position, function, value)
 
 
 def main():
@@ -244,7 +364,7 @@ def main():
         print("\n".join(errors), file=sys.stderr)
         print(f"{len(errors)} localization issue(s)", file=sys.stderr)
         return 1
-    print(f"Checked {len(firmware)} firmware resources and {len(catalogs)} independent catalogs, formatting, glyph coverage and direct UI calls.")
+    print(f"Checked {len(firmware)} firmware resources and {len(catalogs)} independent catalogs, formatting, glyph coverage and UI text.")
     return 0
 
 

@@ -326,8 +326,10 @@ large Unicode tables or entire language/font packs into the application heap.
    in the firmware's catalog need to be rebuilt with the new convention.
 3. Run the resource validator. It checks namespace ownership, missing keys,
    printf and GUI formatting, Chinese spacing, built-in Zpix coverage and
-   direct UI text arguments. Review indirect UI text, longer translations and
-   representative screen layouts.
+   literals passed to known UI calls. It also follows simple assignments,
+   indexed text tables, and formatted buffers within a source file. Review
+   text supplied across files, application assets, and rendered layouts in
+   each supported language.
 4. Build the firmware and SDK, install the matching SD resources, and test
    language selection, fallback and the application's entry points.
 

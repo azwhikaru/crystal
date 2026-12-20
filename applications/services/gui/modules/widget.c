@@ -184,10 +184,10 @@ WidgetElement* widget_add_text_box_element(
     Align horizontal,
     Align vertical,
     const char* text,
-    bool strip_to_dots) {
+    bool paginate) {
     furi_check(widget);
-    WidgetElement* text_box_element = widget_element_text_box_create(
-        x, y, width, height, horizontal, vertical, text, strip_to_dots);
+    WidgetElement* text_box_element =
+        widget_element_text_box_create(x, y, width, height, horizontal, vertical, text, paginate);
     widget_add_element(widget, text_box_element);
     return text_box_element;
 }
@@ -201,10 +201,10 @@ WidgetElement* widget_add_text_box_element_ref(
     Align horizontal,
     Align vertical,
     LocaleResource text,
-    bool strip_to_dots) {
+    bool paginate) {
     furi_check(widget);
     WidgetElement* text_box_element = widget_element_text_box_create_ref(
-        x, y, width, height, horizontal, vertical, text, strip_to_dots);
+        x, y, width, height, horizontal, vertical, text, paginate);
     widget_add_element(widget, text_box_element);
     return text_box_element;
 }

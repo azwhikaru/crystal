@@ -1,7 +1,7 @@
 #include <locale/locale_strings.h>
 #include "battery_info.h"
 #include <furi.h>
-#include <gui/elements.h>
+#include <gui/elements_i.h>
 #include <assets_icons.h>
 #include <locale/locale.h>
 
@@ -18,14 +18,7 @@ static void draw_stat(
     canvas_draw_rframe(canvas, x, y, 30, height, 2);
     canvas_draw_icon(canvas, x + 7, y, icon);
 
-    FuriString* fitted = NULL;
-    if(canvas_string_width(canvas, value) > 28) {
-        fitted = furi_string_alloc_set_str(value);
-        elements_string_fit_width(canvas, fitted, 28);
-        value = furi_string_get_cstr(fitted);
-    }
-    canvas_draw_str_aligned(canvas, x + 15, y + height - 3, AlignCenter, AlignBottom, value);
-    if(fitted) furi_string_free(fitted);
+    elements_draw_fitted_text(canvas, x + 15, y + height - 3, AlignCenter, AlignBottom, 28, value);
 }
 
 static void draw_battery(Canvas* canvas, const BatteryInfoModel* data) {
@@ -157,11 +150,8 @@ static void battery_info_draw_callback(Canvas* canvas, void* context) {
             sec % 60);
         const int32_t uptime_width = right - left;
         if(uptime_width > 0) {
-            FuriString* uptime = furi_string_alloc_set_str(value);
-            elements_string_fit_width(canvas, uptime, uptime_width);
-            canvas_draw_str_aligned(
-                canvas, (left + right) / 2, 61, AlignCenter, AlignBottom, furi_string_get_cstr(uptime));
-            furi_string_free(uptime);
+            elements_draw_fitted_text(
+                canvas, (left + right) / 2, 61, AlignCenter, AlignBottom, uptime_width, value);
         }
     }
 }

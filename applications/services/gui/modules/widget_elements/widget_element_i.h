@@ -79,7 +79,7 @@ WidgetElement* widget_element_text_box_create(
     Align horizontal,
     Align vertical,
     const char* text,
-    bool strip_to_dots);
+    bool paginate);
 
 /** Update text box element */
 void widget_element_text_box_set_text(WidgetElement* gui_string, const char* text);
@@ -92,7 +92,7 @@ WidgetElement* widget_element_text_box_create_ref(
     Align horizontal,
     Align vertical,
     LocaleResource text,
-    bool strip_to_dots);
+    bool paginate);
 
 /** Create button element */
 WidgetElement* widget_element_button_create(

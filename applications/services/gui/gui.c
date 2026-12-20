@@ -1,4 +1,5 @@
 #include "gui_i.h"
+#include "elements_i.h"
 #ifndef FURI_RAM_EXEC
 #include <locale/locale_resource_i.h>
 #endif
@@ -286,8 +287,14 @@ static void gui_redraw(Gui* gui) {
     gui_lock(gui);
 
     do {
-        if(gui->direct_draw) break;
+        if(gui->direct_draw) {
+            gui->text_scrolling = false;
+            break;
+        }
 
+        if(!gui->text_scrolling) gui->text_scroll_started = furi_get_tick();
+        gui->canvas->text_scroll_started = gui->text_scroll_started;
+        gui->canvas->text_scrolling = false;
         canvas_reset(gui->canvas);
 
         if(gui_is_lockdown(gui)) {
@@ -307,6 +314,7 @@ static void gui_redraw(Gui* gui) {
             }
         }
 
+        gui->text_scrolling = gui->canvas->text_scrolling;
         canvas_commit(gui->canvas);
     } while(false);
 
@@ -641,6 +649,8 @@ Gui* gui_alloc(void) {
 
     // Drawing canvas
     gui->canvas = canvas_init();
+    gui->text_scrolling = false;
+    gui->text_scroll_started = furi_get_tick();
 
     // Input
     gui->input_queue = furi_message_queue_alloc(8, sizeof(InputEvent));
@@ -668,8 +678,15 @@ int32_t gui_srv(void* p) {
     furi_record_create(RECORD_GUI, gui);
 
     while(1) {
-        uint32_t flags =
-            furi_thread_flags_wait(GUI_THREAD_FLAG_ALL, FuriFlagWaitAny, FuriWaitForever);
+        // Only visible text that needs scrolling requests periodic redraws.
+        uint32_t timeout = gui->text_scrolling ? furi_ms_to_ticks(ELEMENTS_TEXT_SCROLL_PERIOD_MS) :
+                                                 FuriWaitForever;
+        uint32_t flags = furi_thread_flags_wait(GUI_THREAD_FLAG_ALL, FuriFlagWaitAny, timeout);
+        if(flags == FuriFlagErrorTimeout) flags = GUI_THREAD_FLAG_DRAW;
+        furi_check(!(flags & FuriFlagError));
+        if(flags & (GUI_THREAD_FLAG_INPUT | GUI_THREAD_FLAG_ASCII)) {
+            gui->text_scroll_started = furi_get_tick();
+        }
         // Process and dispatch input
         if(flags & GUI_THREAD_FLAG_INPUT) {
             // Process till queue become empty

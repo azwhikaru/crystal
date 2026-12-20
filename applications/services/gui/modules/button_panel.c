@@ -2,7 +2,7 @@
 
 #include <gui/canvas.h>
 #include <gui/canvas_i.h>
-#include <gui/elements.h>
+#include <gui/elements_i.h>
 #include <input/input.h>
 
 #include <furi.h>
@@ -252,15 +252,14 @@ View* button_panel_get_view(ButtonPanel* button_panel) {
 
 static void button_panel_draw_centered(
     Canvas* canvas, uint16_t x, uint16_t baseline, uint16_t width, LocaleResource label) {
-    const char* text = locale_resource_text(label);
-    FuriString* fitted = NULL;
-    if(canvas_string_width(canvas, text) > width) {
-        fitted = furi_string_alloc_set(text);
-        elements_string_fit_width(canvas, fitted, width);
-        text = furi_string_get_cstr(fitted);
-    }
-    canvas_draw_str_aligned(canvas, x + width / 2, baseline, AlignCenter, AlignBottom, text);
-    if(fitted) furi_string_free(fitted);
+    elements_draw_fitted_text(
+        canvas,
+        x + width / 2,
+        baseline,
+        AlignCenter,
+        AlignBottom,
+        width,
+        locale_resource_text(label));
 }
 
 static void button_panel_view_draw_callback(Canvas* canvas, void* _model) {

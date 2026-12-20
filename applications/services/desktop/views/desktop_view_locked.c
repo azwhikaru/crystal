@@ -1,7 +1,7 @@
 #include <locale/locale_strings.h>
 #include <furi.h>
 
-#include <gui/elements.h>
+#include <gui/elements_i.h>
 #include <gui/icon.h>
 #include <gui/view.h>
 
@@ -119,17 +119,17 @@ void desktop_view_locked_draw_lockscreen(Canvas* canvas, void* m) {
        momentum_settings.lockscreen_prompt) {
         canvas_set_font(canvas, FontCompact);
         const Icon* arrow = model->pin_locked ? &I_Pin_arrow_up_7x9 : &I_Pin_back_arrow_10x8;
-        FuriString* hint = furi_string_alloc_set_str(
-            model->pin_locked ? L10N(DesktopUnlockHint) : L10N(DesktopUnlockHintThrice));
-        elements_string_fit_width(canvas, hint, 76);
-        const int32_t arrow_x = 9 + canvas_string_width(canvas, furi_string_get_cstr(hint));
+        const char* hint = model->pin_locked ? L10N(DesktopUnlockHint) :
+                                               L10N(DesktopUnlockHintThrice);
+        const size_t text_width =
+            MIN(canvas_string_width(canvas, hint), canvas_width(canvas) - 25u);
+        const int32_t arrow_x = 9 + text_width;
         canvas_set_color(canvas, ColorWhite);
         canvas_draw_box(canvas, 3, 15 + y, arrow_x + 11, 14);
         canvas_set_color(canvas, ColorBlack);
         canvas_draw_rframe(canvas, 3, 15 + y, arrow_x + 11, 14, 2);
-        canvas_draw_str(canvas, 6, 26 + y, furi_string_get_cstr(hint));
+        elements_draw_fitted_text(canvas, 6, 26 + y, AlignLeft, AlignBottom, text_width, hint);
         canvas_draw_icon(canvas, arrow_x, 17 + y, arrow);
-        furi_string_free(hint);
     }
 }
 

@@ -9,7 +9,6 @@
 
 struct TextInput {
     View* view;
-    FuriTimer* timer;
 };
 
 typedef struct {
@@ -39,7 +38,7 @@ typedef struct {
     TextInputValidatorCallback validator_callback;
     void* validator_callback_context;
     FuriString* validator_text;
-    bool validator_message_visible;
+    GuiListNotice validator_notice;
 
     bool illegal_symbols;
     bool cursor_select;
@@ -446,8 +445,9 @@ static void text_input_view_draw_callback(Canvas* canvas, void* _model) {
             }
         }
     }
-    if(model->validator_message_visible) {
-        gui_list_draw_locked(canvas, false, furi_string_get_cstr(model->validator_text));
+    if(model->validator_notice.page) {
+        gui_list_draw_locked(
+            canvas, &model->validator_notice, furi_string_get_cstr(model->validator_text));
     }
 }
 
@@ -523,7 +523,7 @@ static void text_input_handle_right(TextInput* text_input, TextInputModel* model
     }
 }
 
-static void text_input_handle_ok(TextInput* text_input, TextInputModel* model, InputType type) {
+static void text_input_handle_ok(TextInputModel* model, InputType type) {
     if(model->cursor_select) {
         model->clear_default_text = !model->clear_default_text;
         return;
@@ -537,8 +537,7 @@ static void text_input_handle_ok(TextInput* text_input, TextInputModel* model, I
         if(model->validator_callback &&
            (!model->validator_callback(
                model->text_buffer, model->validator_text, model->validator_callback_context))) {
-            model->validator_message_visible = true;
-            furi_timer_start(text_input->timer, furi_kernel_get_tick_frequency() * 4);
+            model->validator_notice = ((GuiListNotice){.page = 1, .pages = 1});
         } else if(model->callback != 0 && text_length >= model->minimum_length) {
             model->callback(model->callback_context);
         }
@@ -585,9 +584,7 @@ static bool text_input_view_input_callback(InputEvent* event, void* context) {
     // Acquire model
     TextInputModel* model = view_get_model(text_input->view);
 
-    if((!(event->type == InputTypePress) && !(event->type == InputTypeRelease)) &&
-       model->validator_message_visible) {
-        model->validator_message_visible = false;
+    if(gui_list_notice_input(&model->validator_notice, event)) {
         consumed = true;
     } else if(event->type == InputTypeShort) {
         consumed = true;
@@ -605,7 +602,7 @@ static bool text_input_view_input_callback(InputEvent* event, void* context) {
             text_input_handle_right(text_input, model);
             break;
         case InputKeyOk:
-            text_input_handle_ok(text_input, model, event->type);
+            text_input_handle_ok(model, event->type);
             break;
         default:
             consumed = false;
@@ -627,7 +624,7 @@ static bool text_input_view_input_callback(InputEvent* event, void* context) {
             text_input_handle_right(text_input, model);
             break;
         case InputKeyOk:
-            text_input_handle_ok(text_input, model, event->type);
+            text_input_handle_ok(model, event->type);
             break;
         case InputKeyBack:
             text_input_backspace_cb(model);
@@ -652,7 +649,7 @@ static bool text_input_view_input_callback(InputEvent* event, void* context) {
             text_input_handle_right(text_input, model);
             break;
         case InputKeyOk:
-            text_input_handle_ok(text_input, model, event->type);
+            text_input_handle_ok(model, event->type);
             break;
         case InputKeyBack:
             text_input_backspace_cb(model);
@@ -672,6 +669,17 @@ static bool text_input_view_input_callback(InputEvent* event, void* context) {
 static bool text_input_view_ascii_callback(AsciiEvent* event, void* context) {
     TextInput* text_input = context;
     furi_assert(text_input);
+
+    bool notice_visible;
+    with_view_model(
+        text_input->view,
+        TextInputModel * model,
+        {
+            notice_visible = model->validator_notice.page != 0;
+            model->validator_notice.page = 0;
+        },
+        notice_visible);
+    if(notice_visible) return true;
 
     switch(event->value) {
     case AsciiValueDC3: // Right
@@ -720,8 +728,7 @@ static bool text_input_view_ascii_callback(AsciiEvent* event, void* context) {
                         model->selected_row = r;
                         model->selected_column = key;
                         bool shift = (event->value == upper) != uppercase && !symbols;
-                        text_input_handle_ok(
-                            text_input, model, shift ? InputTypeLong : InputTypeShort);
+                        text_input_handle_ok(model, shift ? InputTypeLong : InputTypeShort);
                         view_commit_model(text_input->view, true);
                         return true;
                     }
@@ -735,17 +742,6 @@ static bool text_input_view_ascii_callback(AsciiEvent* event, void* context) {
     return false;
 }
 
-void text_input_timer_callback(void* context) {
-    furi_assert(context);
-    TextInput* text_input = context;
-
-    with_view_model(
-        text_input->view,
-        TextInputModel * model,
-        { model->validator_message_visible = false; },
-        true);
-}
-
 TextInput* text_input_alloc(void) {
     TextInput* text_input = malloc(sizeof(TextInput));
     text_input->view = view_alloc();
@@ -754,8 +750,6 @@ TextInput* text_input_alloc(void) {
     view_set_draw_callback(text_input->view, text_input_view_draw_callback);
     view_set_input_callback(text_input->view, text_input_view_input_callback);
     view_set_ascii_callback(text_input->view, text_input_view_ascii_callback);
-
-    text_input->timer = furi_timer_alloc(text_input_timer_callback, FuriTimerTypeOnce, text_input);
 
     with_view_model(
         text_input->view,
@@ -781,11 +775,6 @@ void text_input_free(TextInput* text_input) {
         TextInputModel * model,
         { furi_string_free(model->validator_text); },
         false);
-
-    // Send stop command
-    furi_timer_stop(text_input->timer);
-    // Release allocated memory
-    furi_timer_free(text_input->timer);
 
     view_free(text_input->view);
 
@@ -814,7 +803,7 @@ void text_input_reset(TextInput* text_input) {
             model->validator_callback = NULL;
             model->validator_callback_context = NULL;
             furi_string_reset(model->validator_text);
-            model->validator_message_visible = false;
+            model->validator_notice = (GuiListNotice){0};
         },
         true);
 }

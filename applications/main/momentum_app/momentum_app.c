@@ -406,23 +406,11 @@ MomentumApp* momentum_app_alloc() {
     bool development = strcmp(version, "mntm-dev") == 0;
     app->version_tag = furi_string_alloc_set(version);
     furi_string_replace(app->version_tag, "mntm", "MNTM");
-    size_t separator = furi_string_size(app->version_tag);
 
-    Canvas* canvas = gui_direct_draw_acquire(app->gui);
-    canvas_set_font(canvas, FontPrimary);
-    size_t width = canvas_width(canvas) - 9;
     furi_string_cat_printf(
-        app->version_tag, " %s", development ? version_get_githash(NULL) : version_get_builddate(NULL));
-    if(canvas_string_width(canvas, furi_string_get_cstr(app->version_tag)) > width) {
-        furi_string_left(app->version_tag, separator);
-        elements_string_fit_width(canvas, app->version_tag, width);
-    } else {
-        size_t padding = canvas_string_width(canvas, " ");
-        while(canvas_string_width(canvas, furi_string_get_cstr(app->version_tag)) + padding <= width) {
-            furi_string_replace_at(app->version_tag, separator, 0, " ");
-        }
-    }
-    gui_direct_draw_release(app->gui);
+        app->version_tag,
+        " %s",
+        development ? version_get_githash(NULL) : version_get_builddate(NULL));
 
     return app;
 }

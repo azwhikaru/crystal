@@ -42,6 +42,8 @@ struct Canvas {
     u8g2_t fb;
     ZpixFont zpix;
     bool use_zpix;
+    bool text_scrolling;
+    uint32_t text_scroll_started;
     CanvasDirection font_direction;
     CanvasOrientation orientation;
     size_t offset_x;

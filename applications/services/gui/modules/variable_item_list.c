@@ -2,7 +2,7 @@
 #include "localized_text_i.h"
 #include "list_layout_i.h"
 #include <locale/locale_strings.h>
-#include <gui/elements.h>
+#include <gui/elements_i.h>
 #include <gui/canvas.h>
 #include <furi.h>
 #include <assets_icons.h>
@@ -28,9 +28,6 @@ struct VariableItemList {
     View* view;
     VariableItemListEnterCallback callback;
     void* context;
-
-    FuriTimer* scroll_timer;
-    FuriTimer* locked_timer;
 };
 
 typedef struct {
@@ -40,8 +37,7 @@ typedef struct {
 
     GuiLocalizedText header;
     uint8_t viewport_height;
-    size_t scroll_counter;
-    bool locked_message_visible;
+    GuiListNotice notice;
 } VariableItemListModel;
 
 static void variable_item_list_process_up(VariableItemList* variable_item_list);
@@ -72,15 +68,18 @@ static void variable_item_list_draw_callback(Canvas* canvas, void* _model) {
 
     canvas_clear(canvas);
 
-    FuriString* display_text = furi_string_alloc();
     if(header) {
         canvas_set_font(canvas, FontPrimary);
-        furi_string_set_str(display_text, gui_localized_text_get(&model->header));
-        elements_string_fit_width(canvas, display_text, item_width - 4);
-        canvas_draw_str(canvas, 4, 11, furi_string_get_cstr(display_text));
+        elements_draw_scroll_text(
+            canvas,
+            4,
+            11,
+            AlignLeft,
+            item_width - 8,
+            gui_localized_text_get(&model->header),
+            ELEMENTS_TEXT_SCROLL_AUTO);
     }
 
-    FuriString* value_text = furi_string_alloc();
     uint8_t position = 0;
     VariableItemArray_it_t it;
 
@@ -92,56 +91,50 @@ static void variable_item_list_draw_callback(Canvas* canvas, void* _model) {
             const VariableItem* item = VariableItemArray_cref(it);
             uint8_t item_y = layout.top + item_position * GUI_LIST_ROW_HEIGHT;
             uint8_t item_text_y = item_y + 12;
-            size_t scroll_counter = 0;
-
-            if(position == model->position) {
+            const bool selected = position == model->position;
+            const size_t scroll = selected ? ELEMENTS_TEXT_SCROLL_AUTO : 0;
+            if(selected) {
                 canvas_set_color(canvas, ColorBlack);
                 elements_slightly_rounded_box(canvas, 0, item_y + 1, item_width, 14);
                 canvas_set_color(canvas, ColorWhite);
-                scroll_counter = model->scroll_counter;
-                if(scroll_counter < 1) { // Show text beginning a little longer
-                    scroll_counter = 0;
-                } else {
-                    scroll_counter -= 1;
-                }
             } else {
                 canvas_set_color(canvas, ColorBlack);
             }
 
-            furi_string_set_str(display_text, gui_localized_text_get(&item->label));
-            furi_string_set_str(value_text, gui_localized_text_get(&item->current_value_text));
-            bool has_value = !furi_string_empty(value_text) || item->values_count > 1;
-            uint8_t value_right = 113;
-            uint8_t value_width = CLAMP(
-                canvas_string_width(canvas, furi_string_get_cstr(value_text)), 62U, 27U);
-            uint8_t value_left = value_right - value_width;
-            uint8_t label_width = item->locked ? 100 : (has_value ? value_left - 14 : 109);
-            elements_scrollable_text_line(
+            const char* value = gui_localized_text_get(&item->current_value_text);
+            const uint8_t value_right = item_width - 10;
+            const uint8_t value_max = MIN(62u, item_width - 38u);
+            const uint8_t value_width =
+                CLAMP(canvas_string_width(canvas, value), value_max, MIN(27u, value_max));
+            const uint8_t value_left = value_right - value_width;
+            const bool has_value = *value || item->values_count > 1;
+            const uint8_t label_width =
+                item->locked ? item_width - 23 : (has_value ? value_left - 14 : item_width - 14);
+            elements_draw_scroll_text(
                 canvas,
                 6,
                 item_text_y,
+                AlignLeft,
                 label_width,
-                display_text,
-                scroll_counter,
-                position != model->position);
+                gui_localized_text_get(&item->label),
+                scroll);
 
             if(item->locked) {
-                canvas_draw_icon(canvas, 110, item_text_y - 8, &I_Lock_7x8);
+                canvas_draw_icon(canvas, item_width - 13, item_text_y - 8, &I_Lock_7x8);
             } else if(has_value) {
                 if(item->current_value_index > 0) {
                     canvas_draw_str(canvas, value_left - 7, item_text_y, L10N(GuiLeftArrow));
                 }
-                elements_scrollable_text_line_centered(
+                elements_draw_scroll_text(
                     canvas,
                     value_left + value_width / 2,
                     item_text_y,
+                    AlignCenter,
                     value_width,
-                    value_text,
-                    scroll_counter,
-                    false,
-                    true);
+                    gui_localized_text_get(&item->current_value_text),
+                    scroll);
                 if(item->values_count > 0 && item->current_value_index < item->values_count - 1) {
-                    canvas_draw_str(canvas, 115, item_text_y, L10N(GuiRightArrow));
+                    canvas_draw_str(canvas, value_right + 2, item_text_y, L10N(GuiRightArrow));
                 }
             }
         }
@@ -149,17 +142,15 @@ static void variable_item_list_draw_callback(Canvas* canvas, void* _model) {
         position++;
     }
 
-    furi_string_free(display_text);
-    furi_string_free(value_text);
     elements_scrollbar(canvas, model->position, VariableItemArray_size(model->items));
 
-    if(model->locked_message_visible) {
+    if(model->notice.page && model->position < VariableItemArray_size(model->items)) {
         if(momentum_settings.popup_overlay) {
             canvas_draw_overlay(canvas);
         }
         gui_list_draw_locked(
             canvas,
-            canvas_width(canvas) < canvas_height(canvas),
+            &model->notice,
             gui_localized_text_get(
                 &VariableItemArray_get(model->items, model->position)->locked_message));
     }
@@ -215,7 +206,6 @@ void variable_item_list_set_header(VariableItemList* variable_item_list, const c
         {
             if(header == NULL) {
                 gui_localized_text_clear(&model->header);
-            model->locked_message_visible = false;
             } else {
                 gui_localized_text_set(&model->header, header);
             }
@@ -226,24 +216,15 @@ void variable_item_list_set_header(VariableItemList* variable_item_list, const c
 static bool variable_item_list_input_callback(InputEvent* event, void* context) {
     VariableItemList* variable_item_list = context;
     furi_assert(variable_item_list);
-    bool consumed = false;
-
-    bool locked_message_visible = false;
+    bool consumed;
     with_view_model(
         variable_item_list->view,
         VariableItemListModel * model,
-        { locked_message_visible = model->locked_message_visible; },
-        false);
+        { consumed = gui_list_notice_input(&model->notice, event); },
+        consumed);
+    if(consumed) return true;
 
-    if((event->type != InputTypePress && event->type != InputTypeRelease) &&
-       locked_message_visible) {
-        with_view_model(
-            variable_item_list->view,
-            VariableItemListModel * model,
-            { model->locked_message_visible = false; },
-            true);
-        consumed = true;
-    } else if(event->type == InputTypeShort) {
+    if(event->type == InputTypeShort) {
         switch(event->key) {
         case InputKeyUp:
             consumed = true;
@@ -311,7 +292,6 @@ void variable_item_list_process_up(VariableItemList* variable_item_list) {
                     model->window_position = model->position - (items_on_screen - 1);
                 }
             }
-            model->scroll_counter = 0;
         },
         true);
 }
@@ -333,7 +313,6 @@ void variable_item_list_process_down(VariableItemList* variable_item_list) {
                 model->position = 0;
                 model->window_position = 0;
             }
-            model->scroll_counter = 0;
         },
         true);
 }
@@ -364,12 +343,9 @@ void variable_item_list_process_left(VariableItemList* variable_item_list) {
         {
             VariableItem* item = variable_item_list_get_selected_item(model);
             if(item->locked) {
-                model->locked_message_visible = true;
-                furi_timer_start(
-                    variable_item_list->locked_timer, furi_kernel_get_tick_frequency() * 3);
+                model->notice = ((GuiListNotice){.page = 1, .pages = 1});
             } else if(item->current_value_index > 0) {
                 item->current_value_index--;
-                model->scroll_counter = 0;
                 if(item->change_callback) {
                     item->change_callback(item);
                 }
@@ -385,12 +361,9 @@ void variable_item_list_process_right(VariableItemList* variable_item_list) {
         {
             VariableItem* item = variable_item_list_get_selected_item(model);
             if(item->locked) {
-                model->locked_message_visible = true;
-                furi_timer_start(
-                    variable_item_list->locked_timer, furi_kernel_get_tick_frequency() * 3);
+                model->notice = ((GuiListNotice){.page = 1, .pages = 1});
             } else if(item->current_value_index < (item->values_count - 1)) {
                 item->current_value_index++;
-                model->scroll_counter = 0;
                 if(item->change_callback) {
                     item->change_callback(item);
                 }
@@ -406,34 +379,11 @@ void variable_item_list_process_ok(VariableItemList* variable_item_list) {
         {
             VariableItem* item = variable_item_list_get_selected_item(model);
             if(item->locked) {
-                model->locked_message_visible = true;
-                furi_timer_start(
-                    variable_item_list->locked_timer, furi_kernel_get_tick_frequency() * 3);
+                model->notice = ((GuiListNotice){.page = 1, .pages = 1});
             } else if(variable_item_list->callback) {
                 variable_item_list->callback(variable_item_list->context, model->position);
             }
         },
-        true);
-}
-
-static void variable_item_list_scroll_timer_callback(void* context) {
-    furi_assert(context);
-    VariableItemList* variable_item_list = context;
-    with_view_model(
-        variable_item_list->view,
-        VariableItemListModel * model,
-        { model->scroll_counter++; },
-        true);
-}
-
-void variable_item_list_locked_timer_callback(void* context) {
-    furi_assert(context);
-    VariableItemList* variable_item_list = context;
-
-    with_view_model(
-        variable_item_list->view,
-        VariableItemListModel * model,
-        { model->locked_message_visible = false; },
         true);
 }
 
@@ -446,9 +396,6 @@ VariableItemList* variable_item_list_alloc(void) {
     view_set_draw_callback(variable_item_list->view, variable_item_list_draw_callback);
     view_set_input_callback(variable_item_list->view, variable_item_list_input_callback);
 
-    variable_item_list->locked_timer = furi_timer_alloc(
-        variable_item_list_locked_timer_callback, FuriTimerTypeOnce, variable_item_list);
-
     with_view_model(
         variable_item_list->view,
         VariableItemListModel * model,
@@ -457,13 +404,10 @@ VariableItemList* variable_item_list_alloc(void) {
             model->position = 0;
             model->window_position = 0;
             model->viewport_height = 0;
+            model->notice = (GuiListNotice){0};
             model->header = (GuiLocalizedText){0};
-            model->scroll_counter = 0;
         },
         true);
-    variable_item_list->scroll_timer = furi_timer_alloc(
-        variable_item_list_scroll_timer_callback, FuriTimerTypePeriodic, variable_item_list);
-    furi_timer_start(variable_item_list->scroll_timer, 333);
 
     return variable_item_list;
 }
@@ -486,10 +430,6 @@ void variable_item_list_free(VariableItemList* variable_item_list) {
             VariableItemArray_clear(model->items);
         },
         false);
-    furi_timer_stop(variable_item_list->scroll_timer);
-    furi_timer_free(variable_item_list->scroll_timer);
-    furi_timer_stop(variable_item_list->locked_timer);
-    furi_timer_free(variable_item_list->locked_timer);
     view_free(variable_item_list->view);
     free(variable_item_list);
 }
@@ -509,6 +449,9 @@ void variable_item_list_reset(VariableItemList* variable_item_list) {
                 gui_localized_text_clear(&VariableItemArray_ref(it)->locked_message);
             }
             VariableItemArray_reset(model->items);
+            model->position = 0;
+            model->window_position = 0;
+            model->notice.page = 0;
             gui_localized_text_clear(&model->header);
         },
         false);

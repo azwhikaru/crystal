@@ -1,7 +1,7 @@
 #include "button_menu.h"
 
 #include <gui/canvas_i.h>
-#include <gui/elements.h>
+#include <gui/elements_i.h>
 #include <input/input.h>
 
 #include <furi.h>
@@ -59,18 +59,15 @@ static void button_menu_draw_button(
         canvas_draw_rframe(canvas, 0, y, ITEM_WIDTH, ITEM_HEIGHT, 5);
     }
 
-    FuriString* label = furi_string_alloc_set_str(locale_resource_text(item->label));
     const int32_t baseline = y + 2 + canvas_current_font_ascent(canvas);
-    elements_scrollable_text_line_centered(
+    elements_draw_scroll_text(
         canvas,
         ITEM_WIDTH / 2,
         baseline,
+        AlignCenter,
         ITEM_WIDTH - 8,
-        label,
-        selected ? scroll_counter : 0,
-        !selected,
-        true);
-    furi_string_free(label);
+        locale_resource_text(item->label),
+        selected ? scroll_counter : 0);
 }
 
 static void button_menu_view_draw_callback(Canvas* canvas, void* _model) {
@@ -93,18 +90,15 @@ static void button_menu_view_draw_callback(Canvas* canvas, void* _model) {
     }
 
     if(locale_resource_valid(model->header)) {
-        FuriString* label = furi_string_alloc_set_str(locale_resource_text(model->header));
         const size_t width = max_screen > 0 ? 54 : 60;
-        elements_scrollable_text_line_centered(
+        elements_draw_scroll_text(
             canvas,
             width / 2 + 2,
             12,
+            AlignCenter,
             width,
-            label,
-            model->scroll_counter,
-            false,
-            true);
-        furi_string_free(label);
+            locale_resource_text(model->header),
+            model->scroll_counter);
     }
 
     size_t item_position = 0;

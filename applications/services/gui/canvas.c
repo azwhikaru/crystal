@@ -34,6 +34,8 @@ Canvas* canvas_init(void) {
     Canvas* canvas = malloc(sizeof(Canvas));
     memset(&canvas->zpix, 0, sizeof(canvas->zpix));
     canvas->use_zpix = false;
+    canvas->text_scrolling = false;
+    canvas->text_scroll_started = furi_get_tick();
     canvas->font_direction = CanvasDirectionLeftToRight;
     canvas->compress_icon = compress_icon_alloc(ICON_DECOMPRESSOR_BUFFER_SIZE);
 

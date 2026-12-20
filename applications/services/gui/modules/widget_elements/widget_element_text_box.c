@@ -10,7 +10,7 @@ typedef struct {
     Align horizontal;
     Align vertical;
     GuiLocalizedText text;
-    bool strip_to_dots;
+    bool paginate;
 } GuiTextBoxModel;
 
 static void gui_text_box_draw(Canvas* canvas, WidgetElement* element) {
@@ -29,7 +29,7 @@ static void gui_text_box_draw(Canvas* canvas, WidgetElement* element) {
             model->horizontal,
             model->vertical,
             text,
-            model->strip_to_dots);
+            model->paginate);
     }
 }
 
@@ -51,7 +51,7 @@ static WidgetElement* widget_element_text_box_create_impl(
     Align vertical,
     const char* text,
     LocaleResource resource,
-    bool strip_to_dots) {
+    bool paginate) {
     furi_assert(text || locale_resource_valid(resource));
 
     // Allocate and init model
@@ -67,7 +67,7 @@ static WidgetElement* widget_element_text_box_create_impl(
         gui_localized_text_set(&model->text, text);
     else
         gui_localized_text_set_ref(&model->text, resource);
-    model->strip_to_dots = strip_to_dots;
+    model->paginate = paginate;
 
     // Allocate and init Element
     WidgetElement* gui_string = malloc(sizeof(WidgetElement));
@@ -88,9 +88,9 @@ WidgetElement* widget_element_text_box_create(
     Align horizontal,
     Align vertical,
     const char* text,
-    bool strip_to_dots) {
+    bool paginate) {
     return widget_element_text_box_create_impl(
-        x, y, width, height, horizontal, vertical, text, (LocaleResource){0}, strip_to_dots);
+        x, y, width, height, horizontal, vertical, text, (LocaleResource){0}, paginate);
 }
 
 WidgetElement* widget_element_text_box_create_ref(
@@ -101,9 +101,9 @@ WidgetElement* widget_element_text_box_create_ref(
     Align horizontal,
     Align vertical,
     LocaleResource text,
-    bool strip_to_dots) {
+    bool paginate) {
     return widget_element_text_box_create_impl(
-        x, y, width, height, horizontal, vertical, NULL, text, strip_to_dots);
+        x, y, width, height, horizontal, vertical, NULL, text, paginate);
 } //-V773
 
 void widget_element_text_box_set_text(WidgetElement* gui_string, const char* text) {

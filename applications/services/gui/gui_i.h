@@ -54,6 +54,8 @@ struct Gui {
     bool lockdown;
     bool lockdown_inhibit;
     bool direct_draw;
+    bool text_scrolling;
+    uint32_t text_scroll_started;
     ViewPortArray_t layers[GuiLayerMAX];
     Canvas* canvas;
 

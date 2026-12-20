@@ -113,7 +113,7 @@ void widget_add_string_element_ref(
  *                               "\e#Bold text\e#" - bold font is used
  *                               "\e*Monospaced text\e*" - monospaced font is used
  *                               "\e!Inverted text\e!" - white text on black background
- * @param      strip_to_dots    Strip text to ... if does not fit to width
+ * @param      paginate    Automatically cycle through pages if text exceeds the box.
  */
 WidgetElement* widget_add_text_box_element(
     Widget* widget,
@@ -124,7 +124,7 @@ WidgetElement* widget_add_text_box_element(
     Align horizontal,
     Align vertical,
     const char* text,
-    bool strip_to_dots);
+    bool paginate);
 
 /** Store a localized resource reference. */
 WidgetElement* widget_add_text_box_element_ref(
@@ -136,7 +136,7 @@ WidgetElement* widget_add_text_box_element_ref(
     Align horizontal,
     Align vertical,
     LocaleResource text,
-    bool strip_to_dots);
+    bool paginate);
 
 /** Add Text Scroll Element
  *

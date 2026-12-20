@@ -4,7 +4,19 @@
 
 size_t elements_line_width(Canvas* canvas, Align alignment, int32_t x);
 
-/** Draw a single line within an advance-width budget, trimming at a UTF-8 boundary if needed. */
+#define ELEMENTS_TEXT_SCROLL_PERIOD_MS 250
+
+/** Draw a single line, advancing only through complete UTF-8 glyphs. */
+void elements_draw_scroll_text(
+    Canvas* canvas,
+    int32_t x,
+    int32_t y,
+    Align horizontal,
+    size_t width,
+    const char* text,
+    size_t scroll);
+
+/** Draw a single aligned line and animate it when it exceeds its width. */
 void elements_draw_fitted_text(
     Canvas* canvas,
     int32_t x,
@@ -13,6 +25,9 @@ void elements_draw_fitted_text(
     Align vertical,
     size_t width,
     const char* text);
+
+/** Draw a bottom soft key while reserving its icon and tapered edges. */
+void elements_button_bounded(Canvas* canvas, const char* text, Align alignment, size_t width);
 
 /** Draw aligned lines through the last complete row before bottom, exclusive. */
 void elements_multiline_text_bounded(

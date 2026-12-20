@@ -3,14 +3,12 @@
 #include "list_layout_i.h"
 
 #include <assets_icons.h>
-#include <gui/elements.h>
+#include <gui/elements_i.h>
 #include <furi.h>
 #include <m-array.h>
 
 struct Submenu {
     View* view;
-
-    FuriTimer* locked_timer;
 };
 
 typedef struct {
@@ -78,7 +76,7 @@ typedef struct {
     size_t position;
     size_t window_position;
 
-    bool locked_message_visible;
+    GuiListNotice notice;
     bool is_vertical;
 } SubmenuModel;
 
@@ -108,12 +106,16 @@ static void submenu_view_draw_callback(Canvas* canvas, void* _model) {
 
     canvas_clear(canvas);
 
-    FuriString* disp_str = furi_string_alloc();
     if(header) {
         canvas_set_font(canvas, FontPrimary);
-        furi_string_set_str(disp_str, gui_localized_text_get(&model->header));
-        elements_string_fit_width(canvas, disp_str, item_width - 4);
-        canvas_draw_str(canvas, 4, 11, furi_string_get_cstr(disp_str));
+        elements_draw_scroll_text(
+            canvas,
+            4,
+            11,
+            AlignLeft,
+            item_width - 8,
+            gui_localized_text_get(&model->header),
+            ELEMENTS_TEXT_SCROLL_AUTO);
     }
 
     canvas_set_font(canvas, FontSecondary);
@@ -123,11 +125,12 @@ static void submenu_view_draw_callback(Canvas* canvas, void* _model) {
     for(SubmenuItemArray_it(it, model->items); !SubmenuItemArray_end_p(it);
         SubmenuItemArray_next(it)) {
         const size_t item_position = position - model->window_position;
-        bool is_locked = SubmenuItemArray_cref(it)->locked;
+        const SubmenuItem* item = SubmenuItemArray_cref(it);
 
         if(item_position < layout.rows) {
             uint8_t item_y = layout.top + item_position * GUI_LIST_ROW_HEIGHT;
-            if(position == model->position) {
+            const bool selected = position == model->position;
+            if(selected) {
                 canvas_set_color(canvas, ColorBlack);
                 elements_slightly_rounded_box(
                     canvas,
@@ -140,7 +143,7 @@ static void submenu_view_draw_callback(Canvas* canvas, void* _model) {
                 canvas_set_color(canvas, ColorBlack);
             }
 
-            if(is_locked) {
+            if(item->locked) {
                 canvas_draw_icon(
                     canvas,
                     item_width - 10,
@@ -148,26 +151,25 @@ static void submenu_view_draw_callback(Canvas* canvas, void* _model) {
                     &I_Lock_7x8);
             }
 
-            furi_string_set_str(disp_str, gui_localized_text_get(&SubmenuItemArray_cref(it)->label));
-            elements_string_fit_width(canvas, disp_str, item_width - (is_locked ? 21 : 11));
-
-            canvas_draw_str(
+            elements_draw_scroll_text(
                 canvas,
                 6,
                 item_y + 12,
-                furi_string_get_cstr(disp_str));
+                AlignLeft,
+                item_width - (item->locked ? 21 : 11),
+                gui_localized_text_get(&item->label),
+                selected ? ELEMENTS_TEXT_SCROLL_AUTO : 0);
         }
 
         position++;
     }
 
-    furi_string_free(disp_str);
     elements_scrollbar(canvas, model->position, SubmenuItemArray_size(model->items));
 
-    if(model->locked_message_visible) {
+    if(model->notice.page && model->position < SubmenuItemArray_size(model->items)) {
         gui_list_draw_locked(
             canvas,
-            model->is_vertical,
+            &model->notice,
             gui_localized_text_get(
                 &SubmenuItemArray_get(model->items, model->position)->locked_message));
     }
@@ -176,20 +178,15 @@ static void submenu_view_draw_callback(Canvas* canvas, void* _model) {
 static bool submenu_view_input_callback(InputEvent* event, void* context) {
     Submenu* submenu = context;
     furi_assert(submenu);
-    bool consumed = false;
-
-    bool locked_message_visible = false;
+    bool consumed;
     with_view_model(
         submenu->view,
         SubmenuModel * model,
-        { locked_message_visible = model->locked_message_visible; },
-        false);
+        { consumed = gui_list_notice_input(&model->notice, event); },
+        consumed);
+    if(consumed) return true;
 
-    if(locked_message_visible && (event->type == InputTypeShort || event->type == InputTypeLong)) {
-        with_view_model(
-            submenu->view, SubmenuModel * model, { model->locked_message_visible = false; }, true);
-        consumed = true;
-    } else if(event->key == InputKeyOk) {
+    if(event->key == InputKeyOk) {
         consumed = true;
         submenu_process_ok(submenu, event->type);
     } else if(event->type == InputTypeShort) {
@@ -218,14 +215,6 @@ static bool submenu_view_input_callback(InputEvent* event, void* context) {
     return consumed;
 }
 
-void submenu_timer_callback(void* context) {
-    furi_assert(context);
-    Submenu* submenu = context;
-
-    with_view_model(
-        submenu->view, SubmenuModel * model, { model->locked_message_visible = false; }, true);
-}
-
 Submenu* submenu_alloc(void) {
     Submenu* submenu = malloc(sizeof(Submenu));
     submenu->view = view_alloc();
@@ -233,8 +222,6 @@ Submenu* submenu_alloc(void) {
     view_allocate_model(submenu->view, ViewModelTypeLocking, sizeof(SubmenuModel));
     view_set_draw_callback(submenu->view, submenu_view_draw_callback);
     view_set_input_callback(submenu->view, submenu_view_input_callback);
-
-    submenu->locked_timer = furi_timer_alloc(submenu_timer_callback, FuriTimerTypeOnce, submenu);
 
     with_view_model(
         submenu->view,
@@ -244,6 +231,7 @@ Submenu* submenu_alloc(void) {
             model->position = 0;
             model->window_position = 0;
             model->viewport_height = 0;
+            model->notice = (GuiListNotice){0};
             model->header = (GuiLocalizedText){0};
         },
         true);
@@ -262,8 +250,6 @@ void submenu_free(Submenu* submenu) {
             SubmenuItemArray_clear(model->items);
         },
         true);
-    furi_timer_stop(submenu->locked_timer);
-    furi_timer_free(submenu->locked_timer);
     view_free(submenu->view);
     free(submenu);
 }
@@ -424,6 +410,9 @@ void submenu_remove_item(Submenu* submenu, uint32_t index) {
                 SubmenuItemArray_next(it)) {
                 if(index == SubmenuItemArray_cref(it)->index) {
                     SubmenuItemArray_remove(model->items, it);
+                    model->notice.page = 0;
+                    const size_t count = SubmenuItemArray_size(model->items);
+                    if(!count || model->position >= count) model->position = 0;
                     break;
                 }
             }
@@ -445,7 +434,7 @@ void submenu_reset(Submenu* submenu) {
             model->is_vertical = false;
             model->viewport_height = 0;
             gui_localized_text_clear(&model->header);
-            model->locked_message_visible = false;
+            model->notice.page = 0;
         },
         true);
 }
@@ -573,8 +562,7 @@ void submenu_process_ok(Submenu* submenu, InputType input_type) {
             }
             if(item && item->locked &&
                (input_type == InputTypeShort || input_type == InputTypeLong)) {
-                model->locked_message_visible = true;
-                furi_timer_start(submenu->locked_timer, furi_kernel_get_tick_frequency() * 3);
+                model->notice = ((GuiListNotice){.page = 1, .pages = 1});
             }
         },
         true);

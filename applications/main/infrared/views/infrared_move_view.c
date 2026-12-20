@@ -35,9 +35,15 @@ static void infrared_move_view_draw_callback(Canvas* canvas, void* _model) {
     canvas_set_color(canvas, ColorBlack);
     canvas_set_font(canvas, FontPrimary);
     FuriString* line = furi_string_alloc_set(L10N(InfraredSelectAButtonToMove));
-    elements_string_fit_width(canvas, line, canvas_width(canvas) - 4);
-    canvas_draw_str_aligned(
-        canvas, canvas_width(canvas) / 2, 10, AlignCenter, AlignBottom, furi_string_get_cstr(line));
+    elements_scrollable_text_line_centered(
+        canvas,
+        canvas_width(canvas) / 2,
+        10,
+        canvas_width(canvas) - 4,
+        line,
+        ELEMENTS_TEXT_SCROLL_AUTO,
+        false,
+        true);
 
     const size_t btn_number = InfraredMoveViewItemArray_size(model->labels);
     const bool show_scrollbar = btn_number > LIST_ITEMS;
@@ -63,8 +69,14 @@ static void infrared_move_view_draw_callback(Canvas* canvas, void* _model) {
             canvas_draw_dot(canvas, box_end_x - 1, y_offset + LIST_LINE_H - 1);
         }
         furi_string_set_str(line, *InfraredMoveViewItemArray_cget(model->labels, idx));
-        elements_string_fit_width(canvas, line, box_end_x - x_offset - 6);
-        canvas_draw_str(canvas, x_offset + 3, y_offset + 10, furi_string_get_cstr(line));
+        elements_scrollable_text_line(
+            canvas,
+            x_offset + 3,
+            y_offset + 10,
+            box_end_x - x_offset - 6,
+            line,
+            idx == model->current_idx ? ELEMENTS_TEXT_SCROLL_AUTO : 0,
+            false);
     }
     furi_string_free(line);
 

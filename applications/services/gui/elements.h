@@ -17,6 +17,7 @@ extern "C" {
 #endif
 
 #define ELEMENTS_MAX_LINES_NUM  (7)
+#define ELEMENTS_TEXT_SCROLL_AUTO SIZE_MAX
 #define ELEMENTS_BOLD_MARKER    '#'
 #define ELEMENTS_MONO_MARKER    '*'
 #define ELEMENTS_INVERSE_MARKER '!'
@@ -257,8 +258,8 @@ void elements_string_fit_width(Canvas* canvas, FuriString* string, size_t width)
  * @param[in]  y         Y coordinate
  * @param[in]  width     The width
  * @param      string    The string
- * @param[in]  scroll    The scroll counter: 0 - no scroll, any other number - scroll. Just count up, everything else will be calculated on the inside.
- * @param[in]  ellipsis  The ellipsis flag: true to add ellipse
+ * @param[in]  scroll    Zero for a static preview, an increasing counter, or ELEMENTS_TEXT_SCROLL_AUTO for GUI-managed animation.
+ * @param[in]  ellipsis  Reserved for compatibility. Overflow scrolls without an ellipsis.
  */
 void elements_scrollable_text_line(
     Canvas* canvas,
@@ -276,8 +277,8 @@ void elements_scrollable_text_line(
  * @param[in]  y         Y coordinate
  * @param[in]  width     The width
  * @param      string    The string
- * @param[in]  scroll    The scroll counter: 0 - no scroll, any other number - scroll. Just count up, everything else will be calculated on the inside.
- * @param[in]  ellipsis  The ellipsis flag: true to add ellipse
+ * @param[in]  scroll    Zero for a static preview, an increasing counter, or ELEMENTS_TEXT_SCROLL_AUTO for GUI-managed animation.
+ * @param[in]  ellipsis  Reserved for compatibility. Overflow scrolls without an ellipsis.
  * @param[in]  centered  The centered flag: true to center text horizontally, x coordinate will indicate the middle
  */
 void elements_scrollable_text_line_centered(
@@ -303,7 +304,7 @@ void elements_scrollable_text_line_centered(
  *                              "\e#Bold text\e#" - bold font is used
  *                              "\e*Monospaced text\e*" - monospaced font is used
  *                              "\e!Inverted text\e!" - white text on black background
- * @param      strip_to_dots    Strip text to ... if does not fit to width
+ * @param      paginate         Automatically cycle through the pages if the text exceeds the box.
  */
 void elements_text_box(
     Canvas* canvas,
@@ -314,7 +315,7 @@ void elements_text_box(
     Align horizontal,
     Align vertical,
     const char* text,
-    bool strip_to_dots);
+    bool paginate);
 
 #ifdef __cplusplus
 }

@@ -4,6 +4,7 @@
 #include "assets_icons.h"
 #include "toolbox/path.h"
 #include <furi.h>
+#include <gui/elements_i.h>
 #include "../archive_i.h"
 #include "archive_browser_view.h"
 #include "../helpers/archive_browser.h"
@@ -209,11 +210,14 @@ static void render_item_menu(Canvas* canvas, ArchiveBrowserViewModel* model) {
     canvas_set_color(canvas, ColorBlack);
     canvas_draw_rframe(canvas, 56, 2, 72, menu_height, 3);
 
-    FuriString* label = furi_string_alloc_set_str(
+    elements_draw_fitted_text(
+        canvas,
+        92,
+        13,
+        AlignCenter,
+        AlignBottom,
+        54,
         model->menu_manage ? L10N(ArchiveManage) : L10N(ArchiveActions));
-    elements_string_fit_width(canvas, label, 54);
-    canvas_draw_str_aligned(
-        canvas, 92, 13, AlignCenter, AlignBottom, furi_string_get_cstr(label));
     if(model->menu_can_switch) {
         if(model->menu_manage) {
             canvas_draw_icon(canvas, 59, 5, &I_ButtonLeft_4x7);
@@ -224,13 +228,17 @@ static void render_item_menu(Canvas* canvas, ArchiveBrowserViewModel* model) {
     for(size_t row = 0; row < visible; row++) {
         ArchiveContextMenuItem_t* current = menu_array_get(model->context_menu, first + row);
         const int32_t y = (row + 1) * row_height;
-        furi_string_set_str(label, locale_resource_text(current->label));
-        elements_string_fit_width(canvas, label, 56);
-        canvas_draw_str(canvas, 68, 13 + y, furi_string_get_cstr(label));
+        elements_draw_scroll_text(
+            canvas,
+            68,
+            13 + y,
+            AlignLeft,
+            56,
+            locale_resource_text(current->label),
+            first + row == model->menu_idx ? ELEMENTS_TEXT_SCROLL_AUTO : 0);
         if(first + row == model->menu_idx)
             canvas_draw_icon(canvas, 59, 5 + y, &I_ButtonRight_4x7);
     }
-    furi_string_free(label);
 
     if(size_menu > visible)
         elements_scrollbar_pos(canvas, 127, 15, visible * row_height - 2, model->menu_idx, size_menu);
@@ -397,11 +405,7 @@ static void archive_render_status_bar(Canvas* canvas, ArchiveBrowserViewModel* m
     canvas_set_color(canvas, ColorBlack);
     canvas_draw_rframe(canvas, 0, 0, 51, 14, 1);
     if(tab_name) {
-        FuriString* label = furi_string_alloc_set_str(tab_name);
-        elements_string_fit_width(canvas, label, 47);
-        canvas_draw_str_aligned(
-            canvas, 25, 11, AlignCenter, AlignBottom, furi_string_get_cstr(label));
-        furi_string_free(label);
+        elements_draw_fitted_text(canvas, 25, 11, AlignCenter, AlignBottom, 47, tab_name);
     } else {
         elements_scrollable_text_line_centered(
             canvas,
@@ -416,12 +420,14 @@ static void archive_render_status_bar(Canvas* canvas, ArchiveBrowserViewModel* m
 
     if(clip) {
         canvas_draw_rframe(canvas, 67, 0, 29, 14, 1);
-        FuriString* label = furi_string_alloc_set_str(
+        elements_draw_fitted_text(
+            canvas,
+            81,
+            11,
+            AlignCenter,
+            AlignBottom,
+            25,
             model->clipboard_copy ? L10N(ArchiveCopy) : L10N(ArchiveCut));
-        elements_string_fit_width(canvas, label, 25);
-        canvas_draw_str_aligned(
-            canvas, 81, 11, AlignCenter, AlignBottom, furi_string_get_cstr(label));
-        furi_string_free(label);
     }
 
     canvas_draw_rframe(canvas, 107, 0, 21, 13, 1);

@@ -21,8 +21,7 @@
 #include <momentum/settings.h>
 
 typedef struct {
-    int32_t x;
-    int32_t y;
+    size_t width;
     int32_t leading_min;
     int32_t leading_default;
     size_t height;
@@ -160,60 +159,56 @@ void elements_frame(Canvas* canvas, int32_t x, int32_t y, size_t width, size_t h
     canvas_draw_dot(canvas, x + 1, y + 1);
 }
 
-void elements_button_left(Canvas* canvas, const char* str) {
-    furi_check(canvas);
+void elements_button_bounded(Canvas* canvas, const char* text, Align alignment, size_t width) {
+    const bool center = alignment == AlignCenter;
+    const bool right = alignment == AlignRight;
+    const Icon* icon = center ? &I_ButtonCenter_7x7 :
+                                (right ? &I_ButtonRight_4x7 : &I_ButtonLeft_4x7);
+    const size_t padding = center ? 1 : 3;
+    const size_t icon_space = icon->width + 3;
+    const size_t body_margin = 2 * padding + icon_space;
+    const size_t edges = center ? 6 : 3;
+    if(width < body_margin + edges) return;
 
-    const size_t button_height = MAX(12u, canvas_current_font_height(canvas) + 1);
-    const size_t vertical_offset = MAX(2u, canvas_current_font_descender(canvas));
-    const size_t horizontal_offset = 3;
-    const size_t string_width = canvas_string_width(canvas, str);
-    const Icon* icon = &I_ButtonLeft_4x7;
-    const int32_t icon_h_offset = 3;
-    const int32_t icon_width_with_offset = icon->width + icon_h_offset;
-    const int32_t icon_v_offset = icon->height + vertical_offset;
-    const size_t button_width = string_width + horizontal_offset * 2 + icon_width_with_offset;
-
-    const int32_t x = 0;
+    const size_t text_width = MIN(canvas_string_width(canvas, text), width - body_margin - edges);
+    const int32_t body_width = text_width + body_margin;
+    const int32_t height = MAX(12u, canvas_current_font_height(canvas) + 1);
     const int32_t y = canvas_height(canvas);
+    const int32_t right_edge = canvas_width(canvas) - body_width;
+    const int32_t x = center ? right_edge / 2 : (right ? right_edge : 0);
+    const int32_t baseline = y - MAX(2u, canvas_current_font_descender(canvas));
 
-    canvas_draw_box(canvas, x, y - button_height, button_width, button_height);
-    canvas_draw_line(canvas, x + button_width + 0, y, x + button_width + 0, y - button_height + 0);
-    canvas_draw_line(canvas, x + button_width + 1, y, x + button_width + 1, y - button_height + 1);
-    canvas_draw_line(canvas, x + button_width + 2, y, x + button_width + 2, y - button_height + 2);
+    canvas_draw_box(canvas, x, y - height, body_width, height);
+    for(int32_t edge = 0; edge < 3; edge++) {
+        if(center || right) {
+            canvas_draw_line(canvas, x - edge - 1, y, x - edge - 1, y - height + edge);
+        }
+        if(!right) {
+            canvas_draw_line(
+                canvas, x + body_width + edge, y, x + body_width + edge, y - height + edge);
+        }
+    }
 
     canvas_invert_color(canvas);
-    canvas_draw_icon(canvas, x + horizontal_offset, y - icon_v_offset, &I_ButtonLeft_4x7);
-    canvas_draw_str(
-        canvas, x + horizontal_offset + icon_width_with_offset, y - vertical_offset, str);
+    const int32_t icon_x = right ? x + body_width - padding - icon->width : x + padding;
+    canvas_draw_icon(canvas, icon_x, baseline - icon->height, icon);
+    elements_draw_scroll_text(
+        canvas,
+        x + padding + (right ? 0 : icon_space),
+        baseline,
+        AlignLeft,
+        text_width,
+        text,
+        ELEMENTS_TEXT_SCROLL_AUTO);
     canvas_invert_color(canvas);
 }
 
+void elements_button_left(Canvas* canvas, const char* str) {
+    elements_button_bounded(canvas, str, AlignLeft, canvas_width(canvas));
+}
+
 void elements_button_right(Canvas* canvas, const char* str) {
-    furi_check(canvas);
-
-    const size_t button_height = MAX(12u, canvas_current_font_height(canvas) + 1);
-    const size_t vertical_offset = MAX(2u, canvas_current_font_descender(canvas));
-    const size_t horizontal_offset = 3;
-    const size_t string_width = canvas_string_width(canvas, str);
-    const Icon* icon = &I_ButtonRight_4x7;
-    const int32_t icon_h_offset = 3;
-    const int32_t icon_width_with_offset = icon->width + icon_h_offset;
-    const int32_t icon_v_offset = icon->height + vertical_offset;
-    const size_t button_width = string_width + horizontal_offset * 2 + icon_width_with_offset;
-
-    const int32_t x = canvas_width(canvas);
-    const int32_t y = canvas_height(canvas);
-
-    canvas_draw_box(canvas, x - button_width, y - button_height, button_width, button_height);
-    canvas_draw_line(canvas, x - button_width - 1, y, x - button_width - 1, y - button_height + 0);
-    canvas_draw_line(canvas, x - button_width - 2, y, x - button_width - 2, y - button_height + 1);
-    canvas_draw_line(canvas, x - button_width - 3, y, x - button_width - 3, y - button_height + 2);
-
-    canvas_invert_color(canvas);
-    canvas_draw_str(canvas, x - button_width + horizontal_offset, y - vertical_offset, str);
-    canvas_draw_icon(
-        canvas, x - horizontal_offset - icon->width, y - icon_v_offset, &I_ButtonRight_4x7);
-    canvas_invert_color(canvas);
+    elements_button_bounded(canvas, str, AlignRight, canvas_width(canvas));
 }
 
 void elements_button_up(Canvas* canvas, const char* str) {
@@ -281,36 +276,7 @@ void elements_button_down(Canvas* canvas, const char* str) {
 }
 
 void elements_button_center(Canvas* canvas, const char* str) {
-    furi_check(canvas);
-
-    const size_t button_height = MAX(12u, canvas_current_font_height(canvas) + 1);
-    const size_t vertical_offset = MAX(2u, canvas_current_font_descender(canvas));
-    const size_t horizontal_offset = 1;
-    const size_t string_width = canvas_string_width(canvas, str);
-    const Icon* icon = &I_ButtonCenter_7x7;
-    const int32_t icon_h_offset = 3;
-    const int32_t icon_width_with_offset = icon->width + icon_h_offset;
-    const int32_t icon_v_offset = icon->height + vertical_offset;
-    const size_t button_width = string_width + horizontal_offset * 2 + icon_width_with_offset;
-
-    const int32_t x = (canvas_width(canvas) - button_width) / 2;
-    const int32_t y = canvas_height(canvas);
-
-    canvas_draw_box(canvas, x, y - button_height, button_width, button_height);
-
-    canvas_draw_line(canvas, x - 1, y, x - 1, y - button_height + 0);
-    canvas_draw_line(canvas, x - 2, y, x - 2, y - button_height + 1);
-    canvas_draw_line(canvas, x - 3, y, x - 3, y - button_height + 2);
-
-    canvas_draw_line(canvas, x + button_width + 0, y, x + button_width + 0, y - button_height + 0);
-    canvas_draw_line(canvas, x + button_width + 1, y, x + button_width + 1, y - button_height + 1);
-    canvas_draw_line(canvas, x + button_width + 2, y, x + button_width + 2, y - button_height + 2);
-
-    canvas_invert_color(canvas);
-    canvas_draw_icon(canvas, x + horizontal_offset, y - icon_v_offset, &I_ButtonCenter_7x7);
-    canvas_draw_str(
-        canvas, x + horizontal_offset + icon_width_with_offset, y - vertical_offset, str);
-    canvas_invert_color(canvas);
+    elements_button_bounded(canvas, str, AlignCenter, canvas_width(canvas));
 }
 
 size_t elements_line_width(Canvas* canvas, Align alignment, int32_t x) {
@@ -337,6 +303,91 @@ static size_t elements_get_max_bytes_to_fit(Canvas* canvas, const char* text, si
     return cursor - text;
 }
 
+static void elements_draw_span(
+    Canvas* canvas,
+    int32_t x,
+    int32_t y,
+    const char* text,
+    const char* end,
+    size_t width) {
+    while(text < end) {
+        uint32_t codepoint = utf8_next(&text);
+        size_t advance = canvas_codepoint_width(canvas, codepoint);
+        if(advance > width) break;
+        canvas_draw_codepoint(canvas, x, y, codepoint);
+        x += advance;
+        width -= advance;
+    }
+}
+
+static size_t elements_text_scroll_step(Canvas* canvas) {
+    canvas->text_scrolling = true;
+    return (furi_get_tick() - canvas->text_scroll_started) /
+           furi_ms_to_ticks(ELEMENTS_TEXT_SCROLL_PERIOD_MS);
+}
+
+// Keep words together when a space is available. CJK and over-wide words wrap by glyph.
+static const char*
+    elements_wrap_line(Canvas* canvas, const char* text, size_t width, const char** end) {
+    const char* next = text + elements_get_max_bytes_to_fit(canvas, text, width);
+    *end = next;
+    if(*next == '\n') return next + 1;
+    if(!*next) return next;
+
+    if((uint8_t)*next > ' ' && (uint8_t)*next < 0x80) {
+        const char* word = next;
+        while(word > text && (uint8_t)word[-1] > ' ' && (uint8_t)word[-1] < 0x80)
+            word--;
+        if(word > text + 1 && word[-1] == ' ') {
+            *end = word - 1;
+            return word;
+        }
+    }
+    while(*next == ' ')
+        next++;
+    return next;
+}
+
+static size_t elements_wrapped_line_count(Canvas* canvas, const char* text, size_t width) {
+    size_t count = 0;
+    while(*text) {
+        const char* end;
+        text = elements_wrap_line(canvas, text, width, &end);
+        count++;
+    }
+    return count;
+}
+
+static void elements_draw_wrapped_rows(
+    Canvas* canvas,
+    int32_t x,
+    int32_t baseline,
+    Align alignment,
+    size_t width,
+    size_t first,
+    size_t count,
+    const char* text) {
+    const size_t line_height = canvas_current_font_height(canvas);
+    for(size_t row = 0; *text && count; row++) {
+        const char* end;
+        const char* next = elements_wrap_line(canvas, text, width, &end);
+        if(row >= first) {
+            int32_t left = x;
+            if(alignment != AlignLeft) {
+                size_t pixels = 0;
+                for(const char* cursor = text; cursor < end;) {
+                    pixels += canvas_codepoint_width(canvas, utf8_next(&cursor));
+                }
+                left -= MIN(pixels, width) / (alignment == AlignCenter ? 2 : 1);
+            }
+            elements_draw_span(canvas, left, baseline, text, end, width);
+            baseline += line_height;
+            count--;
+        }
+        text = next;
+    }
+}
+
 void elements_multiline_text_bounded(
     Canvas* canvas,
     int32_t x,
@@ -347,47 +398,30 @@ void elements_multiline_text_bounded(
     const char* text) {
     furi_check(canvas);
     furi_check(text);
-    if(!*text) return;
 
     const size_t width = elements_line_width(canvas, horizontal, x);
-    if(!width) return;
+    if(!width || !*text) return;
 
-    size_t lines_count = 0;
-    size_t font_height = canvas_current_font_height(canvas);
-    for(const char* cursor = text; *cursor;) {
-        cursor += elements_get_max_bytes_to_fit(canvas, cursor, width);
-        if(*cursor == '\n') cursor++;
-        lines_count++;
-    }
-    int32_t ascent = canvas_current_font_ascent(canvas);
-    int32_t descender = canvas_current_font_descender(canvas);
-    int32_t baseline_adjust = vertical == AlignTop ? ascent :
-                                                     (vertical == AlignCenter ? ascent / 2 : 0);
-    const bool anchored_on_screen = y >= 0;
-    if(vertical == AlignBottom) {
-        y -= (int32_t)font_height * (int32_t)(lines_count - 1);
+    const size_t lines = elements_wrapped_line_count(canvas, text, width);
+    const int32_t line_height = canvas_current_font_height(canvas);
+    const int32_t ascent = canvas_current_font_ascent(canvas);
+    const int32_t descender = canvas_current_font_descender(canvas);
+    int32_t baseline = y;
+    if(vertical == AlignTop) {
+        baseline += ascent;
     } else if(vertical == AlignCenter) {
-        y -= ((int32_t)font_height * (int32_t)(lines_count - 1)) / 2;
+        baseline += (ascent - line_height * (int32_t)(lines - 1)) / 2;
+    } else {
+        baseline -= line_height * (int32_t)(lines - 1);
     }
-    int32_t baseline = y + baseline_adjust;
-    if(anchored_on_screen && baseline < ascent) baseline = ascent;
+    if(y >= 0) baseline = MAX(ascent, baseline);
+    if(baseline + descender > bottom) return;
 
-    FuriString* line = furi_string_alloc();
-    for(const char* cursor = text; *cursor && baseline + descender <= bottom;) {
-        size_t count = elements_get_max_bytes_to_fit(canvas, cursor, width);
-        furi_string_set_strn(line, cursor, count);
-        cursor += count;
-        if(*cursor == '\n') cursor++;
-
-        bool last_line = *cursor && baseline + (int32_t)font_height + descender > bottom;
-        if(last_line) furi_string_cat(line, L10N(CommonEllipsis));
-        elements_string_fit_width(canvas, line, width);
-        canvas_draw_str_aligned(
-            canvas, x, baseline, horizontal, AlignBottom, furi_string_get_cstr(line));
-        if(last_line) break;
-        baseline += (int32_t)font_height;
-    }
-    furi_string_free(line);
+    size_t rows = 1 + (bottom - baseline - descender) / line_height;
+    if(vertical == AlignBottom && y >= ascent) rows = MIN(rows, 1u + (y - ascent) / line_height);
+    const size_t pages = (lines + rows - 1) / rows;
+    const size_t page = pages > 1 ? (elements_text_scroll_step(canvas) / 12) % pages : 0;
+    elements_draw_wrapped_rows(canvas, x, baseline, horizontal, width, page * rows, rows, text);
 }
 
 void elements_multiline_text_aligned(
@@ -519,17 +553,6 @@ void elements_bubble(Canvas* canvas, int32_t x, int32_t y, size_t width, size_t 
     canvas_set_color(canvas, ColorBlack);
 }
 
-static const char* elements_bubble_line(
-    Canvas* canvas, FuriString* line, const char* text, size_t width, bool last) {
-    size_t count = elements_get_max_bytes_to_fit(canvas, text, width);
-    furi_string_set_strn(line, text, count);
-    text += count;
-    if(*text == '\n') text++;
-    if(last && *text) furi_string_cat(line, L10N(CommonEllipsis));
-    elements_string_fit_width(canvas, line, width);
-    return text;
-}
-
 void elements_bubble_str(
     Canvas* canvas,
     int32_t x,
@@ -551,12 +574,23 @@ void elements_bubble_str(
 
     size_t text_width = right - left - 8;
     size_t max_lines = (bottom - top - 4) / font_height;
-    size_t lines = 0;
+    const size_t total = elements_wrapped_line_count(canvas, text, text_width);
+    const size_t pages = (total + max_lines - 1) / max_lines;
+    const size_t first = pages > 1 ? (elements_text_scroll_step(canvas) / 12) % pages * max_lines :
+                                     0;
+    const size_t lines = MIN(max_lines, total - first);
     size_t longest = 4;
-    FuriString* line = furi_string_alloc();
-    for(const char* cursor = text; *cursor && lines < max_lines;) {
-        cursor = elements_bubble_line(canvas, line, cursor, text_width, ++lines == max_lines);
-        longest = MAX(longest, canvas_string_width(canvas, furi_string_get_cstr(line)));
+    const char* cursor = text;
+    for(size_t index = 0; index < first + lines; index++) {
+        const char* end;
+        const char* next = elements_wrap_line(canvas, cursor, text_width, &end);
+        if(index >= first) {
+            size_t pixels = 0;
+            while(cursor < end)
+                pixels += canvas_codepoint_width(canvas, utf8_next(&cursor));
+            longest = MAX(longest, MIN(pixels, text_width));
+        }
+        cursor = next;
     }
 
     size_t frame_width = longest + 8;
@@ -569,12 +603,8 @@ void elements_bubble_str(
     canvas_set_color(canvas, ColorBlack);
     canvas_draw_rframe(canvas, frame_x, frame_y, frame_width, frame_height, 1);
     int32_t baseline = frame_y + 2 + canvas_current_font_ascent(canvas);
-    for(size_t i = 0; i < lines; i++) {
-        text = elements_bubble_line(canvas, line, text, text_width, i + 1 == max_lines);
-        canvas_draw_str(canvas, frame_x + 4, baseline, furi_string_get_cstr(line));
-        baseline += font_height;
-    }
-    furi_string_free(line);
+    elements_draw_wrapped_rows(
+        canvas, frame_x + 4, baseline, AlignLeft, text_width, first, lines, text);
 
     int32_t x1 = 0;
     int32_t x2 = 0;
@@ -702,6 +732,52 @@ void elements_string_fit_width(Canvas* canvas, FuriString* string, size_t width)
     furi_string_cat(string, L10N(CommonEllipsis));
 }
 
+void elements_draw_scroll_text(
+    Canvas* canvas,
+    int32_t x,
+    int32_t y,
+    Align horizontal,
+    size_t width,
+    const char* text,
+    size_t scroll) {
+    if(!width || !text || !*text) return;
+    if(canvas_string_width(canvas, text) <= width) {
+        canvas_draw_str_aligned(canvas, x, y, horizontal, AlignBottom, text);
+        return;
+    }
+
+    if(horizontal == AlignCenter) x -= width / 2;
+    if(horizontal == AlignRight) x -= width;
+    if(scroll == ELEMENTS_TEXT_SCROLL_AUTO) scroll = elements_text_scroll_step(canvas);
+
+    const char* end = text + strlen(text);
+    const size_t hold = 3;
+    if(scroll >= hold) {
+        const char* suffix = end;
+        size_t remaining = width;
+        while(suffix > text) {
+            const char* previous = utf8_previous(text, suffix);
+            const char* next = previous;
+            size_t advance = canvas_codepoint_width(canvas, utf8_next(&next));
+            if(advance > remaining) break;
+            remaining -= advance;
+            suffix = previous;
+        }
+
+        size_t distance = 0;
+        for(const char* cursor = text; cursor < suffix; distance++)
+            utf8_next(&cursor);
+        const bool bounce = momentum_settings.scroll_marquee;
+        size_t step = scroll % (distance + 2 * hold + (bounce ? distance : 0));
+        step -= MIN(step, hold);
+        size_t skip = MIN(step, distance);
+        if(bounce && step > distance + hold) skip -= step - distance - hold;
+        while(skip-- && text < end)
+            utf8_next(&text);
+    }
+    elements_draw_span(canvas, x, y, text, end, width);
+}
+
 void elements_draw_fitted_text(
     Canvas* canvas,
     int32_t x,
@@ -710,14 +786,9 @@ void elements_draw_fitted_text(
     Align vertical,
     size_t width,
     const char* text) {
-    if(canvas_string_width(canvas, text) <= width) {
-        canvas_draw_str_aligned(canvas, x, y, horizontal, vertical, text);
-    } else {
-        FuriString* fitted = furi_string_alloc_set_str(text);
-        elements_string_fit_width(canvas, fitted, width);
-        canvas_draw_str_aligned(canvas, x, y, horizontal, vertical, furi_string_get_cstr(fitted));
-        furi_string_free(fitted);
-    }
+    if(vertical == AlignTop) y += canvas_current_font_ascent(canvas);
+    if(vertical == AlignCenter) y += canvas_current_font_ascent(canvas) / 2;
+    elements_draw_scroll_text(canvas, x, y, horizontal, width, text, ELEMENTS_TEXT_SCROLL_AUTO);
 }
 
 void elements_scrollable_text_line(
@@ -728,7 +799,9 @@ void elements_scrollable_text_line(
     FuriString* string,
     size_t scroll,
     bool ellipsis) {
-    elements_scrollable_text_line_centered(canvas, x, y, width, string, scroll, ellipsis, false);
+    UNUSED(ellipsis);
+    elements_draw_scroll_text(
+        canvas, x, y, AlignLeft, width, furi_string_get_cstr(string), scroll);
 }
 
 void elements_scrollable_text_line_centered(
@@ -740,66 +813,15 @@ void elements_scrollable_text_line_centered(
     size_t scroll,
     bool ellipsis,
     bool centered) {
-    furi_check(canvas);
-    furi_check(string);
-    FuriString* line = furi_string_alloc_set(string);
-    if(canvas_string_width(canvas, furi_string_get_cstr(line)) > width) {
-        bool marquee = momentum_settings.scroll_marquee;
-        if(centered && !marquee) {
-            centered = false;
-            x -= width / 2;
-        }
-        size_t dots_width = canvas_string_width(canvas, L10N(CommonEllipsis));
-        ellipsis = ellipsis && width >= dots_width;
-        if(ellipsis) width -= dots_width;
-
-        const char* start = furi_string_get_cstr(line);
-        const char* suffix = start + furi_string_size(line);
-        size_t right_width = 0;
-        while(suffix > start) {
-            const char* previous = utf8_previous(start, suffix);
-            const char* next = previous;
-            size_t glyph_width = canvas_codepoint_width(canvas, utf8_next(&next));
-            if(right_width + glyph_width > width) break;
-            right_width += glyph_width;
-            suffix = previous;
-        }
-        size_t max_scroll = 0;
-        for(const char* cursor = start; cursor < suffix; max_scroll++) utf8_next(&cursor);
-        if(max_scroll) {
-            size_t skip;
-            if(marquee) {
-                const size_t delay = 3;
-                size_t phase = scroll % (2 * max_scroll + 2 * delay);
-                if(phase < max_scroll) {
-                    skip = phase;
-                } else if(phase < max_scroll + delay) {
-                    skip = max_scroll;
-                } else if(phase < 2 * max_scroll + delay) {
-                    skip = 2 * max_scroll + delay - phase;
-                } else {
-                    skip = 0;
-                }
-            } else {
-                skip = MIN(scroll % (max_scroll + 3), max_scroll);
-            }
-            const char* cursor = start;
-            while(skip--) utf8_next(&cursor);
-            furi_string_right(line, cursor - start);
-        }
-        while(canvas_string_width(canvas, furi_string_get_cstr(line)) > width) {
-            elements_trim_last_codepoint(line);
-        }
-        if(ellipsis) furi_string_cat(line, L10N(CommonEllipsis));
-    }
-
-    if(centered) {
-        canvas_draw_str_aligned(
-            canvas, x, y, AlignCenter, AlignBottom, furi_string_get_cstr(line));
-    } else {
-        canvas_draw_str(canvas, x, y, furi_string_get_cstr(line));
-    }
-    furi_string_free(line);
+    UNUSED(ellipsis);
+    elements_draw_scroll_text(
+        canvas,
+        x,
+        y,
+        centered ? AlignCenter : AlignLeft,
+        width,
+        furi_string_get_cstr(string),
+        scroll);
 }
 
 typedef struct {
@@ -840,6 +862,60 @@ static void elements_text_box_include_font(
     line->leading_default = MAX(line->leading_default, line->leading_min);
 }
 
+typedef struct {
+    ElementTextBoxLine lines[ELEMENTS_MAX_LINES_NUM];
+    size_t count;
+    size_t min_height;
+    size_t preferred_height;
+} ElementTextBoxPage;
+
+static const char* elements_layout_text_box_page(
+    Canvas* canvas,
+    ElementTextBoxPage* page,
+    const char* cursor,
+    size_t width,
+    size_t height,
+    ElementTextStyle* style) {
+    page->count = 0;
+    page->min_height = 0;
+    page->preferred_height = 0;
+    canvas_set_font(canvas, style->font);
+
+    while(*cursor && page->count < ELEMENTS_MAX_LINES_NUM) {
+        ElementTextBoxLine* line = &page->lines[page->count];
+        *line = (ElementTextBoxLine){.text = cursor};
+        ElementTextStyle next_style = *style;
+        elements_text_box_include_font(canvas, line, style->font, style->inverse);
+
+        while(*cursor && *cursor != '\n') {
+            if(*cursor == '\e' && cursor[1] &&
+               elements_apply_text_marker(canvas, &next_style, cursor[1])) {
+                cursor += 2;
+                elements_text_box_include_font(canvas, line, next_style.font, next_style.inverse);
+                continue;
+            }
+
+            const char* next = cursor;
+            uint32_t codepoint = utf8_next(&next);
+            const size_t glyph_width = canvas_codepoint_width(canvas, codepoint);
+            if(line->width && line->width + glyph_width > width) break;
+            if(next_style.font == FontKeyboard && codepoint >= 0x80) {
+                elements_text_box_include_font(canvas, line, FontSecondary, next_style.inverse);
+            }
+            line->width += glyph_width;
+            cursor = next;
+        }
+        if(page->min_height + line->leading_min > height) return line->text;
+        line->len = cursor - line->text;
+        if(*cursor == '\n') cursor++;
+        page->min_height += line->leading_min;
+        page->preferred_height += line->leading_default;
+        page->count++;
+        *style = next_style;
+    }
+    return cursor;
+}
+
 void elements_text_box(
     Canvas* canvas,
     int32_t x,
@@ -849,87 +925,51 @@ void elements_text_box(
     Align horizontal,
     Align vertical,
     const char* text,
-    bool strip_to_dots) {
+    bool paginate) {
     furi_check(canvas);
     if(!text || !*text || !width || !height) return;
 
-    ElementTextBoxLine lines[ELEMENTS_MAX_LINES_NUM] = {0};
-    ElementTextStyle style = {.font = FontSecondary};
-    canvas_set_font(canvas, style.font);
-
-    size_t line_count = 0;
-    size_t total_min = 0;
-    size_t total_default = 0;
-    const char* cursor = text;
-    while(*cursor && line_count < ELEMENTS_MAX_LINES_NUM) {
-        ElementTextBoxLine* line = &lines[line_count];
-        line->text = cursor;
-        size_t line_width = 0;
-        elements_text_box_include_font(canvas, line, style.font, style.inverse);
-
-        while(*cursor && *cursor != '\n') {
-            if(*cursor == '\e' && cursor[1] &&
-               elements_apply_text_marker(canvas, &style, cursor[1])) {
-                cursor += 2;
-                elements_text_box_include_font(canvas, line, style.font, style.inverse);
-                continue;
+    const ElementTextStyle initial = {.font = FontSecondary};
+    ElementTextStyle style = initial;
+    ElementTextStyle next_style = initial;
+    ElementTextBoxPage page;
+    const char* next =
+        elements_layout_text_box_page(canvas, &page, text, width, height, &next_style);
+    if(paginate && next > text && *next) {
+        size_t turn = elements_text_scroll_step(canvas) / 12;
+        if(turn) {
+            size_t pages = 1;
+            while(*next) {
+                const char* end =
+                    elements_layout_text_box_page(canvas, &page, next, width, height, &next_style);
+                if(end == next) break;
+                pages++;
+                next = end;
             }
-
-            const char* next = cursor;
-            uint32_t codepoint = utf8_next(&next);
-            size_t glyph_width = canvas_codepoint_width(canvas, codepoint);
-            if(line_width && line_width + glyph_width > width) break;
-            if(style.font == FontKeyboard && codepoint >= 0x80) {
-                elements_text_box_include_font(canvas, line, FontSecondary, style.inverse);
+            next_style = initial;
+            next = text;
+            for(size_t i = 0; i <= turn % pages; i++) {
+                style = next_style;
+                next =
+                    elements_layout_text_box_page(canvas, &page, next, width, height, &next_style);
             }
-            line_width += glyph_width;
-            cursor = next;
         }
-        if(total_min + line->leading_min > height) {
-            cursor = line->text;
-            break;
-        }
-        line->len = cursor - line->text;
-        if(*cursor == '\n') cursor++;
-        size_t padding = line_width < width ? width - line_width : 0;
-        if(horizontal == AlignCenter) {
-            line->x = x + padding / 2;
-        } else if(horizontal == AlignRight) {
-            line->x = x + padding;
-        } else {
-            line->x = x;
-        }
-        total_min += line->leading_min;
-        total_default += line->leading_default;
-        line_count++;
-    }
-    bool truncated = *cursor != 0;
-    if(!line_count) {
-        canvas_set_font(canvas, FontSecondary);
-        return;
     }
 
-    // Lay out complete lines, using the preferred leading when it fits.
-    bool default_leading = total_default <= height;
-    size_t used_height = default_leading ? total_default : total_min;
-    int32_t line_y = y;
-    if(vertical == AlignCenter) {
-        line_y += (height - used_height) / 2;
-    } else if(vertical == AlignBottom) {
-        line_y += height - used_height;
-    }
-    for(size_t i = 0; i < line_count; i++) {
-        lines[i].y = line_y + lines[i].height;
-        line_y += default_leading ? lines[i].leading_default : lines[i].leading_min;
-    }
-
-    style = (ElementTextStyle){.font = FontSecondary};
+    // Use the preferred leading where there is room for every row on this page.
+    const bool preferred = page.preferred_height <= height;
+    const size_t used_height = preferred ? page.preferred_height : page.min_height;
+    if(vertical == AlignCenter) y += (height - used_height) / 2;
+    if(vertical == AlignBottom) y += height - used_height;
     canvas_set_font(canvas, style.font);
-    for(size_t i = 0; i < line_count; i++) {
-        ElementTextBoxLine* line = &lines[i];
-        int32_t glyph_x = line->x;
+    for(size_t i = 0; i < page.count; i++) {
+        const ElementTextBoxLine* line = &page.lines[i];
+        int32_t baseline = y + line->height;
+        int32_t glyph_x = x;
+        size_t padding = width - MIN(width, line->width);
+        if(horizontal == AlignCenter) glyph_x += padding / 2;
+        if(horizontal == AlignRight) glyph_x += padding;
         const char* end = line->text + line->len;
-        bool draw_dots = truncated && strip_to_dots && i == line_count - 1;
         for(const char* current = line->text; current < end;) {
             if(*current == '\e' && current + 1 < end &&
                elements_apply_text_marker(canvas, &style, current[1])) {
@@ -937,27 +977,22 @@ void elements_text_box(
                 continue;
             }
             uint32_t codepoint = utf8_next(&current);
-            size_t glyph_width = canvas_codepoint_width(canvas, codepoint);
-            size_t required =
-                glyph_width + (draw_dots ? canvas_string_width(canvas, L10N(CommonEllipsis)) : 0);
-            if(glyph_x + (int32_t)required > x + (int32_t)width) break;
+            size_t advance = canvas_codepoint_width(canvas, codepoint);
+            if(glyph_x + (int32_t)advance > x + (int32_t)width) break;
             if(style.inverse) {
                 canvas_draw_box(
                     canvas,
                     glyph_x - 1,
-                    line->y - line->height - 1,
-                    glyph_width + 1,
+                    baseline - line->height - 1,
+                    advance + 1,
                     line->height + line->descender + 2);
                 canvas_invert_color(canvas);
             }
-            canvas_draw_codepoint(canvas, glyph_x, line->y, codepoint);
+            canvas_draw_codepoint(canvas, glyph_x, baseline, codepoint);
             if(style.inverse) canvas_invert_color(canvas);
-            glyph_x += glyph_width;
+            glyph_x += advance;
         }
-        if(draw_dots && glyph_x + (int32_t)canvas_string_width(canvas, L10N(CommonEllipsis)) <=
-                            x + (int32_t)width) {
-            canvas_draw_str(canvas, glyph_x, line->y, L10N(CommonEllipsis));
-        }
+        y += preferred ? line->leading_default : line->leading_min;
     }
     canvas_set_font(canvas, FontSecondary);
 }
@@ -979,25 +1014,82 @@ size_t gui_list_window(size_t window, size_t selection, size_t count, size_t row
     return window;
 }
 
-void gui_list_draw_locked(Canvas* canvas, bool portrait, const char* text) {
-    const int32_t origin = 7;
-    const int32_t right = canvas_width(canvas) - origin;
-    const int32_t bottom = canvas_height(canvas) - origin;
-    const Icon* illustration = &I_WarningDolphin_45x42;
-    const int32_t icon_width = icon_get_width(illustration);
-    const int32_t icon_x = portrait ? ((int32_t)canvas_width(canvas) - icon_width) / 2 : origin + 2;
-    const int32_t icon_y = bottom - 2 - icon_get_height(illustration);
-    const int32_t text_x = portrait ? origin + 3 : icon_x + icon_width + 3;
-    const int32_t text_y = origin + 3;
-    const int32_t text_bottom = portrait ? icon_y - 1 : bottom - 3;
+bool gui_list_notice_input(GuiListNotice* notice, const InputEvent* event) {
+    if(!notice->page) return false;
+    if(event->type == InputTypeShort || event->type == InputTypeLong) {
+        if(notice->pages > 1 && event->key == InputKeyUp) {
+            notice->page = MAX(1u, notice->page - 1);
+        } else if(notice->pages > 1 && event->key == InputKeyDown) {
+            notice->page = MIN(notice->pages, notice->page + 1);
+        } else {
+            notice->page = 0;
+        }
+    }
+    return true;
+}
+
+void gui_list_draw_locked(Canvas* canvas, GuiListNotice* notice, const char* text) {
+    const int32_t margin = 4;
+    const int32_t width = canvas_width(canvas) - 2 * margin;
+    const int32_t height = canvas_height(canvas) - 2 * margin;
+    const int32_t padding = 3;
+    const Icon* icon = &I_WarningDolphin_45x42;
+    const int32_t icon_width = icon_get_width(icon);
+    const int32_t icon_height = icon_get_height(icon);
+    const bool portrait = width < height;
+
+    int32_t text_left = margin + padding;
+    int32_t text_width = width - 2 * padding;
+    int32_t text_height = height - 2 * padding;
+    canvas_set_font(canvas, FontCompact);
+    const int32_t line_height = canvas_current_font_height(canvas);
+
+    const int32_t illustrated_width = text_width - (portrait ? 0 : icon_width + padding);
+    const int32_t illustrated_height = text_height - (portrait ? icon_height + padding : 0);
+    const bool draw_icon = illustrated_width > 0 && illustrated_height >= line_height &&
+                           text_height >= icon_height &&
+                           elements_wrapped_line_count(canvas, text, illustrated_width) <=
+                               (size_t)(illustrated_height / line_height);
+    if(draw_icon) {
+        if(!portrait) text_left += icon_width + padding;
+        text_width = illustrated_width;
+        text_height = illustrated_height;
+    }
+
+    const size_t rows = MAX(1, text_height / line_height);
+    size_t lines = elements_wrapped_line_count(canvas, text, text_width);
+    if(lines > rows) {
+        text_width -= 5;
+        lines = elements_wrapped_line_count(canvas, text, text_width);
+    }
+    notice->pages = MAX(1u, (lines + rows - 1) / rows);
+    notice->page = MIN(notice->page, notice->pages);
+    const size_t first = (notice->page - 1) * rows;
+    const int32_t visible = MIN(rows, lines - first);
 
     canvas_set_color(canvas, ColorWhite);
-    canvas_draw_box(canvas, origin + 2, origin + 2, right - origin - 4, bottom - origin - 4);
+    canvas_draw_box(canvas, margin, margin, width, height);
     canvas_set_color(canvas, ColorBlack);
-    canvas_draw_icon(canvas, icon_x, icon_y, illustration);
-    canvas_draw_rframe(canvas, origin, origin, right - origin, bottom - origin, 3);
-    canvas_draw_rframe(canvas, origin + 1, origin + 1, right - origin - 2, bottom - origin - 2, 2);
-    elements_text_box(
-        canvas, text_x, text_y, right - text_x - 3, text_bottom - text_y,
-        AlignCenter, AlignCenter, text, true);
+    canvas_draw_rframe(canvas, margin, margin, width, height, 3);
+    canvas_draw_rframe(canvas, margin + 1, margin + 1, width - 2, height - 2, 2);
+    if(draw_icon) {
+        const int32_t icon_x = portrait ? margin + (width - icon_width) / 2 : margin + padding;
+        const int32_t icon_y = portrait ? margin + height - padding - icon_height :
+                                          margin + (height - icon_height) / 2;
+        canvas_draw_icon(canvas, icon_x, icon_y, icon);
+    }
+
+    const int32_t baseline = margin + padding + canvas_current_font_ascent(canvas) +
+                             (text_height - visible * line_height) / 2;
+    elements_draw_wrapped_rows(
+        canvas, text_left + text_width / 2, baseline, AlignCenter, text_width, first, rows, text);
+    if(notice->pages > 1) {
+        elements_scrollbar_pos(
+            canvas,
+            margin + width - padding - 1,
+            margin + padding,
+            text_height,
+            notice->page - 1,
+            notice->pages);
+    }
 }

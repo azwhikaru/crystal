@@ -2,7 +2,7 @@
 #include "menu.h"
 
 #include "locale/locale.h"
-#include <gui/elements.h>
+#include <gui/elements_i.h>
 #include <assets_icons.h>
 #include <gui/icon_i.h>
 #include <gui/icon_animation_i.h>
@@ -50,21 +50,8 @@ static void menu_process_left(Menu* menu);
 static void menu_process_right(Menu* menu);
 static void menu_process_ok(Menu* menu);
 
-static void menu_get_name(MenuItem* item, FuriString* name, bool shorter) {
+static void menu_get_name(MenuItem* item, FuriString* name) {
     furi_string_set_str(name, locale_resource_text(item->label));
-    const char* original = locale_resource_default(item->label);
-    if(shorter) {
-        if(strcmp(original, "Momentum") == 0) {
-            furi_string_set(name, "MNTM");
-            return;
-        } else if(strcmp(original, "125 kHz RFID") == 0) {
-            furi_string_set_str(name, L10N(AppNamesRFID));
-            return;
-        } else if(strcmp(original, "Sub-GHz") == 0) {
-            furi_string_set_str(name, L10N(CommonSubGHz));
-            return;
-        }
-    }
     if(furi_string_start_with_str(name, "[")) {
         size_t trim = furi_string_search_str(name, "] ", 1);
         if(trim != FURI_STRING_FAILURE) {
@@ -132,7 +119,7 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
                 shift_position = (position + items_count + i - 1) % items_count;
                 item = MenuItemArray_get(model->items, shift_position);
                 menu_centered_icon(canvas, item, 4, 3 + 22 * i, 14, 14);
-                menu_get_name(item, name, false);
+                menu_get_name(item, name);
                 size_t scroll_counter = menu_scroll_counter(model, i == 1);
                 elements_scrollable_text_line(
                     canvas, 22, 14 + 22 * i, 98, name, scroll_counter, false);
@@ -167,12 +154,8 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
                 }
                 item = MenuItemArray_get(model->items, item_i);
                 menu_centered_icon(canvas, item, x_off, y_off, 40, 16);
-                menu_get_name(item, name, true);
+                menu_get_name(item, name);
                 size_t scroll_counter = menu_scroll_counter(model, selected);
-                if(strcmp(locale_resource_default(item->label), "Sub-GHz") == 0) {
-                    furi_string_set_str(name, L10N(GuiMenuSubGHzShort));
-                }
-                if(!selected) elements_string_fit_width(canvas, name, 36);
                 elements_scrollable_text_line_centered(
                     canvas, 20 + x_off, 27 + y_off, 36, name, scroll_counter, false, true);
                 if(selected) {
@@ -206,7 +189,7 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
                     canvas_set_color(canvas, ColorBlack);
 
                     canvas_set_font(canvas, FontPrimary);
-                    menu_get_name(item, name, false);
+                    menu_get_name(item, name);
                     size_t scroll_counter = menu_scroll_counter(model, true);
                     elements_scrollable_text_line_centered(
                         canvas,
@@ -231,15 +214,13 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
         case MenuStylePs4: {
             canvas_set_font(canvas, FontSecondary);
             furi_string_set_str(name, furi_hal_version_get_name_ptr());
-            elements_string_fit_width(canvas, name, 61);
-            canvas_draw_str_aligned(
-                canvas, 1, 1, AlignLeft, AlignTop, furi_string_get_cstr(name));
+            elements_draw_fitted_text(
+                canvas, 1, 1, AlignLeft, AlignTop, 61, furi_string_get_cstr(name));
             Dolphin* dolphin = furi_record_open(RECORD_DOLPHIN);
             furi_string_printf(name, L10N(GuiMenuLevel), dolphin_get_level(dolphin->state->data.icounter));
             furi_record_close(RECORD_DOLPHIN);
-            elements_string_fit_width(canvas, name, 64);
-            canvas_draw_str_aligned(
-                canvas, 127, 1, AlignRight, AlignTop, furi_string_get_cstr(name));
+            elements_draw_fitted_text(
+                canvas, 127, 1, AlignRight, AlignTop, 64, furi_string_get_cstr(name));
             for(int8_t i = -1; i <= 4; i++) {
                 shift_position = position + i;
                 if(shift_position >= items_count) continue;
@@ -252,7 +233,7 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
                     width += 10;
                     height += 10;
                     pos_y += 2;
-                    menu_get_name(item, name, true);
+                    menu_get_name(item, name);
                     size_t scroll_counter = menu_scroll_counter(model, true);
                     elements_scrollable_text_line(
                         canvas,
@@ -296,7 +277,7 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
                 }
                 item = MenuItemArray_get(model->items, item_i);
                 menu_centered_icon(canvas, item, 0, y_off, 16, 16);
-                menu_get_name(item, name, true);
+                menu_get_name(item, name);
                 size_t scroll_counter = menu_scroll_counter(model, selected);
                 elements_scrollable_text_line(
                     canvas, 17, y_off + 12, 46, name, scroll_counter, false);
@@ -319,13 +300,11 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
 
             if(c64) {
                 furi_string_set_str(name, L10N(LocaleFLIPPADORE64BASIC));
-                elements_string_fit_width(canvas, name, 124);
-                canvas_draw_str_aligned(
-                    canvas, 64, 0, AlignCenter, AlignTop, furi_string_get_cstr(name));
+                elements_draw_fitted_text(
+                    canvas, 64, 0, AlignCenter, AlignTop, 124, furi_string_get_cstr(name));
                 furi_string_printf(name, L10N(GuiC64BytesFree), memmgr_get_free_heap());
-                elements_string_fit_width(canvas, name, 124);
-                canvas_draw_str_aligned(
-                    canvas, 64, 12, AlignCenter, AlignTop, furi_string_get_cstr(name));
+                elements_draw_fitted_text(
+                    canvas, 64, 12, AlignCenter, AlignTop, 124, furi_string_get_cstr(name));
             }
             const int32_t ascent = canvas_current_font_ascent(canvas);
             const int32_t line_height = canvas_current_font_height(canvas);
@@ -342,7 +321,7 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
                     }
 
                     item = MenuItemArray_get(model->items, index);
-                    menu_get_name(item, name, true);
+                    menu_get_name(item, name);
                     if(c64) {
                         char number[12];
                         snprintf(number, sizeof(number), "%zu.", index);
@@ -369,8 +348,8 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
             canvas_draw_line(canvas, 7, 17, 61, 17);
             canvas_draw_line(canvas, 10, 19, 63, 19);
             furi_string_set_str(name, furi_hal_version_get_name_ptr());
-            elements_string_fit_width(canvas, name, 56);
-            canvas_draw_str(canvas, 5, 12, furi_string_get_cstr(name));
+            elements_draw_fitted_text(
+                canvas, 5, 12, AlignLeft, AlignBottom, 56, furi_string_get_cstr(name));
             DateTime curr_dt;
             furi_hal_rtc_get_datetime(&curr_dt);
             uint8_t hour = curr_dt.hour;
@@ -413,8 +392,8 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
             // Display OTG state
             furi_string_printf(
                 name, L10N(GuiOtgState), ext5v ? L10N(GuiOtgOn) : L10N(GuiOtgOff));
-            elements_string_fit_width(canvas, name, 36);
-            canvas_draw_str(canvas, 5, 60, furi_string_get_cstr(name));
+            elements_draw_fitted_text(
+                canvas, 5, 60, AlignLeft, AlignBottom, 36, furi_string_get_cstr(name));
 
             MenuItem* item = MenuItemArray_get(model->items, position);
             elements_bold_rounded_frame(canvas, 42, 23, 35, 33);
@@ -424,7 +403,7 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
             const size_t end = MIN(position + 5, items_count);
             for(size_t i = position; i < end; i++) {
                 MenuItem* item = MenuItemArray_get(model->items, i);
-                menu_get_name(item, name, true);
+                menu_get_name(item, name);
                 const int32_t baseline = 12 + 12 * (i - position);
                 size_t scroll_counter = menu_scroll_counter(model, i == position);
                 elements_scrollable_text_line(canvas, 83, baseline, 43, name, scroll_counter, false);
@@ -520,7 +499,7 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
 
             // Draw label for center item
             if(center_item) {
-                menu_get_name(center_item, name, false);
+                menu_get_name(center_item, name);
                 size_t scroll_counter = menu_scroll_counter(model, true);
                 elements_scrollable_text_line_centered(
                     canvas,

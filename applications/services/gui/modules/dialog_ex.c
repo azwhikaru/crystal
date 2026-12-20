@@ -36,19 +36,6 @@ typedef struct {
     GuiLocalizedText right_text;
 } DialogExModel;
 
-static void dialog_ex_draw_button(
-    Canvas* canvas, void (*draw)(Canvas*, const char*), const char* text, size_t width) {
-    if(!*text) return;
-    if(canvas_string_width(canvas, text) <= width) {
-        draw(canvas, text);
-    } else {
-        FuriString* label = furi_string_alloc_set_str(text);
-        elements_string_fit_width(canvas, label, width);
-        draw(canvas, furi_string_get_cstr(label));
-        furi_string_free(label);
-    }
-}
-
 static void dialog_ex_draw_buttons(Canvas* canvas, const DialogExModel* model) {
     const char* left = gui_localized_text_get(&model->left_text);
     const char* center = gui_localized_text_get(&model->center_text);
@@ -71,10 +58,9 @@ static void dialog_ex_draw_buttons(Canvas* canvas, const DialogExModel* model) {
     } else if(*left && *right) {
         side_width = (width - gap) / 2;
     }
-    dialog_ex_draw_button(canvas, elements_button_left, left, MAX(0, side_width - side_margin));
-    dialog_ex_draw_button(
-        canvas, elements_button_center, center, MAX(0, center_width - center_margin));
-    dialog_ex_draw_button(canvas, elements_button_right, right, MAX(0, side_width - side_margin));
+    if(*left) elements_button_bounded(canvas, left, AlignLeft, MAX(0, side_width));
+    if(*center) elements_button_bounded(canvas, center, AlignCenter, MAX(0, center_width));
+    if(*right) elements_button_bounded(canvas, right, AlignRight, MAX(0, side_width));
 }
 
 static void dialog_ex_view_draw_callback(Canvas* canvas, void* _model) {

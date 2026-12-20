@@ -65,7 +65,6 @@ static void widget_element_text_scroll_fill_lines(Canvas* canvas, WidgetElement*
     bool all_text_processed = false;
     line_tmp.text = furi_string_alloc();
     bool reached_new_line = true;
-    uint16_t total_height = 0;
 
     while(!all_text_processed) {
         if(reached_new_line) {
@@ -79,11 +78,6 @@ static void widget_element_text_scroll_fill_lines(Canvas* canvas, WidgetElement*
         }
         // Set canvas font
         canvas_set_font(canvas, line_tmp.font);
-        const CanvasFontParameters* params = canvas_get_font_params(canvas, line_tmp.font);
-        total_height += params->height;
-        if(total_height > model->height) {
-            model->scroll_pos_total++;
-        }
 
         size_t line_width = 0;
         const char* start = furi_string_get_cstr(model->text);
@@ -94,14 +88,12 @@ static void widget_element_text_scroll_fill_lines(Canvas* canvas, WidgetElement*
             if(next_char == '\0') {
                 furi_string_push_back(line_tmp.text, '\0');
                 widget_element_text_scroll_add_line(element, &line_tmp);
-                total_height += params->leading_default - params->height;
                 all_text_processed = true;
                 break;
             } else if(next_char == '\n') {
                 furi_string_push_back(line_tmp.text, '\0');
                 widget_element_text_scroll_add_line(element, &line_tmp);
                 furi_string_right(model->text, cursor - start);
-                total_height += params->leading_default - params->height;
                 reached_new_line = true;
                 break;
             } else {
@@ -111,8 +103,7 @@ static void widget_element_text_scroll_fill_lines(Canvas* canvas, WidgetElement*
                     widget_element_text_scroll_add_line(element, &line_tmp);
                     furi_string_right(model->text, previous - start);
                     furi_string_reset(line_tmp.text);
-                    total_height += params->leading_default - params->height;
-                    reached_new_line = false;
+                        reached_new_line = false;
                     break;
                 } else {
                     line_width += glyph_width;
@@ -126,6 +117,20 @@ static void widget_element_text_scroll_fill_lines(Canvas* canvas, WidgetElement*
     }
 
     furi_string_free(line_tmp.text);
+
+    // Find the last page using the same glyph height and descent as the draw callback.
+    size_t first = TextScrollLineArray_size(model->line_array);
+    size_t height = 0;
+    while(first > 0) {
+        TextScrollLineArray* line = TextScrollLineArray_get(model->line_array, first - 1);
+        const CanvasFontParameters* params = canvas_get_font_params(canvas, line->font);
+        height = MAX(
+            height ? height + params->leading_default : 0,
+            (size_t)(params->height + params->descender));
+        if(height > model->height) break;
+        first--;
+    }
+    model->scroll_pos_total = MIN(first + 1, TextScrollLineArray_size(model->line_array));
 }
 
 static void widget_element_text_scroll_clear_lines(WidgetElementTextScrollModel* model) {
@@ -176,7 +181,7 @@ static void widget_element_text_scroll_draw(Canvas* canvas, WidgetElement* eleme
             if(line->horizontal == AlignLeft) {
                 x = model->x;
             } else if(line->horizontal == AlignCenter) {
-                x = (model->x + model->width) / 2;
+                x = model->x + model->width / 2;
             } else if(line->horizontal == AlignRight) {
                 x = model->x + model->width;
             }

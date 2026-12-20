@@ -42,9 +42,9 @@ void infrared_scene_universal_ac_on_enter(void* context) {
         0,
         1,
         1,
-        49,
+        50,
         30,
-        23,
+        22,
         L10N_REF(InfraredKeyMax),
         infrared_scene_universal_common_item_callback,
         context);
@@ -55,9 +55,9 @@ void infrared_scene_universal_ac_on_enter(void* context) {
         1,
         1,
         33,
-        49,
+        50,
         30,
-        23,
+        22,
         L10N_REF(InfraredKeyMax),
         infrared_scene_universal_common_item_callback,
         context);
@@ -120,9 +120,9 @@ void infrared_scene_universal_ac_on_enter(void* context) {
     button_panel_add_centered_label_ref(
         button_panel, 0, 11, 64, FontCompact, L10N_REF(InfraredACs));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 45, 32, FontCompact, L10N_REF(InfraredKeyOff));
+        button_panel, 0, 47, 32, FontCompact, L10N_REF(InfraredKeyOff));
     button_panel_add_centered_label_ref(
-        button_panel, 32, 45, 32, FontCompact, L10N_REF(InfraredKeyDry));
+        button_panel, 32, 47, 32, FontCompact, L10N_REF(InfraredKeyDry));
     button_panel_add_centered_label_ref(
         button_panel, 0, 87, 32, FontCompact, L10N_REF(InfraredKeyCool));
     button_panel_add_centered_label_ref(

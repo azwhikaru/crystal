@@ -47,7 +47,7 @@ void infrared_scene_universal_leds_on_enter(void* context) {
         0,
         1,
         10,
-        48,
+        49,
         &I_plus_19x20,
         &I_plus_hover_19x20,
         infrared_scene_universal_common_item_callback,
@@ -60,7 +60,7 @@ void infrared_scene_universal_leds_on_enter(void* context) {
         1,
         1,
         35,
-        48,
+        49,
         &I_minus_19x20,
         &I_minus_hover_19x20,
         infrared_scene_universal_common_item_callback,
@@ -73,7 +73,7 @@ void infrared_scene_universal_leds_on_enter(void* context) {
         0,
         2,
         2,
-        82,
+        84,
         29,
         20,
         L10N_REF(InfraredKeyRed),
@@ -86,7 +86,7 @@ void infrared_scene_universal_leds_on_enter(void* context) {
         1,
         2,
         32,
-        82,
+        84,
         32,
         20,
         L10N_REF(InfraredKeyGreen),
@@ -99,7 +99,7 @@ void infrared_scene_universal_leds_on_enter(void* context) {
         0,
         3,
         2,
-        105,
+        106,
         29,
         20,
         L10N_REF(InfraredKeyBlue),
@@ -112,7 +112,7 @@ void infrared_scene_universal_leds_on_enter(void* context) {
         1,
         3,
         32,
-        105,
+        106,
         32,
         20,
         L10N_REF(InfraredKeyWhite),
@@ -123,11 +123,11 @@ void infrared_scene_universal_leds_on_enter(void* context) {
     button_panel_add_centered_label_ref(
         button_panel, 0, 11, 64, FontCompact, L10N_REF(InfraredLEDs));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 44, 32, FontCompact, L10N_REF(InfraredKeyOn));
+        button_panel, 0, 46, 32, FontCompact, L10N_REF(InfraredKeyOn));
     button_panel_add_centered_label_ref(
-        button_panel, 32, 44, 32, FontCompact, L10N_REF(InfraredKeyOff));
+        button_panel, 32, 46, 32, FontCompact, L10N_REF(InfraredKeyOff));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 78, 64, FontCompact, L10N_REF(InfraredKeyBrightness));
+        button_panel, 0, 81, 64, FontCompact, L10N_REF(InfraredKeyBrightness));
 
     infrared_scene_universal_common_on_enter(context);
 }

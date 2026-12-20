@@ -66,9 +66,9 @@ void infrared_scene_universal_bluray_on_enter(void* context) {
         i,
         1,
         1,
-        32,
+        33,
         52,
-        32,
+        30,
         21,
         L10N_REF(InfraredKeyPause),
         infrared_scene_universal_common_item_callback,
@@ -138,9 +138,9 @@ void infrared_scene_universal_bluray_on_enter(void* context) {
     button_panel_add_centered_label_ref(
         button_panel, 0, 11, 64, FontCompact, L10N_REF(InfraredBluRayDVD));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 44, 32, FontCompact, L10N_REF(InfraredKeyPower));
+        button_panel, 0, 46, 32, FontCompact, L10N_REF(InfraredKeyPower));
     button_panel_add_centered_label_ref(
-        button_panel, 32, 44, 32, FontCompact, L10N_REF(InfraredKeyEject));
+        button_panel, 32, 46, 32, FontCompact, L10N_REF(InfraredKeyEject));
 
     FURI_LOG_I(TAG, "Calling infrared_scene_universal_common_on_enter");
     infrared_scene_universal_common_on_enter(context);

@@ -91,13 +91,13 @@ void infrared_scene_universal_tv_on_enter(void* context) {
     button_panel_add_centered_label_ref(
         button_panel, 0, 11, 64, FontCompact, L10N_REF(InfraredTVs));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 46, 32, FontCompact, L10N_REF(InfraredKeyPower));
+        button_panel, 0, 48, 32, FontCompact, L10N_REF(InfraredKeyPower));
     button_panel_add_centered_label_ref(
-        button_panel, 32, 46, 32, FontCompact, L10N_REF(InfraredKeyMute));
+        button_panel, 32, 48, 32, FontCompact, L10N_REF(InfraredKeyMute));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 85, 32, FontCompact, L10N_REF(InfraredKeyChannel));
+        button_panel, 0, 87, 32, FontCompact, L10N_REF(InfraredKeyChannel));
     button_panel_add_centered_label_ref(
-        button_panel, 32, 85, 32, FontCompact, L10N_REF(InfraredKeyVolume));
+        button_panel, 32, 87, 32, FontCompact, L10N_REF(InfraredKeyVolume));
 
     infrared_scene_universal_common_on_enter(context);
 }

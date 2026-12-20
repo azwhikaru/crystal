@@ -44,7 +44,7 @@ void infrared_scene_universal_digital_sign_on_enter(void* context) {
         0,
         1,
         6,
-        58,
+        59,
         &I_play_19x20,
         &I_play_hover_19x20,
         infrared_scene_universal_common_item_callback,
@@ -57,7 +57,7 @@ void infrared_scene_universal_digital_sign_on_enter(void* context) {
         1,
         1,
         38,
-        58,
+        59,
         &I_stop_19x20,
         &I_stop_hover_19x20,
         infrared_scene_universal_common_item_callback,
@@ -67,13 +67,13 @@ void infrared_scene_universal_digital_sign_on_enter(void* context) {
     button_panel_add_centered_label_ref(
         button_panel, 0, 11, 64, FontCompact, L10N_REF(InfraredPanelSignage));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 54, 32, FontCompact, L10N_REF(InfraredKeyPower));
+        button_panel, 0, 56, 32, FontCompact, L10N_REF(InfraredKeyPower));
     button_panel_add_centered_label_ref(
-        button_panel, 32, 54, 32, FontCompact, L10N_REF(InfraredKeyInput));
+        button_panel, 32, 56, 32, FontCompact, L10N_REF(InfraredKeyInput));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 88, 32, FontCompact, L10N_REF(InfraredKeyPlay));
+        button_panel, 0, 91, 32, FontCompact, L10N_REF(InfraredKeyPlay));
     button_panel_add_centered_label_ref(
-        button_panel, 32, 88, 32, FontCompact, L10N_REF(InfraredKeyStop));
+        button_panel, 32, 91, 32, FontCompact, L10N_REF(InfraredKeyStop));
 
     infrared_scene_universal_common_on_enter(context);
 }

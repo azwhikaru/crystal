@@ -92,15 +92,15 @@ void infrared_scene_universal_fan_on_enter(void* context) {
     button_panel_add_centered_label_ref(
         button_panel, 0, 11, 64, FontCompact, L10N_REF(InfraredFans));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 53, 32, FontCompact, L10N_REF(InfraredKeyPower));
+        button_panel, 0, 55, 32, FontCompact, L10N_REF(InfraredKeyPower));
     button_panel_add_centered_label_ref(
-        button_panel, 32, 53, 32, FontCompact, L10N_REF(InfraredKeyMode));
+        button_panel, 32, 55, 32, FontCompact, L10N_REF(InfraredKeyMode));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 88, 32, FontCompact, L10N_REF(InfraredKeyRotate));
+        button_panel, 0, 90, 32, FontCompact, L10N_REF(InfraredKeyRotate));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 124, 32, FontCompact, L10N_REF(InfraredKeyTimer));
+        button_panel, 0, 126, 32, FontCompact, L10N_REF(InfraredKeyTimer));
     button_panel_add_centered_label_ref(
-        button_panel, 32, 89, 32, FontCompact, L10N_REF(InfraredKeySpeed));
+        button_panel, 32, 91, 32, FontCompact, L10N_REF(InfraredKeySpeed));
 
     infrared_scene_universal_common_on_enter(context);
 }

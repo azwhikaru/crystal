@@ -54,9 +54,9 @@ void infrared_scene_universal_audio_on_enter(void* context) {
         i,
         0,
         2,
-        0,
+        1,
         77,
-        32,
+        30,
         21,
         L10N_REF(InfraredKeyPause),
         infrared_scene_universal_common_item_callback,
@@ -68,9 +68,9 @@ void infrared_scene_universal_audio_on_enter(void* context) {
         0,
         3,
         1,
-        108,
+        110,
         30,
-        19,
+        17,
         L10N_REF(InfraredKeyPrevious),
         infrared_scene_universal_common_item_callback,
         context);
@@ -81,9 +81,9 @@ void infrared_scene_universal_audio_on_enter(void* context) {
         1,
         3,
         33,
-        108,
+        110,
         30,
-        19,
+        17,
         L10N_REF(InfraredKeyNext),
         infrared_scene_universal_common_item_callback,
         context);
@@ -94,7 +94,7 @@ void infrared_scene_universal_audio_on_enter(void* context) {
         1,
         2,
         37,
-        85,
+        86,
         &I_voldown_24x21,
         &I_voldown_hover_24x21,
         infrared_scene_universal_common_item_callback,
@@ -116,11 +116,11 @@ void infrared_scene_universal_audio_on_enter(void* context) {
     button_panel_add_centered_label_ref(
         button_panel, 0, 11, 64, FontCompact, L10N_REF(InfraredAudio));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 44, 32, FontCompact, L10N_REF(InfraredKeyPower));
+        button_panel, 0, 46, 32, FontCompact, L10N_REF(InfraredKeyPower));
     button_panel_add_centered_label_ref(
-        button_panel, 32, 44, 32, FontCompact, L10N_REF(InfraredKeyMute));
+        button_panel, 32, 46, 32, FontCompact, L10N_REF(InfraredKeyMute));
     button_panel_add_centered_label_ref(
-        button_panel, 32, 82, 32, FontCompact, L10N_REF(InfraredKeyVolume));
+        button_panel, 32, 83, 32, FontCompact, L10N_REF(InfraredKeyVolume));
 
     infrared_scene_universal_common_on_enter(context);
 }

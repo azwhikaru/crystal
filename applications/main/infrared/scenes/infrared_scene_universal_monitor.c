@@ -45,7 +45,7 @@ void infrared_scene_universal_monitor_on_enter(void* context) {
         0,
         1,
         6,
-        58,
+        59,
         &I_mode_19x20,
         &I_mode_hover_19x20,
         infrared_scene_universal_common_item_callback,
@@ -58,7 +58,7 @@ void infrared_scene_universal_monitor_on_enter(void* context) {
         1,
         1,
         38,
-        58,
+        59,
         &I_exit_19x20,
         &I_exit_hover_19x20,
         infrared_scene_universal_common_item_callback,
@@ -68,13 +68,13 @@ void infrared_scene_universal_monitor_on_enter(void* context) {
     button_panel_add_centered_label_ref(
         button_panel, 0, 11, 64, FontCompact, L10N_REF(InfraredMonitors));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 54, 32, FontCompact, L10N_REF(InfraredKeyPower));
+        button_panel, 0, 56, 32, FontCompact, L10N_REF(InfraredKeyPower));
     button_panel_add_centered_label_ref(
-        button_panel, 32, 54, 32, FontCompact, L10N_REF(InfraredKeyInput));
+        button_panel, 32, 56, 32, FontCompact, L10N_REF(InfraredKeyInput));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 88, 32, FontCompact, L10N_REF(InfraredKeyMenu));
+        button_panel, 0, 91, 32, FontCompact, L10N_REF(InfraredKeyMenu));
     button_panel_add_centered_label_ref(
-        button_panel, 32, 88, 32, FontCompact, L10N_REF(InfraredKeyExit));
+        button_panel, 32, 91, 32, FontCompact, L10N_REF(InfraredKeyExit));
 
     infrared_scene_universal_common_on_enter(context);
 }

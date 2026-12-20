@@ -67,8 +67,8 @@ void elements_progress_bar_with_text(
     canvas_draw_box(canvas, x + 1, y + 1, progress_width, height - 2);
 
     canvas_set_color(canvas, ColorXOR);
-    canvas_set_font(canvas, FontCompact);
-    canvas_draw_str_aligned(canvas, x + width / 2, y + 1, AlignCenter, AlignTop, text);
+    canvas_set_font(canvas, FontBatteryPercent);
+    canvas_draw_str_aligned(canvas, x + width / 2, y + height / 2, AlignCenter, AlignCenter, text);
 }
 
 void elements_scrollbar_pos(
@@ -377,7 +377,7 @@ void elements_multiline_text_aligned(
         cursor += count;
         if(*cursor == '\n') cursor++;
 
-        if(baseline - ascent >= canvas_bottom) break;
+        if(baseline + descender > canvas_bottom) break;
         bool last_line = *cursor && baseline + (int32_t)font_height + descender > canvas_bottom;
         if(last_line) {
             furi_string_cat(line, L10N(CommonEllipsis));

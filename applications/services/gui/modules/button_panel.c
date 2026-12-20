@@ -231,7 +231,7 @@ void button_panel_add_text_item_ref(
     LocaleResource label,
     ButtonItemCallback callback,
     void* callback_context) {
-    furi_check(width > 4 && height >= 10);
+    furi_check(width > 4 && height >= ZPIX_LINE_HEIGHT + 2);
     ButtonItem item = {
         .index = index,
         .callback = callback,

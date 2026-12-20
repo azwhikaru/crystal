@@ -274,10 +274,11 @@ do not require a change to the system's message catalog.
 Zpix v1.2.1 is the primary system font. The build embeds glyphs from the
 default shipped languages and installs the original BDF and its index under
 `/ext/fonts/`. Additional glyphs are read on demand into a bounded cache.
-`FontCompact` uses the same Zpix bitmaps in ten-pixel rows to accommodate
-dense views. Pixel rows are merged rather than discarded. Common text and
-button layouts use the font ascent and descent instead of older fixed
-baselines. See the [upstream font documentation](../assets/fonts/Zpix-upstream-README.md).
+Zpix uses a 12-pixel line box with a 10-pixel ascent and a 2-pixel descent.
+Its bitmaps are drawn one row per pixel, including when an app selects
+`FontCompact` to use Zpix with an active asset pack. Keep at least 12 pixels
+for the text itself, then allow space for frames, icons, and adjacent rows.
+Set the baseline using the selected font's ascent. See the [upstream font documentation](../assets/fonts/Zpix-upstream-README.md).
 
 The base firmware embeds the glyphs from its own default English and
 Chinese resource catalogs and a basic Latin repertoire. APP-only glyphs

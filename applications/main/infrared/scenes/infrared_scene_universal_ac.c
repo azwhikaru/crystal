@@ -118,7 +118,7 @@ void infrared_scene_universal_ac_on_enter(void* context) {
 
 
     button_panel_add_centered_label_ref(
-        button_panel, 0, 9, 64, FontCompact, L10N_REF(InfraredACs));
+        button_panel, 0, 11, 64, FontCompact, L10N_REF(InfraredACs));
     button_panel_add_centered_label_ref(
         button_panel, 0, 45, 32, FontCompact, L10N_REF(InfraredKeyOff));
     button_panel_add_centered_label_ref(

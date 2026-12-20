@@ -24,24 +24,26 @@ static void gpio_i2c_scanner_draw_callback(Canvas* canvas, void* _model) {
     FuriString* line = furi_string_alloc();
     canvas_set_font(canvas, FontCompact);
     elements_button_center(canvas, L10N(GpioStartScan));
-    canvas_draw_line(canvas, 2, 11, 125, 11);
+    canvas_draw_line(canvas, 2, 13, 125, 13);
 
     furi_string_set_str(line, L10N(GpioScanTitle));
     elements_string_fit_width(canvas, line, 66);
-    canvas_draw_str(canvas, 2, 9, furi_string_get_cstr(line));
+    canvas_draw_str(canvas, 2, 11, furi_string_get_cstr(line));
     furi_string_printf(line, L10N(GpioScanDeviceCount), model->items);
     elements_string_fit_width(canvas, line, 56);
     canvas_draw_str_aligned(
-        canvas, 126, 9, AlignRight, AlignBottom, furi_string_get_cstr(line));
+        canvas, 126, 11, AlignRight, AlignBottom, furi_string_get_cstr(line));
 
-    canvas_draw_str(canvas, 3, 20, L10N(GpioSDA));
-    canvas_draw_str(canvas, 3, 30, L10N(GpioPin15));
-    canvas_draw_str(canvas, 3, 40, L10N(GpioSCL));
-    canvas_draw_str(canvas, 3, 50, L10N(GpioPin16));
+    furi_string_printf(line, "%s %u", L10N(GpioSDA), 15u);
+    elements_string_fit_width(canvas, line, 43);
+    canvas_draw_str(canvas, 3, 25, furi_string_get_cstr(line));
+    furi_string_printf(line, "%s %u", L10N(GpioSCL), 16u);
+    elements_string_fit_width(canvas, line, 43);
+    canvas_draw_str(canvas, 3, 39, furi_string_get_cstr(line));
 
     furi_string_set_str(line, L10N(GpioScanAddresses));
     elements_string_fit_width(canvas, line, 76);
-    canvas_draw_str(canvas, 49, 22, furi_string_get_cstr(line));
+    canvas_draw_str(canvas, 49, 25, furi_string_get_cstr(line));
 
     canvas_set_font(canvas, FontBatteryPercent);
     const size_t shown = MIN(model->items, 9u);
@@ -51,7 +53,7 @@ static void gpio_i2c_scanner_draw_callback(Canvas* canvas, void* _model) {
             furi_string_cat_printf(
                 line, item == index ? "0x%02X" : " 0x%02X", model->responding_address[item]);
         }
-        canvas_draw_str(canvas, 49, 31 + 9 * (index / 3), furi_string_get_cstr(line));
+        canvas_draw_str(canvas, 49, 32 + 8 * (index / 3), furi_string_get_cstr(line));
     }
     furi_string_free(line);
 }

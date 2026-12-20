@@ -42,7 +42,6 @@ struct Canvas {
     u8g2_t fb;
     ZpixFont zpix;
     bool use_zpix;
-    bool compact_zpix;
     CanvasDirection font_direction;
     CanvasOrientation orientation;
     size_t offset_x;

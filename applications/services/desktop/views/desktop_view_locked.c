@@ -127,7 +127,7 @@ void desktop_view_locked_draw_lockscreen(Canvas* canvas, void* m) {
         canvas_draw_box(canvas, 3, 15 + y, arrow_x + 11, 14);
         canvas_set_color(canvas, ColorBlack);
         canvas_draw_rframe(canvas, 3, 15 + y, arrow_x + 11, 14, 2);
-        canvas_draw_str(canvas, 6, 25 + y, furi_string_get_cstr(hint));
+        canvas_draw_str(canvas, 6, 26 + y, furi_string_get_cstr(hint));
         canvas_draw_icon(canvas, arrow_x, 17 + y, arrow);
         furi_string_free(hint);
     }

@@ -66,7 +66,8 @@ change-notification details.
   Measure text in pixels with the selected font. Reserve room for icons,
   scrollbars, selection frames, and soft keys.
 - Use a bounded one-line field or a measured text box where appropriate.
-  `FontCompact` fits dense rows with the same Zpix glyph repertoire.
+  `FontCompact` selects Zpix even when an asset pack supplies other fonts.
+  Give Zpix 12 pixels for the line plus any space needed around the text.
   Test the bottom line as well as the heading and artwork. Submenu and
   settings rows use roomier spacing for Chinese, Japanese and Korean.
   Check the scroll position as the row count changes.

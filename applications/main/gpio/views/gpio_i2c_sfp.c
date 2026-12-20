@@ -41,8 +41,9 @@ static void gpio_i2c_sfp_draw_line(
 static void gpio_i2c_sfp_draw_callback(Canvas* canvas, void* _model) {
     GpioI2CSfpModel* model = _model;
 
-    canvas_set_font(canvas, FontBatteryPercent);
+    canvas_set_font(canvas, FontCompact);
     elements_button_center(canvas, L10N(CommonRead));
+    canvas_set_font(canvas, FontBatteryPercent);
     canvas_draw_str(canvas, 2, 62, L10N(GpioP15SCL));
     canvas_draw_str(canvas, 92, 62, L10N(GpioP16SDA));
 
@@ -50,25 +51,23 @@ static void gpio_i2c_sfp_draw_callback(Canvas* canvas, void* _model) {
     FuriString* line = furi_string_alloc();
 
     furi_string_printf(line, L10N(GpioSfpVendor), model->vendor);
-    gpio_i2c_sfp_draw_line(canvas, line, 2, 9, 124);
+    gpio_i2c_sfp_draw_line(canvas, line, 2, 11, 124);
     furi_string_printf(line, L10N(GpioSfpPartNumber), model->pn);
-    gpio_i2c_sfp_draw_line(canvas, line, 2, 19, 124);
-    furi_string_printf(line, L10N(GpioSfpSerial), model->sn);
-    gpio_i2c_sfp_draw_line(canvas, line, 2, 29, 124);
-
+    gpio_i2c_sfp_draw_line(canvas, line, 2, 23, 79);
     furi_string_printf(line, L10N(GpioSfpRevision), model->rev);
-    gpio_i2c_sfp_draw_line(canvas, line, 2, 39, 53);
+    gpio_i2c_sfp_draw_line(canvas, line, 83, 23, 43);
+    furi_string_printf(line, L10N(GpioSfpSerial), model->sn);
+    gpio_i2c_sfp_draw_line(canvas, line, 2, 35, 73);
     furi_string_printf(line, L10N(GpioSfpConnector), model->connector);
-    gpio_i2c_sfp_draw_line(canvas, line, 57, 39, 69);
-
+    gpio_i2c_sfp_draw_line(canvas, line, 77, 35, 49);
     furi_string_printf(line, L10N(GpioSfpWavelength), (unsigned)model->wavelength);
-    gpio_i2c_sfp_draw_line(canvas, line, 2, 49, 53);
+    gpio_i2c_sfp_draw_line(canvas, line, 2, 47, 53);
     if(model->mm_reach_om3 != 0) {
         furi_string_printf(line, L10N(GpioSfpMultimodeReach), (unsigned)model->mm_reach_om3);
-        gpio_i2c_sfp_draw_line(canvas, line, 57, 49, 69);
+        gpio_i2c_sfp_draw_line(canvas, line, 57, 47, 69);
     } else if(model->sm_reach != 0) {
         furi_string_printf(line, L10N(GpioSfpSingleModeReach), (unsigned)model->sm_reach);
-        gpio_i2c_sfp_draw_line(canvas, line, 57, 49, 69);
+        gpio_i2c_sfp_draw_line(canvas, line, 57, 47, 69);
     }
     furi_string_free(line);
 }

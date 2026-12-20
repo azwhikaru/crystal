@@ -87,7 +87,7 @@ void infrared_scene_universal_projector_on_enter(void* context) {
     infrared_brute_force_add_record(brute_force, i++, "Pause");
 
     button_panel_add_centered_label_ref(
-        button_panel, 0, 9, 64, FontCompact, L10N_REF(InfraredProjectors));
+        button_panel, 0, 11, 64, FontCompact, L10N_REF(InfraredProjectors));
     button_panel_add_centered_label_ref(
         button_panel, 0, 53, 32, FontCompact, L10N_REF(InfraredKeyPower));
     button_panel_add_centered_label_ref(

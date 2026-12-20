@@ -24,9 +24,9 @@ const CanvasFontParameters canvas_font_params[FontTotalNumber] = {
     [FontBigNumbers] = {.leading_default = 18, .leading_min = 16, .height = 15, .descender = 0},
     [FontBatteryPercent] = {.leading_default = 11, .leading_min = 9, .height = 6, .descender = 0},
     [FontCompact] =
-        {.leading_default = ZPIX_COMPACT_HEIGHT,
-         .leading_min = ZPIX_COMPACT_HEIGHT,
-         .height = ZPIX_COMPACT_ASCENT,
+        {.leading_default = ZPIX_LINE_HEIGHT,
+         .leading_min = ZPIX_LINE_HEIGHT,
+         .height = ZPIX_ASCENT,
          .descender = ZPIX_DESCENT},
 };
 
@@ -34,7 +34,6 @@ Canvas* canvas_init(void) {
     Canvas* canvas = malloc(sizeof(Canvas));
     memset(&canvas->zpix, 0, sizeof(canvas->zpix));
     canvas->use_zpix = false;
-    canvas->compact_zpix = false;
     canvas->font_direction = CanvasDirectionLeftToRight;
     canvas->compress_icon = compress_icon_alloc(ICON_DECOMPRESSOR_BUFFER_SIZE);
 
@@ -139,7 +138,7 @@ size_t canvas_height(const Canvas* canvas) {
 
 size_t canvas_current_font_height(const Canvas* canvas) {
     furi_check(canvas);
-    if(canvas->use_zpix) return canvas->compact_zpix ? ZPIX_COMPACT_HEIGHT : ZPIX_LINE_HEIGHT;
+    if(canvas->use_zpix) return ZPIX_LINE_HEIGHT;
     size_t font_height = u8g2_GetMaxCharHeight(&canvas->fb);
 
     if(canvas->fb.font == u8g2_font_haxrcorp4089_tr) {
@@ -157,7 +156,7 @@ size_t canvas_current_font_width(const Canvas* canvas) {
 
 size_t canvas_current_font_ascent(const Canvas* canvas) {
     furi_check(canvas);
-    if(canvas->use_zpix) return canvas->compact_zpix ? ZPIX_COMPACT_ASCENT : ZPIX_ASCENT;
+    if(canvas->use_zpix) return ZPIX_ASCENT;
     return MAX(0, u8g2_GetAscent(&canvas->fb));
 }
 
@@ -217,8 +216,7 @@ void canvas_invert_color(Canvas* canvas) {
 void canvas_set_font(Canvas* canvas, Font font) {
     furi_check(canvas);
     u8g2_SetFontMode(&canvas->fb, 1);
-    canvas->compact_zpix = font == FontCompact;
-    canvas->use_zpix = font == FontPrimary || font == FontSecondary || canvas->compact_zpix;
+    canvas->use_zpix = font == FontPrimary || font == FontSecondary || font == FontCompact;
     // Default fonts are Zpix. An explicitly selected Momentum asset pack may
     // still provide a different native font with Unicode fallback.
     if(font != FontCompact && asset_packs && asset_packs->fonts[font]) {
@@ -240,7 +238,6 @@ void canvas_set_font(Canvas* canvas, Font font) {
 void canvas_set_custom_u8g2_font(Canvas* canvas, const uint8_t* font) {
     furi_check(canvas);
     canvas->use_zpix = false;
-    canvas->compact_zpix = false;
     u8g2_SetFontMode(&canvas->fb, 1);
     u8g2_SetFont(&canvas->fb, font);
 }
@@ -273,52 +270,42 @@ static void canvas_transform_text(
     }
 }
 
-static int32_t
-    canvas_zpix_row(const ZpixGlyph* glyph, size_t row, int32_t ascent, int32_t descender) {
-    // A few BDF glyphs extend above FONT_ASCENT. Merge that row into the
-    // visible area, and fit fallback glyphs into the selected native font's
-    // metrics when a line mixes ASCII and Unicode.
-    int32_t dy = MAX(-ZPIX_ASCENT, (int32_t)row - glyph->height - glyph->y_offset);
-    if(dy < 0) {
-        return -((-dy * ascent + ZPIX_ASCENT - 1) / ZPIX_ASCENT);
-    }
-    return MIN(dy, descender - 1);
-}
-
 static size_t canvas_zpix_draw(Canvas* canvas, int32_t x, int32_t y, uint32_t codepoint) {
     ZpixGlyph glyph;
     zpix_get_glyph(&canvas->zpix, codepoint, &glyph);
     const size_t row_bytes = (glyph.width + 7) / 8;
     const int32_t ascent = CLAMP((int32_t)canvas_current_font_ascent(canvas), ZPIX_ASCENT, 1);
     const int32_t descender = MIN((int32_t)canvas_current_font_descender(canvas), ZPIX_DESCENT);
-    for(size_t row = 0; row < glyph.height;) {
-        int32_t dy = canvas_zpix_row(&glyph, row, ascent, descender);
-        size_t next = row + 1;
+    const int32_t height = MIN(glyph.height, ascent + descender);
+    // A few Zpix glyphs extend above the advertised ascent. Shift the whole
+    // bitmap into the line so the upper strokes keep their original rows.
+    const int32_t top = CLAMP(-glyph.height - glyph.y_offset, descender - height, -ascent);
+    for(int32_t row = 0, source = 0; row < height; row++) {
+        const int32_t end = (row + 1) * glyph.height / height;
+        const uint8_t* bits = glyph.bitmap + source * row_bytes;
         uint8_t merged[(ZPIX_MAX_WIDTH + 7) / 8];
-        const uint8_t* bits = glyph.bitmap + row * row_bytes;
-        if(next < glyph.height && canvas_zpix_row(&glyph, next, ascent, descender) == dy) {
+        // Only a smaller native u8g2 font needs several source rows in one
+        // output row. Merge before drawing so pixels also work with XOR.
+        if(end > source + 1) {
             memcpy(merged, bits, row_bytes);
-            do {
+            for(int32_t next = source + 1; next < end; next++) {
                 for(size_t byte = 0; byte < row_bytes; byte++)
                     merged[byte] |= glyph.bitmap[next * row_bytes + byte];
-                next++;
-            } while(next < glyph.height && canvas_zpix_row(&glyph, next, ascent, descender) == dy);
+            }
             bits = merged;
         }
-        // Draw each destination pixel once. This also preserves XOR drawing
-        // when more than one source row contributes to the same compact row.
+        source = end;
         for(size_t column = 0; column < glyph.width; column++) {
             if(!(bits[column / 8] & (0x80 >> (column % 8)))) continue;
             int32_t dx = (int32_t)column + glyph.x_offset;
             int32_t pixel_x = 0;
             int32_t pixel_y = 0;
-            canvas_transform_text(canvas->font_direction, x, y, dx, dy, &pixel_x, &pixel_y);
+            canvas_transform_text(canvas->font_direction, x, y, dx, top + row, &pixel_x, &pixel_y);
             if(pixel_x >= 0 && pixel_y >= 0 && pixel_x < u8g2_GetDisplayWidth(&canvas->fb) &&
                pixel_y < u8g2_GetDisplayHeight(&canvas->fb)) {
                 u8g2_DrawPixel(&canvas->fb, pixel_x, pixel_y);
             }
         }
-        row = next;
     }
     return glyph.advance;
 }

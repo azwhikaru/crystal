@@ -136,7 +136,7 @@ void infrared_scene_universal_bluray_on_enter(void* context) {
     infrared_brute_force_add_record(brute_force, i++, "Subtitle");
 
     button_panel_add_centered_label_ref(
-        button_panel, 0, 9, 64, FontCompact, L10N_REF(InfraredBluRayDVD));
+        button_panel, 0, 11, 64, FontCompact, L10N_REF(InfraredBluRayDVD));
     button_panel_add_centered_label_ref(
         button_panel, 0, 44, 32, FontCompact, L10N_REF(InfraredKeyPower));
     button_panel_add_centered_label_ref(

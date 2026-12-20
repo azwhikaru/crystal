@@ -1,6 +1,5 @@
 #include <locale/locale_strings.h>
 #include "menu.h"
-#include "list_layout_i.h"
 
 #include "locale/locale.h"
 #include <gui/elements.h>
@@ -16,6 +15,8 @@
 #include <momentum/momentum.h>
 #include <m-string.h>
 
+#define MENU_C64_ROWS     3
+#define MENU_COMPACT_ROWS 4
 
 struct Menu {
     View* view;
@@ -165,7 +166,7 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
                     canvas_set_color(canvas, ColorWhite);
                 }
                 item = MenuItemArray_get(model->items, item_i);
-                menu_centered_icon(canvas, item, x_off, y_off, 40, 20);
+                menu_centered_icon(canvas, item, x_off, y_off, 40, 16);
                 menu_get_name(item, name, true);
                 size_t scroll_counter = menu_scroll_counter(model, selected);
                 if(strcmp(locale_resource_default(item->label), "Sub-GHz") == 0) {
@@ -173,7 +174,7 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
                 }
                 if(!selected) elements_string_fit_width(canvas, name, 36);
                 elements_scrollable_text_line_centered(
-                    canvas, 20 + x_off, 26 + y_off, 36, name, scroll_counter, false, true);
+                    canvas, 20 + x_off, 27 + y_off, 36, name, scroll_counter, false, true);
                 if(selected) {
                     canvas_set_color(canvas, ColorBlack);
                 } else {
@@ -306,67 +307,55 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
             canvas_set_orientation(canvas, CanvasOrientationHorizontal);
             break;
         }
-        case MenuStyleC64: {
-            canvas_set_font(canvas, FontBatteryPercent);
-            furi_string_set_str(name, L10N(LocaleFLIPPADORE64BASIC));
-            elements_string_fit_width(canvas, name, 124);
-            canvas_draw_str_aligned(
-                canvas, 64, 0, AlignCenter, AlignTop, furi_string_get_cstr(name));
-            furi_string_printf(name, L10N(GuiC64BytesFree), memmgr_get_free_heap());
-            elements_string_fit_width(canvas, name, 124);
-            canvas_draw_str_aligned(
-                canvas, 64, 7, AlignCenter, AlignTop, furi_string_get_cstr(name));
-            canvas_set_font(canvas, FontCompact);
-
-            for(size_t column = 0; column < 2; column++) {
-                for(size_t row = 0; row < 5; row++) {
-                    size_t index = column * 5 + row + (position - (position % 10));
-                    if(index >= items_count) continue;
-                    int32_t x = 64 * column;
-                    int32_t y = 14 + 10 * row;
-                    bool selected = index == position;
-                    if(selected) {
-                        canvas_draw_box(canvas, x, y, 64, 10);
-                        canvas_set_color(canvas, ColorWhite);
-                    }
-
-                    item = MenuItemArray_get(model->items, index);
-                    menu_get_name(item, name, true);
-                    char number[12];
-                    snprintf(number, sizeof(number), "%zu.", index);
-                    furi_string_replace_at(name, 0, 0, number);
-                    elements_scrollable_text_line(
-                        canvas, x + 2, y + 8, 60, name, menu_scroll_counter(model, selected), false);
-
-                    if(selected) canvas_set_color(canvas, ColorBlack);
-                }
-            }
-            break;
-        }
+        case MenuStyleC64:
         case MenuStyleCompact: {
-            const bool cjk = gui_list_uses_cjk_spacing();
-            const size_t rows = cjk ? 5 : 6;
-            const int32_t row_height = cjk ? 12 : 10;
-            const int32_t inset = cjk ? 3 : 1;
+            const bool c64 = momentum_settings.menu_style == MenuStyleC64;
+            const size_t rows = c64 ? MENU_C64_ROWS : MENU_COMPACT_ROWS;
             const size_t page_size = 2 * rows;
+            const int32_t row_height = c64 ? 13 : 15;
+            const int32_t inset = c64 ? 2 : 3;
+            const int32_t top = c64 ? 25 : 2;
             canvas_set_font(canvas, FontCompact);
 
+            if(c64) {
+                furi_string_set_str(name, L10N(LocaleFLIPPADORE64BASIC));
+                elements_string_fit_width(canvas, name, 124);
+                canvas_draw_str_aligned(
+                    canvas, 64, 0, AlignCenter, AlignTop, furi_string_get_cstr(name));
+                furi_string_printf(name, L10N(GuiC64BytesFree), memmgr_get_free_heap());
+                elements_string_fit_width(canvas, name, 124);
+                canvas_draw_str_aligned(
+                    canvas, 64, 12, AlignCenter, AlignTop, furi_string_get_cstr(name));
+            }
+            const int32_t ascent = canvas_current_font_ascent(canvas);
+            const int32_t line_height = canvas_current_font_height(canvas);
             for(size_t column = 0; column < 2; column++) {
                 for(size_t row = 0; row < rows; row++) {
                     size_t index = column * rows + row + (position - (position % page_size));
                     if(index >= items_count) continue;
-                    int32_t x = 64 * column;
-                    int32_t y = 2 + row_height * row;
-                    bool selected = index == position;
+                    const int32_t x = 64 * column;
+                    const int32_t y = top + row_height * row;
+                    const bool selected = index == position;
                     if(selected) {
-                        canvas_draw_box(canvas, x, y, 64, 10);
+                        canvas_draw_box(canvas, x, y, 64, row_height);
                         canvas_set_color(canvas, ColorWhite);
                     }
 
                     item = MenuItemArray_get(model->items, index);
                     menu_get_name(item, name, true);
+                    if(c64) {
+                        char number[12];
+                        snprintf(number, sizeof(number), "%zu.", index);
+                        furi_string_replace_at(name, 0, 0, number);
+                    }
                     elements_scrollable_text_line(
-                        canvas, x + inset, y + 8, 64 - 2 * inset, name, menu_scroll_counter(model, selected), false);
+                        canvas,
+                        x + inset,
+                        y + (row_height - line_height) / 2 + ascent,
+                        64 - 2 * inset,
+                        name,
+                        menu_scroll_counter(model, selected),
+                        false);
 
                     if(selected) canvas_set_color(canvas, ColorBlack);
                 }
@@ -422,32 +411,23 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
             }
 
             // Display OTG state
-            canvas_set_font(canvas, FontBatteryPercent);
             furi_string_printf(
                 name, L10N(GuiOtgState), ext5v ? L10N(GuiOtgOn) : L10N(GuiOtgOff));
             elements_string_fit_width(canvas, name, 36);
-            canvas_draw_str(canvas, 5, 56, furi_string_get_cstr(name));
+            canvas_draw_str(canvas, 5, 60, furi_string_get_cstr(name));
 
             MenuItem* item = MenuItemArray_get(model->items, position);
             elements_bold_rounded_frame(canvas, 42, 23, 35, 33);
             menu_centered_icon(canvas, item, 43, 24, 35, 32);
             canvas_draw_frame(canvas, 0, 0, 128, 64);
 
-            canvas_set_font(canvas, FontCompact);
-            uint8_t startY = 15;
-            uint8_t itemHeight = 10;
-            uint8_t itemMaxVisible = 5;
-            size_t endItem = position + itemMaxVisible;
-            endItem = (endItem > MenuItemArray_size(model->items)) ?
-                          MenuItemArray_size(model->items) :
-                          endItem;
-
-            for(size_t i = position; i < endItem; i++) {
+            const size_t end = MIN(position + 4, items_count);
+            for(size_t i = position; i < end; i++) {
                 MenuItem* item = MenuItemArray_get(model->items, i);
                 menu_get_name(item, name, true);
-                uint8_t yPos = startY + ((i - position) * itemHeight);
+                const int32_t baseline = 14 + 14 * (i - position);
                 size_t scroll_counter = menu_scroll_counter(model, i == position);
-                elements_scrollable_text_line(canvas, 83, yPos, 43, name, scroll_counter, false);
+                elements_scrollable_text_line(canvas, 83, baseline, 43, name, scroll_counter, false);
             }
             break;
         }
@@ -942,14 +922,10 @@ static void menu_process_left(Menu* menu) {
                 model->vertical_offset = vertical_offset;
                 break;
             case MenuStyleC64:
-                if((position % 10) < 5) {
-                    position = position + 5;
-                } else {
-                    position = position - 5;
-                }
-                break;
             case MenuStyleCompact: {
-                size_t rows = gui_list_uses_cjk_spacing() ? 5 : 6;
+                const size_t rows = momentum_settings.menu_style == MenuStyleC64 ?
+                                        MENU_C64_ROWS :
+                                        MENU_COMPACT_ROWS;
                 if(position % (2 * rows) < rows) {
                     if(position + rows < count) position += rows;
                 } else {
@@ -1009,14 +985,10 @@ static void menu_process_right(Menu* menu) {
                 model->vertical_offset = vertical_offset;
                 break;
             case MenuStyleC64:
-                if((position % 10) < 5) {
-                    position = position + 5;
-                } else {
-                    position = position - 5;
-                }
-                break;
             case MenuStyleCompact: {
-                size_t rows = gui_list_uses_cjk_spacing() ? 5 : 6;
+                const size_t rows = momentum_settings.menu_style == MenuStyleC64 ?
+                                        MENU_C64_ROWS :
+                                        MENU_COMPACT_ROWS;
                 if(position % (2 * rows) < rows) {
                     if(position + rows < count) position += rows;
                 } else {

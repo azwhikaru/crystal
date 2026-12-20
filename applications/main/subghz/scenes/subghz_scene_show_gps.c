@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../subghz_i.h"
 #include "../helpers/subghz_custom_event.h"
 
@@ -15,9 +16,7 @@ void subghz_scene_show_gps_draw_satellites(void* context) {
         longitude = subghz_history_get_longitude(subghz->history, subghz->idx_menu_chosen);
     }
     FuriString* text_str = furi_string_alloc_printf(
-        "Captured at: %f,\r\n"
-        "%f\r\n"
-        "\r\n",
+        L10N(SubGhzCapturedCoordinates),
         (double)latitude,
         (double)longitude);
 

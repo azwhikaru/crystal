@@ -54,6 +54,8 @@
     "HidPttHelpMeetGlobal": "Google Meet（全局）：\n1. 安装 Google Meet - Global Shortcuts 扩展。\n2. 打开 chrome://extensions/shortcuts。\n3. 将麦克风设为 Cmd+Ctrl+7 并启用全局。\n4. 将摄像头设为 Cmd+Ctrl+8 并启用全局。\n5. 将举手设为 Cmd+Ctrl+9 并启用全局。\n\n",
     "HidPttHelpTeamSpeak": "TeamSpeak：\n在 TeamSpeak 设置中绑定按键。\n\n",
     "HidPttHelpTeams": "Teams：\n在「设置 > 隐私」中启用取消静音的快捷键。\n\n",
-    "HidPttHelpZoomGlobal": "Zoom（全局）：\n1. 打开「设置 > 键盘快捷键」。\n2. 编辑静音或取消静音的快捷键。\n3. 在 Flipper 上按静音键完成绑定。\n4. 启用全局快捷键。\n5. 为摄像头和举手重复上述步骤。\n\n"
+    "HidPttHelpZoomGlobal": "Zoom（全局）：\n1. 打开「设置 > 键盘快捷键」。\n2. 编辑静音或取消静音的快捷键。\n3. 在 Flipper 上按静音键完成绑定。\n4. 启用全局快捷键。\n5. 为摄像头和举手重复上述步骤。\n\n",
+    "HidStealthMaxInterval": "最长 %d 分",
+    "HidStealthMinInterval": "最短 %d 分"
   }
 }

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../infrared_app_i.h"
 
 static int32_t infrared_scene_remote_list_task_callback(void* context) {
@@ -46,8 +47,8 @@ bool infrared_scene_remote_list_on_event(void* context, SceneManagerEvent event)
                 bool wrong_file_type =
                     INFRARED_ERROR_CHECK(task_error, InfraredErrorCodeWrongFileType);
                 const char* format = wrong_file_type ?
-                                         "Library file\n\"%s\" can't be opened as a remote" :
-                                         "Failed to load\n\"%s\"";
+                                         L10N(InfraredLibraryOpenedAsRemote) :
+                                         L10N(InfraredFailedToLoadS_54fc3b);
 
                 infrared_show_error_message(
                     infrared, format, furi_string_get_cstr(infrared->file_path));

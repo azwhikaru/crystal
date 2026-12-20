@@ -42,21 +42,22 @@ static void hid_mouse_jiggler_stealth_draw_callback(Canvas* canvas, void* contex
 #endif
 
     // Display the current min interval in minutes
-    canvas_set_font(canvas, FontSecondary); // Assuming there's a smaller font available
-    FuriString* min_interval_str = furi_string_alloc_printf("Min: %d min", model->min_interval);
+    canvas_set_font(canvas, FontCompact);
+    FuriString* min_interval_str = furi_string_alloc_printf(L10N(HidStealthMinInterval), model->min_interval);
     elements_multiline_text_aligned(
         canvas, 0, 16, AlignLeft, AlignTop, furi_string_get_cstr(min_interval_str));
     furi_string_free(min_interval_str);
 
     // Display the current max interval in minutes
-    FuriString* max_interval_str = furi_string_alloc_printf("Max: %d min", model->max_interval);
+    FuriString* max_interval_str = furi_string_alloc_printf(L10N(HidStealthMaxInterval), model->max_interval);
     elements_multiline_text_aligned(
         canvas, 0, 28, AlignLeft, AlignTop, furi_string_get_cstr(max_interval_str));
     furi_string_free(max_interval_str);
 
     // "Press Start to jiggle"
     canvas_set_font(canvas, FontPrimary);
-    elements_multiline_text(canvas, AlignLeft, 50, L10N(HidAppPressStartToJiggle));
+    elements_text_box(
+        canvas, 1, 48, 126, 16, AlignLeft, AlignTop, L10N(HidAppPressStartToJiggle), true);
 
     // Ok
     canvas_draw_icon(canvas, 63, 30, &I_Space_65x18);

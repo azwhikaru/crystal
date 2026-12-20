@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../archive_i.h"
 #include "../helpers/archive_files.h"
 #include "../helpers/archive_favorites.h"

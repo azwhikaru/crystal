@@ -350,6 +350,8 @@
     "NfcTryingKeys": "Trying keys",
     "NfcTxnMac": "txn-mac",
     "NfcType4TagUnlocked": " (unlocked)",
+    "NfcType4TagWriteFailed": "Failed to\nwrite new data",
+    "NfcType4TagWriteLocked": "Card does not\nallow writing\nnew data",
     "NfcUBlocksXUBytes": "(%u blocks x %u bytes)",
     "NfcUBytes": "%u bytes\n",
     "NfcUID2": "UID: ",

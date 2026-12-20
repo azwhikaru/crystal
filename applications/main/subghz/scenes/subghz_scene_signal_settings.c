@@ -118,7 +118,7 @@ void subghz_scene_signal_settings_variable_item_list_enter_callback(void* contex
 
     // when we click OK on "Edit counter" item
     if(index == 1) {
-        furi_string_cat_printf(byte_input_text, L10N(SubGhzCounterBits), hex_char_lenght * 4);
+        furi_string_printf(byte_input_text, L10N(SubGhzCounterBits), hex_char_lenght * 4);
 
         // Setup byte_input view
         ByteInput* byte_input = subghz->byte_input;
@@ -182,7 +182,7 @@ void subghz_scene_signal_settings_on_enter(void* context) {
 
     // ### Counter edit section ###
     FuriString* textCnt = furi_string_alloc_set_str("");
-    byte_input_text = furi_string_alloc_set_str("Enter ");
+    byte_input_text = furi_string_alloc();
     furi_string_reset(tmp_text);
 
     bool counter_not_available = true;

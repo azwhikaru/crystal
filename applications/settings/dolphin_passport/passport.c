@@ -2,6 +2,7 @@
 #include <furi.h>
 #include <furi_hal_version.h>
 
+#include <gui/elements.h>
 #include <gui/gui.h>
 #include <dolphin/dolphin.h>
 #include <dolphin/helpers/dolphin_state.h>
@@ -34,20 +35,18 @@ static void render_callback(Canvas* canvas, void* _ctx) {
     PassportContext* ctx = _ctx;
     DolphinStats* stats = ctx->stats;
 
-    char level_str[24];
-    char xp_str[12];
     const char* mood_str = NULL;
     const Icon* portrait = NULL;
 
     if(stats->butthurt <= 4) {
         portrait = &I_passport_happy_46x49;
-        mood_str = "Mood: Happy";
+        mood_str = L10N(DolphinPassportMoodHappy);
     } else if(stats->butthurt <= 9) {
         portrait = &I_passport_okay_46x49;
-        mood_str = "Mood: Okay";
+        mood_str = L10N(DolphinPassportMoodOk);
     } else {
         portrait = &I_passport_bad_46x49;
-        mood_str = "Mood: Angry";
+        mood_str = L10N(DolphinPassportMoodAngry);
     }
 
     uint32_t xp_progress = 0;
@@ -78,19 +77,25 @@ static void render_callback(Canvas* canvas, void* _ctx) {
     canvas_draw_icon(canvas, 11, 2, portrait);
 
     const char* my_name = furi_hal_version_get_name_ptr();
-    snprintf(level_str, sizeof(level_str), L10N(DolphinPassportLevelHu), stats->level);
-    canvas_draw_str(canvas, 59, 10, my_name ? my_name : L10N(CommonUnknown));
-    canvas_draw_str(canvas, 59, 22, mood_str);
-    canvas_draw_str(canvas, 59, 34, level_str);
+    FuriString* line = furi_string_alloc_set_str(my_name ? my_name : L10N(CommonUnknown));
+    elements_string_fit_width(canvas, line, 65);
+    canvas_draw_str(canvas, 59, 10, furi_string_get_cstr(line));
+    furi_string_set_str(line, mood_str);
+    elements_string_fit_width(canvas, line, 65);
+    canvas_draw_str(canvas, 59, 22, furi_string_get_cstr(line));
+    furi_string_printf(line, L10N(DolphinPassportLevelHu), stats->level);
+    elements_string_fit_width(canvas, line, 65);
+    canvas_draw_str(canvas, 59, 34, furi_string_get_cstr(line));
 
-    if(stats->level == DOLPHIN_LEVEL_COUNT + 1) {
-        snprintf(xp_str, sizeof(xp_str), "%s", L10N(DolphinPassportMaxLevel));
-    } else {
-        snprintf(xp_str, sizeof(xp_str), "%lu/%lu", xp_have, xp_target);
-    }
     canvas_set_font(canvas, FontBatteryPercent);
-    canvas_draw_str(canvas, 59, 42, xp_str);
-    canvas_set_font(canvas, FontSecondary);
+    if(stats->level == DOLPHIN_LEVEL_COUNT + 1) {
+        furi_string_set_str(line, L10N(DolphinPassportMaxLevel));
+    } else {
+        furi_string_printf(line, "%lu/%lu", xp_have, xp_target);
+    }
+    elements_string_fit_width(canvas, line, 65);
+    canvas_draw_str(canvas, 59, 43, furi_string_get_cstr(line));
+    furi_string_free(line);
 
     canvas_set_color(canvas, ColorWhite);
     canvas_draw_box(canvas, 123 - xp_progress, 45, xp_progress + (xp_progress > 0), 5);

@@ -187,8 +187,8 @@ static NfcCommand
         view_dispatcher_send_custom_event(instance->view_dispatcher, NfcCustomEventCardDetected);
     } else if(type_4_tag_event->type == Type4TagPollerEventTypeWriteFail) {
         const char* error_str = type_4_tag_event->data->error == Type4TagErrorCardLocked ?
-                                    "Card does not\nallow writing\nnew data" :
-                                    "Failed to\nwrite new data";
+                                    L10N(NfcType4TagWriteLocked) :
+                                    L10N(NfcType4TagWriteFailed);
         furi_string_set(instance->text_box_store, error_str);
         view_dispatcher_send_custom_event(instance->view_dispatcher, NfcCustomEventPollerFailure);
         command = NfcCommandStop;

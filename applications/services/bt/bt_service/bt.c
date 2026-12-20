@@ -117,7 +117,7 @@ static bool bt_pin_code_verify_event_handler(Bt* bt, uint32_t pin) {
         bt->dialog_message = dialog_message_alloc();
     }
     dialog_message_set_icon(bt->dialog_message, &I_BLE_Pairing_128x64, 0, 0);
-    pin_str = furi_string_alloc_printf("Verify code\n%06lu", pin);
+    pin_str = furi_string_alloc_printf(L10N(BtVerifyCode), pin);
     dialog_message_set_text(
         bt->dialog_message, furi_string_get_cstr(pin_str), 64, 4, AlignCenter, AlignTop);
     dialog_message_set_buttons_ref(

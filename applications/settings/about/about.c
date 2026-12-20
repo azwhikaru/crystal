@@ -43,12 +43,7 @@ static DialogMessageButton about_screen_product(DialogsApp* dialogs, DialogMessa
 static DialogMessageButton about_screen_address(DialogsApp* dialogs, DialogMessage* message) {
     DialogMessageButton result;
 
-    const char* screen_text = "Flipper Devices Inc.\n"
-                              "Suite B #551, 2803\n"
-                              "Philadelphia Pike, Claymont\n"
-                              "DE, USA 19703\n";
-
-    dialog_message_set_text(message, screen_text, 0, 0, AlignLeft, AlignTop);
+    dialog_message_set_text_ref(message, L10N_REF(AboutFlipperDevicesIncSuiteB5512803), 0, 0, AlignLeft, AlignTop);
     result = dialog_message_show(dialogs, message);
 
     return result;
@@ -57,11 +52,7 @@ static DialogMessageButton about_screen_address(DialogsApp* dialogs, DialogMessa
 static DialogMessageButton about_screen_compliance(DialogsApp* dialogs, DialogMessage* message) {
     DialogMessageButton result;
 
-    const char* screen_text = "For all compliance\n"
-                              "certificates, please visit:\n"
-                              "www.flipp.dev/compliance";
-
-    dialog_message_set_text(message, screen_text, 0, 0, AlignLeft, AlignTop);
+    dialog_message_set_text_ref(message, L10N_REF(AboutForAllComplianceCertificatesPleaseVisitWww), 0, 0, AlignLeft, AlignTop);
     result = dialog_message_show(dialogs, message);
 
     return result;

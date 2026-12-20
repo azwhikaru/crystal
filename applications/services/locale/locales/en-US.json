@@ -24,6 +24,7 @@
     "BadUsbUSB": "USB",
     "BtPairingCode": "Pairing code\n%06lu",
     "BtQuit": "Quit",
+    "BtVerifyCode": "Verify code\n%06lu",
     "ClockSettingsSnooze": "Snooze",
     "Common0": "0",
     "Common5VOnGPIO": "5V on GPIO",

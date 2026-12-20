@@ -350,6 +350,8 @@
     "NfcTryingKeys": "尝试密钥中",
     "NfcTxnMac": "交易 MAC",
     "NfcType4TagUnlocked": "（未锁定）",
+    "NfcType4TagWriteFailed": "写入数据失败",
+    "NfcType4TagWriteLocked": "卡片已锁定\n无法写入",
     "NfcUBlocksXUBytes": "（%u 块 x %u 字节）",
     "NfcUBytes": "%u 字节\n",
     "NfcUID2": "UID: ",

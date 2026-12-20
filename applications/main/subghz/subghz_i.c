@@ -43,33 +43,36 @@ bool subghz_tx_start(SubGhz* subghz, FlipperFormat* flipper_format) {
 
 void subghz_dialog_message_freq_error(SubGhz* subghz, SubGhzTx can_tx) {
     DialogsApp* dialogs = subghz->dialogs;
-    DialogMessage* message = dialog_message_alloc();
-    const char* header_text = "Transmission is blocked";
-    const char* message_text;
+    LocaleResource header = L10N_REF(SubGhzTransmitBlocked);
+    LocaleResource body;
 
     switch(can_tx) {
     case SubGhzTxAllowed:
     default:
         return;
     case SubGhzTxBlockedRegionNotProvisioned:
-        message_text = "Missing region file.\nReinstall firmware\nwith Web/App\nor bypass region.";
+        body = L10N_REF(SubGhzRegionFileMissing);
         break;
     case SubGhzTxBlockedRegion:
-        message_text = "Frequency outside\nof region range.\nMNTM > Protocols\n> Bypass Region";
+        body = L10N_REF(SubGhzFrequencyOutsideRegion);
         break;
     case SubGhzTxBlockedDefault:
-        message_text = "Frequency outside\nof default range.\nMNTM > Protocols\n> Extend Bands";
+        body = L10N_REF(SubGhzFrequencyOutsideDefault);
         break;
     case SubGhzTxUnsupported:
-        header_text = "Frequency not supported";
-        message_text = "Frequency is\noutside of\nsupported range.";
+        header = L10N_REF(SubGhzFrequencyUnsupported);
+        body = L10N_REF(SubGhzFrequencyOutsideSupported);
         break;
     }
 
-    dialog_message_set_header(message, header_text, 64, 3, AlignCenter, AlignTop);
-    dialog_message_set_text(message, message_text, 3, 20, AlignLeft, AlignTop);
-
-    dialog_message_set_icon(message, &I_WarningDolphinFlip_45x42, 83, 22);
+    DialogMessage* message = dialog_message_alloc();
+    dialog_message_set_header_ref(message, header, 64, 1, AlignCenter, AlignTop);
+    if(can_tx == SubGhzTxUnsupported) {
+        dialog_message_set_text_ref(message, body, 3, 20, AlignLeft, AlignTop);
+        dialog_message_set_icon(message, &I_WarningDolphinFlip_45x42, 83, 22);
+    } else {
+        dialog_message_set_text_ref(message, body, 64, 15, AlignCenter, AlignTop);
+    }
 
     dialog_message_show(dialogs, message);
     dialog_message_free(message);

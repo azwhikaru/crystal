@@ -24,6 +24,7 @@
     "BadUsbUSB": "USB",
     "BtPairingCode": "配对码\n%06lu",
     "BtQuit": "退出",
+    "BtVerifyCode": "确认配对码\n%06lu",
     "ClockSettingsSnooze": "稍后提醒",
     "Common0": "0",
     "Common5VOnGPIO": "GPIO 5V 供电",

@@ -27,8 +27,16 @@ static void desktop_settings_view_pin_setup_howto_draw(Canvas* canvas, void* mod
     elements_multiline_text_aligned(
         canvas, 64, 0, AlignCenter, AlignTop, L10N(DesktopSettingsSettingUpPIN));
 
-    canvas_set_font(canvas, FontSecondary);
-    elements_multiline_text(canvas, 58, 24, L10N(DesktopSettingsPrepareToUseArrowsAsPINSymbols));
+    elements_text_box(
+        canvas,
+        52,
+        14,
+        74,
+        36,
+        AlignLeft,
+        AlignCenter,
+        L10N(DesktopSettingsPrepareToUseArrowsAsPINSymbols),
+        true);
 }
 
 static bool desktop_settings_view_pin_setup_howto_input(InputEvent* event, void* context) {

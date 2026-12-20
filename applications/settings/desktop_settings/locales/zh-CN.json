@@ -57,7 +57,7 @@
     "DesktopSettingsPINSetup": "PIN 码设置",
     "DesktopSettingsPassportDefault": "(   ) 护照",
     "DesktopSettingsPassportDefault_f1ff0b": "(*) 护照",
-    "DesktopSettingsPrepareToUseArrowsAsPINSymbols": "请使用方向键\n作为 PIN 码符号",
+    "DesktopSettingsPrepareToUseArrowsAsPINSymbols": "用方向键\n输入 PIN 码",
     "DesktopSettingsPress": "短按",
     "DesktopSettingsPreventAutoLockWithUSBRPC": "USB/RPC 会话时防止自动锁定",
     "DesktopSettingsRememberOrWriteItDown": "请记住或记录",

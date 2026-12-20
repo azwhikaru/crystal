@@ -6,9 +6,9 @@
 | --- | --- |
 | Firmware branch | fork/momentum-mntm-012 |
 | Momentum base | mntm-012 at e1784e741 |
-| Emulator release | mntm-012-i18n-ui-r29 at 3347fcdc4 |
+| Emulator release | mntm-012-i18n-ui-r30 at 7c2a94eb4 |
 | Target and SDK | F7, API 87.4 |
-| Momentum Apps | d880f9bdf77bcb756a3d15da20ddc998eaf395e2 on fork/i18n-mntm-012 |
+| Momentum Apps | 0555ee41704cc473dfc38f9c5fe0c354f29a33e4 on fork/i18n-mntm-012 |
 | Momentum Apps base | 85b0cdb4e7dec08d16db6ceea3ec3fc5078bedb4 |
 
 The work began on Official 1.5.1 and was ported to Momentum. The private
@@ -32,7 +32,12 @@ reserves a clear background for the Zombiez health indicator. Release r29
 localizes Pinball0, Asteroids, FMatrix, and the HC-SR04 distance sensor.
 Pinball0 preserves custom filenames and scrolls them in the focused row.
 The distance sensor separates its wiring instructions, measurement status,
-and readouts.
+and readouts. Release r30 localizes Space Playground, Quadrastic, and
+Heap Defence. Space Playground applies and preserves simulation settings.
+Quadrastic uses localized text for its menus, credits, and results.
+Heap Defence renders a translated title over its result animation.
+Arkanoid gives its score a dedicated area and updates ball movement
+independently of drawing. Game of Life fills the field before its first draw.
 
 ## Build and open in FlipperEmu
 
@@ -41,15 +46,15 @@ For a fresh checkout, use the
 In the firmware checkout, build the tag with its pinned submodules.
 
 ```sh
-git switch --detach mntm-012-i18n-ui-r29
+git switch --detach mntm-012-i18n-ui-r30
 python3 scripts/check_locale.py
 FBT_NO_SYNC=1 ./fbt -j8 DEBUG=0 COMPACT=1 updater_package sdk_tree
 python3 scripts/audit_release_locales.py \
-  dist/f7-C/flipper-z-f7-update-mntm-012-i18n-ui-r29.tgz /tmp/app-locales-r29.json
+  dist/f7-C/flipper-z-f7-update-mntm-012-i18n-ui-r30.tgz /tmp/app-locales-r30.json
 ```
 
 The Windows release is in
-`C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r29`.
+`C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r30`.
 It contains the full DFU, update archive, SDK, 64 MiB FAT32 `sd.img`,
 and `SHA256SUMS.txt`. The clean image was verified against all
 2,152 files in the update resources and booted with its matching DFU.
@@ -59,19 +64,19 @@ the Windows Flipper workspace.
 
 ```powershell
 $emu = (Resolve-Path '.\FlipperZeroEmu-Windows-0.2.0-x64').Path
-$release = (Resolve-Path '.\dist\f7-C\emu-mntm-012-i18n-ui-r29').Path
+$release = (Resolve-Path '.\dist\f7-C\emu-mntm-012-i18n-ui-r30').Path
 $device = 'i18n-handoff'
 New-Item -ItemType Directory -Path "$emu\devices\$device" -ErrorAction Stop
 Copy-Item -LiteralPath "$release\sd.img" -Destination "$emu\devices\$device\sd.img"
-& "$emu\FlipperEmu.cmd" -d $device run -f "$release\flipper-z-f7-full-mntm-012-i18n-ui-r29.dfu"
+& "$emu\FlipperEmu.cmd" -d $device run -f "$release\flipper-z-f7-full-mntm-012-i18n-ui-r30.dfu"
 ```
 
 For an existing profile, back up flash and the card, stage the changed
 release files on a copy of its card, and verify the booted commit and
-card mount. The default profile runs r29 with its existing 512 MiB card.
-The staged update verified 29 changed release files and preserved 2,382
-other files byte-for-byte. The installed FMatrix title and first menu
-item displayed Simplified Chinese.
+card mount. The default profile runs r30 with its existing 512 MiB card.
+The staged update verified 25 changed release files and preserved 2,389
+other files byte-for-byte. The installed Quadrastic title and play hint
+displayed Simplified Chinese.
 See `verification/default-firmware.txt`, `verification/default-sd-sync.txt`,
 `verification/default-backup-path.txt`, and `verification/default-screen.txt`
 in the Windows release.
@@ -109,33 +114,34 @@ font pipeline, cache, and upstream integration.
 
 The archive contains 258 FAPs and 116 FALs. The audit matched the packages
 to their manifests and verified their declared locale packs. A total of
-54 of 234 Momentum Apps FAPs ship Simplified Chinese. Among the remaining
-180 FAPs, Paint, Pong, and WAV Player have verified language-neutral
-controls. The other packages still need review.
+57 of 234 Momentum Apps FAPs ship Simplified Chinese. Arkanoid, Game of
+Life, Paint, Pong, and WAV Player have reviewed language-neutral controls.
+The remaining packages still need translation or evidence for their text
+and interaction states.
 
-The current bilingual interaction records include Pinball0's portrait menu,
-settings, long table names, play, game over, invalid table, and tilt warning.
-Asteroids exercises its splash screen, field, pause, resume, and exit.
-FMatrix exercises its options, inverted display, range bounds, and animation.
-The production HC-SR04 app opens its wiring screen, starts a measurement,
-and reports an absent echo in FlipperEmu. Disposable fixture packages verified
-ordinary and maximum Asteroids scores, restart, and the sensor's reading and
-power-required screens. The fixture packages are absent from the release image.
+The r30 production packages were tested in English and Simplified Chinese.
+Space Playground was exercised with a legacy configuration, edited settings,
+and a scrolling English row. Quadrastic was checked through its start,
+settings, credits, pause, and return screens. Heap Defence was played to
+its result animation and restarted. Arkanoid samples show movement, both
+paddle boundaries, and a normal exit. Game of Life reaches successive
+visible generations. A disposable Quadrastic fixture verified the result
+screen at a score of 4,294,967,295. The fixture is absent from the release.
 
-The inventory contains 67 packages with bilingual evidence and 70 with
+The inventory contains 69 packages with bilingual evidence and 75 with
 interaction evidence for the states listed in the table. It carries
-77 packages with byte-matched evidence from the preceding release.
-The firmware's shared renderer and both SD font assets were unchanged.
+78 packages with byte-matched evidence from the preceding release. The
+shared renderer and both SD font assets are unchanged from r29.
 
 Use `verification/package-inventory.tsv` for package hashes, states,
 and links to current and earlier evidence. Native LCD captures and logs are
 under `verification/expanded-ui`. Replay scripts are under
-`verification/harness`. The source audit lists 6,116 text candidates
-and 261 potential placement issues. Resolve them in the relevant UI context.
+`verification/harness`. The source audit lists 6,096 text candidates
+and 258 potential placement issues. A source candidate requires review
+in the relevant UI context.
 
-The build and audit are under `build/l10n_work/r29`. Air Labyrinth's
+The build and audit are under `build/l10n_work/r30`. Air Labyrinth's
 motion sensor and physical HC-SR04 readings still need hardware coverage.
-The Momentum baseline's manifest validator also skips the upstream
-`.cli_gui` and `.f0_mtp` app IDs. Neither package is included in the
-234 Momentum Apps FAPs counted by the audit. Space Playground,
-Quadrastic, and other unreviewed apps remain in the coverage queue.
+The Momentum baseline's manifest validator skips the upstream
+`.cli_gui` and `.f0_mtp` app IDs. The release inventory covers the
+packages included on the SD card.

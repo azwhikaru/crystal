@@ -125,7 +125,7 @@
     "DialogsCannotSaveKeyFile": "Cannot save\nkey file",
     "GuiAM": "AM",
     "GuiBackToKeyboard": "back to keyboard",
-    "GuiC64BytesFree": "%d BASIC BYTES FREE",
+    "GuiC64BytesFree": "%d BYTES FREE",
     "GuiDemoFolder": "Demos",
     "GuiEmpty": "<Empty>",
     "GuiHHMMSS": "                 H    H       M   M      S    S",

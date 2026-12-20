@@ -1,4 +1,5 @@
 #include "text_input.h"
+#include "list_layout_i.h"
 #include "keyboard_common.h"
 #include <locale/locale_strings.h>
 #include <toolbox/utf8.h>
@@ -365,7 +366,10 @@ static void text_input_view_draw_callback(Canvas* canvas, void* _model) {
     canvas_clear(canvas);
     canvas_set_color(canvas, ColorBlack);
     canvas_set_font(canvas, FontCompact);
-    canvas_draw_str(canvas, 2, 10, locale_resource_text(model->header));
+    FuriString* header = furi_string_alloc_set_str(locale_resource_text(model->header));
+    elements_string_fit_width(canvas, header, canvas_width(canvas) - 4);
+    canvas_draw_str(canvas, 2, 10, furi_string_get_cstr(header));
+    furi_string_free(header);
     elements_slightly_rounded_frame(canvas, 1, 12, 126, 15);
 
     canvas_set_font(canvas, FontSecondary);
@@ -439,15 +443,7 @@ static void text_input_view_draw_callback(Canvas* canvas, void* _model) {
         }
     }
     if(model->validator_message_visible) {
-        canvas_set_font(canvas, FontSecondary);
-        canvas_set_color(canvas, ColorWhite);
-        canvas_draw_box(canvas, 8, 10, 110, 48);
-        canvas_set_color(canvas, ColorBlack);
-        canvas_draw_icon(canvas, 10, 14, &I_WarningDolphin_45x42);
-        canvas_draw_rframe(canvas, 8, 8, 112, 50, 3);
-        canvas_draw_rframe(canvas, 9, 9, 110, 48, 2);
-        elements_multiline_text(canvas, 62, 20, furi_string_get_cstr(model->validator_text));
-        canvas_set_font(canvas, FontKeyboard);
+        gui_list_draw_locked(canvas, false, furi_string_get_cstr(model->validator_text));
     }
 }
 

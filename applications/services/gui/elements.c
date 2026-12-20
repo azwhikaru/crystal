@@ -327,8 +327,7 @@ static size_t elements_text_scroll_step(Canvas* canvas) {
 }
 
 // Keep words together when a space is available. CJK and over-wide words wrap by glyph.
-static const char*
-    elements_wrap_line(Canvas* canvas, const char* text, size_t width, const char** end) {
+const char* elements_wrap_line(Canvas* canvas, const char* text, size_t width, const char** end) {
     const char* next = text + elements_get_max_bytes_to_fit(canvas, text, width);
     *end = next;
     if(*next == '\n') return next + 1;

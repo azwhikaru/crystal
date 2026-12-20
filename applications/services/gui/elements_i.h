@@ -38,3 +38,6 @@ void elements_multiline_text_bounded(
     Align vertical,
     int32_t bottom,
     const char* text);
+
+/** Measure one UTF-8 line and return the start of the next line. */
+const char* elements_wrap_line(Canvas* canvas, const char* text, size_t width, const char** end);

@@ -1,5 +1,5 @@
 #include "widget_element_i.h"
-#include <gui/elements.h>
+#include <gui/elements_i.h>
 #include <m-array.h>
 #include <toolbox/utf8.h>
 
@@ -32,7 +32,7 @@ static bool
     bool processed = false;
 
     do {
-        if(furi_string_get_char(text, 0) != '\e') break;
+        if(furi_string_size(text) < 2 || furi_string_get_char(text, 0) != '\e') break;
         char ctrl_symbol = furi_string_get_char(text, 1);
         if(ctrl_symbol == 'c') {
             line->horizontal = AlignCenter;
@@ -71,7 +71,6 @@ static void widget_element_text_scroll_fill_lines(Canvas* canvas, WidgetElement*
             // Set default line properties
             line_tmp.font = FontSecondary;
             line_tmp.horizontal = AlignLeft;
-            furi_string_reset(line_tmp.text);
             // Process control symbols
             while(widget_element_text_scroll_process_ctrl_symbols(&line_tmp, model->text))
                 ;
@@ -79,41 +78,24 @@ static void widget_element_text_scroll_fill_lines(Canvas* canvas, WidgetElement*
         // Set canvas font
         canvas_set_font(canvas, line_tmp.font);
 
-        size_t line_width = 0;
         const char* start = furi_string_get_cstr(model->text);
-        const char* cursor = start;
-        while(true) {
-            const char* previous = cursor;
-            uint32_t next_char = utf8_next(&cursor);
-            if(next_char == '\0') {
-                furi_string_push_back(line_tmp.text, '\0');
-                widget_element_text_scroll_add_line(element, &line_tmp);
-                all_text_processed = true;
-                break;
-            } else if(next_char == '\n') {
-                furi_string_push_back(line_tmp.text, '\0');
-                widget_element_text_scroll_add_line(element, &line_tmp);
-                furi_string_right(model->text, cursor - start);
-                reached_new_line = true;
-                break;
-            } else {
-                size_t glyph_width = canvas_codepoint_width(canvas, next_char);
-                if(line_width && line_width + glyph_width > model->width) {
-                    furi_string_push_back(line_tmp.text, '\0');
-                    widget_element_text_scroll_add_line(element, &line_tmp);
-                    furi_string_right(model->text, previous - start);
-                    furi_string_reset(line_tmp.text);
-                        reached_new_line = false;
-                    break;
-                } else {
-                    line_width += glyph_width;
-                    furi_string_utf8_push(
-                        line_tmp.text,
-                        next_char == UTF8_INVALID_CODEPOINT ? UTF8_REPLACEMENT_CHARACTER :
-                                                              next_char);
-                }
-            }
+        const char* end;
+        const char* next = elements_wrap_line(canvas, start, model->width, &end);
+        furi_string_reset(line_tmp.text);
+        for(const char* cursor = start; cursor < end;) {
+            uint32_t codepoint = utf8_next(&cursor);
+            furi_string_utf8_push(
+                line_tmp.text,
+                codepoint == UTF8_INVALID_CODEPOINT ? UTF8_REPLACEMENT_CHARACTER : codepoint);
         }
+        widget_element_text_scroll_add_line(element, &line_tmp);
+        reached_new_line = next > start && next[-1] == '\n';
+        if(!reached_new_line && *next == '\n') {
+            next++;
+            reached_new_line = true;
+        }
+        all_text_processed = !*next && !reached_new_line;
+        furi_string_right(model->text, next - start);
     }
 
     furi_string_free(line_tmp.text);

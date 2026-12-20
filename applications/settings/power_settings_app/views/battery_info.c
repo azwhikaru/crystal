@@ -13,13 +13,11 @@ static void draw_stat(
     int32_t x,
     int32_t y,
     size_t height,
-    Font font,
     const Icon* icon,
     const char* value) {
     canvas_draw_rframe(canvas, x, y, 30, height, 2);
     canvas_draw_icon(canvas, x + 7, y, icon);
 
-    canvas_set_font(canvas, font);
     FuriString* fitted = NULL;
     if(canvas_string_width(canvas, value) > 28) {
         fitted = furi_string_alloc_set_str(value);
@@ -115,26 +113,21 @@ static void battery_info_draw_callback(Canvas* canvas, void* context) {
     canvas_set_color(canvas, ColorBlack);
     draw_battery(canvas, model);
 
+    canvas_set_font(canvas, FontBatteryPercent);
     const int32_t y = model->alt ? 29 : 39;
     const size_t height = model->alt ? 23 : 25;
     char value[24];
     snprintf(value, sizeof(value), L10N(PowerSettingsAppBatteryPercent), (unsigned)model->charge);
-    draw_stat(canvas, 1, y, height, FontBatteryPercent, &I_Battery_16x16, value);
+    draw_stat(canvas, 1, y, height, &I_Battery_16x16, value);
 
-    if(locale_get_measurement_unit() == LocaleMeasurementUnitsMetric) {
-        snprintf(
-            value,
-            sizeof(value),
-            L10N(PowerSettingsAppBatteryCelsius),
-            (int32_t)model->gauge_temperature);
-    } else {
-        snprintf(
-            value,
-            sizeof(value),
-            L10N(PowerSettingsAppBatteryFahrenheit),
-            (int32_t)locale_celsius_to_fahrenheit(model->gauge_temperature));
-    }
-    draw_stat(canvas, 33, y, height, FontCompact, &I_Temperature_16x16, value);
+    const bool metric = locale_get_measurement_unit() == LocaleMeasurementUnitsMetric;
+    const int32_t temperature = metric ? model->gauge_temperature :
+                                         locale_celsius_to_fahrenheit(model->gauge_temperature);
+    snprintf(value, sizeof(value), "%ld", temperature);
+    draw_stat(canvas, 33, y, height, &I_Temperature_16x16, value);
+    const char* unit = metric ? L10N(PowerSettingsAppBatteryCelsiusUnit) :
+                                L10N(PowerSettingsAppBatteryFahrenheitUnit);
+    canvas_draw_str_aligned(canvas, 60, y + 12, AlignRight, AlignBottom, unit);
 
     snprintf(
         value,
@@ -142,14 +135,18 @@ static void battery_info_draw_callback(Canvas* canvas, void* context) {
         L10N(PowerSettingsAppBatteryVoltage),
         (uint32_t)model->gauge_voltage,
         (uint32_t)(model->gauge_voltage * 10) % 10);
-    draw_stat(canvas, 65, y, height, FontBatteryPercent, &I_Voltage_16x16, value);
+    draw_stat(canvas, 65, y, height, &I_Voltage_16x16, value);
     snprintf(value, sizeof(value), L10N(PowerSettingsAppBatteryPercent), (unsigned)model->health);
-    draw_stat(canvas, 97, y, height, FontBatteryPercent, &I_Health_16x16, value);
+    draw_stat(canvas, 97, y, height, &I_Health_16x16, value);
 
     if(model->alt) {
         // Reserve the bottom 12 pixels for the navigation buttons and uptime.
-        elements_button_left(canvas, L10N(CommonBack));
-        elements_button_right(canvas, L10N(CommonNext));
+        const char* back = L10N(CommonBack);
+        const char* next = L10N(PowerSettingsAppBatteryNext);
+        elements_button_left(canvas, back);
+        elements_button_right(canvas, next);
+        const int32_t left = canvas_string_width(canvas, back) + 16;
+        const int32_t right = canvas_width(canvas) - canvas_string_width(canvas, next) - 16;
         uint32_t sec = furi_get_tick() / furi_kernel_get_tick_frequency();
         snprintf(
             value,
@@ -158,7 +155,14 @@ static void battery_info_draw_callback(Canvas* canvas, void* context) {
             sec / 3600,
             sec / 60 % 60,
             sec % 60);
-        canvas_draw_str_aligned(canvas, 64, 61, AlignCenter, AlignBottom, value);
+        const int32_t uptime_width = right - left;
+        if(uptime_width > 0) {
+            FuriString* uptime = furi_string_alloc_set_str(value);
+            elements_string_fit_width(canvas, uptime, uptime_width);
+            canvas_draw_str_aligned(
+                canvas, (left + right) / 2, 61, AlignCenter, AlignBottom, furi_string_get_cstr(uptime));
+            furi_string_free(uptime);
+        }
     }
 }
 

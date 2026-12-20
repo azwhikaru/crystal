@@ -16,13 +16,11 @@ static void draw_stat(
     Canvas* canvas,
     int32_t x,
     int32_t y,
-    Font font,
     const Icon* icon,
     const char* value) {
     canvas_draw_rframe(canvas, x, y, 30, 25, 2);
     canvas_draw_icon(canvas, x + 7, y, icon);
 
-    canvas_set_font(canvas, font);
     FuriString* fitted = NULL;
     if(canvas_string_width(canvas, value) > 28) {
         fitted = furi_string_alloc_set_str(value);
@@ -116,25 +114,20 @@ static void battery_info_draw_callback(Canvas* canvas, void* context) {
     canvas_set_color(canvas, ColorBlack);
     draw_battery(canvas, model);
 
+    canvas_set_font(canvas, FontBatteryPercent);
     const int32_t y = 39;
     char value[24];
     snprintf(value, sizeof(value), L10N(PowerSettingsAppBatteryPercent), (unsigned)model->charge);
-    draw_stat(canvas, 1, y, FontBatteryPercent, &I_Battery_16x16, value);
+    draw_stat(canvas, 1, y, &I_Battery_16x16, value);
 
-    if(locale_get_measurement_unit() == LocaleMeasurementUnitsMetric) {
-        snprintf(
-            value,
-            sizeof(value),
-            L10N(PowerSettingsAppBatteryCelsius),
-            (int32_t)model->gauge_temperature);
-    } else {
-        snprintf(
-            value,
-            sizeof(value),
-            L10N(PowerSettingsAppBatteryFahrenheit),
-            (int32_t)locale_celsius_to_fahrenheit(model->gauge_temperature));
-    }
-    draw_stat(canvas, 33, y, FontCompact, &I_Temperature_16x16, value);
+    const bool metric = locale_get_measurement_unit() == LocaleMeasurementUnitsMetric;
+    const int32_t temperature = metric ? model->gauge_temperature :
+                                         locale_celsius_to_fahrenheit(model->gauge_temperature);
+    snprintf(value, sizeof(value), "%ld", temperature);
+    draw_stat(canvas, 33, y, &I_Temperature_16x16, value);
+    const char* unit = metric ? L10N(PowerSettingsAppBatteryCelsiusUnit) :
+                                L10N(PowerSettingsAppBatteryFahrenheitUnit);
+    canvas_draw_str_aligned(canvas, 60, y + 12, AlignRight, AlignBottom, unit);
 
     snprintf(
         value,
@@ -142,9 +135,9 @@ static void battery_info_draw_callback(Canvas* canvas, void* context) {
         L10N(PowerSettingsAppBatteryVoltage),
         (uint32_t)model->gauge_voltage,
         (uint32_t)(model->gauge_voltage * 10) % 10);
-    draw_stat(canvas, 65, y, FontBatteryPercent, &I_Voltage_16x16, value);
+    draw_stat(canvas, 65, y, &I_Voltage_16x16, value);
     snprintf(value, sizeof(value), L10N(PowerSettingsAppBatteryPercent), (unsigned)model->health);
-    draw_stat(canvas, 97, y, FontBatteryPercent, &I_Health_16x16, value);
+    draw_stat(canvas, 97, y, &I_Health_16x16, value);
 }
 
 BatteryInfo* battery_info_alloc(void) {

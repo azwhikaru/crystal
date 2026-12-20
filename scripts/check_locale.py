@@ -77,6 +77,8 @@ UI_TEXT_ARGUMENTS = {
     "widget_element_text_box_set_text": (1,),
     "widget_add_button_element": (2,),
     "elements_multiline_text_aligned": (5,),
+    "elements_multiline_text_bounded": (6,),
+    "elements_draw_fitted_text": (6,),
     "elements_bubble_str": (3,),
     "elements_scrollable_text_line": (4,),
     "elements_scrollable_text_line_centered": (4,),
@@ -304,7 +306,7 @@ def indirect_literal(path, name, value):
     return bool(INDIRECT_WORD.search(visible))
 
 
-def check_source(path, resources, errors):
+def check_source(path, resources, errors, layout=None):
     source = path.read_text(encoding="utf-8")
     relative = path.relative_to(ROOT)
     for key in re.findall(r"\bL10N(?:_RESOURCE|_REF)?\((\w+)\)", source):
@@ -312,6 +314,8 @@ def check_source(path, resources, errors):
             errors.append(f"{relative}: unknown locale resource {key}")
 
     tokens = [token for token in TOKENS.finditer(source) if token.lastgroup != "skip"]
+    if layout is not None:
+        layout.record_source(path, source, tokens, UI_TEXT_ARGUMENTS)
     literals = defaultdict(list)
     aliases = defaultdict(set)
     displayed = {}

@@ -13,9 +13,12 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
-from check_locale import CATALOG, ROOT, check_source, collect_catalogs, native_sources, resources_for
+from check_locale import (
+    CATALOG, ROOT, check_source, collect_catalogs, native_sources, resources_for, source_files,
+)
 from locale_pack import write_pack
-from locale_resources import CHINESE, domain_id, read_catalog
+from locale_resources import CHINESE, domain_id, merge_catalogs, read_catalog
+from text_layout_audit import TextLayoutAudit, overflow_counts
 
 
 @dataclass(frozen=True)
@@ -65,12 +68,12 @@ def resource_archive(path):
                 yield nested
 
 
-def scan_manifest(path, catalogs, firmware):
+def scan_manifest(path, catalogs, firmware, layout):
     findings = []
     files = list(native_sources(path.parent))
     for source in files:
         try:
-            check_source(source, resources_for(source, catalogs, firmware), findings)
+            check_source(source, resources_for(source, catalogs, firmware), findings, layout)
         except (UnicodeError, ValueError) as error:
             findings.append(f"{source.relative_to(ROOT)}: {error}")
     return {"source_files": len(files), "candidates": findings}
@@ -97,14 +100,23 @@ def check_embedded_packs(appid, app, binary, workdir, errors):
 def audit(archive_path):
     errors = []
     catalogs, firmware = collect_catalogs(errors)
+    layout = TextLayoutAudit(merge_catalogs(c for c in catalogs if c.scope == "firmware"), catalogs)
+    for path in source_files(catalogs):
+        check_source(path, resources_for(path, catalogs, firmware), [], layout)
     apps = manifest_apps()
     packages = {}
+    asset_paths = []
     manifests = {}
     with resource_archive(archive_path) as archive, tempfile.TemporaryDirectory() as temporary:
         root = Path(temporary)
         for member in sorted(archive.getmembers(), key=lambda item: item.name):
             packaged = PurePosixPath(member.name)
-            if not member.isfile() or packaged.suffix.lower() not in {".fap", ".fal"}:
+            if not member.isfile():
+                continue
+            suffix = packaged.suffix.lower()
+            if suffix not in {".fap", ".fal"}:
+                if suffix in {".js", ".png", ".bmp", ".jpg", ".fxbm", ".bm", ".bmx"}:
+                    asset_paths.append(packaged.as_posix())
                 continue
             package = packaged.as_posix()
             appid = packaged.stem
@@ -115,7 +127,7 @@ def audit(archive_path):
             app, = candidates
             manifest = app.manifest.relative_to(ROOT).as_posix()
             if manifest not in manifests:
-                manifests[manifest] = scan_manifest(app.manifest, catalogs, firmware)
+                manifests[manifest] = scan_manifest(app.manifest, catalogs, firmware, layout)
             if package in packages:
                 errors.append(f"{package}: duplicate archive entry")
             external = app.manifest.is_relative_to(CATALOG / "external")
@@ -148,6 +160,8 @@ def audit(archive_path):
         "summary": summary,
         "packages": packages,
         "manifests": manifests,
+        "text_layout": layout.report(catalogs),
+        "script_and_image_assets": asset_paths,
         "errors": errors,
     }
 
@@ -156,15 +170,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, help="firmware update .tgz or resources.tar.gz")
     parser.add_argument("report", type=Path, help="destination for the JSON audit report")
+    parser.add_argument(
+        "--baseline", type=Path,
+        help="fail if raw edge overflow or overfull fixed areas increase compared with a previous report",
+    )
     args = parser.parse_args()
     try:
         report = audit(args.archive)
+        if args.baseline:
+            baseline = json.loads(args.baseline.read_text(encoding="utf-8"))
+            if "text_layout" not in baseline:
+                raise ValueError("the baseline does not contain a text layout audit")
+            added = overflow_counts(report["text_layout"]) - overflow_counts(baseline["text_layout"])
+            for (path, function, language, key, result), count in added.items():
+                label = f" ({key})" if key else ""
+                report["errors"].append(f"{path}: {count} new {result} in {function} [{language}]{label}")
         args.report.write_text(
             json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
     except (OSError, SyntaxError, ValueError, tarfile.TarError) as error:
         parser.exit(1, f"{error}\n")
-    print(json.dumps(report["summary"], indent=2))
+    print(json.dumps({**report["summary"], "text_layout": report["text_layout"]["summary"]}, indent=2))
     for error in report["errors"]:
         print(error, file=sys.stderr)
     return int(bool(report["errors"]))

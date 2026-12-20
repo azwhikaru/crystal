@@ -102,14 +102,16 @@ static void submenu_view_draw_callback(Canvas* canvas, void* _model) {
 
     canvas_clear(canvas);
 
+    FuriString* disp_str = furi_string_alloc();
     if(submenu_has_header(model)) {
         canvas_set_font(canvas, FontPrimary);
-        canvas_draw_str(canvas, 4, 11, gui_localized_text_get(&model->header));
+        furi_string_set_str(disp_str, gui_localized_text_get(&model->header));
+        elements_string_fit_width(canvas, disp_str, item_width - 4);
+        canvas_draw_str(canvas, 4, 11, furi_string_get_cstr(disp_str));
     }
 
     canvas_set_font(canvas, FontSecondary);
 
-    FuriString* disp_str = furi_string_alloc();
     size_t position = 0;
     SubmenuItemArray_it_t it;
     for(SubmenuItemArray_it(it, model->items); !SubmenuItemArray_end_p(it);

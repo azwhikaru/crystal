@@ -66,12 +66,14 @@ static void variable_item_list_draw_callback(Canvas* canvas, void* _model) {
 
     canvas_clear(canvas);
 
+    FuriString* display_text = furi_string_alloc();
     if(variable_item_list_has_header(model)) {
         canvas_set_font(canvas, FontPrimary);
-        canvas_draw_str(canvas, 4, 11, gui_localized_text_get(&model->header));
+        furi_string_set_str(display_text, gui_localized_text_get(&model->header));
+        elements_string_fit_width(canvas, display_text, item_width - 4);
+        canvas_draw_str(canvas, 4, 11, furi_string_get_cstr(display_text));
     }
 
-    FuriString* display_text = furi_string_alloc();
     FuriString* value_text = furi_string_alloc();
     uint8_t position = 0;
     VariableItemArray_it_t it;

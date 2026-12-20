@@ -409,7 +409,7 @@ MomentumApp* momentum_app_alloc() {
     size_t separator = furi_string_size(app->version_tag);
 
     Canvas* canvas = gui_direct_draw_acquire(app->gui);
-    canvas_set_font(canvas, FontCompact);
+    canvas_set_font(canvas, FontPrimary);
     size_t width = canvas_width(canvas) - 9;
     furi_string_cat_printf(
         app->version_tag, " %s", development ? version_get_githash(NULL) : version_get_builddate(NULL));

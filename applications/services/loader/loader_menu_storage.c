@@ -63,7 +63,7 @@ int32_t loader_menu_storage_settings(void* context) {
             dialog_ex_set_left_button_text_ref(dialog_ex, L10N_REF(CommonCancel));
             dialog_ex_set_right_button_text_ref(dialog_ex, L10N_REF(StorageSettingsFormat));
             for(uint8_t counter = 5; counter > 0; counter--) {
-                snprintf(text, sizeof(text), "All data will be lost!\n%d presses left", counter);
+                snprintf(text, sizeof(text), L10N(LoaderFormatConfirmPresses), counter);
                 dialog_ex_set_text(dialog_ex, text, 64, 12, AlignCenter, AlignTop);
                 flag = furi_thread_flags_wait(FormatFlagAll, FuriFlagWaitAny, FuriWaitForever);
                 if(flag != FormatFlagContinue) break;
@@ -83,7 +83,7 @@ int32_t loader_menu_storage_settings(void* context) {
                         dialog_ex_set_icon(dialog_ex, 0, 0, NULL);
                         dialog_ex_set_text(
                             dialog_ex,
-                            storage_error_get_desc(error),
+                            storage_error_get_text(error),
                             64,
                             32,
                             AlignCenter,

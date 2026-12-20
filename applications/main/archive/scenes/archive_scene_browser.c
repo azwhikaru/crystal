@@ -350,9 +350,8 @@ bool archive_scene_browser_on_event(void* context, SceneManagerEvent event) {
                         dialog_msg = furi_string_alloc();
                         furi_string_cat_printf(
                             dialog_msg,
-                            "Cannot %s:\n%s",
-                            copy ? "copy" : "move",
-                            storage_error_get_desc(error));
+                            copy ? L10N(ArchiveCannotCopy) : L10N(ArchiveCannotMove),
+                            storage_error_get_text(error));
                         dialog_message_show_storage_error(
                             archive->dialogs, furi_string_get_cstr(dialog_msg));
                         furi_string_free(dialog_msg);

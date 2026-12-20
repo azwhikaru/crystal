@@ -462,6 +462,11 @@ bool storage_common_is_subdir(Storage* storage, const char* parent, const char* 
  */
 const char* storage_error_get_desc(FS_Error error_id);
 
+/** Get a localized storage error description for immediate display.
+ * Copy the UTF-8 text if it has to outlive the current locale lookup cache.
+ */
+const char* storage_error_get_text(FS_Error error_id);
+
 /**
  * @brief Get the numeric error identifier from a file instance.
  *

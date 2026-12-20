@@ -585,20 +585,21 @@ static LoaderMessageLoaderStatusResult loader_start_external_app(
                 flipper_application_get_manifest(loader->app.fap);
 
             bool app_newer = preload_res == FlipperApplicationPreloadStatusApiTooNew;
-            const char* header = app_newer ? "App Too New" : "App Too Old";
-            char text[63];
+            LocaleResource header = app_newer ? L10N_REF(LoaderApiMismatchNew) :
+                                              L10N_REF(LoaderApiMismatchOld);
+            char text[96];
             snprintf(
                 text,
                 sizeof(text),
-                "APP:%i %c FW:%i\nThis app might not work\nContinue anyways?",
+                L10N(LoaderApiMismatchDetails),
                 manifest->base.api_version.major,
                 app_newer ? '>' : '<',
                 firmware_api_interface->api_version_major);
 
             DialogMessage* message = dialog_message_alloc();
-            dialog_message_set_header(message, header, 64, 0, AlignCenter, AlignTop);
+            dialog_message_set_header_ref(message, header, 64, 0, AlignCenter, AlignTop);
             dialog_message_set_buttons_ref(message, L10N_REF(CommonCancel), (LocaleResource){0}, L10N_REF(NfcContinue));
-            dialog_message_set_text(message, text, 64, 32, AlignCenter, AlignCenter);
+            dialog_message_set_text(message, text, 64, 14, AlignCenter, AlignTop);
             DialogMessageButton res =
                 dialog_message_show(furi_record_open(RECORD_DIALOGS), message);
             dialog_message_free(message);

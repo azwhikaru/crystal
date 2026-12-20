@@ -5,7 +5,24 @@
 
 #define TAG "Archive"
 
-const char* units[] = {"Bytes", "KiB", "MiB", "GiB", "TiB"};
+static const char* const units[] = {NULL, "KiB", "MiB", "GiB", "TiB"};
+
+static void archive_format_size(char* output, size_t capacity, uint64_t total, bool pending) {
+    double value = total;
+    size_t unit = 0;
+    while(value >= 1024 && unit + 1 < COUNT_OF(units)) {
+        value /= 1024;
+        unit++;
+    }
+    const char* name = unit ? units[unit] : L10N(ArchiveByteUnit);
+    snprintf(
+        output,
+        capacity,
+        unit ? L10N(ArchiveSizeFraction) : L10N(ArchiveSizeWhole),
+        pending ? "... " : "",
+        value,
+        name);
+}
 
 void archive_scene_info_widget_callback(GuiButtonType result, InputType type, void* context) {
     furi_assert(context);
@@ -40,24 +57,16 @@ static uint32_t archive_scene_info_dirwalk(void* context) {
             if(!is_last) item_count++;
             if(!file_info_is_dir(&fileinfo) || is_last) {
                 if(!is_last) total += fileinfo.size;
-                double show = total;
-                size_t unit;
-                for(unit = 0; unit < COUNT_OF(units); unit++) {
-                    if(show < 1024) break;
-                    show /= 1024;
-                }
-                snprintf(
-                    buf,
-                    sizeof(buf),
-                    unit ? "Size: %s\e#%.2f\e# %s" : "Size: %s\e#%.0f\e# %s",
-                    is_last ? "" : "... ",
-                    show,
-                    units[unit]);
+                archive_format_size(buf, sizeof(buf), total, !is_last);
                 widget_element_text_box_set_text(instance->size_element, buf);
 
                 if(instance->count_element) {
                     snprintf(
-                        buf, sizeof(buf), "Items: %s\e#%lu\e#", is_last ? "" : "... ", item_count);
+                        buf,
+                        sizeof(buf),
+                        L10N(ArchiveItemCount),
+                        is_last ? "" : "... ",
+                        item_count);
                     widget_element_text_box_set_text(instance->count_element, buf);
                 }
             }
@@ -105,8 +114,9 @@ static uint32_t archive_scene_info_md5sum(void* context) {
         }
         mbedtls_md5_finish(md5_ctx, output);
         if(result) {
-            FuriString* md5 = furi_string_alloc_set("MD5: \e*");
+            FuriString* md5 = furi_string_alloc_set("\e*");
             for(size_t i = 0; i < sizeof(output); i++) {
+                if(i == 9) furi_string_cat_str(md5, "\n");
                 furi_string_cat_printf(md5, "%02x", output[i]);
             }
             furi_string_cat(md5, "\e*");
@@ -120,14 +130,7 @@ static uint32_t archive_scene_info_md5sum(void* context) {
     furi_record_close(RECORD_STORAGE);
 
     if(!result) {
-        char buf[64];
-        strlcpy(buf, "MD5: \e*Error", sizeof(buf));
-        uint8_t padding = 32 - strlen("Error");
-        for(uint8_t i = 0; i < padding; i++) {
-            strlcat(buf, " ", sizeof(buf));
-        }
-        strlcat(buf, "\e*", sizeof(buf));
-        widget_element_text_box_set_text(instance->size_element, buf);
+        widget_element_text_box_set_text(instance->size_element, L10N(ArchiveHashError));
     }
 
     view_dispatcher_switch_to_view(instance->view_dispatcher, ArchiveViewWidget);
@@ -150,12 +153,12 @@ void archive_scene_info_on_enter(void* context) {
     // Filename
     path_extract_filename(current->path, filename, false);
     snprintf(buf, sizeof(buf), "\e#%s\e#", furi_string_get_cstr(filename));
-    widget_add_text_box_element(instance->widget, 1, 1, 126, 13, AlignLeft, AlignTop, buf, true);
+    widget_add_text_box_element(instance->widget, 1, 0, 126, 12, AlignLeft, AlignTop, buf, true);
 
     // Directory path
     path_extract_dirname(furi_string_get_cstr(current->path), dirname);
     widget_add_text_box_element(
-        instance->widget, 1, 12, 126, 20, AlignLeft, AlignTop, furi_string_get_cstr(dirname), true);
+        instance->widget, 1, 12, 126, 12, AlignLeft, AlignTop, furi_string_get_cstr(dirname), true);
 
     // This one to return and cursor select this file
     path_extract_filename_no_ext(furi_string_get_cstr(current->path), filename);
@@ -170,44 +173,24 @@ void archive_scene_info_on_enter(void* context) {
     if(storage_common_stat(
            furi_record_open(RECORD_STORAGE), furi_string_get_cstr(current->path), &fileinfo) !=
        FSE_OK) {
-        snprintf(buf, sizeof(buf), "Size: \e#Error\e#");
-    } else if(file_info_is_dir(&fileinfo)) {
-        is_dir = true;
-        snprintf(buf, sizeof(buf), "Size: ... \e#0\e# %s", units[0]);
+        snprintf(buf, sizeof(buf), "%s", L10N(ArchiveSizeError));
     } else {
-        double show = fileinfo.size;
-        size_t unit;
-        for(unit = 0; unit < COUNT_OF(units); unit++) {
-            if(show < 1024) break;
-            show /= 1024;
-        }
-        snprintf(
-            buf,
-            sizeof(buf),
-            unit ? "Size: \e#%.2f\e# %s" : "Size: \e#%.0f\e# %s",
-            show,
-            units[unit]);
+        is_dir = file_info_is_dir(&fileinfo);
+        archive_format_size(buf, sizeof(buf), is_dir ? 0 : fileinfo.size, is_dir);
     }
 
     WidgetElement* size_element = widget_add_text_box_element(
-        instance->widget, 1, 31, 126, 13, AlignLeft, AlignTop, buf, true);
+        instance->widget, 1, 24, is_dir ? 126 : 98, 12, AlignLeft, AlignTop, buf, true);
     WidgetElement* count_element = NULL;
     if(is_dir) {
-        snprintf(buf, sizeof(buf), "Items: ... \e#0\e#");
+        snprintf(buf, sizeof(buf), L10N(ArchiveItemCount), "... ", 0UL);
         count_element = widget_add_text_box_element(
-            instance->widget, 1, 42, 126, 13, AlignLeft, AlignTop, buf, true);
-    }
-
-    // MD5 hash
-    if(!is_dir) {
-        strlcpy(buf, "MD5: \e*Loading...", sizeof(buf));
-        uint8_t padding = 32 - strlen("Loading...");
-        for(uint8_t i = 0; i < padding; i++) {
-            strlcat(buf, " ", sizeof(buf));
-        }
-        strlcat(buf, "\e*", sizeof(buf));
+            instance->widget, 1, 36, 126, 12, AlignLeft, AlignTop, buf, true);
+    } else {
+        widget_add_string_element_ref(
+            instance->widget, 127, 34, AlignRight, AlignBottom, FontKeyboard, L10N_REF(ArchiveMd5Title));
         size_element = widget_add_text_box_element(
-            instance->widget, 0, 43, 128, 24, AlignRight, AlignTop, buf, false);
+            instance->widget, 1, 36, 126, 25, AlignRight, AlignTop, L10N(ArchiveHashLoading), true);
     }
 
     instance->size_element = size_element;

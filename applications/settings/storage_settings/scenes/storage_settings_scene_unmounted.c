@@ -35,7 +35,7 @@ void storage_settings_scene_unmounted_on_enter(void* context) {
                 AlignCenter,
                 AlignTop);
             dialog_ex_set_text(
-                dialog_ex, storage_error_get_desc(error), 3, 22, AlignLeft, AlignTop);
+                dialog_ex, storage_error_get_text(error), 3, 22, AlignLeft, AlignTop);
             notification_message(app->notification, &sequence_blink_red_100);
         }
     } else {
@@ -60,7 +60,7 @@ void storage_settings_scene_unmounted_on_enter(void* context) {
                 AlignCenter,
                 AlignTop);
             dialog_ex_set_text(
-                dialog_ex, storage_error_get_desc(error), 3, 22, AlignLeft, AlignTop);
+                dialog_ex, storage_error_get_text(error), 3, 22, AlignLeft, AlignTop);
             notification_message(app->notification, &sequence_blink_red_100);
         }
     }

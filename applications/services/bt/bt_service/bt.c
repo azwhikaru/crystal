@@ -45,9 +45,9 @@ static ViewPort* bt_statusbar_view_port_alloc(Bt* bt) {
 static void bt_pin_code_view_port_draw_callback(Canvas* canvas, void* context) {
     furi_assert(context);
     Bt* bt = context;
-    char pin_code_info[24];
+    char pin_code_info[48];
     canvas_draw_icon(canvas, 0, 0, &I_BLE_Pairing_128x64);
-    snprintf(pin_code_info, sizeof(pin_code_info), "Pairing code\n%06lu", bt->pin_code);
+    snprintf(pin_code_info, sizeof(pin_code_info), L10N(BtPairingCode), bt->pin_code);
     elements_multiline_text_aligned(canvas, 64, 4, AlignCenter, AlignTop, pin_code_info);
     elements_button_left(canvas, L10N(BtQuit));
 }

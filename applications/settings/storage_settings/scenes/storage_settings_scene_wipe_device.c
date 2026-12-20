@@ -54,7 +54,7 @@ bool storage_settings_scene_wipe_device_on_event(void* context, SceneManagerEven
             if(counter < STORAGE_SETTINGS_SCENE_WIPE_DEVICE_CONFIRM_COUNT) {
                 furi_string_printf(
                     app->text_string,
-                    "%ld presses left",
+                    L10N(StorageSettingsLdPressesLeft),
                     STORAGE_SETTINGS_SCENE_WIPE_DEVICE_CONFIRM_COUNT - counter);
                 dialog_ex_set_text(
                     app->dialog_ex,

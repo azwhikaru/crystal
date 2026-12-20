@@ -93,7 +93,7 @@ bool archive_scene_rename_on_event(void* context, SceneManagerEvent event) {
                 FuriString* dialog_msg;
                 dialog_msg = furi_string_alloc();
                 furi_string_cat_printf(
-                    dialog_msg, L10N(ArchiveCannotRenameS), storage_error_get_desc(error));
+                    dialog_msg, L10N(ArchiveCannotRenameS), storage_error_get_text(error));
                 dialog_message_show_storage_error(
                     archive->dialogs, furi_string_get_cstr(dialog_msg));
                 furi_string_free(dialog_msg);

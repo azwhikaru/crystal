@@ -67,7 +67,7 @@ void desktop_view_locked_draw_lockscreen(Canvas* canvas, void* m) {
     char time_str[9];
     char second_str[5];
     char date_str[14];
-    char meridian_str[3];
+    const char* meridian_str = NULL;
     DateTime datetime;
     furi_hal_rtc_get_datetime(&datetime);
     LocaleTimeFormat time_format = locale_get_time_format();
@@ -78,7 +78,7 @@ void desktop_view_locked_draw_lockscreen(Canvas* canvas, void* m) {
         pm = false;
     } else {
         pm = datetime.hour > 12;
-        snprintf(meridian_str, 3, datetime.hour >= 12 ? "PM" : "AM");
+        meridian_str = datetime.hour >= 12 ? L10N(GuiPM) : L10N(GuiAM);
         if(datetime.hour == 0) {
             datetime.hour = momentum_settings.midnight_format_00 ? 0 : 12;
         }
@@ -106,9 +106,9 @@ void desktop_view_locked_draw_lockscreen(Canvas* canvas, void* m) {
             canvas_draw_str(canvas, 0 + offset, 64 + y, second_str);
             offset += canvas_string_width(canvas, L10N(Locale00)) + 2;
         }
-        if(time_format == LocaleTimeFormat12h) {
+        if(meridian_str) {
             canvas_set_font(canvas, FontKeyboard);
-            canvas_draw_str(canvas, 0 + offset, 64 + y, meridian_str);
+            canvas_draw_str(canvas, offset, 64 + y, meridian_str);
         }
     }
     if(momentum_settings.lockscreen_date) {

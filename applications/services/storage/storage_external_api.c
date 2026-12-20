@@ -1,5 +1,6 @@
 #include <core/log.h>
 #include <core/record.h>
+#include <locale/locale_strings.h>
 #include "storage.h"
 #include "storage_i.h" // IWYU pragma: keep
 #include "storage_message.h"
@@ -963,6 +964,33 @@ bool storage_common_is_subdir(Storage* storage, const char* parent, const char* 
 
 const char* storage_error_get_desc(FS_Error error_id) {
     return filesystem_api_error_get_desc(error_id);
+}
+
+const char* storage_error_get_text(FS_Error error_id) {
+    switch(error_id) {
+    case FSE_OK:
+        return L10N(CommonOK);
+    case FSE_NOT_READY:
+        return L10N(StorageErrorNotReady);
+    case FSE_EXIST:
+        return L10N(StorageErrorExists);
+    case FSE_NOT_EXIST:
+        return L10N(StorageErrorMissing);
+    case FSE_INVALID_PARAMETER:
+        return L10N(StorageErrorInvalidParameter);
+    case FSE_DENIED:
+        return L10N(StorageErrorDenied);
+    case FSE_INVALID_NAME:
+        return L10N(StorageErrorInvalidName);
+    case FSE_INTERNAL:
+        return L10N(StorageErrorInternal);
+    case FSE_NOT_IMPLEMENTED:
+        return L10N(StorageErrorUnsupported);
+    case FSE_ALREADY_OPEN:
+        return L10N(StorageErrorAlreadyOpen);
+    default:
+        return L10N(StorageErrorUnknown);
+    }
 }
 
 FS_Error storage_file_get_error(File* file) {

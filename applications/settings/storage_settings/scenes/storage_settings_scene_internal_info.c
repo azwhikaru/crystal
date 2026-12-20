@@ -25,12 +25,12 @@ void storage_settings_scene_internal_info_on_enter(void* context) {
         dialog_ex_set_header_ref(
             dialog_ex, L10N_REF(StorageSettingsInternalStorageError), 64, 10, AlignCenter, AlignCenter);
         dialog_ex_set_text(
-            dialog_ex, storage_error_get_desc(error), 64, 32, AlignCenter, AlignCenter);
+            dialog_ex, storage_error_get_text(error), 64, 32, AlignCenter, AlignCenter);
     } else {
         furi_string_printf(
             app->text_string,
             L10N(StorageSettingsNameSTypeVirtualIntOn),
-            furi_hal_version_get_name_ptr() ? furi_hal_version_get_name_ptr() : "Unknown",
+            furi_hal_version_get_name_ptr() ? furi_hal_version_get_name_ptr() : L10N(CommonUnknown),
             (uint32_t)(total_space / 1024),
             (uint32_t)(free_space / 1024));
 

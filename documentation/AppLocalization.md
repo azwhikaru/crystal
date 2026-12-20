@@ -174,7 +174,9 @@ scrollbar column.
 Use `widget_add_text_box_element()` with pagination enabled for
 multiline text that can exceed its region. Leave room for captions
 when placing text beside artwork. Use a text-scroll widget for longer
-copy that needs manual navigation.
+copy that needs manual navigation. Scroll to the last line with a
+fixture that mixes fonts and includes characters with descenders. Keep
+paragraph breaks in the catalog and let the widget measure line breaks.
 
 ## Verify a release
 

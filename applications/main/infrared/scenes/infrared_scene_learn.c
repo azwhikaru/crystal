@@ -141,8 +141,7 @@ static void infrared_scene_learn_update_button_name(InfraredApp* infrared, bool 
         0,
         L10N(InfraredLearnPress),
         locale_resource_text(infrared_easy_buttons[button_index].label));
-    dialog_ex_set_text_ref(dialog_ex, L10N_REF(InfraredLearnAim), 64, 0, AlignCenter, AlignTop);
-    dialog_ex_set_header(dialog_ex, infrared->text_store[0], 64, 11, AlignCenter, AlignTop);
+    dialog_ex_set_header(dialog_ex, infrared->text_store[0], 64, 5, AlignCenter, AlignTop);
 
     // For existing remotes, check if there are any more buttons to add
     bool has_more_buttons = false;
@@ -200,7 +199,7 @@ void infrared_scene_learn_on_enter(void* context) {
             dialog_ex,
             L10N_REF(InfraredLearnManualHint),
             64,
-            0,
+            5,
             AlignCenter,
             AlignTop);
     }

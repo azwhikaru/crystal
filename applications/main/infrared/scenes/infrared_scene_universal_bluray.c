@@ -46,57 +46,61 @@ void infrared_scene_universal_bluray_on_enter(void* context) {
     infrared_brute_force_add_record(brute_force, i++, "Eject");
 
     // Play button
-    button_panel_add_item(
+    button_panel_add_text_item_ref(
         button_panel,
         i,
         0,
         1,
-        6,
-        44,
-        &I_play_19x20,
-        &I_play_hover_19x20,
+        1,
+        52,
+        30,
+        21,
+        L10N_REF(InfraredKeyPlay),
         infrared_scene_universal_common_item_callback,
         context);
     infrared_brute_force_add_record(brute_force, i++, "Play");
 
     // Pause button
-    button_panel_add_item(
+    button_panel_add_text_item_ref(
         button_panel,
         i,
         1,
         1,
-        39,
-        44,
-        &I_pause_19x20,
-        &I_pause_hover_19x20,
+        32,
+        52,
+        32,
+        21,
+        L10N_REF(InfraredKeyPause),
         infrared_scene_universal_common_item_callback,
         context);
     infrared_brute_force_add_record(brute_force, i++, "Pause");
 
     // Fast Backward
-    button_panel_add_item(
+    button_panel_add_text_item_ref(
         button_panel,
         i,
         0,
         2,
-        6,
-        74,
-        &I_fast_backward_19x20,
-        &I_fast_backward_hover_19x20,
+        1,
+        77,
+        30,
+        21,
+        L10N_REF(InfraredKeyRewind),
         infrared_scene_universal_common_item_callback,
         context);
     infrared_brute_force_add_record(brute_force, i++, "Fast_ba");
 
     // Fast Forward button
-    button_panel_add_item(
+    button_panel_add_text_item_ref(
         button_panel,
         i,
         1,
         2,
-        39,
-        74,
-        &I_fast_f_19x20,
-        &I_fast_f_hover_19x20,
+        33,
+        77,
+        30,
+        21,
+        L10N_REF(InfraredKeyFastForward),
         infrared_scene_universal_common_item_callback,
         context);
     infrared_brute_force_add_record(brute_force, i++, "Fast_fo");
@@ -108,7 +112,7 @@ void infrared_scene_universal_bluray_on_enter(void* context) {
         0,
         3,
         1,
-        105,
+        102,
         30,
         21,
         L10N_REF(InfraredKeyOk),
@@ -123,7 +127,7 @@ void infrared_scene_universal_bluray_on_enter(void* context) {
         1,
         3,
         33,
-        105,
+        102,
         30,
         21,
         L10N_REF(InfraredKeySubtitle),
@@ -134,17 +138,9 @@ void infrared_scene_universal_bluray_on_enter(void* context) {
     button_panel_add_centered_label_ref(
         button_panel, 0, 9, 64, FontCompact, L10N_REF(InfraredBluRayDVD));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 42, 32, FontCompact, L10N_REF(InfraredKeyPower));
+        button_panel, 0, 44, 32, FontCompact, L10N_REF(InfraredKeyPower));
     button_panel_add_centered_label_ref(
-        button_panel, 32, 42, 32, FontCompact, L10N_REF(InfraredKeyEject));
-    button_panel_add_centered_label_ref(
-        button_panel, 0, 72, 32, FontCompact, L10N_REF(InfraredKeyPlay));
-    button_panel_add_centered_label_ref(
-        button_panel, 32, 72, 32, FontCompact, L10N_REF(InfraredKeyPause));
-    button_panel_add_centered_label_ref(
-        button_panel, 0, 102, 32, FontCompact, L10N_REF(InfraredKeyRewind));
-    button_panel_add_centered_label_ref(
-        button_panel, 32, 102, 32, FontCompact, L10N_REF(InfraredKeyFastForward));
+        button_panel, 32, 44, 32, FontCompact, L10N_REF(InfraredKeyEject));
 
     FURI_LOG_I(TAG, "Calling infrared_scene_universal_common_on_enter");
     infrared_scene_universal_common_on_enter(context);

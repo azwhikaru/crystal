@@ -64,55 +64,55 @@ void infrared_scene_universal_ac_on_enter(void* context) {
     infrared_brute_force_add_record(brute_force, i++, "Heat_hi");
     if(furi_hal_rtc_get_locale_units() == FuriHalRtcLocaleUnitsMetric) {
         button_panel_add_item(
-            button_panel,
-            i,
-            0,
-            2,
-            3,
-            100,
-            &I_celsius_24x23,
-            &I_celsius_hover_24x23,
-            infrared_scene_universal_common_item_callback,
-            context);
+        button_panel,
+        i,
+        0,
+        2,
+        3,
+        100,
+        &I_celsius_24x23,
+        &I_celsius_hover_24x23,
+        infrared_scene_universal_common_item_callback,
+        context);
     } else {
         button_panel_add_item(
-            button_panel,
-            i,
-            0,
-            2,
-            3,
-            100,
-            &I_fahren_24x23,
-            &I_fahren_hover_24x23,
-            infrared_scene_universal_common_item_callback,
-            context);
+        button_panel,
+        i,
+        0,
+        2,
+        3,
+        100,
+        &I_fahren_24x23,
+        &I_fahren_hover_24x23,
+        infrared_scene_universal_common_item_callback,
+        context);
     }
     infrared_brute_force_add_record(brute_force, i++, "Cool_lo");
 
     if(furi_hal_rtc_get_locale_units() == FuriHalRtcLocaleUnitsMetric) {
         button_panel_add_item(
-            button_panel,
-            i,
-            1,
-            2,
-            37,
-            100,
-            &I_celsius_24x23,
-            &I_celsius_hover_24x23,
-            infrared_scene_universal_common_item_callback,
-            context);
+        button_panel,
+        i,
+        1,
+        2,
+        37,
+        100,
+        &I_celsius_24x23,
+        &I_celsius_hover_24x23,
+        infrared_scene_universal_common_item_callback,
+        context);
     } else {
         button_panel_add_item(
-            button_panel,
-            i,
-            1,
-            2,
-            37,
-            100,
-            &I_fahren_24x23,
-            &I_fahren_hover_24x23,
-            infrared_scene_universal_common_item_callback,
-            context);
+        button_panel,
+        i,
+        1,
+        2,
+        37,
+        100,
+        &I_fahren_24x23,
+        &I_fahren_hover_24x23,
+        infrared_scene_universal_common_item_callback,
+        context);
     }
     infrared_brute_force_add_record(brute_force, i++, "Heat_lo");
 
@@ -120,9 +120,9 @@ void infrared_scene_universal_ac_on_enter(void* context) {
     button_panel_add_centered_label_ref(
         button_panel, 0, 9, 64, FontCompact, L10N_REF(InfraredACs));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 43, 32, FontCompact, L10N_REF(InfraredKeyOff));
+        button_panel, 0, 45, 32, FontCompact, L10N_REF(InfraredKeyOff));
     button_panel_add_centered_label_ref(
-        button_panel, 32, 43, 32, FontCompact, L10N_REF(InfraredKeyDry));
+        button_panel, 32, 45, 32, FontCompact, L10N_REF(InfraredKeyDry));
     button_panel_add_centered_label_ref(
         button_panel, 0, 87, 32, FontCompact, L10N_REF(InfraredKeyCool));
     button_panel_add_centered_label_ref(

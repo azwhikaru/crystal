@@ -36,27 +36,29 @@ void infrared_scene_universal_audio_on_enter(void* context) {
         infrared_scene_universal_common_item_callback,
         context);
     infrared_brute_force_add_record(brute_force, i++, "Mute");
-    button_panel_add_item(
+    button_panel_add_text_item_ref(
         button_panel,
         i,
         0,
         1,
-        6,
-        44,
-        &I_play_19x20,
-        &I_play_hover_19x20,
+        1,
+        50,
+        30,
+        21,
+        L10N_REF(InfraredKeyPlay),
         infrared_scene_universal_common_item_callback,
         context);
     infrared_brute_force_add_record(brute_force, i++, "Play");
-    button_panel_add_item(
+    button_panel_add_text_item_ref(
         button_panel,
         i,
         0,
         2,
-        6,
-        74,
-        &I_pause_19x20,
-        &I_pause_hover_19x20,
+        0,
+        77,
+        32,
+        21,
+        L10N_REF(InfraredKeyPause),
         infrared_scene_universal_common_item_callback,
         context);
     infrared_brute_force_add_record(brute_force, i++, "Pause");
@@ -66,9 +68,9 @@ void infrared_scene_universal_audio_on_enter(void* context) {
         0,
         3,
         1,
-        105,
+        108,
         30,
-        21,
+        19,
         L10N_REF(InfraredKeyPrevious),
         infrared_scene_universal_common_item_callback,
         context);
@@ -79,9 +81,9 @@ void infrared_scene_universal_audio_on_enter(void* context) {
         1,
         3,
         33,
-        105,
+        108,
         30,
-        21,
+        19,
         L10N_REF(InfraredKeyNext),
         infrared_scene_universal_common_item_callback,
         context);
@@ -92,7 +94,7 @@ void infrared_scene_universal_audio_on_enter(void* context) {
         1,
         2,
         37,
-        80,
+        85,
         &I_voldown_24x21,
         &I_voldown_hover_24x21,
         infrared_scene_universal_common_item_callback,
@@ -104,7 +106,7 @@ void infrared_scene_universal_audio_on_enter(void* context) {
         1,
         1,
         37,
-        44,
+        50,
         &I_volup_24x21,
         &I_volup_hover_24x21,
         infrared_scene_universal_common_item_callback,
@@ -114,15 +116,11 @@ void infrared_scene_universal_audio_on_enter(void* context) {
     button_panel_add_centered_label_ref(
         button_panel, 0, 9, 64, FontCompact, L10N_REF(InfraredAudio));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 42, 32, FontCompact, L10N_REF(InfraredKeyPower));
+        button_panel, 0, 44, 32, FontCompact, L10N_REF(InfraredKeyPower));
     button_panel_add_centered_label_ref(
-        button_panel, 32, 42, 32, FontCompact, L10N_REF(InfraredKeyMute));
+        button_panel, 32, 44, 32, FontCompact, L10N_REF(InfraredKeyMute));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 72, 32, FontCompact, L10N_REF(InfraredKeyPlay));
-    button_panel_add_centered_label_ref(
-        button_panel, 0, 102, 32, FontCompact, L10N_REF(InfraredKeyPause));
-    button_panel_add_centered_label_ref(
-        button_panel, 32, 75, 32, FontCompact, L10N_REF(InfraredKeyVolume));
+        button_panel, 32, 82, 32, FontCompact, L10N_REF(InfraredKeyVolume));
 
     infrared_scene_universal_common_on_enter(context);
 }

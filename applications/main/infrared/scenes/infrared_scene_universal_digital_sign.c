@@ -67,13 +67,13 @@ void infrared_scene_universal_digital_sign_on_enter(void* context) {
     button_panel_add_centered_label_ref(
         button_panel, 0, 9, 64, FontCompact, L10N_REF(InfraredPanelSignage));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 52, 32, FontCompact, L10N_REF(InfraredKeyPower));
+        button_panel, 0, 54, 32, FontCompact, L10N_REF(InfraredKeyPower));
     button_panel_add_centered_label_ref(
-        button_panel, 32, 52, 32, FontCompact, L10N_REF(InfraredKeyInput));
+        button_panel, 32, 54, 32, FontCompact, L10N_REF(InfraredKeyInput));
     button_panel_add_centered_label_ref(
-        button_panel, 0, 86, 32, FontCompact, L10N_REF(InfraredKeyPlay));
+        button_panel, 0, 88, 32, FontCompact, L10N_REF(InfraredKeyPlay));
     button_panel_add_centered_label_ref(
-        button_panel, 32, 86, 32, FontCompact, L10N_REF(InfraredKeyStop));
+        button_panel, 32, 88, 32, FontCompact, L10N_REF(InfraredKeyStop));
 
     infrared_scene_universal_common_on_enter(context);
 }

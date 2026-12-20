@@ -126,6 +126,7 @@
     "GuiAM": "上午",
     "GuiBackToKeyboard": "返回键盘",
     "GuiC64BytesFree": "剩余 %d 字节",
+    "GuiDemoFolder": "示例",
     "GuiEmpty": "<空>",
     "GuiHHMMSS": "                 H    H       M   M      S    S",
     "GuiHHMMSS_ff6ffb": "       H   H                  M   M      S    S",

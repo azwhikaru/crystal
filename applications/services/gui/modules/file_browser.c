@@ -467,7 +467,9 @@ static void
                 (browser->hide_ext) && (item.type == BrowserItemTypeFile));
         }
 
-        if(is_folder && browser->base_path && strcmp(browser->base_path, "/ext/apps") == 0) {
+        if(is_folder && furi_string_equal_str(item_path, EXT_PATH("badusb/Demos"))) {
+            furi_string_set_str(item.display_name, L10N(GuiDemoFolder));
+        } else if(is_folder && browser->base_path && strcmp(browser->base_path, "/ext/apps") == 0) {
             const char* path = furi_string_get_cstr(item_path);
             const char* prefix = "/ext/apps/";
             if(strncmp(path, prefix, strlen(prefix)) == 0 && !strchr(path + strlen(prefix), '/')) {

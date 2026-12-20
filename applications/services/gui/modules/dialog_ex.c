@@ -28,6 +28,8 @@ typedef struct {
     TextElement header;
     TextElement text;
     IconElement icon;
+    Font header_font;
+    Font body_font;
 
     GuiLocalizedText left_text;
     GuiLocalizedText center_text;
@@ -45,7 +47,7 @@ static void dialog_ex_view_draw_callback(Canvas* canvas, void* _model) {
     }
 
     // Draw header
-    canvas_set_font(canvas, FontPrimary);
+    canvas_set_font(canvas, model->header_font);
     const char* header = gui_localized_text_get(&model->header.text);
     if(*header) {
         elements_multiline_text_aligned(
@@ -58,7 +60,7 @@ static void dialog_ex_view_draw_callback(Canvas* canvas, void* _model) {
     }
 
     // Draw text
-    canvas_set_font(canvas, FontSecondary);
+    canvas_set_font(canvas, model->body_font);
     const char* body = gui_localized_text_get(&model->text.text);
     if(*body) {
         elements_multiline_text_aligned(
@@ -174,6 +176,8 @@ DialogEx* dialog_ex_alloc(void) {
             model->icon.x = 0;
             model->icon.y = 0;
             model->icon.icon = NULL;
+            model->header_font = FontPrimary;
+            model->body_font = FontSecondary;
 
             model->left_text = (GuiLocalizedText){0};
             model->center_text = (GuiLocalizedText){0};
@@ -214,6 +218,18 @@ void dialog_ex_set_result_callback(DialogEx* dialog_ex, DialogExResultCallback c
 void dialog_ex_set_context(DialogEx* dialog_ex, void* context) {
     furi_check(dialog_ex);
     dialog_ex->context = context;
+}
+
+void dialog_ex_set_text_fonts(DialogEx* dialog_ex, Font header, Font body) {
+    furi_check(dialog_ex);
+    with_view_model(
+        dialog_ex->view,
+        DialogExModel * model,
+        {
+            model->header_font = header;
+            model->body_font = body;
+        },
+        true);
 }
 
 void dialog_ex_set_header(
@@ -374,6 +390,8 @@ void dialog_ex_reset(DialogEx* dialog_ex) {
         DialogExModel * model,
         {
             model->icon.icon = NULL;
+            model->header_font = FontPrimary;
+            model->body_font = FontSecondary;
             gui_localized_text_clear(&model->header.text);
             gui_localized_text_clear(&model->text.text);
 

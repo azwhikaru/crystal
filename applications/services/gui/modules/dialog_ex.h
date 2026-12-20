@@ -69,6 +69,9 @@ void dialog_ex_set_result_callback(DialogEx* dialog_ex, DialogExResultCallback c
  */
 void dialog_ex_set_context(DialogEx* dialog_ex, void* context);
 
+/** Set the fonts for the header and body. Reset restores the default fonts. */
+void dialog_ex_set_text_fonts(DialogEx* dialog_ex, Font header, Font body);
+
 /** Set dialog header text
  *
  * If text is null, dialog header will not be rendered

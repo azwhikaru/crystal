@@ -78,6 +78,20 @@ void button_panel_add_item(
     ButtonItemCallback callback,
     void* callback_context);
 
+/** Add a compact text button. The resource is resolved at draw time. */
+void button_panel_add_text_item_ref(
+    ButtonPanel* button_panel,
+    uint32_t index,
+    uint16_t column,
+    uint16_t row,
+    uint16_t x,
+    uint16_t y,
+    uint8_t width,
+    uint8_t height,
+    LocaleResource label,
+    ButtonItemCallback callback,
+    void* callback_context);
+
 /** Get button_panel view.
  *
  * @param      button_panel  ButtonPanel instance
@@ -108,6 +122,15 @@ void button_panel_add_label_ref(
     uint16_t y,
     Font font,
     LocaleResource label_str);
+
+/** Center text inside the width at x, with its baseline at y. */
+void button_panel_add_centered_label_ref(
+    ButtonPanel* button_panel,
+    uint16_t x,
+    uint16_t y,
+    uint16_t width,
+    Font font,
+    LocaleResource label);
 
 /** Add a non-button icon to button_panel module.
  *

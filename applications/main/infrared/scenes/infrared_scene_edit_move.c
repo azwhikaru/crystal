@@ -33,7 +33,8 @@ void infrared_scene_edit_move_on_enter(void* context) {
 
     for(size_t i = 0; i < infrared_remote_get_signal_count(remote); ++i) {
         infrared_move_view_add_item(
-            infrared->move_view, infrared_remote_get_signal_name(remote, i));
+            infrared->move_view,
+            locale_resource_text(infrared_button_label(infrared_remote_get_signal_name(remote, i))));
     }
 
     infrared_move_view_set_callback(

@@ -23,7 +23,6 @@ void infrared_scene_universal_ac_on_enter(void* context) {
         &I_off_hover_19x20,
         infrared_scene_universal_common_item_callback,
         context);
-    button_panel_add_icon(button_panel, 10, 37, &I_off_text_12x5);
     infrared_brute_force_add_record(brute_force, i++, "Off");
     button_panel_add_item(
         button_panel,
@@ -36,29 +35,30 @@ void infrared_scene_universal_ac_on_enter(void* context) {
         &I_dry_hover_19x20,
         infrared_scene_universal_common_item_callback,
         context);
-    button_panel_add_icon(button_panel, 41, 37, &I_dry_text_15x5);
     infrared_brute_force_add_record(brute_force, i++, "Dh");
-    button_panel_add_item(
+    button_panel_add_text_item_ref(
         button_panel,
         i,
         0,
         1,
-        3,
+        1,
         49,
-        &I_max_24x23,
-        &I_max_hover_24x23,
+        30,
+        23,
+        L10N_REF(InfraredKeyMax),
         infrared_scene_universal_common_item_callback,
         context);
     infrared_brute_force_add_record(brute_force, i++, "Cool_hi");
-    button_panel_add_item(
+    button_panel_add_text_item_ref(
         button_panel,
         i,
         1,
         1,
-        37,
+        33,
         49,
-        &I_max_24x23,
-        &I_max_hover_24x23,
+        30,
+        23,
+        L10N_REF(InfraredKeyMax),
         infrared_scene_universal_common_item_callback,
         context);
     infrared_brute_force_add_record(brute_force, i++, "Heat_hi");
@@ -116,10 +116,17 @@ void infrared_scene_universal_ac_on_enter(void* context) {
     }
     infrared_brute_force_add_record(brute_force, i++, "Heat_lo");
 
-    button_panel_add_icon(button_panel, 0, 60, &I_cool_30x51);
-    button_panel_add_icon(button_panel, 34, 60, &I_heat_30x51);
 
-    button_panel_add_label_ref(button_panel, 22, 10, FontPrimary, L10N_REF(InfraredACs));
+    button_panel_add_centered_label_ref(
+        button_panel, 0, 9, 64, FontCompact, L10N_REF(InfraredACs));
+    button_panel_add_centered_label_ref(
+        button_panel, 0, 43, 32, FontCompact, L10N_REF(InfraredKeyOff));
+    button_panel_add_centered_label_ref(
+        button_panel, 32, 43, 32, FontCompact, L10N_REF(InfraredKeyDry));
+    button_panel_add_centered_label_ref(
+        button_panel, 0, 87, 32, FontCompact, L10N_REF(InfraredKeyCool));
+    button_panel_add_centered_label_ref(
+        button_panel, 32, 87, 32, FontCompact, L10N_REF(InfraredKeyHeat));
 
     infrared_scene_universal_common_on_enter(context);
 }

@@ -18,12 +18,12 @@ void infrared_scene_learn_enter_name_on_enter(void* context) {
 
         // Ensure button_index is valid
         if(button_index < 0) button_index = 0;
-        if(button_index >= (int32_t)easy_mode_button_count) {
-            button_index = (int32_t)easy_mode_button_count - 1;
+        if(button_index >= (int32_t)infrared_easy_button_count) {
+            button_index = (int32_t)infrared_easy_button_count - 1;
         }
 
         // Always use predefined names in easy mode
-        infrared_text_store_set(infrared, 0, "%s", easy_mode_button_names[button_index]);
+        infrared_text_store_set(infrared, 0, "%s", infrared_easy_buttons[button_index].name);
     } else if(infrared_signal_is_raw(signal)) {
         const InfraredRawSignal* raw = infrared_signal_get_raw_signal(signal);
         infrared_text_store_set(infrared, 0, "RAW_%zu", raw->timings_size);

@@ -1,6 +1,7 @@
 #include "button_panel.h"
 
 #include <gui/canvas.h>
+#include <gui/canvas_i.h>
 #include <gui/elements.h>
 #include <input/input.h>
 
@@ -16,6 +17,7 @@ typedef struct {
     // uint16_t to support multi-screen, wide button panel
     uint16_t x;
     uint16_t y;
+    uint16_t width;
     Font font;
     LocaleResource str;
 } LabelElement;
@@ -27,7 +29,6 @@ typedef struct {
     uint16_t x;
     uint16_t y;
     const Icon* name;
-    const Icon* name_selected;
 } IconElement;
 
 LIST_DEF(IconList, IconElement, M_POD_OPLIST)
@@ -36,8 +37,18 @@ LIST_DEF(IconList, IconElement, M_POD_OPLIST)
 typedef struct ButtonItem {
     uint32_t index;
     ButtonItemCallback callback;
-    IconElement icon;
     void* callback_context;
+    uint16_t x;
+    uint16_t y;
+    uint8_t width;
+    uint8_t height;
+    union {
+        struct {
+            const Icon* normal;
+            const Icon* selected;
+        } icons;
+        LocaleResource label;
+    };
 } ButtonItem;
 
 ARRAY_DEF(ButtonArray, ButtonItem*, M_PTR_OPLIST); // NOLINT
@@ -88,6 +99,7 @@ ButtonPanel* button_panel_alloc(void) {
             model->selected_item_y = 0;
             ButtonMatrix_init(model->button_matrix);
             LabelList_init(model->labels);
+            IconList_init(model->icons);
         },
         true);
 
@@ -125,6 +137,7 @@ void button_panel_free(ButtonPanel* button_panel) {
         ButtonPanelModel * model,
         {
             LabelList_clear(model->labels);
+            IconList_clear(model->icons);
             ButtonMatrix_clear(model->button_matrix);
         },
         true);
@@ -168,6 +181,22 @@ static ButtonItem** button_panel_get_item(ButtonPanelModel* model, size_t x, siz
     return button_item;
 }
 
+static void button_panel_add_button(
+    ButtonPanel* button_panel, uint16_t column, uint16_t row, ButtonItem item) {
+    furi_check(button_panel);
+
+    with_view_model(
+        button_panel->view,
+        ButtonPanelModel * model,
+        {
+            ButtonItem** slot = button_panel_get_item(model, column, row);
+            furi_check(*slot == NULL);
+            *slot = malloc(sizeof(ButtonItem));
+            **slot = item;
+        },
+        true);
+}
+
 void button_panel_add_item(
     ButtonPanel* button_panel,
     uint32_t index,
@@ -179,31 +208,59 @@ void button_panel_add_item(
     const Icon* icon_name_selected,
     ButtonItemCallback callback,
     void* callback_context) {
-    furi_check(button_panel);
+    ButtonItem item = {
+        .index = index,
+        .callback = callback,
+        .callback_context = callback_context,
+        .x = x,
+        .y = y,
+        .icons = {.normal = icon_name, .selected = icon_name_selected},
+    };
+    button_panel_add_button(button_panel, matrix_place_x, matrix_place_y, item);
+}
 
-    with_view_model( //-V773
-        button_panel->view,
-        ButtonPanelModel * model,
-        {
-            ButtonItem** button_item_ptr =
-                button_panel_get_item(model, matrix_place_x, matrix_place_y);
-            furi_check(*button_item_ptr == NULL);
-            *button_item_ptr = malloc(sizeof(ButtonItem));
-            ButtonItem* button_item = *button_item_ptr;
-            button_item->callback = callback;
-            button_item->callback_context = callback_context;
-            button_item->icon.x = x;
-            button_item->icon.y = y;
-            button_item->icon.name = icon_name;
-            button_item->icon.name_selected = icon_name_selected;
-            button_item->index = index;
-        },
-        true);
+void button_panel_add_text_item_ref(
+    ButtonPanel* button_panel,
+    uint32_t index,
+    uint16_t column,
+    uint16_t row,
+    uint16_t x,
+    uint16_t y,
+    uint8_t width,
+    uint8_t height,
+    LocaleResource label,
+    ButtonItemCallback callback,
+    void* callback_context) {
+    furi_check(width > 4 && height >= 10);
+    ButtonItem item = {
+        .index = index,
+        .callback = callback,
+        .callback_context = callback_context,
+        .x = x,
+        .y = y,
+        .width = width,
+        .height = height,
+        .label = label,
+    };
+    button_panel_add_button(button_panel, column, row, item);
 }
 
 View* button_panel_get_view(ButtonPanel* button_panel) {
     furi_check(button_panel);
     return button_panel->view;
+}
+
+static void button_panel_draw_centered(
+    Canvas* canvas, uint16_t x, uint16_t baseline, uint16_t width, LocaleResource label) {
+    const char* text = locale_resource_text(label);
+    FuriString* fitted = NULL;
+    if(canvas_string_width(canvas, text) > width) {
+        fitted = furi_string_alloc_set(text);
+        elements_string_fit_width(canvas, fitted, width);
+        text = furi_string_get_cstr(fitted);
+    }
+    canvas_draw_str_aligned(canvas, x + width / 2, baseline, AlignCenter, AlignBottom, text);
+    if(fitted) furi_string_free(fitted);
 }
 
 static void button_panel_view_draw_callback(Canvas* canvas, void* _model) {
@@ -226,18 +283,38 @@ static void button_panel_view_draw_callback(Canvas* canvas, void* _model) {
             if(!button_item) {
                 continue;
             }
-            const Icon* icon_name = button_item->icon.name;
-            if((model->selected_item_x == x) && (model->selected_item_y == y)) {
-                icon_name = button_item->icon.name_selected;
+            bool selected = model->selected_item_x == x && model->selected_item_y == y;
+            if(button_item->width) {
+                int32_t px = button_item->x;
+                int32_t py = button_item->y;
+                size_t width = button_item->width;
+                size_t height = button_item->height;
+                canvas_set_font(canvas, FontCompact);
+                if(selected) {
+                    canvas_draw_rbox(canvas, px, py, width, height, 2);
+                    canvas_set_color(canvas, ColorWhite);
+                } else {
+                    canvas_draw_rframe(canvas, px, py, width, height, 2);
+                }
+                uint16_t baseline = py + (height - canvas_current_font_height(canvas)) / 2 +
+                                    canvas_current_font_ascent(canvas);
+                button_panel_draw_centered(canvas, px + 1, baseline, width - 2, button_item->label);
+                canvas_set_color(canvas, ColorBlack);
+            } else {
+                const Icon* icon = selected ? button_item->icons.selected : button_item->icons.normal;
+                canvas_draw_icon(canvas, button_item->x, button_item->y, icon);
             }
-            canvas_draw_icon(canvas, button_item->icon.x, button_item->icon.y, icon_name);
         }
     }
 
     for
         M_EACH(label, model->labels, LabelList_t) {
             canvas_set_font(canvas, label->font);
-            canvas_draw_str(canvas, label->x, label->y, locale_resource_text(label->str));
+            if(label->width) {
+                button_panel_draw_centered(canvas, label->x, label->y, label->width, label->str);
+            } else {
+                canvas_draw_str(canvas, label->x, label->y, locale_resource_text(label->str));
+            }
         }
 }
 
@@ -404,10 +481,11 @@ static bool button_panel_view_input_callback(InputEvent* event, void* context) {
     return consumed;
 }
 
-void button_panel_add_label_ref(
+void button_panel_add_centered_label_ref(
     ButtonPanel* button_panel,
     uint16_t x,
     uint16_t y,
+    uint16_t width,
     Font font,
     LocaleResource label_str) {
     furi_check(button_panel);
@@ -419,10 +497,20 @@ void button_panel_add_label_ref(
             LabelElement* label = LabelList_push_raw(model->labels);
             label->x = x;
             label->y = y;
+            label->width = width;
             label->font = font;
             label->str = label_str;
         },
         true);
+}
+
+void button_panel_add_label_ref(
+    ButtonPanel* button_panel,
+    uint16_t x,
+    uint16_t y,
+    Font font,
+    LocaleResource label_str) {
+    button_panel_add_centered_label_ref(button_panel, x, y, 0, font, label_str);
 }
 
 void button_panel_add_label(
@@ -450,7 +538,6 @@ void button_panel_add_icon(
             icon->x = x;
             icon->y = y;
             icon->name = icon_name;
-            icon->name_selected = icon_name;
         },
         true);
 }

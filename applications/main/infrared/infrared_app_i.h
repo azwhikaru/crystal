@@ -52,9 +52,16 @@
 #define INFRARED_DEFAULT_REMOTE_NAME "Remote"
 #define INFRARED_LOG_TAG             "InfraredApp"
 
-/* Button names for easy mode */
-extern const char* const easy_mode_button_names[];
-extern const size_t easy_mode_button_count; // Number of buttons in the array
+typedef struct {
+    const char* name;
+    LocaleResource label;
+} InfraredEasyButton;
+
+extern const InfraredEasyButton infrared_easy_buttons[];
+extern const size_t infrared_easy_button_count;
+
+/** Translate a standard command for display. Custom file labels are borrowed. */
+LocaleResource infrared_button_label(const char* name);
 
 /**
  * @brief Enumeration of invalid remote button indices.

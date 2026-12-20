@@ -14,11 +14,13 @@ void infrared_scene_learn_success_on_enter(void* context) {
 
     infrared_play_notification_message(infrared, InfraredNotificationMessageGreenOn);
 
+    dialog_ex_set_text_fonts(dialog_ex, FontCompact, FontCompact);
+
     if(infrared_signal_is_raw(signal)) {
         const InfraredRawSignal* raw = infrared_signal_get_raw_signal(signal);
-        dialog_ex_set_header_ref(dialog_ex, L10N_REF(InfraredUnknownRAW), 95, 12, AlignCenter, AlignCenter);
-        infrared_text_store_set(infrared, 0, "%zu samples", raw->timings_size);
-        dialog_ex_set_text(dialog_ex, infrared->text_store[0], 75, 32, AlignLeft, AlignTop);
+        dialog_ex_set_header_ref(dialog_ex, L10N_REF(InfraredUnknownRAW), 88, 1, AlignCenter, AlignTop);
+        infrared_text_store_set(infrared, 0, L10N(InfraredLearnSamples), raw->timings_size);
+        dialog_ex_set_text(dialog_ex, infrared->text_store[0], 88, 22, AlignCenter, AlignTop);
 
     } else {
         const InfraredMessage* message = infrared_signal_get_message(signal);
@@ -26,29 +28,25 @@ void infrared_scene_learn_success_on_enter(void* context) {
             ROUND_UP_TO(infrared_get_protocol_address_length(message->protocol), 4);
         uint8_t cmd_digits =
             ROUND_UP_TO(infrared_get_protocol_command_length(message->protocol), 4);
-        uint8_t max_digits = MAX(addr_digits, cmd_digits);
-        max_digits = MIN(max_digits, 7);
-        size_t label_x_offset = 63 + (7 - max_digits) * 3;
-
         infrared_text_store_set(infrared, 0, "%s", infrared_get_protocol_name(message->protocol));
         infrared_text_store_set(
             infrared,
             1,
-            "A: 0x%0*lX\nC: 0x%0*lX\n",
+            L10N(InfraredLearnSignal),
             addr_digits,
             message->address,
             cmd_digits,
             message->command);
 
-        dialog_ex_set_header(dialog_ex, infrared->text_store[0], 95, 7, AlignCenter, AlignCenter);
+        dialog_ex_set_header(dialog_ex, infrared->text_store[0], 88, 1, AlignCenter, AlignTop);
         dialog_ex_set_text(
-            dialog_ex, infrared->text_store[1], label_x_offset, 34, AlignLeft, AlignCenter);
+            dialog_ex, infrared->text_store[1], 88, 18, AlignCenter, AlignTop);
     }
 
     dialog_ex_set_left_button_text_ref(dialog_ex, L10N_REF(CommonRetry));
     dialog_ex_set_right_button_text_ref(dialog_ex, L10N_REF(CommonSave));
     dialog_ex_set_center_button_text_ref(dialog_ex, L10N_REF(CommonSend));
-    dialog_ex_set_icon(dialog_ex, 0, 1, &I_DolphinReadingSuccess_59x63);
+    dialog_ex_set_icon(dialog_ex, 3, 1, &I_passport_happy_46x49);
     dialog_ex_set_result_callback(dialog_ex, infrared_scene_learn_success_dialog_result_callback);
     dialog_ex_set_context(dialog_ex, context);
     dialog_ex_enable_extended_events(dialog_ex);

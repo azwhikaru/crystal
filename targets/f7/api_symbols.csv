@@ -1,5 +1,5 @@
 entry,status,name,type,params
-Version,+,87.3,,
+Version,+,87.4,,
 Header,+,applications/drivers/subghz/cc1101_ext/cc1101_ext_interconnect.h,,
 Header,+,applications/main/archive/helpers/archive_helpers_ext.h,,
 Header,+,applications/main/subghz/subghz_fap.h,,
@@ -843,10 +843,12 @@ Function,+,button_menu_reset,void,ButtonMenu*
 Function,+,button_menu_set_header,void,"ButtonMenu*, const char*"
 Function,+,button_menu_set_header_ref,void,"ButtonMenu*, LocaleResource"
 Function,+,button_menu_set_selected_item,void,"ButtonMenu*, uint32_t"
+Function,+,button_panel_add_centered_label_ref,void,"ButtonPanel*, uint16_t, uint16_t, uint16_t, Font, LocaleResource"
 Function,+,button_panel_add_icon,void,"ButtonPanel*, uint16_t, uint16_t, const Icon*"
 Function,+,button_panel_add_item,void,"ButtonPanel*, uint32_t, uint16_t, uint16_t, uint16_t, uint16_t, const Icon*, const Icon*, ButtonItemCallback, void*"
 Function,+,button_panel_add_label,void,"ButtonPanel*, uint16_t, uint16_t, Font, const char*"
 Function,+,button_panel_add_label_ref,void,"ButtonPanel*, uint16_t, uint16_t, Font, LocaleResource"
+Function,+,button_panel_add_text_item_ref,void,"ButtonPanel*, uint32_t, uint16_t, uint16_t, uint16_t, uint16_t, uint8_t, uint8_t, LocaleResource, ButtonItemCallback, void*"
 Function,+,button_panel_alloc,ButtonPanel*,
 Function,+,button_panel_free,void,ButtonPanel*
 Function,+,button_panel_get_view,View*,ButtonPanel*
@@ -1003,6 +1005,7 @@ Function,+,dialog_ex_set_result_callback,void,"DialogEx*, DialogExResultCallback
 Function,+,dialog_ex_set_right_button_text,void,"DialogEx*, const char*"
 Function,+,dialog_ex_set_right_button_text_ref,void,"DialogEx*, LocaleResource"
 Function,+,dialog_ex_set_text,void,"DialogEx*, const char*, uint8_t, uint8_t, Align, Align"
+Function,+,dialog_ex_set_text_fonts,void,"DialogEx*, Font, Font"
 Function,+,dialog_ex_set_text_ref,void,"DialogEx*, LocaleResource, uint8_t, uint8_t, Align, Align"
 Function,+,dialog_file_browser_set_basic_options,void,"DialogsFileBrowserOptions*, const char*, const Icon*"
 Function,+,dialog_file_browser_show,_Bool,"DialogsApp*, FuriString*, FuriString*, const DialogsFileBrowserOptions*"

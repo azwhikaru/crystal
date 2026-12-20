@@ -23,7 +23,6 @@ void infrared_scene_universal_digital_sign_on_enter(void* context) {
         &I_power_hover_19x20,
         infrared_scene_universal_common_item_callback,
         context);
-    button_panel_add_icon(button_panel, 4, 46, &I_power_text_24x5);
     infrared_brute_force_add_record(brute_force, i++, "POWER");
 
     button_panel_add_item(
@@ -37,7 +36,6 @@ void infrared_scene_universal_digital_sign_on_enter(void* context) {
         &I_input_hover_19x20,
         infrared_scene_universal_common_item_callback,
         context);
-    button_panel_add_icon(button_panel, 36, 46, &I_input_text_24x5);
     infrared_brute_force_add_record(brute_force, i++, "SOURCE");
 
     button_panel_add_item(
@@ -51,7 +49,6 @@ void infrared_scene_universal_digital_sign_on_enter(void* context) {
         &I_play_hover_19x20,
         infrared_scene_universal_common_item_callback,
         context);
-    button_panel_add_icon(button_panel, 6, 80, &I_play_text_19x5);
     infrared_brute_force_add_record(brute_force, i++, "PLAY");
 
     button_panel_add_item(
@@ -65,10 +62,18 @@ void infrared_scene_universal_digital_sign_on_enter(void* context) {
         &I_stop_hover_19x20,
         infrared_scene_universal_common_item_callback,
         context);
-    button_panel_add_icon(button_panel, 38, 80, &I_stop_text_19x5);
     infrared_brute_force_add_record(brute_force, i++, "STOP");
 
-    button_panel_add_label_ref(button_panel, 1, 11, FontPrimary, L10N_REF(InfraredDigitalSigns));
+    button_panel_add_centered_label_ref(
+        button_panel, 0, 9, 64, FontCompact, L10N_REF(InfraredPanelSignage));
+    button_panel_add_centered_label_ref(
+        button_panel, 0, 52, 32, FontCompact, L10N_REF(InfraredKeyPower));
+    button_panel_add_centered_label_ref(
+        button_panel, 32, 52, 32, FontCompact, L10N_REF(InfraredKeyInput));
+    button_panel_add_centered_label_ref(
+        button_panel, 0, 86, 32, FontCompact, L10N_REF(InfraredKeyPlay));
+    button_panel_add_centered_label_ref(
+        button_panel, 32, 86, 32, FontCompact, L10N_REF(InfraredKeyStop));
 
     infrared_scene_universal_common_on_enter(context);
 }

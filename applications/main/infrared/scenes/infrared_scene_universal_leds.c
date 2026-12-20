@@ -21,12 +21,11 @@ void infrared_scene_universal_leds_on_enter(void* context) {
         0,
         0,
         10,
-        12,
+        11,
         &I_power_19x20,
         &I_power_hover_19x20,
         infrared_scene_universal_common_item_callback,
         context);
-    button_panel_add_icon(button_panel, 15, 34, &I_on_text_9x5);
     infrared_brute_force_add_record(brute_force, i++, "Power_on");
 
     button_panel_add_item(
@@ -35,12 +34,11 @@ void infrared_scene_universal_leds_on_enter(void* context) {
         1,
         0,
         35,
-        12,
+        11,
         &I_off_19x20,
         &I_off_hover_19x20,
         infrared_scene_universal_common_item_callback,
         context);
-    button_panel_add_icon(button_panel, 38, 34, &I_off_text_12x5);
     infrared_brute_force_add_record(brute_force, i++, "Power_off");
 
     button_panel_add_item(
@@ -67,60 +65,71 @@ void infrared_scene_universal_leds_on_enter(void* context) {
         &I_minus_hover_19x20,
         infrared_scene_universal_common_item_callback,
         context);
-    button_panel_add_icon(button_panel, 12, 64, &I_brightness_text_40x5);
     infrared_brute_force_add_record(brute_force, i++, "Brightness_dn");
 
-    button_panel_add_item(
+    button_panel_add_text_item_ref(
         button_panel,
         i,
         0,
         2,
-        10,
+        2,
         74,
-        &I_red_19x20,
-        &I_red_hover_19x20,
+        29,
+        20,
+        L10N_REF(InfraredKeyRed),
         infrared_scene_universal_common_item_callback,
         context);
     infrared_brute_force_add_record(brute_force, i++, "Red");
-    button_panel_add_item(
+    button_panel_add_text_item_ref(
         button_panel,
         i,
         1,
         2,
-        35,
+        32,
         74,
-        &I_green_19x20,
-        &I_green_hover_19x20,
+        32,
+        20,
+        L10N_REF(InfraredKeyGreen),
         infrared_scene_universal_common_item_callback,
         context);
     infrared_brute_force_add_record(brute_force, i++, "Green");
-    button_panel_add_item(
+    button_panel_add_text_item_ref(
         button_panel,
         i,
         0,
         3,
-        10,
-        99,
-        &I_blue_19x20,
-        &I_blue_hover_19x20,
+        2,
+        98,
+        29,
+        20,
+        L10N_REF(InfraredKeyBlue),
         infrared_scene_universal_common_item_callback,
         context);
     infrared_brute_force_add_record(brute_force, i++, "Blue");
-    button_panel_add_item(
+    button_panel_add_text_item_ref(
         button_panel,
         i,
         1,
         3,
-        35,
-        99,
-        &I_white_19x20,
-        &I_white_hover_19x20,
+        32,
+        98,
+        32,
+        20,
+        L10N_REF(InfraredKeyWhite),
         infrared_scene_universal_common_item_callback,
         context);
-    button_panel_add_icon(button_panel, 19, 121, &I_color_text_24x5);
     infrared_brute_force_add_record(brute_force, i++, "White");
 
-    button_panel_add_label_ref(button_panel, 20, 9, FontPrimary, L10N_REF(InfraredLEDs));
+    button_panel_add_centered_label_ref(
+        button_panel, 0, 9, 64, FontCompact, L10N_REF(InfraredLEDs));
+    button_panel_add_centered_label_ref(
+        button_panel, 0, 40, 32, FontCompact, L10N_REF(InfraredKeyOn));
+    button_panel_add_centered_label_ref(
+        button_panel, 32, 40, 32, FontCompact, L10N_REF(InfraredKeyOff));
+    button_panel_add_centered_label_ref(
+        button_panel, 0, 71, 64, FontCompact, L10N_REF(InfraredKeyBrightness));
+    button_panel_add_centered_label_ref(
+        button_panel, 0, 126, 64, FontCompact, L10N_REF(InfraredKeyColor));
 
     infrared_scene_universal_common_on_enter(context);
 }

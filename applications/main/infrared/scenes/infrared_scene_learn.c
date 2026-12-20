@@ -2,13 +2,72 @@
 #include "../infrared_app_i.h"
 #include <dolphin/dolphin.h>
 
-/* Button names for easy mode */
-const char* const easy_mode_button_names[] = {"Power", "Vol_up", "Vol_dn", "Mute",    "Ch_up",
-                                              "Ch_dn", "Ok",     "Up",     "Down",    "Left",
-                                              "Right", "Menu",   "Back",   "Play",    "Pause",
-                                              "Stop",  "Next",   "Prev",   "FF",      "Rew",
-                                              "Input", "Exit",   "Eject",  "Subtitle"};
-const size_t easy_mode_button_count = COUNT_OF(easy_mode_button_names);
+const InfraredEasyButton infrared_easy_buttons[] = {
+    {"Power", L10N_REF(InfraredKeyPower)},
+    {"Vol_up", L10N_REF(InfraredKeyVolUp)},
+    {"Vol_dn", L10N_REF(InfraredKeyVolDown)},
+    {"Mute", L10N_REF(InfraredKeyMute)},
+    {"Ch_up", L10N_REF(InfraredKeyChannelUp)},
+    {"Ch_dn", L10N_REF(InfraredKeyChannelDown)},
+    {"Ok", L10N_REF(InfraredKeyOk)},
+    {"Up", L10N_REF(InfraredKeyUp)},
+    {"Down", L10N_REF(InfraredKeyDown)},
+    {"Left", L10N_REF(InfraredKeyLeft)},
+    {"Right", L10N_REF(InfraredKeyRight)},
+    {"Menu", L10N_REF(InfraredKeyMenu)},
+    {"Back", L10N_REF(InfraredKeyBack)},
+    {"Play", L10N_REF(InfraredKeyPlay)},
+    {"Pause", L10N_REF(InfraredKeyPause)},
+    {"Stop", L10N_REF(InfraredKeyStop)},
+    {"Next", L10N_REF(InfraredKeyNext)},
+    {"Prev", L10N_REF(InfraredKeyPrevious)},
+    {"FF", L10N_REF(InfraredKeyFastForward)},
+    {"Rew", L10N_REF(InfraredKeyRewind)},
+    {"Input", L10N_REF(InfraredKeyInput)},
+    {"Exit", L10N_REF(InfraredKeyExit)},
+    {"Eject", L10N_REF(InfraredKeyEject)},
+    {"Subtitle", L10N_REF(InfraredKeySubtitle)},
+};
+const size_t infrared_easy_button_count = COUNT_OF(infrared_easy_buttons);
+
+static const InfraredEasyButton infrared_library_buttons[] = {
+    {"Brightness_dn", L10N_REF(InfraredKeyDimmer)},
+    {"Brightness_up", L10N_REF(InfraredKeyBrighter)},
+    {"Ch_next", L10N_REF(InfraredKeyChannelUp)},
+    {"Ch_prev", L10N_REF(InfraredKeyChannelDown)},
+    {"Cool_hi", L10N_REF(InfraredKeyCoolHigh)},
+    {"Cool_lo", L10N_REF(InfraredKeyCoolLow)},
+    {"Dh", L10N_REF(InfraredKeyDry)},
+    {"Fast_ba", L10N_REF(InfraredKeyRewind)},
+    {"Fast_fo", L10N_REF(InfraredKeyFastForward)},
+    {"Heat_hi", L10N_REF(InfraredKeyHeatHigh)},
+    {"Heat_lo", L10N_REF(InfraredKeyHeatLow)},
+    {"Mode", L10N_REF(InfraredKeyMode)},
+    {"Off", L10N_REF(InfraredKeyOff)},
+    {"Power_off", L10N_REF(InfraredKeyOff)},
+    {"Power_on", L10N_REF(InfraredKeyOn)},
+    {"Rotate", L10N_REF(InfraredKeyRotate)},
+    {"Source", L10N_REF(InfraredKeyInput)},
+    {"Speed_dn", L10N_REF(InfraredKeySpeedDown)},
+    {"Speed_up", L10N_REF(InfraredKeySpeedUp)},
+    {"Timer", L10N_REF(InfraredKeyTimer)},
+    {"Red", L10N_REF(InfraredKeyRed)},
+    {"Green", L10N_REF(InfraredKeyGreen)},
+    {"Blue", L10N_REF(InfraredKeyBlue)},
+    {"White", L10N_REF(InfraredKeyWhite)},
+};
+
+LocaleResource infrared_button_label(const char* name) {
+    for(size_t i = 0; i < infrared_easy_button_count; ++i) {
+        if(strcasecmp(name, infrared_easy_buttons[i].name) == 0)
+            return infrared_easy_buttons[i].label;
+    }
+    for(size_t i = 0; i < COUNT_OF(infrared_library_buttons); ++i) {
+        if(strcasecmp(name, infrared_library_buttons[i].name) == 0)
+            return infrared_library_buttons[i].label;
+    }
+    return locale_resource_literal(name);
+}
 
 static void infrared_scene_learn_dialog_result_callback(DialogExResult result, void* context) {
     InfraredApp* infrared = context;
@@ -22,14 +81,13 @@ static bool infrared_scene_learn_get_next_name(
     if(!infrared->remote) return false;
 
     // Search through remaining button names to find one that doesn't exist
-    FuriString* name = furi_string_alloc();
-    for(int32_t i = start_index; i < (int32_t)easy_mode_button_count; i++) {
-        furi_string_set(name, easy_mode_button_names[i]);
+    for(int32_t i = start_index; i < (int32_t)infrared_easy_button_count; i++) {
+        const char* name = infrared_easy_buttons[i].name;
         bool name_exists = false;
 
         // Check if this name already exists in remote
         for(size_t j = 0; j < infrared_remote_get_signal_count(infrared->remote); j++) {
-            if(furi_string_cmpi(name, infrared_remote_get_signal_name(infrared->remote, j)) == 0) {
+            if(strcasecmp(name, infrared_remote_get_signal_name(infrared->remote, j)) == 0) {
                 name_exists = true;
                 break;
             }
@@ -41,8 +99,6 @@ static bool infrared_scene_learn_get_next_name(
             return true;
         }
     }
-    furi_string_free(name);
-
     return false;
 }
 
@@ -55,7 +111,7 @@ static void infrared_scene_learn_update_button_name(InfraredApp* infrared, bool 
         button_index = infrared->app_state.current_button_index;
         if(increment) {
             // Only increment if we haven't reached the last button
-            if(button_index + 1 < (int32_t)easy_mode_button_count) {
+            if(button_index + 1 < (int32_t)infrared_easy_button_count) {
                 button_index++;
                 infrared->app_state.current_button_index = button_index;
             }
@@ -76,15 +132,17 @@ static void infrared_scene_learn_update_button_name(InfraredApp* infrared, bool 
 
     // Ensure button_index is valid
     if(button_index < 0) button_index = 0;
-    if(button_index >= (int32_t)easy_mode_button_count) {
-        button_index = (int32_t)easy_mode_button_count - 1;
+    if(button_index >= (int32_t)infrared_easy_button_count) {
+        button_index = (int32_t)infrared_easy_button_count - 1;
     }
 
-    // Now we know button_index is valid, use it to get the name
-    const char* button_name = easy_mode_button_names[button_index];
-    dialog_ex_set_text_ref(
-        dialog_ex, L10N_REF(InfraredPointTheRemoteAtIRPort), 5, 10, AlignLeft, AlignCenter);
-    dialog_ex_set_header(dialog_ex, button_name, 78, 11, AlignLeft, AlignTop);
+    infrared_text_store_set(
+        infrared,
+        0,
+        L10N(InfraredLearnPress),
+        locale_resource_text(infrared_easy_buttons[button_index].label));
+    dialog_ex_set_text_ref(dialog_ex, L10N_REF(InfraredLearnAim), 64, 0, AlignCenter, AlignTop);
+    dialog_ex_set_header(dialog_ex, infrared->text_store[0], 64, 11, AlignCenter, AlignTop);
 
     // For existing remotes, check if there are any more buttons to add
     bool has_more_buttons = false;
@@ -93,7 +151,7 @@ static void infrared_scene_learn_update_button_name(InfraredApp* infrared, bool 
         has_more_buttons =
             infrared_scene_learn_get_next_name(infrared, button_index + 1, &next_index);
     } else {
-        has_more_buttons = (button_index + 1 < (int32_t)easy_mode_button_count);
+        has_more_buttons = (button_index + 1 < (int32_t)infrared_easy_button_count);
     }
 
     // Show/hide skip button based on whether there are more buttons
@@ -112,7 +170,7 @@ void infrared_scene_learn_on_enter(void* context) {
     // Initialize or validate current_button_index
     if(infrared->app_state.is_learning_new_remote) {
         // If index is beyond our predefined names, reset it
-        if(infrared->app_state.current_button_index >= (int32_t)easy_mode_button_count) {
+        if(infrared->app_state.current_button_index >= (int32_t)infrared_easy_button_count) {
             infrared->app_state.current_button_index = 0;
         }
     } else {
@@ -131,7 +189,8 @@ void infrared_scene_learn_on_enter(void* context) {
     infrared_worker_rx_start(worker);
     infrared_play_notification_message(infrared, InfraredNotificationMessageBlinkStartRead);
 
-    dialog_ex_set_icon(dialog_ex, 0, 22, &I_InfraredLearnShort_128x31);
+    dialog_ex_set_text_fonts(dialog_ex, FontCompact, FontCompact);
+    dialog_ex_set_icon(dialog_ex, 0, 21, &I_InfraredLearnShort_128x31);
     dialog_ex_set_header(dialog_ex, NULL, 0, 0, AlignCenter, AlignCenter);
 
     if(infrared->app_state.is_easy_mode) {
@@ -139,11 +198,11 @@ void infrared_scene_learn_on_enter(void* context) {
     } else {
         dialog_ex_set_text_ref(
             dialog_ex,
-            L10N_REF(InfraredPointTheRemoteAtIRPort2),
-            5,
-            10,
-            AlignLeft,
-            AlignCenter);
+            L10N_REF(InfraredLearnManualHint),
+            64,
+            0,
+            AlignCenter,
+            AlignTop);
     }
 
     dialog_ex_set_left_button_text_ref(

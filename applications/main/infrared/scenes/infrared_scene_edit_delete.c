@@ -54,6 +54,8 @@ void infrared_scene_edit_delete_on_enter(void* context) {
             return;
         }
 
+        const char* label = locale_resource_text(
+            infrared_button_label(infrared_remote_get_signal_name(remote, current_button_index)));
         if(infrared_signal_is_raw(infrared->current_signal)) {
             const InfraredRawSignal* raw =
                 infrared_signal_get_raw_signal(infrared->current_signal);
@@ -61,7 +63,7 @@ void infrared_scene_edit_delete_on_enter(void* context) {
                 infrared,
                 0,
                 L10N(InfraredSRAWZuSamples),
-                infrared_remote_get_signal_name(remote, current_button_index),
+                label,
                 raw->timings_size);
 
         } else {
@@ -69,8 +71,8 @@ void infrared_scene_edit_delete_on_enter(void* context) {
             infrared_text_store_set(
                 infrared,
                 0,
-                "%s\n%s\nA=0x%0*lX C=0x%0*lX",
-                infrared_remote_get_signal_name(remote, current_button_index),
+                L10N(InfraredDeleteSignalDetails),
+                label,
                 infrared_get_protocol_name(message->protocol),
                 ROUND_UP_TO(infrared_get_protocol_address_length(message->protocol), 4),
                 message->address,

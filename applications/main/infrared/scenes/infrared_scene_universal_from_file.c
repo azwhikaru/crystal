@@ -23,9 +23,9 @@ static int32_t infrared_scene_universal_from_file_task_callback(void* context) {
         // add btns
         for(size_t i = 0; i < infrared_brute_force_get_button_count(brute_force); ++i) {
             const char* button_name = infrared_brute_force_get_button_name(brute_force, i);
-            button_menu_add_item(
+            button_menu_add_item_ref(
                 button_menu,
-                button_name,
+                infrared_button_label(button_name),
                 i,
                 infrared_scene_universal_from_file_item_callback,
                 ButtonMenuItemTypeCommon,

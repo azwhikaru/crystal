@@ -202,6 +202,7 @@ git -C "$apps" fetch --depth=1 \
   85b0cdb4e7dec08d16db6ceea3ec3fc5078bedb4
 git -C "$apps" fetch "$repo/patches/momentum-apps-i18n.bundle" \
   refs/heads/fork/i18n-mntm-012
+git -C "$apps" checkout --detach FETCH_HEAD
 git -C "$repo" submodule init applications/external
 git -C "$repo" submodule absorbgitdirs applications/external
 git -C "$repo" submodule update --no-fetch applications/external

@@ -124,12 +124,24 @@ def write_builtin(path, glyphs, codepoints):
     if len(data) > 0x10000:
         raise ValueError("The built-in glyph cache exceeds its 16-bit index capacity")
 
+    # Adjacent glyphs share the high bytes of their Unicode codepoint.
+    # Keep an end index per occupied page and only one byte per glyph.
+    pages = {}
+    for index, code in enumerate(codes, 1):
+        pages[code >> 8] = index
+    if len(codes) > 0xFFFF:
+        raise ValueError("The built-in glyph count exceeds its 16-bit index capacity")
+
     lines = [
         "/* Generated from the original Zpix BDF. */",
         "#include <stdint.h>",
         "#include <stddef.h>",
-        "const uint32_t zpix_builtin_codes[] = {",
-        *array_lines((f"0x{code:X}" for code in codes)),
+        "#include <gui/zpix.h>",
+        "const ZpixPage zpix_builtin_pages[] = {",
+        *[f"    {{0x{page:X}, {end}}}," for page, end in pages.items()],
+        "};",
+        "const uint8_t zpix_builtin_codes[] = {",
+        *array_lines((f"0x{code & 0xFF:02X}" for code in codes)),
         "};",
         "const uint16_t zpix_builtin_offsets[] = {",
         *array_lines(map(str, offsets)),
@@ -140,7 +152,7 @@ def write_builtin(path, glyphs, codepoints):
         "const uint8_t zpix_builtin_data[] = {",
         *array_lines((f"0x{byte:02X}" for byte in data)),
         "};",
-        f"const size_t zpix_builtin_count = {len(codes)};",
+        f"const size_t zpix_builtin_page_count = {len(pages)};",
         "",
     ]
     path.parent.mkdir(parents=True, exist_ok=True)

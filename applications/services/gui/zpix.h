@@ -14,6 +14,11 @@
 #define ZPIX_BITMAP_CAPACITY ((ZPIX_MAX_WIDTH + 7) / 8 * ZPIX_MAX_HEIGHT)
 
 typedef struct {
+    uint16_t page;
+    uint16_t end;
+} ZpixPage;
+
+typedef struct {
     uint8_t advance;
     uint8_t width;
     uint8_t height;

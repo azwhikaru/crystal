@@ -7,11 +7,12 @@
 #include <locale/locale_resource.h>
 #endif
 
-extern const uint32_t zpix_builtin_codes[];
+extern const ZpixPage zpix_builtin_pages[];
+extern const uint8_t zpix_builtin_codes[];
 extern const uint16_t zpix_builtin_offsets[];
 extern const uint8_t zpix_builtin_metrics[];
 extern const uint8_t zpix_builtin_data[];
-extern const size_t zpix_builtin_count;
+extern const size_t zpix_builtin_page_count;
 
 static void zpix_read_metrics(const uint8_t* data, ZpixGlyph* glyph) {
     glyph->advance = data[0];
@@ -43,17 +44,32 @@ static void zpix_unpack_bitmap(const uint8_t* data, ZpixGlyph* glyph) {
 }
 
 static bool zpix_builtin_lookup(uint32_t codepoint, ZpixGlyph* glyph) {
+    const uint32_t page = codepoint >> 8;
     size_t left = 0;
-    size_t right = zpix_builtin_count;
+    size_t right = zpix_builtin_page_count;
     while(left < right) {
         size_t mid = left + (right - left) / 2;
-        if(zpix_builtin_codes[mid] < codepoint) {
+        if(zpix_builtin_pages[mid].page < page) {
             left = mid + 1;
         } else {
             right = mid;
         }
     }
-    if(left >= zpix_builtin_count || zpix_builtin_codes[left] != codepoint) return false;
+    if(left == zpix_builtin_page_count || zpix_builtin_pages[left].page != page) return false;
+
+    uint8_t code = codepoint & 0xFF;
+    size_t end = zpix_builtin_pages[left].end;
+    left = left ? zpix_builtin_pages[left - 1].end : 0;
+    right = end;
+    while(left < right) {
+        size_t mid = left + (right - left) / 2;
+        if(zpix_builtin_codes[mid] < code) {
+            left = mid + 1;
+        } else {
+            right = mid;
+        }
+    }
+    if(left == end || zpix_builtin_codes[left] != code) return false;
     const uint8_t* data = zpix_builtin_data + zpix_builtin_offsets[left];
     zpix_read_metrics(zpix_builtin_metrics + 5 * data[0], glyph);
     zpix_unpack_bitmap(data + 1, glyph);

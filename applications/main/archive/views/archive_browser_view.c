@@ -255,19 +255,6 @@ static void archive_draw_loading(Canvas* canvas, ArchiveBrowserViewModel* model)
     canvas_draw_icon(canvas, x, y, &A_Loading_24);
 }
 
-static const struct {
-    const char* directory;
-    LocaleResource label;
-} archive_app_categories[] = {
-    {"Bluetooth", L10N_REF(ArchiveCategoryBluetooth)},
-    {"Games", L10N_REF(ArchiveCategoryGames)},
-    {"Infrared", L10N_REF(CommonInfrared)},
-    {"Media", L10N_REF(ArchiveCategoryMedia)},
-    {"Sub-GHz", L10N_REF(CommonSubGHz)},
-    {"Tools", L10N_REF(ArchiveCategoryTools)},
-    {"USB", L10N_REF(ArchiveCategoryUSB)},
-};
-
 static void draw_list_item(
     Canvas* canvas,
     ArchiveBrowserViewModel* model,
@@ -300,16 +287,9 @@ static void draw_list_item(
             }
         } else {
             path_extract_filename(file->path, str_buf, !ext);
-            if(file_type == ArchiveFileTypeFolder &&
-               furi_string_equal_str(model->archive->browser->path, EXT_PATH("apps"))) {
-                for(size_t category = 0; category < COUNT_OF(archive_app_categories); category++) {
-                    if(furi_string_equal_str(str_buf, archive_app_categories[category].directory)) {
-                        furi_string_set_str(
-                            str_buf, locale_resource_text(archive_app_categories[category].label));
-                        break;
-                    }
-                }
-            } else if(file_type == ArchiveFileTypeSetting) {
+            if(file_type == ArchiveFileTypeSetting ||
+               (file_type == ArchiveFileTypeFolder &&
+                furi_string_equal_str(model->archive->browser->path, EXT_PATH("apps")))) {
                 LocaleResource label = locale_app_ref(furi_string_get_cstr(str_buf));
                 if(label.id) furi_string_set_str(str_buf, locale_resource_text(label));
             }

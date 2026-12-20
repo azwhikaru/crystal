@@ -2,6 +2,8 @@
   "language": "en-US",
   "name": "English",
   "messages": {
+    "UpdaterActionRetry": "Retry",
+    "UpdaterHoldToCancel": "Hold: End",
     "CommonCancel": "Cancel",
     "CommonEllipsis": "...",
     "CommonError": "Error",
@@ -45,7 +47,6 @@
     "UpdaterStackRemoveCmdError": "Stack remove: cmd error",
     "UpdaterStackRemoveWaitFailed": "Stack remove: wait failed",
     "UpdaterStackWriteError": "Stack write: error",
-    "UpdaterToRetryHoldToAbort": "to retry, hold       to abort",
     "UpdaterUPDATING": "UPDATING",
     "UpdaterUncorrValueMismatch": "Uncorr. value mismatch",
     "UpdaterUninstallingRadioFW": "Uninstalling radio FW",

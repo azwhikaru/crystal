@@ -15,7 +15,7 @@ BOXES = {
     "elements_draw_fitted_text": (5, None, "scroll"),
     "elements_draw_scroll_text": (4, None, "scroll"),
     "widget_add_text_box_element": (3, 4, "wrap"),
-    "widget_add_text_scroll_element": (3, None, "scroll"),
+    "widget_add_text_scroll_element": (3, None, "wrap"),
     "elements_scrollable_text_line": (3, None, "scroll"),
     "elements_scrollable_text_line_centered": (3, None, "scroll"),
     "button_panel_add_centered_label": (3, None, "scroll"),

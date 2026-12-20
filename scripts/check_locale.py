@@ -21,6 +21,7 @@ from locale_resources import (
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "applications"
+NATIVE_SOURCE_SUFFIXES = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx"}
 FORMAT = LOCALE_FORMAT.pattern
 HAN = r"[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]"
 STYLE = re.compile(r"\x1b[#*!cr]")
@@ -85,6 +86,9 @@ UI_TEXT_ARGUMENTS = {
     "elements_progress_bar_with_text": (5,),
     "elements_button_left": (1,),
     "elements_button_right": (1,),
+    "elements_button_top_left": (1,),
+    "elements_button_top_right": (1,),
+    "clock_draw_button": (4,),
     "elements_button_center": (1,),
     "elements_button_up": (1,),
     "elements_button_down": (1,),
@@ -225,9 +229,17 @@ def string_groups(tokens, begin, end):
         index = next_index
 
 
-def source_files():
-    # The installed firmware and its standard SD-card apps. Development
-    # examples and standalone test programs are outside the menu catalog.
+def native_sources(directory):
+    return (
+        path for path in sorted(directory.rglob("*"))
+        if path.suffix.lower() in NATIVE_SOURCE_SUFFIXES and path.is_file()
+    )
+
+
+def source_files(catalogs):
+    # Check firmware UI and enforce the same checks for adapted bundled apps.
+    # audit_release_locales.py inventories every shipped app, including ones
+    # with no catalog yet.
     for name in (
         "applications/main",
         "applications/settings",
@@ -239,6 +251,13 @@ def source_files():
         "lib/toolbox/settings_helpers",
     ):
         yield from (ROOT / name).rglob("*.c")
+
+    external = CATALOG / "external"
+    adapted = (
+        catalog.directory.parent for catalog in catalogs
+        if catalog.scope == "app" and catalog.directory.is_relative_to(external)
+    )
+    yield from sorted({path for directory in adapted for path in native_sources(directory)})
 
 
 def text_name(tokens, span):
@@ -427,7 +446,7 @@ def main():
                     errors.append(f"{catalog.directory}/{tag}/{key}: characters missing from Zpix: {''.join(sorted(missing))}")
                 else:
                     extra_missing.setdefault(tag, set()).update(missing)
-    for path in source_files():
+    for path in source_files(catalogs):
         check_source(path, resources_for(path, catalogs, firmware), errors)
     for tag, missing in sorted(extra_missing.items()):
         print(f"{tag}: {len(missing)} characters need an optional fallback font.")

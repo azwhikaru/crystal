@@ -120,6 +120,8 @@ UI_TEXT_ARGUMENTS.update({
     }
 })
 UI_TEXT_ARGUMENTS["variable_item_set_current_value_ref"] = (1,)
+UI_TEXT_ARGUMENTS["button_panel_add_centered_label_ref"] = (5,)
+UI_TEXT_ARGUMENTS["button_panel_add_text_item_ref"] = (8,)
 
 
 # Text assembled by these writers may subsequently be passed to a GUI call.
@@ -351,7 +353,12 @@ def check_source(path, resources, errors):
 
 def check_animation_captions(glyphs, errors):
     desktop = read_catalog(CATALOG / "services/desktop/locales")
-    for path in sorted((ROOT / "assets/dolphin").glob("*/*/meta.txt")):
+    assets = ROOT / "assets"
+    paths = [
+        *(assets / "dolphin").glob("*/*/meta.txt"),
+        *(assets / "packs").glob("*/Anims/*/meta.txt"),
+    ]
+    for path in sorted(paths):
         # The lab screen displays intentionally scrambled characters.
         if path.parent.name == "L3_Lab_research_128x54":
             continue
@@ -377,6 +384,29 @@ def check_animation_captions(glyphs, errors):
                     errors.append(f"{where}: {tag}/{key} exceeds the desktop bubble bounds")
 
 
+def check_infrared_assets(errors):
+    app = ROOT / "applications/main/infrared"
+    # The old label images are still shipped as SDK icons. The remote's UI
+    # should use locale resources so a new translation never needs artwork.
+    legacy = re.compile(
+        r"\bI_(?:[a-z_]+_text|cool|heat|max|red|green|blue|white)(?:_hover)?_\d+x\d+\b"
+    )
+    for path in sorted((app / "scenes").glob("infrared_scene_universal_*.c")):
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if legacy.search(line):
+                errors.append(f"{path.relative_to(ROOT)}:{number}: use a locale label for the IR control")
+
+    source = (app / "scenes/infrared_scene_learn.c").read_text(encoding="utf-8")
+    commands = {
+        name.lower() for name in re.findall(r'\{\s*"([^"]+)",\s*L10N_REF\(InfraredKey\w+\)', source)
+    }
+    for path in sorted((app / "resources/infrared/assets").glob("*.ir")):
+        data = path.read_text(encoding="utf-8")
+        for name in set(re.findall(r"^name: (.+)$", data, re.M)):
+            if name.lower() not in commands:
+                errors.append(f"{path.relative_to(ROOT)}: missing label for IR command {name!r}")
+
+
 def main():
     errors = []
     catalogs, firmware = collect_catalogs(errors)
@@ -385,6 +415,7 @@ def main():
         return 1
     glyphs = read_bdf(ROOT / "assets/fonts/Zpix.bdf")
     check_animation_captions(glyphs, errors)
+    check_infrared_assets(errors)
     extra_missing = {}
     for catalog in catalogs:
         for tag, language in catalog.languages.items():

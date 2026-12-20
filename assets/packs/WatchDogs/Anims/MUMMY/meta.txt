@@ -16,7 +16,7 @@ Bubble slots: 1
 Slot: 0
 X: 27
 Y: 24
-Text: AARGH!
+Text: @i18n:DesktopBubbleWatchDogsMummyYell
 AlignH: Right
 AlignV: Center
 StartFrame: 6

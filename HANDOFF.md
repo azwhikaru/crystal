@@ -51,7 +51,7 @@ $emu = (Resolve-Path '.\FlipperZeroEmu-Windows-0.2.0-x64').Path
 $release = (Resolve-Path '.\dist\f7-C\emu-mntm-012-i18n-ui-r22').Path
 $device = 'i18n-handoff'
 New-Item -ItemType Directory -Path "$emu\devices\$device" -ErrorAction Stop
-Copy-Item -LiteralPath "$release\`sd.img`" -Destination "$emu\devices\$device\`sd.img`"
+Copy-Item -LiteralPath "$release\sd.img" -Destination "$emu\devices\$device\sd.img"
 & "$emu\FlipperEmu.cmd" -d $device run -f "$release\flipper-z-f7-full-mntm-012-i18n-ui-r22.dfu"
 ```
 

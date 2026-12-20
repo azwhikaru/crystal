@@ -83,6 +83,11 @@ change-notification details.
   Check the first row, last visible row, and selection after scrolling.
   Leave at least two clear pixels beneath an icon before its caption.
   Check these gaps against an unscaled screenshot from the emulator.
+- Give text next to artwork its own column. Measure across that column
+  after reserving the picture, the gutter and the screen margin. Use a
+  separate baseline for each status line. Test the first and last
+  glyphs, and check that the artwork and adjacent controls stay fixed
+  during scrolling.
 - Keep captions separate from image data. The bundled desktop animations
   use `Text: @i18n:DesktopBubbleWavesFarewell` in `meta.txt` and resolve
   the caption in `applications/services/desktop/locales/`. Use a plain
@@ -156,8 +161,10 @@ persistence. For characters outside Zpix, use the
    control in its different states.
 5. Run the release package audit from the
    [App localization adaptation guide](AppLocalization.md#audit-the-shipped-sd-card).
-   Record which packages were inspected on screen and which still have
-   localization candidates.
+   Compare the new report against the preceding release. Record the UI
+   states exercised, measured positions, and fixtures used. Keep a separate
+   record of paths that require hardware or runtime data. The package audit
+   can validate resources while an individual screen still needs review.
 
 ```sh
 python3 scripts/check_locale.py

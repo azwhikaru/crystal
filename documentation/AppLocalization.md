@@ -151,7 +151,17 @@ can reveal overflow. Focus a list item to read the rest of a long label.
 With custom rendering, reserve space for icons and pass the remaining
 pixel width to `elements_scrollable_text_line()` or its centered variant.
 Use `ELEMENTS_TEXT_SCROLL_AUTO` for automatic scrolling in a GUI view.
-The legacy ellipsis argument is retained in the SDK signature.
+The legacy ellipsis argument is retained in the SDK signature. Check
+SDK exports before calling a firmware-internal drawing helper from a FAP.
+Use a reusable `FuriString` for several immediate draw calls when a busy
+view repeatedly formats small values.
+
+Build the text budget around the longest expected formatted value.
+Check sign, precision, units, maximum counts, and late-arriving data.
+For a dashboard, budget each value and heading independently. Keep
+artwork and text in separate regions. Use a fixed header and a scroll
+widget for long About text. Give the widget an explicit margin and a
+scrollbar column.
 
 Use `widget_add_text_box_element()` with pagination enabled for
 multiline text that can exceed its region. Leave room for captions
@@ -187,13 +197,21 @@ submodule.
 
 ```sh
 python3 scripts/audit_release_locales.py path/to/update.tgz app-locales.json
+python3 scripts/audit_release_locales.py path/to/new-update.tgz \
+  new-app-locales.json --baseline app-locales.json
 ```
 
 The report maps each package to its manifest, compares declared language
-packs with the packaged data, and lists literal-text candidates.
-A missing or stale declared pack fails the audit. Each candidate still
-needs review for context. Check the app's custom drawing, asset text,
-data labels, and layout in the emulator before recording coverage.
+packs with the packaged data, and lists literal-text and layout candidates.
+A missing or stale declared pack fails the audit. The baseline check
+also rejects new raw overflows that the static measurement recognizes.
+Each candidate needs review in context. Dynamic values, text baked
+into artwork, orientation, and overlap between independently drawn
+controls require LCD checks.
+
+Record the exact package, entry point, and states exercised on screen.
+For a synthetic fixture, record which shared behavior it verifies. A
+valid package or passing fixture leaves the other screens to be verified.
 
 Open an app through the routes people use, including firmware shortcuts.
 For Nightstand Clock, short-press Left on the desktop. Press OK to start

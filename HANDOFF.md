@@ -6,9 +6,9 @@
 | --- | --- |
 | Firmware branch | fork/momentum-mntm-012 |
 | Momentum base | mntm-012 at e1784e741 |
-| Emulator release | mntm-012-i18n-ui-r27 at 73c837c76 |
+| Emulator release | mntm-012-i18n-ui-r28a at 9d2a986c4 |
 | Target and SDK | F7, API 87.4 |
-| Momentum Apps | d8c8a4b2bf3cc165049f13bf9803245e2d1fae23 on fork/i18n-mntm-012 |
+| Momentum Apps | e1bfebe674501de6e527380d1e34bf0fd1099b58 on fork/i18n-mntm-012 |
 | Momentum Apps base | 85b0cdb4e7dec08d16db6ceea3ec3fc5078bedb4 |
 
 The work began on Official 1.5.1 and was ported to Momentum. The private
@@ -26,7 +26,9 @@ complete line. BomberDuck shows results without field artwork behind
 the text. Release r27 added app-owned catalogs to Image Viewer, Air Labyrinth,
 Jetpack Joyride, Yappy Invaders, and Zombiez. Result views use their own text
 regions, and Image Viewer bounds image loading to the supported bitmap
-format.
+format. Release r28a localizes Solitaire, Slot Machine, and Scorched
+Tanks. It also removes lettering from the Yappy Invaders enemy sprite and
+reserves a clear background for the Zombiez health indicator.
 
 ## Build and open in FlipperEmu
 
@@ -35,15 +37,15 @@ For a fresh checkout, use the
 In the firmware checkout, build the tag with its pinned submodules.
 
 ```sh
-git switch --detach mntm-012-i18n-ui-r27
+git switch --detach mntm-012-i18n-ui-r28a
 python3 scripts/check_locale.py
 FBT_NO_SYNC=1 ./fbt -j8 DEBUG=0 COMPACT=1 updater_package sdk_tree
 python3 scripts/audit_release_locales.py \
-  dist/f7-C/flipper-z-f7-update-mntm-012-i18n-ui-r27.tgz /tmp/app-locales-r27.json
+  dist/f7-C/flipper-z-f7-update-mntm-012-i18n-ui-r28a.tgz /tmp/app-locales-r28a.json
 ```
 
 The Windows release is in
-`C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r27`.
+`C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r28a`.
 It contains the full DFU, update archive, SDK, 64 MiB FAT32 `sd.img`,
 and `SHA256SUMS.txt`. The clean image was verified against all
 2,152 files in the update resources and booted with its matching DFU.
@@ -53,19 +55,19 @@ the Windows Flipper workspace.
 
 ```powershell
 $emu = (Resolve-Path '.\FlipperZeroEmu-Windows-0.2.0-x64').Path
-$release = (Resolve-Path '.\dist\f7-C\emu-mntm-012-i18n-ui-r27').Path
+$release = (Resolve-Path '.\dist\f7-C\emu-mntm-012-i18n-ui-r28a').Path
 $device = 'i18n-handoff'
 New-Item -ItemType Directory -Path "$emu\devices\$device" -ErrorAction Stop
 Copy-Item -LiteralPath "$release\sd.img" -Destination "$emu\devices\$device\sd.img"
-& "$emu\FlipperEmu.cmd" -d $device run -f "$release\flipper-z-f7-full-mntm-012-i18n-ui-r27.dfu"
+& "$emu\FlipperEmu.cmd" -d $device run -f "$release\flipper-z-f7-full-mntm-012-i18n-ui-r28a.dfu"
 ```
 
 For an existing profile, back up flash and the card, stage the changed
 release files on a copy of its card, and verify the booted commit and
-card mount. The default profile runs r27 with its existing 512 MiB card.
-The staged update verified 24 changed release files and preserved 2,380
-other files byte-for-byte. The installed Air Labyrinth overlay displayed
-Simplified Chinese.
+card mount. The default profile runs r28a with its existing 512 MiB card.
+The staged update verified 25 changed release files and preserved 2,383
+other files byte-for-byte. The installed Solitaire title and Play button
+displayed Simplified Chinese.
 See `verification/default-firmware.txt`, `verification/default-sd-sync.txt`,
 `verification/default-backup-path.txt`, and `verification/default-screen.txt`
 in the Windows release.
@@ -102,39 +104,33 @@ font pipeline, cache, and upstream integration.
 ## Review evidence
 
 The archive contains 258 FAPs and 116 FALs. The audit matched the packages
-to their manifests and verified their declared language packs. A total of
-47 of 234 Momentum Apps FAPs ship Simplified Chinese. Of the remaining
-187, this release reviewed Paint, Pong, and WAV Player in both languages.
-Their in-app controls use symbols or numbers. Some other packages may
-also need no translation and still require source and artwork review.
+to their manifests and verified their declared locale packs. A total of
+50 of 234 Momentum Apps FAPs ship Simplified Chinese. Among the
+184 remaining FAPs, Paint, Pong, and WAV Player have verified
+language-neutral controls. The other packages still need review.
 
-The r27 interaction logs cover both languages on eight shipped FAPs. The
-tests compare the image viewer's 128 × 64 bitmap with its reference,
-exercise a localized invalid-file dialog, move through the maze after
-dismissing its information overlay, and reach the games' normal result
-and restart states. Zombiez also exercises movement, shooting, an empty
-magazine, and reloading. Paint, Pong, and WAV Player use application
-controls with a disposable SD card.
+The current bilingual interaction records cover Solitaire's launcher
+and card controls, Slot Machine's reels and scrolling score, the two
+Scorched Tanks players and their 90-degree and 100-power limits, and
+the two arcade overlays. Solitaire's nearly complete game and long
+elapsed time and Slot Machine's win and loss panels were also rendered
+with disposable fixtures. Those runs are listed under fixture evidence.
+Fixture FAPs were kept off the release card.
 
-The inventory contains 65 packages with bilingual evidence and 63 packages
-with interaction evidence. Those counts apply to the states linked in
-the table. This release requires a pair of language-specific proofs for
-the bilingual count. The inventory carries 74 packages with byte-matched
-prior evidence. The firmware renderer was unchanged between these tags,
-and the two SD font assets also matched by hash.
+The inventory contains 66 packages with bilingual evidence and
+66 with interaction evidence, covering the states listed in the table.
+It carries 75 packages with byte-matched evidence from the preceding
+verified release. The firmware's shared renderer was unchanged between
+the tags and both SD font assets still matched.
 
-Use `verification/package-inventory.tsv` for checked states,
-package hashes, and relative paths to current and past evidence. Native
-LCD captures and logs are under `verification/expanded-ui`.
-Replay scripts are under `verification/harness`. The source audit lists
-6,173 text candidates and 264 potential placement issues. Investigate
-them at the relevant screen before recording them as defects.
+Use `verification/package-inventory.tsv` for package hashes, the
+states visited, and relative evidence links. Native LCD captures and
+the live logs are under `verification/expanded-ui`. Replay scripts
+are under `verification/harness`. The source audit lists 6,163 text
+candidates and 262 potential placement issues. Investigate candidates
+in the rendered screens before recording them as defects.
 
-The firmware-side build and audit are under `build/l10n_work/r27`.
-FlipperEmu tested Air Labyrinth with the d-pad. Its optional motion
-sensor was unavailable in the emulated profile. One English Yappy
-Invaders run logged a viewport lock-acquisition warning during launch
-and completed the tracked interaction. The current follow-up reviews
-that launch sequence, enemy artwork text, and spacing around the Zombiez
-health icon. Solitaire, Slot Machine, and Scorched Tanks are the next
-app catalog batch. Their updated packages are still under verification.
+The build and audit are under `build/l10n_work/r28a`. Air Labyrinth
+has a verified d-pad flow. Its optional motion sensor was unavailable in
+the emulated profile. Pinball0, Asteroids, FMatrix, and HC-SR04 are
+under review for the next release.

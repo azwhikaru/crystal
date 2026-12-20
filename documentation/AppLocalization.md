@@ -178,6 +178,18 @@ copy that needs manual navigation. Scroll to the last line with a
 fixture that mixes fonts and includes characters with descenders. Keep
 paragraph breaks in the catalog and let the widget measure line breaks.
 
+When upstream stores a label in a bitmap, keep the artwork and draw the
+localized label in its own region. Solitaire renders its title and
+finish prompt over the card buffer. Map packaged names to stable
+resources and display custom filenames as entered. Give a selected
+filename time to scroll from its first glyph through its final glyph.
+
+Count glyph advances before dividing a single row into fields. Include
+the actual unit glyph, signs, spaces, and the largest values the control
+can display. In the Scorched Tanks HUD, two digits and the degree sign
+need 24 pixels with Zpix. The four fields have separate widths and
+pixel gutters.
+
 ## Verify a release
 
 1. Build with the release SDK and launch the FAP in English and
@@ -227,6 +239,13 @@ when the package is byte-identical and the shared renderer, fonts, and
 resources used by that run still match. Reproduce hardware-dependent
 screens with a fixture where the emulator can model the device and
 record which behavior still needs hardware.
+
+Use a disposable emulator profile for synthetic data. A prepared save,
+table, or input sequence can exercise the shipped FAP through its normal
+entry point. If a rare layout needs a fixture build, record that evidence
+as fixture evidence and also run the controls of the shipped FAP.
+Verify that the release archive and SD image contain only the intended
+packages.
 
 Open an app through the routes people use, including firmware shortcuts.
 For Nightstand Clock, short-press Left on the desktop. Press OK to start

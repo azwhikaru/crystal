@@ -7,7 +7,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 C_STRING = r'"(?:\\[\s\S]|[^"\\])*"'
-FORMAT = re.compile(r"%(?:[1-9]\d*\$)?[-+ #0]*\*?\d*(?:\.\*?\d*)?(?:hh|ll|[hljztL])?[diouxXbBfFeEgGaAcspn%]")
+FORMAT = re.compile(
+    r"%(?:[1-9]\d*\$)?[-+ #0]*\*?\d*(?:\.\*?\d*)?(?:hh|ll|[hljztL])?[diouxXbBfFeEgGaAcspn%]",
+    re.ASCII,
+)
 STYLE = re.compile(r"\x1b[#*!cr]")
 TAG = re.compile(r"[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*")
 KEY = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")

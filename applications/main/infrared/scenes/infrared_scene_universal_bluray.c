@@ -68,7 +68,7 @@ void infrared_scene_universal_bluray_on_enter(void* context) {
         1,
         33,
         52,
-        30,
+        31,
         21,
         L10N_REF(InfraredKeyPause),
         infrared_scene_universal_common_item_callback,

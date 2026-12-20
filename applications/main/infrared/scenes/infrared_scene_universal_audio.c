@@ -56,7 +56,7 @@ void infrared_scene_universal_audio_on_enter(void* context) {
         2,
         1,
         77,
-        30,
+        31,
         21,
         L10N_REF(InfraredKeyPause),
         infrared_scene_universal_common_item_callback,

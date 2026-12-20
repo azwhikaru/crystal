@@ -298,7 +298,8 @@ static void button_panel_view_draw_callback(Canvas* canvas, void* _model) {
                 }
                 uint16_t baseline = py + (height - canvas_current_font_height(canvas)) / 2 +
                                     canvas_current_font_ascent(canvas);
-                button_panel_draw_centered(canvas, px + 1, baseline, width - 2, button_item->label);
+                // Zpix advances past the trailing blank column.
+                button_panel_draw_centered(canvas, px + 1, baseline, width - 1, button_item->label);
                 canvas_set_color(canvas, ColorBlack);
             } else {
                 const Icon* icon = selected ? button_item->icons.selected : button_item->icons.normal;

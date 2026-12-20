@@ -102,7 +102,6 @@ static void submenu_view_draw_callback(Canvas* canvas, void* _model) {
     model->viewport_height = canvas_height(canvas);
     bool header = submenu_has_header(model);
     const GuiListLayout layout = gui_list_layout(model->viewport_height, header);
-    const uint8_t inset = (layout.row_height - 16) / 2;
     model->window_position = gui_list_window(
         model->window_position, model->position, SubmenuItemArray_size(model->items), layout.rows);
     uint8_t item_width = canvas_width(canvas) - 5;
@@ -127,7 +126,7 @@ static void submenu_view_draw_callback(Canvas* canvas, void* _model) {
         bool is_locked = SubmenuItemArray_cref(it)->locked;
 
         if(item_position < layout.rows) {
-            uint8_t item_y = layout.top + item_position * layout.row_height + inset;
+            uint8_t item_y = layout.top + item_position * GUI_LIST_ROW_HEIGHT;
             if(position == model->position) {
                 canvas_set_color(canvas, ColorBlack);
                 elements_slightly_rounded_box(

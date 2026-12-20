@@ -16,7 +16,7 @@
 #include <m-string.h>
 
 #define MENU_C64_ROWS     3
-#define MENU_COMPACT_ROWS 4
+#define MENU_COMPACT_ROWS 5
 
 struct Menu {
     View* view;
@@ -312,7 +312,7 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
             const bool c64 = momentum_settings.menu_style == MenuStyleC64;
             const size_t rows = c64 ? MENU_C64_ROWS : MENU_COMPACT_ROWS;
             const size_t page_size = 2 * rows;
-            const int32_t row_height = c64 ? 13 : 15;
+            const int32_t row_height = c64 ? 13 : 12;
             const int32_t inset = c64 ? 2 : 3;
             const int32_t top = c64 ? 25 : 2;
             canvas_set_font(canvas, FontCompact);
@@ -421,11 +421,11 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
             menu_centered_icon(canvas, item, 43, 24, 35, 32);
             canvas_draw_frame(canvas, 0, 0, 128, 64);
 
-            const size_t end = MIN(position + 4, items_count);
+            const size_t end = MIN(position + 5, items_count);
             for(size_t i = position; i < end; i++) {
                 MenuItem* item = MenuItemArray_get(model->items, i);
                 menu_get_name(item, name, true);
-                const int32_t baseline = 14 + 14 * (i - position);
+                const int32_t baseline = 12 + 12 * (i - position);
                 size_t scroll_counter = menu_scroll_counter(model, i == position);
                 elements_scrollable_text_line(canvas, 83, baseline, 43, name, scroll_counter, false);
             }

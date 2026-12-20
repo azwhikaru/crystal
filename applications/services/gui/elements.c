@@ -936,22 +936,12 @@ void elements_text_box(
     canvas_set_font(canvas, FontSecondary);
 }
 
-bool gui_list_uses_cjk_spacing(void) {
-    char tag[LOCALE_TAG_SIZE];
-    locale_get_tag(tag);
-    if(tag[2] && tag[2] != '-') return false;
-    return (tag[0] == 'z' && tag[1] == 'h') || (tag[0] == 'j' && tag[1] == 'a') ||
-           (tag[0] == 'k' && tag[1] == 'o');
-}
-
 GuiListLayout gui_list_layout(size_t height, bool header) {
-    uint8_t row_height = gui_list_uses_cjk_spacing() ? 20 : 16;
-    size_t heading = header ? 16 : 0;
-    size_t available = height > heading ? height - heading : 0;
+    const size_t heading = header ? GUI_LIST_ROW_HEIGHT : 0;
+    const size_t available = height > heading ? height - heading : 0;
     return (GuiListLayout){
-        .row_height = row_height,
-        .rows = MAX(1u, available / row_height),
-        .top = heading + (available % row_height) / 2,
+        .rows = MAX(1u, available / GUI_LIST_ROW_HEIGHT),
+        .top = heading + (available % GUI_LIST_ROW_HEIGHT) / 2,
     };
 }
 

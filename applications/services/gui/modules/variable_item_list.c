@@ -66,7 +66,6 @@ static void variable_item_list_draw_callback(Canvas* canvas, void* _model) {
     model->viewport_height = canvas_height(canvas);
     bool header = variable_item_list_has_header(model);
     const GuiListLayout layout = gui_list_layout(model->viewport_height, header);
-    const uint8_t inset = (layout.row_height - 16) / 2;
     model->window_position = gui_list_window(
         model->window_position, model->position, VariableItemArray_size(model->items), layout.rows);
     uint8_t item_width = canvas_width(canvas) - 5;
@@ -91,7 +90,7 @@ static void variable_item_list_draw_callback(Canvas* canvas, void* _model) {
         uint8_t item_position = position - model->window_position;
         if(item_position < layout.rows) {
             const VariableItem* item = VariableItemArray_cref(it);
-            uint8_t item_y = layout.top + item_position * layout.row_height + inset;
+            uint8_t item_y = layout.top + item_position * GUI_LIST_ROW_HEIGHT;
             uint8_t item_text_y = item_y + 12;
             size_t scroll_counter = 0;
 

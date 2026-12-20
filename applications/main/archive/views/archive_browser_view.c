@@ -198,9 +198,9 @@ static void render_item_menu(Canvas* canvas, ArchiveBrowserViewModel* model) {
         }
     }
     const size_t size_menu = menu_array_size(model->context_menu);
-    const size_t visible = MIN(size_menu, 3u);
+    const size_t visible = MIN(size_menu, 4u);
     const size_t first = model->menu_idx < visible ? 0 : model->menu_idx + 1 - visible;
-    const int32_t row_height = 14;
+    const int32_t row_height = 12;
     const int32_t menu_height = (visible + 1) * row_height + 2;
     canvas_set_font(canvas, FontCompact);
 
@@ -213,12 +213,12 @@ static void render_item_menu(Canvas* canvas, ArchiveBrowserViewModel* model) {
         model->menu_manage ? L10N(ArchiveManage) : L10N(ArchiveActions));
     elements_string_fit_width(canvas, label, 54);
     canvas_draw_str_aligned(
-        canvas, 92, 14, AlignCenter, AlignBottom, furi_string_get_cstr(label));
+        canvas, 92, 13, AlignCenter, AlignBottom, furi_string_get_cstr(label));
     if(model->menu_can_switch) {
         if(model->menu_manage) {
-            canvas_draw_icon(canvas, 59, 6, &I_ButtonLeft_4x7);
+            canvas_draw_icon(canvas, 59, 5, &I_ButtonLeft_4x7);
         } else {
-            canvas_draw_icon(canvas, 121, 6, &I_ButtonRight_4x7);
+            canvas_draw_icon(canvas, 121, 5, &I_ButtonRight_4x7);
         }
     }
     for(size_t row = 0; row < visible; row++) {
@@ -226,11 +226,14 @@ static void render_item_menu(Canvas* canvas, ArchiveBrowserViewModel* model) {
         const int32_t y = (row + 1) * row_height;
         furi_string_set_str(label, locale_resource_text(current->label));
         elements_string_fit_width(canvas, label, 56);
-        canvas_draw_str(canvas, 68, 14 + y, furi_string_get_cstr(label));
+        canvas_draw_str(canvas, 68, 13 + y, furi_string_get_cstr(label));
         if(first + row == model->menu_idx)
-            canvas_draw_icon(canvas, 59, 6 + y, &I_ButtonRight_4x7);
+            canvas_draw_icon(canvas, 59, 5 + y, &I_ButtonRight_4x7);
     }
     furi_string_free(label);
+
+    if(size_menu > visible)
+        elements_scrollbar_pos(canvas, 127, 15, visible * row_height - 2, model->menu_idx, size_menu);
 }
 
 static void archive_draw_frame(Canvas* canvas, uint16_t idx, bool scrollbar, bool moving) {

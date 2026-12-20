@@ -141,6 +141,12 @@ persistence. For characters outside Zpix, use the
    Check startup, language changes, persistence, partial translations,
    core screens with the card removed, and the rebuilt app packages.
    Check the LCD in both languages and record any hardware-only paths.
+   Include firmware shortcuts into bundled apps and exercise each visible
+   control in its different states.
+5. Run the release package audit from the
+   [App localization adaptation guide](AppLocalization.md#audit-the-shipped-sd-card).
+   Record which packages were inspected on screen and which still have
+   localization candidates.
 
 ```sh
 python3 scripts/check_locale.py

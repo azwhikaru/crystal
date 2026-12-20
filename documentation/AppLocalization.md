@@ -162,3 +162,54 @@ generated `files/locales/` directory goes into the package.
    the host while loading and unloading the plugin.
 4. Rebuild and test against the target SDK after a firmware port.
    Ship the package with its firmware API compatibility.
+
+## Audit the shipped SD card
+
+Run the audit against the completed update archive. It includes every
+packaged FAP and FAL, including applications from the Momentum Apps
+submodule.
+
+```sh
+python3 scripts/audit_release_locales.py path/to/update.tgz app-locales.json
+```
+
+The report maps each package to its manifest, compares declared language
+packs with the packaged data, and lists literal-text candidates.
+A missing or stale declared pack fails the audit. Each candidate still
+needs review for context. Check the app's custom drawing, asset text,
+data labels, and layout in the emulator before recording coverage.
+
+Open an app through the routes people use, including firmware shortcuts.
+For Nightstand Clock, short-press Left on the desktop. Press OK to start
+and stop the stopwatch, press OK again to resume, and press Left to
+reset. Check English and Simplified Chinese with both time formats and
+exercise the morning and afternoon labels.
+
+## Restore and port the bundled Momentum Apps changes
+
+The firmware pins a local Momentum Apps revision. The incremental
+bundle at `patches/momentum-apps-i18n.bundle` carries the app changes
+above the upstream base. On a new checkout with an empty
+`applications/external` directory, import the base and bundle before
+the first full build.
+
+```sh
+repo=$(git rev-parse --show-toplevel)
+apps="$repo/applications/external"
+git init "$apps"
+git -C "$apps" fetch --depth=1 \
+  https://github.com/Next-Flip/Momentum-Apps.git \
+  85b0cdb4e7dec08d16db6ceea3ec3fc5078bedb4
+git -C "$apps" fetch "$repo/patches/momentum-apps-i18n.bundle" \
+  refs/heads/fork/i18n-mntm-012
+git -C "$repo" submodule init applications/external
+git -C "$repo" submodule absorbgitdirs applications/external
+git -C "$repo" submodule update --no-fetch applications/external
+git -C "$repo" submodule update --init --recursive
+```
+
+For a new upstream revision, inspect or cherry-pick the app commits
+above the listed base, rebuild the FAPs, and run the package and emulator
+checks. Keep each app's manifest ID, locale directory, and resources
+together. Update the firmware's submodule pin and incremental bundle
+when recording the port.

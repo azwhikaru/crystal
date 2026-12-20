@@ -1,6 +1,6 @@
 #include "button_menu.h"
 
-#include <gui/canvas.h>
+#include <gui/canvas_i.h>
 #include <gui/elements.h>
 #include <input/input.h>
 
@@ -12,8 +12,8 @@
 
 #define SCROLL_INTERVAL    (333)
 #define ITEM_FIRST_OFFSET  17
-#define ITEM_NEXT_OFFSET   4
-#define ITEM_HEIGHT        14
+#define ITEM_NEXT_OFFSET   2
+#define ITEM_HEIGHT        15
 #define ITEM_WIDTH         64
 #define BUTTONS_PER_SCREEN 6
 
@@ -40,90 +40,37 @@ typedef struct {
     FuriTimer* scroll_timer;
 } ButtonMenuModel;
 
-static void button_menu_draw_text(
+static void button_menu_draw_button(
     Canvas* canvas,
-    uint8_t item_x,
-    uint8_t item_y,
-    const char* text,
+    uint8_t item_position,
+    const ButtonMenuItem* item,
     bool selected,
-    ButtonMenuModel* model) {
-    FuriString* disp_str;
-    disp_str = furi_string_alloc_set(text);
-    bool draw_static = true;
-
+    size_t scroll_counter) {
+    const int32_t y = ITEM_FIRST_OFFSET + item_position * (ITEM_HEIGHT + ITEM_NEXT_OFFSET);
+    canvas_set_color(canvas, ColorBlack);
     if(selected) {
-        size_t text_width = canvas_string_width(canvas, furi_string_get_cstr(disp_str));
-        if(text_width >= ITEM_WIDTH - 8) {
-            elements_scrollable_text_line(
-                canvas,
-                item_x + 4,
-                item_y + ITEM_HEIGHT - 4,
-                ITEM_WIDTH - 8,
-                disp_str,
-                model->scroll_counter,
-                false);
-            draw_static = false;
+        if(item->type == ButtonMenuItemTypeControl) {
+            elements_slightly_rounded_box(canvas, 0, y, ITEM_WIDTH, ITEM_HEIGHT);
+        } else {
+            canvas_draw_rbox(canvas, 0, y, ITEM_WIDTH, ITEM_HEIGHT, 5);
         }
-    }
-
-    if(draw_static) {
-        elements_string_fit_width(canvas, disp_str, ITEM_WIDTH - 6);
-        canvas_draw_str_aligned(
-            canvas,
-            item_x + (ITEM_WIDTH / 2),
-            item_y + (ITEM_HEIGHT / 2),
-            AlignCenter,
-            AlignCenter,
-            furi_string_get_cstr(disp_str));
-    }
-
-    furi_string_free(disp_str);
-}
-
-static void button_menu_draw_control_button(
-    Canvas* canvas,
-    uint8_t item_position,
-    const char* text,
-    bool selected,
-    ButtonMenuModel* model) {
-    furi_assert(canvas);
-    furi_assert(text);
-
-    uint8_t item_x = 0;
-    uint8_t item_y = ITEM_FIRST_OFFSET + (item_position * (ITEM_HEIGHT + ITEM_NEXT_OFFSET));
-
-    canvas_set_color(canvas, ColorBlack);
-
-    if(selected) {
-        elements_slightly_rounded_box(canvas, item_x, item_y, ITEM_WIDTH, ITEM_HEIGHT);
         canvas_set_color(canvas, ColorWhite);
+    } else if(item->type != ButtonMenuItemTypeControl) {
+        canvas_draw_rframe(canvas, 0, y, ITEM_WIDTH, ITEM_HEIGHT, 5);
     }
 
-    button_menu_draw_text(canvas, item_x, item_y, text, selected, model);
-}
-
-static void button_menu_draw_common_button(
-    Canvas* canvas,
-    uint8_t item_position,
-    const char* text,
-    bool selected,
-    ButtonMenuModel* model) {
-    furi_assert(canvas);
-    furi_assert(text);
-
-    uint8_t item_x = 0;
-    uint8_t item_y = ITEM_FIRST_OFFSET + (item_position * (ITEM_HEIGHT + ITEM_NEXT_OFFSET));
-
-    canvas_set_color(canvas, ColorBlack);
-
-    if(selected) {
-        canvas_draw_rbox(canvas, item_x, item_y, ITEM_WIDTH, ITEM_HEIGHT, 5);
-        canvas_set_color(canvas, ColorWhite);
-    } else {
-        canvas_draw_rframe(canvas, item_x, item_y, ITEM_WIDTH, ITEM_HEIGHT, 5);
-    }
-
-    button_menu_draw_text(canvas, item_x, item_y, text, selected, model);
+    FuriString* label = furi_string_alloc_set_str(locale_resource_text(item->label));
+    const int32_t baseline = y + 2 + canvas_current_font_ascent(canvas);
+    elements_scrollable_text_line_centered(
+        canvas,
+        ITEM_WIDTH / 2,
+        baseline,
+        ITEM_WIDTH - 8,
+        label,
+        selected ? scroll_counter : 0,
+        !selected,
+        true);
+    furi_string_free(label);
 }
 
 static void button_menu_view_draw_callback(Canvas* canvas, void* _model) {
@@ -131,35 +78,33 @@ static void button_menu_view_draw_callback(Canvas* canvas, void* _model) {
     furi_assert(_model);
 
     ButtonMenuModel* model = (ButtonMenuModel*)_model;
-    canvas_set_font(canvas, FontSecondary);
+    canvas_set_font(canvas, FontCompact);
 
     const size_t active_screen = model->position / BUTTONS_PER_SCREEN;
     const size_t items_size = ButtonMenuItemArray_size(model->items);
     const size_t max_screen = items_size ? (items_size - 1) / BUTTONS_PER_SCREEN : 0;
 
     if(active_screen > 0) {
-        canvas_draw_icon(canvas, 28, 1, &I_InfraredArrowUp_4x8);
+        canvas_draw_icon(canvas, 58, 4, &I_InfraredArrowUp_4x8);
     }
 
     if(max_screen > active_screen) {
-        canvas_draw_icon(canvas, 28, 123, &I_InfraredArrowDown_4x8);
+        canvas_draw_icon(canvas, 30, 119, &I_InfraredArrowDown_4x8);
     }
 
     if(locale_resource_valid(model->header)) {
-        FuriString* disp_str;
-        disp_str = furi_string_alloc_set(locale_resource_text(model->header));
-        size_t header_width = canvas_string_width(canvas, furi_string_get_cstr(disp_str));
-
-        if(header_width >= ITEM_WIDTH - 8) {
-            elements_scrollable_text_line(
-                canvas, 3, 13, ITEM_WIDTH - 8, disp_str, model->scroll_counter, false);
-        } else {
-            elements_string_fit_width(canvas, disp_str, ITEM_WIDTH - 8);
-            canvas_draw_str_aligned(
-                canvas, 32, 10, AlignCenter, AlignCenter, furi_string_get_cstr(disp_str));
-        }
-
-        furi_string_free(disp_str);
+        FuriString* label = furi_string_alloc_set_str(locale_resource_text(model->header));
+        const size_t width = max_screen > 0 ? 54 : 60;
+        elements_scrollable_text_line_centered(
+            canvas,
+            width / 2 + 2,
+            12,
+            width,
+            label,
+            model->scroll_counter,
+            false,
+            true);
+        furi_string_free(label);
     }
 
     size_t item_position = 0;
@@ -168,21 +113,12 @@ static void button_menu_view_draw_callback(Canvas* canvas, void* _model) {
     for(ButtonMenuItemArray_it(it, model->items); !ButtonMenuItemArray_end_p(it);
         ButtonMenuItemArray_next(it), ++item_position) {
         if(active_screen == (item_position / BUTTONS_PER_SCREEN)) {
-            if(ButtonMenuItemArray_cref(it)->type == ButtonMenuItemTypeControl) {
-                button_menu_draw_control_button(
-                    canvas,
-                    item_position % BUTTONS_PER_SCREEN,
-                    locale_resource_text(ButtonMenuItemArray_cref(it)->label),
-                    (item_position == model->position),
-                    model);
-            } else if(ButtonMenuItemArray_cref(it)->type == ButtonMenuItemTypeCommon) {
-                button_menu_draw_common_button(
-                    canvas,
-                    item_position % BUTTONS_PER_SCREEN,
-                    locale_resource_text(ButtonMenuItemArray_cref(it)->label),
-                    (item_position == model->position),
-                    model);
-            }
+            button_menu_draw_button(
+                canvas,
+                item_position % BUTTONS_PER_SCREEN,
+                ButtonMenuItemArray_cref(it),
+                item_position == model->position,
+                model->scroll_counter);
         }
     }
 }

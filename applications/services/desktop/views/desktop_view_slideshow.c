@@ -87,34 +87,49 @@ static bool desktop_view_slideshow_input(InputEvent* event, void* context) {
     if(model->slideshow->icon.frame_count == 7) {
         if(event->type == InputTypeShort) {
             update_view = true;
-            switch(model->slideshow->current_frame) {
-            case 0:
-                if(event->key == InputKeyRight) slideshow_advance(model->slideshow);
-                break;
-            case 1:
-                if(event->key == InputKeyUp) {
-                    slideshow_advance(model->slideshow);
-                    furi_timer_start(instance->auto_timer, 2 * furi_kernel_get_tick_frequency());
+            if(model->slideshow->localized) {
+                if(event->key == InputKeyBack || event->key == InputKeyLeft) {
+                    if(model->slideshow->current_frame == 0 && event->key == InputKeyBack) {
+                        instance->callback(DesktopSlideshowCompleted, instance->context);
+                    } else {
+                        slideshow_goback(model->slideshow);
+                    }
+                } else if(event->key == InputKeyRight || event->key == InputKeyOk ||
+                          (event->key == InputKeyUp && model->slideshow->current_frame == 1)) {
+                    if(!slideshow_advance(model->slideshow)) {
+                        instance->callback(DesktopSlideshowCompleted, instance->context);
+                    }
                 }
-                break;
-            case 5:
-                furi_timer_stop(instance->auto_timer);
-                if(event->key == InputKeyRight) {
-                    slideshow_advance(model->slideshow);
-                } else if(event->key == InputKeyLeft) {
-                    model->slideshow->current_frame = 2;
-                    furi_timer_start(instance->auto_timer, 2 * furi_kernel_get_tick_frequency());
+            } else {
+                switch(model->slideshow->current_frame) {
+                case 0:
+                    if(event->key == InputKeyRight) slideshow_advance(model->slideshow);
+                    break;
+                case 1:
+                    if(event->key == InputKeyUp) {
+                        slideshow_advance(model->slideshow);
+                        furi_timer_start(instance->auto_timer, 2 * furi_kernel_get_tick_frequency());
+                    }
+                    break;
+                case 5:
+                    furi_timer_stop(instance->auto_timer);
+                    if(event->key == InputKeyRight) {
+                        slideshow_advance(model->slideshow);
+                    } else if(event->key == InputKeyLeft) {
+                        model->slideshow->current_frame = 2;
+                        furi_timer_start(instance->auto_timer, 2 * furi_kernel_get_tick_frequency());
+                    }
+                    break;
+                case 6:
+                    if(event->key == InputKeyOk) {
+                        instance->callback(DesktopSlideshowCompleted, instance->context);
+                    } else if(event->key == InputKeyLeft) {
+                        model->slideshow->current_frame = 0;
+                    }
+                    break;
+                default:
+                    break;
                 }
-                break;
-            case 6:
-                if(event->key == InputKeyOk) {
-                    instance->callback(DesktopSlideshowCompleted, instance->context);
-                } else if(event->key == InputKeyLeft) {
-                    model->slideshow->current_frame = 0;
-                }
-                break;
-            default:
-                break;
             }
         }
     } else {
@@ -161,12 +176,10 @@ static void desktop_first_start_timer_callback(void* context) {
 static void desktop_first_start_auto_timer_callback(void* context) {
     DesktopSlideshowView* instance = context;
     DesktopSlideshowViewModel* model = view_get_model(instance->view);
-    if(model->slideshow->current_frame < 5 && model->slideshow->current_frame > 1) {
-        slideshow_advance(model->slideshow);
-    } else {
-        furi_timer_stop(instance->auto_timer);
-    }
-    view_commit_model(instance->view, true);
+    const bool advance = model->slideshow->current_frame > 1 &&
+                         model->slideshow->current_frame < 5;
+    if(advance) slideshow_advance(model->slideshow);
+    view_commit_model(instance->view, advance);
 }
 
 static void desktop_view_slideshow_enter(void* context) {

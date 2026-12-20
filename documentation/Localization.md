@@ -6,6 +6,10 @@ native applications (FAPs), and independently distributed native plugins
 The firmware also includes Simplified Chinese (`zh-CN`) and starts in that
 language on a fresh installation.
 
+For step-by-step workflows, see the
+[Firmware localization adaptation guide](FirmwareLocalization.md) and the
+[App localization adaptation guide](AppLocalization.md).
+
 ## Architecture
 
 - Firmware and statically linked application resources are compiled into a
@@ -331,8 +335,9 @@ large Unicode tables or entire language/font packs into the application heap.
    text supplied across files, application assets, and rendered layouts in
    each supported language. Momentum's bundled first-run and post-update
    slides keep artwork in the package and draw their captions from the
-   firmware catalog at runtime. Custom slideshow files retain their own
-   content.
+   firmware catalog at runtime. Bundled desktop animations resolve captions
+   from the desktop catalog. Custom slides and animations can carry their
+   own text.
 4. Build the firmware and SDK, install the matching SD resources, and test
    language selection, fallback and the application's entry points.
 

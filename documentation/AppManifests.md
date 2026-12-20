@@ -55,6 +55,9 @@ The following parameters are used only for [FAPs](./AppsOnSDCard.md):
 - **fap_description**: string, may be empty. Short app description.
 - **fap_author**: string, may be empty. App's author.
 - **fap_weburl**: string, may be empty. App's homepage.
+- **fap_locales** defines the app's locale catalog directory. See the
+  [App localization adaptation guide](AppLocalization.md).
+- **fal_locale_parent** shares a host app's locale domain with an embedded FAL.
 - **fap_icon_assets**: string. If present, it defines a folder name to be used for gathering image assets for this app. These images will be preprocessed and built alongside the app. See [FAP assets](AppsOnSDCard.md) for details.
 - **fap_extbuild**: provides support for parts of app sources to be built by external tools. Contains a list of `ExtFile(path="file name", command="shell command")` definitions. `fbt` will run the specified command for each file in the list.
 - **fal_embedded**: boolean, default `False`. Applies only to PLUGIN type. If `True`, the plugin will be embedded into host app's .fap file as a resource and extracted to `apps_assets/APPID` folder on its start. This allows plugins to be distributed as a part of the host app.

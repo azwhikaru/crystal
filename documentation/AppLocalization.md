@@ -1,0 +1,161 @@
+# App localization adaptation guide
+
+Each FAP and independently distributed FAL owns a locale namespace. Its
+packages carry the translations in their asset sections. The app follows
+the system language and resolves missing entries through the language
+fallback chain to the package's English catalog.
+
+## Add the catalog
+
+The [Locale Example](../applications/examples/example_locale/) is a
+working starting point. Put the catalog beside `application.fam`.
+
+```text
+my_app/
+  application.fam
+  my_app.c
+  locales/
+    catalog.json
+    en-US.json
+    zh-CN.json
+    fr-FR.json
+```
+
+Use `{"scope": "app"}` in `catalog.json`. Add `fap_locales="locales"`
+to the app's manifest. Keep `appid` stable across releases because it
+defines the resource namespace.
+
+```python
+App(
+    appid="my_app",
+    name="My App",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="my_app",
+    requires=["gui"],
+    fap_category="Tools",
+    fap_locales="locales",
+)
+```
+
+Create a complete `en-US.json`.
+
+```json
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "Title": "My App",
+    "ActionSave": "Save",
+    "FilesFound": "%u files found"
+  }
+}
+```
+
+Add another language in a UTF-8 file named for its canonical tag. This
+`fr-FR.json` intentionally relies on English for two messages.
+
+```json
+{
+  "language": "fr-FR",
+  "name": "Français",
+  "messages": {
+    "ActionSave": "Enregistrer"
+  }
+}
+```
+
+Preserve printf conversions and GUI markers. When an app reads standard
+labels from a data file, map its known tokens to locale keys at the UI
+boundary. For example, the Infrared app can display a translated label
+for `Vol_up` while using the original token to identify the signal.
+User-authored names can pass through as text.
+
+## Choose an API by lifetime
+
+```c
+#include <locale/locale_strings.h>
+
+submenu_set_header_ref(submenu, L10N_REF(Title));
+submenu_add_item_ref(submenu, L10N_REF(ActionSave), 0, on_save, context);
+furi_string_printf(summary, L10N(FilesFound), (unsigned)count);
+```
+
+- Keep `L10N_REF(Key)` values in persistent UI models and static tables.
+  Reference-aware controls resolve the label at display time.
+- Consume `L10N(Key)` within the current call for drawing, formatting, or
+  a setter that copies bytes. Pack results share a six-entry thread-local
+  cache. Make an owned copy before retaining text or passing it across
+  a thread or callback.
+- For a buffer you own, call
+  `locale_resource_read(L10N_REF(ActionSave), label, sizeof(label))`.
+  Handle a false result and measure the rendered width.
+- Use `locale_get_tag()` for the current language and
+  `locale_get_generation()` when caching formatted text. If a running app
+  needs an explicit notification, subscribe to `locale_get_language_pubsub()`
+  and queue a refresh on the app's event loop. Read the current tag when
+  handling the event and unsubscribe on exit.
+
+## Build and ship the resources
+
+### FAP
+
+Build with the SDK from the intended firmware release. In the firmware
+tree, the following commands validate the catalogs and build the example.
+
+```sh
+python3 scripts/check_locale.py
+FBT_NO_SYNC=1 ./fbt DEBUG=0 COMPACT=1 fap_example_locale
+```
+
+The example FAP is `build/f7-firmware-C/.extapps/example_locale.fap`.
+Copy it to the SD card and launch it from the app browser. For a
+standalone project, activate the matching fork SDK in uFBT and run
+`ufbt` from the app directory. The SDK ships the same locale build tools.
+
+The builder adds the packs to `.fapassets`. Distribute the rebuilt FAP
+when an app translation changes. SDK headers and generated packs are
+build outputs.
+
+### FAL
+
+For a separately installed native plugin, declare `fap_locales` on its
+`FlipperAppType.PLUGIN` manifest with its own `appid` and catalog.
+
+For an embedded plugin sharing a host catalog, set `fal_embedded=True`,
+include the host ID in `requires`, and set `fal_locale_parent` to the
+host ID. Both manifests point `fap_locales` to the same catalog directory.
+The host embeds one copy of the packs and the plugin uses its namespace.
+
+### Component catalogs and conventional asset builds
+
+Set `"includes": ["../common/locales"]` in `catalog.json` to include a
+component catalog of the same scope. The builder tracks the included
+files and rejects cycles and conflicting messages.
+
+With an SDK that exposes the locale API and uses a conventional asset
+builder, generate the packs and ID header from the app directory.
+
+```sh
+python3 /path/to/firmware/scripts/locale_pack.py app --source locales \
+  --domain my_app --output files --header locale_app_ids.h
+```
+
+Declare `fap_file_assets="files"` and `cdefines=["LOCALE_APP_CATALOG"]`
+in the manifest. Keep `locale_app_ids.h` on the app's include path. The
+generated `files/locales/` directory goes into the package.
+
+## Verify a release
+
+1. Build with the release SDK and launch the FAP in English and
+   Simplified Chinese. Open the nested scenes and error states. Check
+   labels from data and artwork along with direct GUI text.
+2. Install a matching test system pack on an emulator card, select its
+   language in **Settings → System → Language**, and reopen the app.
+   Check its translations and English fallback. The Locale Example has
+   a partial French catalog for this test.
+3. Rename a test copy of the package and launch it. Confirm that the
+   application still resolves its own resources. Upgrade from the
+   previous package and confirm the new strings. For FALs, exercise
+   the host while loading and unloading the plugin.
+4. Rebuild and test against the target SDK after a firmware port.
+   Ship the package with its firmware API compatibility.

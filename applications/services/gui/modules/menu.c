@@ -15,6 +15,8 @@
 #include <momentum/momentum.h>
 #include <m-string.h>
 
+#define MENU_COMPACT_ROWS 6U
+
 struct Menu {
     View* view;
 
@@ -166,6 +168,10 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
                 menu_centered_icon(canvas, item, x_off, y_off, 40, 20);
                 menu_get_name(item, name, true);
                 size_t scroll_counter = menu_scroll_counter(model, selected);
+                if(strcmp(locale_resource_default(item->label), "Sub-GHz") == 0) {
+                    furi_string_set_str(name, L10N(GuiMenuSubGHzShort));
+                }
+                if(!selected) elements_string_fit_width(canvas, name, 36);
                 elements_scrollable_text_line_centered(
                     canvas, 20 + x_off, 26 + y_off, 36, name, scroll_counter, false, true);
                 if(selected) {
@@ -301,79 +307,67 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
             break;
         }
         case MenuStyleC64: {
-            size_t index;
-            size_t y_off, x_off;
-
-            canvas_set_font(canvas, FontKeyboard);
+            canvas_set_font(canvas, FontBatteryPercent);
+            furi_string_set_str(name, L10N(LocaleFLIPPADORE64BASIC));
+            elements_string_fit_width(canvas, name, 124);
             canvas_draw_str_aligned(
-                canvas, 64, 0, AlignCenter, AlignTop, L10N(LocaleFLIPPADORE64BASIC));
+                canvas, 64, 0, AlignCenter, AlignTop, furi_string_get_cstr(name));
+            furi_string_printf(name, L10N(GuiC64BytesFree), memmgr_get_free_heap());
+            elements_string_fit_width(canvas, name, 124);
+            canvas_draw_str_aligned(
+                canvas, 64, 7, AlignCenter, AlignTop, furi_string_get_cstr(name));
+            canvas_set_font(canvas, FontCompact);
 
-            char memstr[48];
-            snprintf(memstr, sizeof(memstr), L10N(GuiC64BytesFree), memmgr_get_free_heap());
-            canvas_draw_str_aligned(canvas, 64, 9, AlignCenter, AlignTop, memstr);
-
-            canvas_set_font(canvas, FontKeyboard);
-
-            for(size_t i = 0; i < 2; i++) {
-                for(size_t j = 0; j < 5; j++) {
-                    index = i * 5 + j + (position - (position % 10));
+            for(size_t column = 0; column < 2; column++) {
+                for(size_t row = 0; row < 5; row++) {
+                    size_t index = column * 5 + row + (position - (position % 10));
                     if(index >= items_count) continue;
-                    y_off = (9 * j) + 13;
-                    x_off = 64 * i;
+                    int32_t x = 64 * column;
+                    int32_t y = 14 + 10 * row;
                     bool selected = index == position;
-                    size_t scroll_counter = menu_scroll_counter(model, selected);
                     if(selected) {
-                        canvas_draw_box(canvas, x_off, y_off + 4, 64, 9);
+                        canvas_draw_box(canvas, x, y, 64, 10);
                         canvas_set_color(canvas, ColorWhite);
                     }
+
                     item = MenuItemArray_get(model->items, index);
                     menu_get_name(item, name, true);
-
-                    char indexstr[5];
-                    snprintf(indexstr, sizeof(indexstr), "%d.", index);
-                    furi_string_replace_at(name, 0, 0, indexstr);
-
+                    char number[12];
+                    snprintf(number, sizeof(number), "%zu.", index);
+                    furi_string_replace_at(name, 0, 0, number);
                     elements_scrollable_text_line(
-                        canvas, x_off + 2, y_off + 12, 60, name, scroll_counter, false);
+                        canvas, x + 2, y + 8, 60, name, menu_scroll_counter(model, selected), false);
 
-                    if(selected) {
-                        canvas_set_color(canvas, ColorBlack);
-                    }
+                    if(selected) canvas_set_color(canvas, ColorBlack);
                 }
             }
-
             break;
         }
         case MenuStyleCompact: {
-            size_t index;
-            size_t y_off, x_off;
+            // Compact rows use the full 10 pixels required by the compact Zpix font.
+            const size_t page_size = 2 * MENU_COMPACT_ROWS;
+            canvas_set_font(canvas, FontCompact);
 
-            canvas_set_font(canvas, FontBatteryPercent);
-
-            for(size_t i = 0; i < 2; i++) {
-                for(size_t j = 0; j < 8; j++) {
-                    index = i * 8 + j + (position - (position % 16));
+            for(size_t column = 0; column < 2; column++) {
+                for(size_t row = 0; row < MENU_COMPACT_ROWS; row++) {
+                    size_t index = column * MENU_COMPACT_ROWS + row + (position - (position % page_size));
                     if(index >= items_count) continue;
-                    y_off = (8 * j);
-                    x_off = 64 * i;
+                    int32_t x = 64 * column;
+                    int32_t y = 2 + 10 * row;
                     bool selected = index == position;
-                    size_t scroll_counter = menu_scroll_counter(model, selected);
                     if(selected) {
-                        canvas_draw_box(canvas, x_off, y_off, 64, 8);
+                        canvas_draw_box(canvas, x, y, 64, 10);
                         canvas_set_color(canvas, ColorWhite);
                     }
+
                     item = MenuItemArray_get(model->items, index);
                     menu_get_name(item, name, true);
-
                     elements_scrollable_text_line(
-                        canvas, x_off + 1, y_off + 7, 62, name, scroll_counter, false);
+                        canvas, x + 1, y + 8, 62, name, menu_scroll_counter(model, selected), false);
 
-                    if(selected) {
-                        canvas_set_color(canvas, ColorBlack);
-                    }
+                    if(selected) canvas_set_color(canvas, ColorBlack);
                 }
             }
-
             break;
         }
         case MenuStyleMNTM: {
@@ -951,10 +945,10 @@ static void menu_process_left(Menu* menu) {
                 }
                 break;
             case MenuStyleCompact:
-                if((position % 16) < 8) {
-                    position = position + 8;
+                if(position % (2 * MENU_COMPACT_ROWS) < MENU_COMPACT_ROWS) {
+                    if(position + MENU_COMPACT_ROWS < count) position += MENU_COMPACT_ROWS;
                 } else {
-                    position = position - 8;
+                    position -= MENU_COMPACT_ROWS;
                 }
                 break;
 
@@ -1016,10 +1010,10 @@ static void menu_process_right(Menu* menu) {
                 }
                 break;
             case MenuStyleCompact:
-                if((position % 16) < 8) {
-                    position = position + 8;
+                if(position % (2 * MENU_COMPACT_ROWS) < MENU_COMPACT_ROWS) {
+                    if(position + MENU_COMPACT_ROWS < count) position += MENU_COMPACT_ROWS;
                 } else {
-                    position = position - 8;
+                    position -= MENU_COMPACT_ROWS;
                 }
                 break;
 

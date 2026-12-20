@@ -1,12 +1,24 @@
 #include <locale/locale_strings.h>
 #include "battery_info.h"
 #include <furi.h>
-#include <gui/elements_i.h>
+#include <gui/elements.h>
 #include <assets_icons.h>
 #include <locale/locale.h>
 
 #define LOW_CHARGE_THRESHOLD         (10)
 #define HIGH_DRAIN_CURRENT_THRESHOLD (-100)
+
+static void battery_draw_text(
+    Canvas* canvas, int32_t x, int32_t baseline, size_t width, const char* text) {
+    if(canvas_string_width(canvas, text) <= width) {
+        canvas_draw_str_aligned(canvas, x, baseline, AlignCenter, AlignBottom, text);
+    } else {
+        FuriString* line = furi_string_alloc_set_str(text);
+        elements_scrollable_text_line_centered(
+            canvas, x, baseline, width, line, ELEMENTS_TEXT_SCROLL_AUTO, false, true);
+        furi_string_free(line);
+    }
+}
 
 static void draw_stat(
     Canvas* canvas,
@@ -18,7 +30,7 @@ static void draw_stat(
     canvas_draw_rframe(canvas, x, y, 30, height, 2);
     canvas_draw_icon(canvas, x + 7, y, icon);
 
-    elements_draw_fitted_text(canvas, x + 15, y + height - 3, AlignCenter, AlignBottom, 28, value);
+    battery_draw_text(canvas, x + 15, y + height - 3, 28, value);
 }
 
 static void draw_battery(Canvas* canvas, const BatteryInfoModel* data) {
@@ -150,8 +162,7 @@ static void battery_info_draw_callback(Canvas* canvas, void* context) {
             sec % 60);
         const int32_t uptime_width = right - left;
         if(uptime_width > 0) {
-            elements_draw_fitted_text(
-                canvas, (left + right) / 2, 61, AlignCenter, AlignBottom, uptime_width, value);
+            battery_draw_text(canvas, (left + right) / 2, 61, uptime_width, value);
         }
     }
 }

@@ -16,7 +16,7 @@ Bubble slots: 2
 Slot: 0
 X: 78
 Y: 16
-Text: F*&K!!!
+Text: @i18n:DesktopBubbleBoxingYell
 AlignH: Left
 AlignV: Bottom
 StartFrame: 2
@@ -25,7 +25,7 @@ EndFrame: 4
 Slot: 1
 X: 78
 Y: 16
-Text: What ya\nlookin at?!
+Text: @i18n:DesktopBubbleBoxingStare
 AlignH: Left
 AlignV: Center
 StartFrame: 10

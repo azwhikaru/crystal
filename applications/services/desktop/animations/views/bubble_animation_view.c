@@ -11,6 +11,8 @@
 #include <input/input.h>
 #include <stdint.h>
 #include <core/dangerous_defines.h>
+#include <locale/locale_resource.h>
+#include <toolbox/crc32_calc.h>
 
 #define ACTIVE_SHIFT 2
 
@@ -84,7 +86,15 @@ static void bubble_animation_draw_callback(Canvas* canvas, void* model_) {
         if((model->current_frame >= bubble->start_frame) &&
            (model->current_frame <= bubble->end_frame)) {
             const Bubble* b = &bubble->bubble;
-            elements_bubble_str(canvas, b->x, b->y, b->text, b->align_h, b->align_v);
+            const char* text = b->text;
+            if(!text) return;
+            static const char prefix[] = "@i18n:";
+            if(strncmp(text, prefix, sizeof(prefix) - 1) == 0) {
+                const char* key = text + sizeof(prefix) - 1;
+                text = locale_resource_lookup(0, crc32_calc_buffer(0, key, strlen(key)), 0);
+            }
+            canvas_set_font(canvas, FontCompact);
+            elements_bubble_str(canvas, b->x, b->y, text, b->align_h, b->align_v);
         }
     }
 }

@@ -7,7 +7,17 @@ from collections import defaultdict
 from pathlib import Path
 
 from generate_zpix import read_bdf
-from locale_resources import CHINESE, C_STRING, DEFAULT_LANGUAGE, FORMAT as LOCALE_FORMAT, decode_c_string, discover_catalogs, merge_catalogs
+from locale_resources import (
+    CHINESE,
+    C_STRING,
+    DEFAULT_LANGUAGE,
+    FORMAT as LOCALE_FORMAT,
+    decode_c_string,
+    discover_catalogs,
+    format_signature,
+    merge_catalogs,
+    read_catalog,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "applications"
@@ -338,6 +348,35 @@ def check_source(path, resources, errors):
                 report(position, function, value)
 
 
+
+def check_animation_captions(glyphs, errors):
+    desktop = read_catalog(CATALOG / "services/desktop/locales")
+    for path in sorted((ROOT / "assets/dolphin").glob("*/*/meta.txt")):
+        # The lab screen displays intentionally scrambled characters.
+        if path.parent.name == "L3_Lab_research_128x54":
+            continue
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.startswith("Text: "):
+                continue
+            prefix = "Text: @i18n:"
+            key = line.removeprefix(prefix)
+            where = f"{path.relative_to(ROOT)}:{number}"
+            if key not in desktop.default or format_signature(desktop.default[key]):
+                errors.append(f"{where}: use a plain desktop locale resource for the caption")
+                continue
+            for tag in (DEFAULT_LANGUAGE, CHINESE):
+                text = desktop.languages[tag].messages.get(key)
+                if not text:
+                    errors.append(f"{where}: missing {tag} caption {key}")
+                    continue
+                lines = text.splitlines()
+                # Allow room for the bubble padding and the tail on either side.
+                widths = [sum(glyphs[ord(char)][1] for char in line if ord(char) in glyphs)
+                          for line in lines]
+                if len(lines) > 5 or max(widths, default=0) > 116:
+                    errors.append(f"{where}: {tag}/{key} exceeds the desktop bubble bounds")
+
+
 def main():
     errors = []
     catalogs, firmware = collect_catalogs(errors)
@@ -345,6 +384,7 @@ def main():
         print("\n".join(errors), file=sys.stderr)
         return 1
     glyphs = read_bdf(ROOT / "assets/fonts/Zpix.bdf")
+    check_animation_captions(glyphs, errors)
     extra_missing = {}
     for catalog in catalogs:
         for tag, language in catalog.languages.items():

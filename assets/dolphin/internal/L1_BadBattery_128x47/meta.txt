@@ -16,7 +16,7 @@ Bubble slots: 1
 Slot: 0
 X: 4
 Y: 21
-Text: I feel so sick!\nI'm dying...
+Text: @i18n:DesktopBubbleBadbatteryFeelingSick
 AlignH: Right
 AlignV: Center
 StartFrame: 0

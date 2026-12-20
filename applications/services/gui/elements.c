@@ -508,6 +508,17 @@ void elements_bubble(Canvas* canvas, int32_t x, int32_t y, size_t width, size_t 
     canvas_set_color(canvas, ColorBlack);
 }
 
+static const char* elements_bubble_line(
+    Canvas* canvas, FuriString* line, const char* text, size_t width, bool last) {
+    size_t count = elements_get_max_bytes_to_fit(canvas, text, width);
+    furi_string_set_strn(line, text, count);
+    text += count;
+    if(*text == '\n') text++;
+    if(last && *text) furi_string_cat(line, L10N(CommonEllipsis));
+    elements_string_fit_width(canvas, line, width);
+    return text;
+}
+
 void elements_bubble_str(
     Canvas* canvas,
     int32_t x,
@@ -518,31 +529,41 @@ void elements_bubble_str(
     furi_check(canvas);
     furi_check(text);
 
+    // The tail needs four pixels outside the body on its chosen edge.
+    int32_t left = horizontal == AlignLeft ? 4 : 0;
+    int32_t right = canvas_width(canvas) - (horizontal == AlignRight ? 4 : 0);
+    int32_t top = (horizontal == AlignCenter && vertical == AlignTop) ? 4 : 0;
+    int32_t bottom = canvas_height(canvas) -
+                     ((horizontal == AlignCenter && vertical == AlignBottom) ? 4 : 0);
     size_t font_height = canvas_current_font_height(canvas);
-    size_t str_width = canvas_string_width(canvas, text);
+    if(!*text || right - left <= 12 || bottom - top < (int32_t)font_height + 4) return;
 
-    // count \n's
-    size_t lines = 1;
-    const char* t = text;
-    while(*t != '\0') {
-        if(*t == '\n') {
-            lines++;
-            size_t temp_width = canvas_string_width(canvas, t + 1);
-            str_width = temp_width > str_width ? temp_width : str_width;
-        }
-        t++;
+    size_t text_width = right - left - 8;
+    size_t max_lines = (bottom - top - 4) / font_height;
+    size_t lines = 0;
+    size_t longest = 4;
+    FuriString* line = furi_string_alloc();
+    for(const char* cursor = text; *cursor && lines < max_lines;) {
+        cursor = elements_bubble_line(canvas, line, cursor, text_width, ++lines == max_lines);
+        longest = MAX(longest, canvas_string_width(canvas, furi_string_get_cstr(line)));
     }
 
-    int32_t frame_x = x;
-    int32_t frame_y = y;
-    size_t frame_width = str_width + 8;
-    size_t frame_height = font_height * lines + 4;
+    size_t frame_width = longest + 8;
+    size_t frame_height = lines * font_height + 4;
+    int32_t frame_x = CLAMP(x, right - (int32_t)frame_width, left);
+    int32_t frame_y = CLAMP(y, bottom - (int32_t)frame_height, top);
 
     canvas_set_color(canvas, ColorWhite);
     canvas_draw_box(canvas, frame_x + 1, frame_y + 1, frame_width - 2, frame_height - 2);
     canvas_set_color(canvas, ColorBlack);
     canvas_draw_rframe(canvas, frame_x, frame_y, frame_width, frame_height, 1);
-    elements_multiline_text(canvas, x + 4, y - 1 + font_height, text);
+    int32_t baseline = frame_y + 2 + canvas_current_font_ascent(canvas);
+    for(size_t i = 0; i < lines; i++) {
+        text = elements_bubble_line(canvas, line, text, text_width, i + 1 == max_lines);
+        canvas_draw_str(canvas, frame_x + 4, baseline, furi_string_get_cstr(line));
+        baseline += font_height;
+    }
+    furi_string_free(line);
 
     int32_t x1 = 0;
     int32_t x2 = 0;
@@ -635,6 +656,8 @@ void elements_bubble_str(
         canvas_draw_dot(canvas, x2, y2 - 1);
         canvas_set_color(canvas, ColorBlack);
     }
+
+    if(horizontal == AlignCenter && vertical == AlignCenter) return;
 
     canvas_set_color(canvas, ColorWhite);
     canvas_draw_line(canvas, x3, y3, x1, y1);

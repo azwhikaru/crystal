@@ -16,7 +16,7 @@ Bubble slots: 3
 Slot: 0
 X: 1
 Y: 17
-Text: I am happy,\nmy friend!
+Text: @i18n:DesktopBubbleWavesHappy
 AlignH: Right
 AlignV: Bottom
 StartFrame: 3
@@ -25,7 +25,7 @@ EndFrame: 9
 Slot: 1
 X: 1
 Y: 17
-Text: So long and\nthanks for\nall the fish!
+Text: @i18n:DesktopBubbleWavesFarewell
 AlignH: Right
 AlignV: Center
 StartFrame: 3
@@ -34,7 +34,7 @@ EndFrame: 9
 Slot: 2
 X: 1
 Y: 25
-Text: I wish I could
+Text: @i18n:DesktopBubbleWavesWish
 AlignH: Right
 AlignV: Bottom
 StartFrame: 3
@@ -43,7 +43,7 @@ EndFrame: 5
 Slot: 2
 X: 1
 Y: 25
-Text: swim all day
+Text: @i18n:DesktopBubbleWavesSwimAllDay
 AlignH: Right
 AlignV: Bottom
 StartFrame: 6

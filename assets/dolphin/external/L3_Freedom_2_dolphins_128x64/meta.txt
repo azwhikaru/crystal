@@ -16,7 +16,7 @@ Bubble slots: 1
 Slot: 0
 X: 52
 Y: 46
-Text: Thanks, man!
+Text: @i18n:DesktopBubbleFreedom2DolphinsThanks
 AlignH: Left
 AlignV: Top
 StartFrame: 37

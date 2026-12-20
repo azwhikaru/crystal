@@ -148,7 +148,10 @@ generated `files/locales/` directory goes into the package.
 
 1. Build with the release SDK and launch the FAP in English and
    Simplified Chinese. Open the nested scenes and error states. Check
-   labels from data and artwork along with direct GUI text.
+   labels from data and artwork along with direct GUI text. Reserve a
+   12-pixel line for Zpix. Check the first and last pixel rows of the
+   text, and leave at least two clear rows below an icon before drawing
+   its caption. Measure the layout on the emulator's LCD at native size.
 2. Install a matching test system pack on an emulator card, select its
    language in **Settings → System → Language**, and reopen the app.
    Check its translations and English fallback. The Locale Example has

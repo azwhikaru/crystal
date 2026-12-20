@@ -68,9 +68,10 @@ change-notification details.
 - Use a bounded one-line field or a measured text box where appropriate.
   `FontCompact` selects Zpix even when an asset pack supplies other fonts.
   Give Zpix 12 pixels for the line plus any space needed around the text.
-  Test the bottom line as well as the heading and artwork. Submenu and
-  settings rows use roomier spacing for Chinese, Japanese and Korean.
-  Check the scroll position as the row count changes.
+  Standard settings and submenus use 16-pixel rows in every language.
+  Check the first row, last visible row, and selection after scrolling.
+  Leave at least two clear pixels beneath an icon before its caption.
+  Check these gaps against an unscaled screenshot from the emulator.
 - Keep captions separate from image data. The bundled desktop animations
   use `Text: @i18n:DesktopBubbleWavesFarewell` in `meta.txt` and resolve
   the caption in `applications/services/desktop/locales/`. Use a plain

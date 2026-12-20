@@ -19,6 +19,7 @@ SECTIONS {
         KEEP(*(.isr_vector)) /* Startup code */
         . = ALIGN(4);
     } >FLASH
+    ASSERT(SIZEOF(.isr_vector) >= 8, "Missing Cortex-M reset vector")
 
     /* The program code and other data goes into FLASH */
     .text : {

@@ -2,7 +2,7 @@
 #include <furi.h>
 #include <furi_hal_version.h>
 
-#include <gui/elements_i.h>
+#include <gui/elements.h>
 #include <gui/gui.h>
 #include <dolphin/dolphin.h>
 #include <dolphin/helpers/dolphin_state.h>
@@ -77,13 +77,12 @@ static void render_callback(Canvas* canvas, void* _ctx) {
     canvas_draw_icon(canvas, 11, 2, portrait);
 
     const char* my_name = furi_hal_version_get_name_ptr();
-    elements_draw_fitted_text(
-        canvas, 59, 10, AlignLeft, AlignBottom, 65, my_name ? my_name : L10N(CommonUnknown));
-    elements_draw_fitted_text(canvas, 59, 22, AlignLeft, AlignBottom, 65, mood_str);
-    FuriString* line = furi_string_alloc();
+    FuriString* line = furi_string_alloc_set_str(my_name ? my_name : L10N(CommonUnknown));
+    elements_scrollable_text_line(canvas, 59, 10, 65, line, ELEMENTS_TEXT_SCROLL_AUTO, false);
+    furi_string_set_str(line, mood_str);
+    elements_scrollable_text_line(canvas, 59, 22, 65, line, ELEMENTS_TEXT_SCROLL_AUTO, false);
     furi_string_printf(line, L10N(DolphinPassportLevelHu), stats->level);
-    elements_draw_fitted_text(
-        canvas, 59, 34, AlignLeft, AlignBottom, 65, furi_string_get_cstr(line));
+    elements_scrollable_text_line(canvas, 59, 34, 65, line, ELEMENTS_TEXT_SCROLL_AUTO, false);
 
     canvas_set_font(canvas, FontBatteryPercent);
     if(stats->level == DOLPHIN_LEVEL_COUNT + 1) {
@@ -91,8 +90,7 @@ static void render_callback(Canvas* canvas, void* _ctx) {
     } else {
         furi_string_printf(line, "%lu/%lu", xp_have, xp_target);
     }
-    elements_draw_fitted_text(
-        canvas, 59, 43, AlignLeft, AlignBottom, 65, furi_string_get_cstr(line));
+    elements_scrollable_text_line(canvas, 59, 43, 65, line, ELEMENTS_TEXT_SCROLL_AUTO, false);
     furi_string_free(line);
 
     canvas_set_color(canvas, ColorWhite);

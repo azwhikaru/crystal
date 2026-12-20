@@ -32,6 +32,7 @@
     "InfraredDecode": "Decode",
     "InfraredEnableSettingsSystemDebug": "Enable\nSettings >\nSystem >\nDebug",
     "NfcContinue": "Continue",
+    "SubGhzCounterBits": "%i-bit counter (hex)",
     "Subghz0Spl": "0 spl.",
     "Subghz10": "+10",
     "Subghz102": "-10",

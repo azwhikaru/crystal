@@ -39,6 +39,7 @@
     "LfrfidAndDonTMoveItWhile": "And don't move it\nwhile process is running",
     "LfrfidApplyTagToFlipperSBack": "Apply tag to\nFlipper's back",
     "LfrfidClearT5577Password": "Clear T5577 Password",
+    "LfrfidCustomPassword": "Custom password",
     "LfrfidDeleteSHex": "\u001b#Delete %s?\u001b#\nHex: ",
     "LfrfidDonTMoveCard": "Don't move card",
     "LfrfidDonTMoveFor5Sec": "Don't move\nfor 5 sec.",
@@ -58,6 +59,7 @@
     "LfrfidNameTheRawFile": "Name the raw file",
     "LfrfidNoSDCard": "No SD Card!",
     "LfrfidPSK": "PSK",
+    "LfrfidPasswordPass": "Pass %d of %d",
     "LfrfidRAWRFIDDataReader1HoldCard": "\u001b#RAW RFID Data Reader\u001b#\n1. Hold card next to Flipper\n2. Press OK\n3. Wait until data is read",
     "LfrfidRAWRFIDReadSuccessNowYouCan": "\u001b#RAW RFID Read Success\u001b#\nNow you can analyze files or\nsend them to developers",
     "LfrfidRAWReadingError": "RAW Reading error!",
@@ -76,6 +78,7 @@
     "LfrfidThisMayBeCausedBySDCard": "This may be\ncaused by SD\ncard issues",
     "LfrfidThisProtocolCannotBeWritten": "This protocol\ncannot be written",
     "LfrfidUnsaved": "Unsaved\n",
+    "LfrfidUnsavedTag": "Unsaved Tag",
     "LfrfidWriteAndSetPassword": "Write and set password",
     "LfrfidWritingWithPassword": "Writing\nwith\npassword",
     "NfcEnterThePasswordInHex": "Enter the password in hex"

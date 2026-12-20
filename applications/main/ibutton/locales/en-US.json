@@ -37,6 +37,7 @@
     "IbuttonNameSSS": "Name:%s\n\u001b#%s %s\u001b#\n",
     "IbuttonNameTheKey": "Name the key",
     "IbuttonSuccessfullyWritten": "Successfully written!",
+    "IbuttonUnsavedKey": "Unsaved Key",
     "IbuttonUnsavedS": "Unsaved\n%s",
     "IbuttonWriteID": "Write ID",
     "IbuttonWritingID": "Writing ID",

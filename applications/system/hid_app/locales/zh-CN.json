@@ -47,6 +47,13 @@
     "HidAppUnpairTheDevice": "取消设备配对？",
     "HidAppWaitingForConnection": "等待连接…",
     "HidAppWaitingForConnection2": "等待连接…",
-    "HidAppYTShorts": "YT Shorts"
+    "HidAppYTShorts": "YT Shorts",
+    "HidPttHelpDiscord": "Discord：\n1. 在「语音和视频」中选择「按键通话」。\n2. 在快捷键设置中开始录制。\n3. 在 Flipper 上按 PTT 键完成绑定。\n4. 在快捷键设置中绑定静音键。\n\n",
+    "HidPttHelpGeneral": "通用操作：\n请保持设备与电脑的麦克风状态一致。\n长按右键切换麦克风状态。\n长按左键打开帮助。\n按返回键切换静音。\n按住确定键通话，松开后静音。\n长按返回键退出。",
+    "HidPttHelpMeet": "Google Meet：\n此功能在音频设置中默认关闭。Windows 屏幕阅读器可能会占用空格键。\n\n",
+    "HidPttHelpMeetGlobal": "Google Meet（全局）：\n1. 安装 Google Meet - Global Shortcuts 扩展。\n2. 打开 chrome://extensions/shortcuts。\n3. 将麦克风设为 Cmd+Ctrl+7 并启用全局。\n4. 将摄像头设为 Cmd+Ctrl+8 并启用全局。\n5. 将举手设为 Cmd+Ctrl+9 并启用全局。\n\n",
+    "HidPttHelpTeamSpeak": "TeamSpeak：\n在 TeamSpeak 设置中绑定按键。\n\n",
+    "HidPttHelpTeams": "Teams：\n在「设置 > 隐私」中启用取消静音的快捷键。\n\n",
+    "HidPttHelpZoomGlobal": "Zoom（全局）：\n1. 打开「设置 > 键盘快捷键」。\n2. 编辑静音或取消静音的快捷键。\n3. 在 Flipper 上按静音键完成绑定。\n4. 启用全局快捷键。\n5. 为摄像头和举手重复上述步骤。\n\n"
   }
 }

@@ -45,7 +45,7 @@ void ibutton_scene_write_on_enter(void* context) {
         tmp,
         "[%s]\n%s",
         ibutton_protocols_get_name(ibutton->protocols, protocol_id),
-        furi_string_empty(ibutton->file_path) ? "Unsaved Key" : ibutton->key_name);
+        furi_string_empty(ibutton->file_path) ? L10N(IbuttonUnsavedKey) : ibutton->key_name);
 
     widget_add_text_box_element(
         widget, 52, 24, 75, 40, AlignCenter, AlignTop, furi_string_get_cstr(tmp), true);

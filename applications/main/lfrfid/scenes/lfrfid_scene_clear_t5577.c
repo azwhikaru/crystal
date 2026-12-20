@@ -24,7 +24,7 @@ static void lfrfid_clear_t5577_password_and_config_to_EM(LfRfid* app) {
 
     // Clear custom password
     uint32_t custom_pass = bit_lib_bytes_to_num_be(app->password, 4);
-    snprintf(curr_buf, sizeof(curr_buf), "Custom password");
+    snprintf(curr_buf, sizeof(curr_buf), "%s", L10N(LfrfidCustomPassword));
     view_dispatcher_switch_to_view(app->view_dispatcher, LfRfidViewPopup);
 
     t5577_write_with_mask(&data, 0, true, custom_pass);
@@ -33,7 +33,7 @@ static void lfrfid_clear_t5577_password_and_config_to_EM(LfRfid* app) {
 
     // Clear default passwords
     for(uint8_t i = 0; i < default_passwords_len; i++) {
-        snprintf(curr_buf, sizeof(curr_buf), "Pass %d of %d", i, default_passwords_len);
+        snprintf(curr_buf, sizeof(curr_buf), L10N(LfrfidPasswordPass), i, default_passwords_len);
         view_dispatcher_switch_to_view(app->view_dispatcher, LfRfidViewPopup);
 
         t5577_write_with_mask(&data, 0, true, default_passwords[i]);

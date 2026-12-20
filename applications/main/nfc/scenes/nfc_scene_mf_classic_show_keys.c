@@ -22,7 +22,7 @@ void nfc_scene_mf_classic_show_keys_on_enter(void* context) {
     furi_string_reset(instance->text_box_store);
     nfc_append_filename_string_when_present(instance, instance->text_box_store);
 
-    furi_string_cat_printf(instance->text_box_store, "\e#Found MFC Keys:");
+    furi_string_cat_str(instance->text_box_store, L10N(NfcClassicFoundKeys));
 
     uint8_t num_sectors = mf_classic_get_total_sectors_num(mfc_data->type);
     uint8_t found_keys_a = 0, found_keys_b = 0;
@@ -33,7 +33,7 @@ void nfc_scene_mf_classic_show_keys_on_enter(void* context) {
         bool key_b = FURI_BIT(mfc_data->key_b_mask, i);
 
         if(key_a || key_b) {
-            furi_string_cat_printf(instance->text_box_store, "\n  -> Sector %d\n\e*AccBits:", i);
+            furi_string_cat_printf(instance->text_box_store, L10N(NfcClassicSectorAccessBits), i);
             for(uint8_t j = 0; j < MF_CLASSIC_ACCESS_BYTES_SIZE; j++) {
                 furi_string_cat_printf(
                     instance->text_box_store, " %02X", sec_tr->access_bits.data[j]);
@@ -56,14 +56,14 @@ void nfc_scene_mf_classic_show_keys_on_enter(void* context) {
 
     furi_string_cat_printf(
         instance->text_box_store,
-        "\nTotal keys found:\n -> %d/%d A keys\n -> %d/%d B keys",
+        L10N(NfcClassicKeyCountSummary),
         found_keys_a,
         num_sectors,
         found_keys_b,
         num_sectors);
 
     widget_add_text_scroll_element(
-        instance->widget, 2, 2, 124, 60, furi_string_get_cstr(instance->text_box_store));
+        instance->widget, 2, 2, 124, 48, furi_string_get_cstr(instance->text_box_store));
     widget_add_button_element_ref(
         instance->widget,
         GuiButtonTypeLeft,

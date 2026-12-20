@@ -28,45 +28,49 @@ typedef struct {
 
 static bool gpio_i2c_sfp_process_ok(GpioI2CSfp* gpio_i2c_sfp, InputEvent* event);
 
+static void gpio_i2c_sfp_draw_line(
+    Canvas* canvas,
+    FuriString* line,
+    int32_t x,
+    int32_t baseline,
+    size_t width) {
+    elements_string_fit_width(canvas, line, width);
+    canvas_draw_str(canvas, x, baseline, furi_string_get_cstr(line));
+}
+
 static void gpio_i2c_sfp_draw_callback(Canvas* canvas, void* _model) {
     GpioI2CSfpModel* model = _model;
 
-    // Temp String for formatting output
-    char temp_str[280];
-
-    canvas_set_font(canvas, FontSecondary);
+    canvas_set_font(canvas, FontBatteryPercent);
     elements_button_center(canvas, L10N(CommonRead));
-    canvas_draw_str(canvas, 2, 63, L10N(GpioP15SCL));
-    canvas_draw_str(canvas, 92, 63, L10N(GpioP16SDA));
+    canvas_draw_str(canvas, 2, 62, L10N(GpioP15SCL));
+    canvas_draw_str(canvas, 92, 62, L10N(GpioP16SDA));
 
-    snprintf(temp_str, 280, "Vendor: %s", model->vendor);
-    canvas_draw_str(canvas, 2, 9, temp_str);
+    canvas_set_font(canvas, FontCompact);
+    FuriString* line = furi_string_alloc();
 
-    snprintf(temp_str, 280, "PN: %s", model->pn);
-    canvas_draw_str(canvas, 2, 19, temp_str);
+    furi_string_printf(line, L10N(GpioSfpVendor), model->vendor);
+    gpio_i2c_sfp_draw_line(canvas, line, 2, 9, 124);
+    furi_string_printf(line, L10N(GpioSfpPartNumber), model->pn);
+    gpio_i2c_sfp_draw_line(canvas, line, 2, 19, 124);
+    furi_string_printf(line, L10N(GpioSfpSerial), model->sn);
+    gpio_i2c_sfp_draw_line(canvas, line, 2, 29, 124);
 
-    snprintf(temp_str, 280, "SN: %s", model->sn);
-    canvas_draw_str(canvas, 2, 29, temp_str);
+    furi_string_printf(line, L10N(GpioSfpRevision), model->rev);
+    gpio_i2c_sfp_draw_line(canvas, line, 2, 39, 53);
+    furi_string_printf(line, L10N(GpioSfpConnector), model->connector);
+    gpio_i2c_sfp_draw_line(canvas, line, 57, 39, 69);
 
-    snprintf(temp_str, 280, "REV: %s", model->rev);
-    canvas_draw_str(canvas, 2, 39, temp_str);
-
-    snprintf(temp_str, 280, "CON: %s", model->connector);
-    canvas_draw_str(canvas, 50, 39, temp_str);
-
-    //Print Wavelength of Module
-    snprintf(temp_str, 280, "%u nm", model->wavelength);
-    canvas_draw_str(canvas, 2, 49, temp_str);
-
-    // These values will be zero if not applicable..
-    if(model->sm_reach != 0) {
-        snprintf(temp_str, 280, "%u km (SM)", model->sm_reach);
-        canvas_draw_str(canvas, 50, 49, temp_str);
-    }
+    furi_string_printf(line, L10N(GpioSfpWavelength), (unsigned)model->wavelength);
+    gpio_i2c_sfp_draw_line(canvas, line, 2, 49, 53);
     if(model->mm_reach_om3 != 0) {
-        snprintf(temp_str, 280, "%u m (MM OM3)", model->mm_reach_om3);
-        canvas_draw_str(canvas, 50, 49, temp_str);
+        furi_string_printf(line, L10N(GpioSfpMultimodeReach), (unsigned)model->mm_reach_om3);
+        gpio_i2c_sfp_draw_line(canvas, line, 57, 49, 69);
+    } else if(model->sm_reach != 0) {
+        furi_string_printf(line, L10N(GpioSfpSingleModeReach), (unsigned)model->sm_reach);
+        gpio_i2c_sfp_draw_line(canvas, line, 57, 49, 69);
     }
+    furi_string_free(line);
 }
 
 static bool gpio_i2c_sfp_input_callback(InputEvent* event, void* context) {

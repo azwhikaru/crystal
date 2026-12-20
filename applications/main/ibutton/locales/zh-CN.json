@@ -37,6 +37,7 @@
     "IbuttonNameSSS": "名称：%s\n\u001b#%s %s\u001b#\n",
     "IbuttonNameTheKey": "命名钥匙",
     "IbuttonSuccessfullyWritten": "写入成功！",
+    "IbuttonUnsavedKey": "钥匙未保存",
     "IbuttonUnsavedS": "未保存\n%s",
     "IbuttonWriteID": "写入 ID",
     "IbuttonWritingID": "正在写入 ID",

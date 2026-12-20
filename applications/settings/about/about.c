@@ -142,7 +142,7 @@ static DialogMessageButton about_screen_hw_version(DialogsApp* dialogs, DialogMe
         furi_hal_version_get_hw_connect(),
         furi_hal_version_get_hw_region_name(),
         furi_hal_region_get_name(),
-        my_name ? my_name : "Unknown");
+        my_name ? my_name : L10N(CommonUnknown));
 
     furi_string_cat_printf(buffer, "%s", L10N(AboutSerialNumber));
     const uint8_t* uid = furi_hal_version_uid();
@@ -182,7 +182,7 @@ static DialogMessageButton about_screen_fw_version(DialogsApp* dialogs, DialogMe
             version_get_githash(ver),
             api_major,
             api_minor,
-            c2_ver ? c2_ver->StackTypeString : "<none>",
+            c2_ver ? c2_ver->StackTypeString : L10N(AboutNone),
             version_get_target(ver));
         if(!strcmp(version_get_version(ver), "mntm-dev") &&
            strcmp(version_get_gitbranch(ver), "dev")) {

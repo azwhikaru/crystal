@@ -32,6 +32,7 @@
     "InfraredDecode": "解码",
     "InfraredEnableSettingsSystemDebug": "请启用\n设置 >\n系统 >\n调试",
     "NfcContinue": "继续",
+    "SubGhzCounterBits": "%i 位计数器（十六进制）",
     "Subghz0Spl": "0 采样",
     "Subghz10": "+10",
     "Subghz102": "-10",

@@ -595,62 +595,32 @@ static void hid_ptt_menu_callback(
                 }
             }
 
-            char* app_specific_help = "";
+            const char* app_specific_help = "";
             switch(appIndex) {
             case HidPushToTalkAppIndexGoogleMeet:
-                app_specific_help =
-                    "Google Meet:\n"
-                    "This feature is off by default in your audio settings "
-                    "and may not work for Windows users who use their screen "
-                    "reader. In this situation, the spacebar performs a different action.\n\n";
+                app_specific_help = L10N(HidPttHelpMeet);
                 break;
             case HidPushToTalkAppIndexGoogleMeetGlobal:
-                app_specific_help = "Google Meet (Global):\n"
-                                    "1. Install \"Google Meet - Global Shortcuts\" extension.\n"
-                                    "2. Open chrome://extensions/shortcuts.\n"
-                                    "3. Set 'Toggle microphone' to Cmd+Ctrl+7 and enable Global.\n"
-                                    "4. Set 'Toggle camera' to Cmd+Ctrl+8 and enable Global.\n"
-                                    "5. Set 'Raise hand' to Cmd+Ctrl+9 and enable Global.\n\n";
+                app_specific_help = L10N(HidPttHelpMeetGlobal);
                 break;
             case HidPushToTalkAppIndexDiscord:
-                app_specific_help =
-                    "Discord:\n"
-                    "1. Under App Settings, click Voice & Video. Under Input Mode, "
-                    "check the box next to Push to Talk.\n"
-                    "2. Scroll down to SHORTCUT, click Record Keybinder.\n"
-                    "3. Press PTT in the app to bind it."
-                    "4. Go to Keybinds and assign mute button.\n\n";
+                app_specific_help = L10N(HidPttHelpDiscord);
                 break;
             case HidPushToTalkAppIndexTeamSpeak:
-                app_specific_help = "TeamSpeak:\n"
-                                    "To make keys working bind them in TeamSpeak settings.\n\n";
+                app_specific_help = L10N(HidPttHelpTeamSpeak);
                 break;
             case HidPushToTalkAppIndexTeams:
-                app_specific_help =
-                    "Teams:\n"
-                    "Go to Settings > Privacy. Make sure Keyboard shortcut to unmute is toggled on.\n\n";
+                app_specific_help = L10N(HidPttHelpTeams);
                 break;
             case HidPushToTalkAppIndexZoomGlobal:
-                app_specific_help = "Zoom (Global):\n"
-                                    "1. Go to Settings > Keyboard Shortcuts.\n"
-                                    "2. Find the 'Mute/Unmute' shortcut and click 'Edit'.\n"
-                                    "3. Press the Mute button in the app to bind it.\n"
-                                    "4. Check global checkbox.\n"
-                                    "5. Repeat for video and hand shortcuts.\n\n";
+                app_specific_help = L10N(HidPttHelpZoomGlobal);
+                break;
+            default:
+                break;
             }
 
-            FuriString* msg = furi_string_alloc();
-            furi_string_cat_printf(
-                msg,
-                "%sGeneral:\n"
-                "To operate properly flipper microphone "
-                "status must be in sync with your computer.\n"
-                "Hold > to change mic status.\n"
-                "Hold < to open this help.\n"
-                "Press BACK to switch mic on/off.\n"
-                "Hold 'o' for PTT mode (mic will be off once you release 'o')\n"
-                "Hold BACK to exit.",
-                app_specific_help);
+            FuriString* msg = furi_string_alloc_set_str(app_specific_help);
+            furi_string_cat_str(msg, L10N(HidPttHelpGeneral));
             widget_add_text_scroll_element(
                 hid_ptt->help, 0, 0, 128, 64, furi_string_get_cstr(msg));
             furi_string_free(msg);

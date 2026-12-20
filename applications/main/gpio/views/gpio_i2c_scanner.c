@@ -21,46 +21,39 @@ static bool gpio_i2c_scanner_process_ok(GpioI2CScanner* gpio_i2c_scanner, InputE
 static void gpio_i2c_scanner_draw_callback(Canvas* canvas, void* _model) {
     GpioI2CScannerModel* model = _model;
 
-    char temp_str[25];
+    FuriString* line = furi_string_alloc();
+    canvas_set_font(canvas, FontCompact);
     elements_button_center(canvas, L10N(GpioStartScan));
-    canvas_draw_line(canvas, 2, 10, 125, 10);
-    canvas_draw_line(canvas, 2, 52, 125, 52);
+    canvas_draw_line(canvas, 2, 11, 125, 11);
 
-    canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 2, 9, L10N(GpioI2CScanner));
-    canvas_draw_str(canvas, 3, 25, L10N(GpioSDA));
-    canvas_draw_str(canvas, 3, 42, L10N(GpioSCL));
+    furi_string_set_str(line, L10N(GpioScanTitle));
+    elements_string_fit_width(canvas, line, 66);
+    canvas_draw_str(canvas, 2, 9, furi_string_get_cstr(line));
+    furi_string_printf(line, L10N(GpioScanDeviceCount), model->items);
+    elements_string_fit_width(canvas, line, 56);
+    canvas_draw_str_aligned(
+        canvas, 126, 9, AlignRight, AlignBottom, furi_string_get_cstr(line));
 
-    canvas_set_font(canvas, FontSecondary);
-    snprintf(temp_str, 25, "Slaves: %u", model->items);
-    canvas_draw_str_aligned(canvas, 126, 8, AlignRight, AlignBottom, temp_str);
+    canvas_draw_str(canvas, 3, 20, L10N(GpioSDA));
+    canvas_draw_str(canvas, 3, 30, L10N(GpioPin15));
+    canvas_draw_str(canvas, 3, 40, L10N(GpioSCL));
+    canvas_draw_str(canvas, 3, 50, L10N(GpioPin16));
 
-    canvas_draw_str(canvas, 29, 25, L10N(GpioPin15));
-    canvas_draw_str(canvas, 29, 42, L10N(GpioPin16));
+    furi_string_set_str(line, L10N(GpioScanAddresses));
+    elements_string_fit_width(canvas, line, 76);
+    canvas_draw_str(canvas, 49, 22, furi_string_get_cstr(line));
 
-    canvas_set_font(canvas, FontSecondary);
-
-    char temp_str2[6];
-    if(model->items > 0) {
-        snprintf(temp_str, 25, "Addr: ");
-        for(int i = 0; i < model->items; i++) {
-            snprintf(temp_str2, 6, "0x%x ", model->responding_address[i]);
-            strcat(temp_str, temp_str2);
-
-            if(i == 1 || model->items == 1) { //Draw a maximum of two addresses in the first line
-                canvas_draw_str_aligned(canvas, 127, 24, AlignRight, AlignBottom, temp_str);
-                temp_str[0] = '\0';
-            } else if(
-                i == 4 || (model->items - 1 == i &&
-                           i < 6)) { //Draw a maximum of three addresses in the second line
-                canvas_draw_str_aligned(canvas, 127, 36, AlignRight, AlignBottom, temp_str);
-                temp_str[0] = '\0';
-            } else if(i == 7 || model->items - 1 == i) { //Draw a maximum of three addresses in the third line
-                canvas_draw_str_aligned(canvas, 127, 48, AlignRight, AlignBottom, temp_str);
-                break;
-            }
+    canvas_set_font(canvas, FontBatteryPercent);
+    const size_t shown = MIN(model->items, 9u);
+    for(size_t index = 0; index < shown; index += 3) {
+        furi_string_reset(line);
+        for(size_t item = index; item < MIN(index + 3, shown); item++) {
+            furi_string_cat_printf(
+                line, item == index ? "0x%02X" : " 0x%02X", model->responding_address[item]);
         }
+        canvas_draw_str(canvas, 49, 31 + 9 * (index / 3), furi_string_get_cstr(line));
     }
+    furi_string_free(line);
 }
 
 static bool gpio_i2c_scanner_input_callback(InputEvent* event, void* context) {

@@ -39,6 +39,7 @@
     "LfrfidAndDonTMoveItWhile": "处理期间\n请勿移动",
     "LfrfidApplyTagToFlipperSBack": "将标签贴近\nFlipper 背面",
     "LfrfidClearT5577Password": "清除 T5577 密码",
+    "LfrfidCustomPassword": "自定义密码",
     "LfrfidDeleteSHex": "\u001b#删除 %s？\u001b#\n十六进制：",
     "LfrfidDonTMoveCard": "请勿移动卡片",
     "LfrfidDonTMoveFor5Sec": "5 秒内\n请勿移动",
@@ -58,6 +59,7 @@
     "LfrfidNameTheRawFile": "命名原始数据文件",
     "LfrfidNoSDCard": "无 SD 卡！",
     "LfrfidPSK": "PSK",
+    "LfrfidPasswordPass": "第 %d/%d 次",
     "LfrfidRAWRFIDDataReader1HoldCard": "\u001b#RFID 原始数据读取\u001b#\n1. 将卡片靠近设备\n2. 按确定键\n3. 等待读取完成",
     "LfrfidRAWRFIDReadSuccessNowYouCan": "\u001b#RFID 原始数据读取成功\u001b#\n可分析文件或\n发给开发者",
     "LfrfidRAWReadingError": "原始数据读取失败！",
@@ -76,6 +78,7 @@
     "LfrfidThisMayBeCausedBySDCard": "可能由 SD 卡\n故障导致",
     "LfrfidThisProtocolCannotBeWritten": "此协议\n不支持写入",
     "LfrfidUnsaved": "未保存\n",
+    "LfrfidUnsavedTag": "标签未保存",
     "LfrfidWriteAndSetPassword": "写入并设置密码",
     "LfrfidWritingWithPassword": "正在写入\n并设置\n密码",
     "NfcEnterThePasswordInHex": "输入十六进制密码"

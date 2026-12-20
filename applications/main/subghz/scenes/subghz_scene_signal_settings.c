@@ -118,8 +118,7 @@ void subghz_scene_signal_settings_variable_item_list_enter_callback(void* contex
 
     // when we click OK on "Edit counter" item
     if(index == 1) {
-        furi_string_cat_printf(byte_input_text, "%i", hex_char_lenght * 4);
-        furi_string_cat_str(byte_input_text, "-bit counter in HEX");
+        furi_string_cat_printf(byte_input_text, L10N(SubGhzCounterBits), hex_char_lenght * 4);
 
         // Setup byte_input view
         ByteInput* byte_input = subghz->byte_input;

@@ -5,7 +5,7 @@
 #include <core/dangerous_defines.h>
 
 #define SLIDESHOW_MAGIC                 0x72676468
-#define SLIDESHOW_MAX_SUPPORTED_VERSION 1
+#define SLIDESHOW_MAX_SUPPORTED_VERSION 2
 
 #pragma pack(push, 1)
 
@@ -57,6 +57,7 @@ bool slideshow_load(Slideshow* slideshow, const char* fspath) {
            (header.version > SLIDESHOW_MAX_SUPPORTED_VERSION)) {
             break;
         }
+        slideshow->localized = header.version == 2;
         Icon* icon = &slideshow->icon;
         FURI_CONST_ASSIGN(icon->frame_count, header.frame_count);
         FURI_CONST_ASSIGN(icon->width, header.width);

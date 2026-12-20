@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <furi.h>
 #include <furi_hal.h>
 #include <gui/elements.h>
@@ -22,12 +23,56 @@ typedef struct {
     Slideshow* slideshow;
 } DesktopSlideshowViewModel;
 
+static void desktop_view_slideshow_draw_tour(Canvas* canvas, size_t frame) {
+    switch(frame) {
+    case 0:
+        elements_text_box(
+            canvas, 4, 2, 120, 12, AlignLeft, AlignTop, L10N(DesktopTourWelcome), true);
+        elements_button_right(canvas, L10N(DesktopTourNext));
+        break;
+    case 1:
+        elements_text_box(
+            canvas, 2, 51, 124, 12, AlignCenter, AlignTop, L10N(DesktopTourPressUp), true);
+        break;
+    case 2:
+        elements_text_box(
+            canvas, 3, 11, 91, 40, AlignCenter, AlignCenter, L10N(DesktopTourSliders), true);
+        break;
+    case 3:
+        elements_text_box(
+            canvas, 3, 28, 122, 36, AlignCenter, AlignCenter, L10N(DesktopTourToggles), true);
+        break;
+    case 4:
+        elements_text_box(
+            canvas, 3, 0, 122, 36, AlignCenter, AlignTop, L10N(DesktopTourSettings), true);
+        break;
+    case 5:
+        elements_text_box(
+            canvas, 48, 0, 79, 48, AlignLeft, AlignTop, L10N(DesktopTourFeatures), true);
+        elements_button_right(canvas, L10N(DesktopTourNext));
+        break;
+    case 6:
+        elements_text_box(
+            canvas, 2, 1, 124, 24, AlignCenter, AlignTop, L10N(DesktopTourExplore), true);
+        elements_button_center(canvas, L10N(CommonOK));
+        break;
+    }
+}
+
 static void desktop_view_slideshow_draw(Canvas* canvas, void* model) {
     DesktopSlideshowViewModel* m = model;
-
     canvas_clear(canvas);
-    if(slideshow_is_loaded(m->slideshow)) {
-        slideshow_draw(m->slideshow, canvas, 0, 0);
+    if(!slideshow_is_loaded(m->slideshow)) return;
+
+    slideshow_draw(m->slideshow, canvas, 0, 0);
+    if(m->slideshow->localized) {
+        if(m->slideshow->icon.frame_count == 7) {
+            desktop_view_slideshow_draw_tour(canvas, m->slideshow->current_frame);
+        } else if(slideshow_is_one_page(m->slideshow)) {
+            elements_text_box(
+                canvas, 3, 38, 122, 12, AlignCenter, AlignTop, L10N(DesktopUpdateComplete), true);
+            elements_button_center(canvas, L10N(CommonOK));
+        }
     }
 }
 

@@ -156,6 +156,7 @@ class Main(App):
                     ),
                     "-o",
                     str(pathlib.Path(self.args.resources) / "dolphin/firstboot.bin"),
+                    "--localized",
                 ]
             )
             if not self.package_resources(
@@ -176,6 +177,7 @@ class Main(App):
                     str(pathlib.Path(self.args.splash).parent / "firstboot"),
                     "-o",
                     join(self.args.directory, "firstboot.bin"),
+                    "--localized",
                 ]
             )
             splash_args = [
@@ -184,6 +186,8 @@ class Main(App):
                 "-o",
                 join(self.args.directory, self.SPLASH_BIN_NAME),
             ]
+            if pathlib.Path(self.args.splash).name == "update_default":
+                splash_args.append("--localized")
             if splash_code := SlideshowMain(no_exit=True)(splash_args):
                 self.logger.error(
                     f"Failed to convert splash screen data: {splash_code}"

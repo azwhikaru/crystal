@@ -7,6 +7,7 @@ typedef struct {
     Icon icon;
     uint32_t current_frame;
     bool loaded;
+    bool localized;
 } Slideshow;
 
 Slideshow* slideshow_alloc(void);

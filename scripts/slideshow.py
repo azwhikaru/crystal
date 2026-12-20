@@ -10,10 +10,14 @@ from flipper.assets.icon import file2image
 class Main(App):
     MAGIC = 0x72676468
     VERSION = 1
+    LOCALIZED_VERSION = 2
 
     def init(self):
         self.parser.add_argument("-i", "--input", help="input folder", required=True)
         self.parser.add_argument("-o", "--output", help="output file", required=True)
+        self.parser.add_argument(
+            "--localized", action="store_true", help="expect firmware-rendered captions"
+        )
 
         self.parser.set_defaults(func=self.pack)
 
@@ -44,8 +48,9 @@ class Main(App):
             self.logger.error("All images must have same dimensions!")
             return 2
 
+        version = self.LOCALIZED_VERSION if self.args.localized else self.VERSION
         data = struct.pack(
-            "<IBBBB", self.MAGIC, self.VERSION, widths.pop(), heights.pop(), len(images)
+            "<IBBBB", self.MAGIC, version, widths.pop(), heights.pop(), len(images)
         )
         for image in images:
             data += struct.pack("<H", len(image.data))

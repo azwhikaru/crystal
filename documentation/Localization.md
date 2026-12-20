@@ -329,7 +329,10 @@ large Unicode tables or entire language/font packs into the application heap.
    literals passed to known UI calls. It also follows simple assignments,
    indexed text tables, and formatted buffers within a source file. Review
    text supplied across files, application assets, and rendered layouts in
-   each supported language.
+   each supported language. Momentum's bundled first-run and post-update
+   slides keep artwork in the package and draw their captions from the
+   firmware catalog at runtime. Custom slideshow files retain their own
+   content.
 4. Build the firmware and SDK, install the matching SD resources, and test
    language selection, fallback and the application's entry points.
 

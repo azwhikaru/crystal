@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 enum SubmenuDebugIndex {
@@ -15,8 +16,8 @@ void nfc_scene_debug_on_enter(void* context) {
     NfcApp* nfc = context;
     Submenu* submenu = nfc->submenu;
 
-    submenu_add_item(
-        submenu, "Field", SubmenuDebugIndexField, nfc_scene_debug_submenu_callback, nfc);
+    submenu_add_item_ref(
+        submenu, L10N_REF(NfcField), SubmenuDebugIndexField, nfc_scene_debug_submenu_callback, nfc);
 
     submenu_set_selected_item(
         submenu, scene_manager_get_scene_state(nfc->scene_manager, NfcSceneDebug));

@@ -179,7 +179,7 @@ void cli_shell_completions_render(
             ANSI_ERASE_DISPLAY(ANSI_ERASE_FROM_CURSOR_TO_END) ANSI_CURSOR_UP_BY("%zu")
                 ANSI_CURSOR_HOR_POS("%zu"),
             total_rows,
-            strlen(prompt) + cli_shell_line_get_line_position(completions->line) + 1);
+            cli_shell_line_cursor_column(completions->line));
 
         completions->is_displaying = true;
 
@@ -189,7 +189,7 @@ void cli_shell_completions_render(
             ANSI_CURSOR_HOR_POS("%zu") ANSI_ERASE_DISPLAY(ANSI_ERASE_FROM_CURSOR_TO_END)
                 ANSI_CURSOR_HOR_POS("%zu"),
             strlen(prompt) + furi_string_size(cli_shell_line_get_selected(completions->line)) + 1,
-            strlen(prompt) + cli_shell_line_get_line_position(completions->line) + 1);
+            cli_shell_line_cursor_column(completions->line));
         completions->is_displaying = false;
 
     } else if(

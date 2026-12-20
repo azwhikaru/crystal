@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../ibutton_i.h"
 #include <dolphin/dolphin.h>
 
@@ -21,37 +22,41 @@ void ibutton_scene_read_key_menu_on_enter(void* context) {
     const iButtonProtocolId protocol_id = ibutton_key_get_protocol_id(ibutton->key);
     const uint32_t features = ibutton_protocols_get_features(ibutton->protocols, protocol_id);
 
-    submenu_add_item(
-        submenu, "Save", SubmenuIndexSave, ibutton_scene_read_key_menu_submenu_callback, ibutton);
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Emulate",
+        L10N_REF(CommonSave),
+        SubmenuIndexSave,
+        ibutton_scene_read_key_menu_submenu_callback,
+        ibutton);
+    submenu_add_item_ref(
+        submenu,
+        L10N_REF(CommonEmulate),
         SubmenuIndexEmulate,
         ibutton_scene_read_key_menu_submenu_callback,
         ibutton);
 
     if(features & iButtonProtocolFeatureWriteId) {
-        submenu_add_item(
+        submenu_add_item_ref(
             submenu,
-            "Write ID",
+            L10N_REF(IbuttonWriteID),
             SubmenuIndexWriteId,
             ibutton_scene_read_key_menu_submenu_callback,
             ibutton);
     }
 
     if(features & iButtonProtocolFeatureWriteCopy) {
-        submenu_add_item(
+        submenu_add_item_ref(
             submenu,
-            "Full Write on Same Type",
+            L10N_REF(IbuttonFullWriteOnSameType),
             SubmenuIndexWriteCopy,
             ibutton_scene_read_key_menu_submenu_callback,
             ibutton);
     }
 
     if(features & iButtonProtocolFeatureExtData) {
-        submenu_add_item(
+        submenu_add_item_ref(
             submenu,
-            "Data Info",
+            L10N_REF(IbuttonDataInfo),
             SubmenuIndexViewData,
             ibutton_scene_read_key_menu_submenu_callback,
             ibutton);

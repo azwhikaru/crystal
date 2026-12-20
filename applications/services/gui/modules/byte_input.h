@@ -4,6 +4,7 @@
  */
 
 #pragma once
+#include <locale/locale_resource.h>
 
 #include <gui/view.h>
 
@@ -63,6 +64,9 @@ void byte_input_set_result_callback(
  * @param      text        text to be shown
  */
 void byte_input_set_header_text(ByteInput* byte_input, const char* text);
+
+/** Localized reference resolved at display time. */
+void byte_input_set_header_text_ref(ByteInput* byte_input, LocaleResource text);
 
 #ifdef __cplusplus
 }

@@ -1,3 +1,7 @@
+import json
+from pathlib import Path
+from locale_resources import catalog_sources
+
 Import("env")
 
 assetsenv = env.Clone(
@@ -72,8 +76,82 @@ proto_ver = assetsenv.ProtoVerBuilder(
 assetsenv.Depends(proto_ver, proto)
 assetsenv.Alias("proto_ver", proto_ver)
 
+# Zpix stays in its original BDF format on the SD card. The build also
+# embeds the UI glyphs needed at boot and without a card.
+zpix_dir = assetsenv["ASSETS_SRC_DIR"].Dir("fonts")
+locale_root = assetsenv.Dir("#/applications")
+locale_paths = sorted({
+    path for config in Path(locale_root.abspath).rglob("locales/catalog.json")
+    for path in catalog_sources(config.parent)
+})
+locale_sources = [assetsenv.File(str(path)) for path in locale_paths]
+zpix_sources = [
+    zpix_dir.File("Zpix.bdf"),
+    assetsenv.File("#/scripts/generate_zpix.py"),
+    assetsenv.File("#/scripts/locale_resources.py"),
+] + locale_sources
+zpix_targets = [assetsenv["ASSETS_WORK_DIR"].File("zpix_data.c")]
+zpix_sd_args = "--minimal"
+if assetsenv["IS_BASE_FIRMWARE"]:
+    zpix_sd_dir = assetsenv["ASSETS_WORK_DIR"].Dir("fonts")
+    zpix_targets += [zpix_sd_dir.File("Zpix.bdf"), zpix_sd_dir.File("Zpix.idx")]
+    zpix_sd_args = "--firmware-only --sd-directory " + zpix_sd_dir.abspath
+zpix = assetsenv.Command(
+    zpix_targets,
+    zpix_sources,
+    "${PYTHON3} ${SOURCES[1]} --font ${SOURCES[0]} --catalog-dir "
+    + locale_root.abspath
+    + " --output-c ${TARGETS[0]} "
+    + zpix_sd_args,
+)
+if assetsenv["IS_BASE_FIRMWARE"]:
+    env.Replace(ZPIX_EXTERNAL_OUT_DIR=zpix_sd_dir, ZPIX_EXTERNAL_FILES=zpix[1:])
+
+# Firmware messages and the RAM updater use generated resources from the
+# same source catalogs. The updater linker retains only referenced literals.
+locale_targets = [assetsenv["ASSETS_WORK_DIR"].File("locale_legacy.h")]
+locale_args = " --output-legacy ${TARGETS[0]}"
+if assetsenv["IS_BASE_FIRMWARE"]:
+    locale_targets += [
+        assetsenv["ASSETS_WORK_DIR"].File("locale_ids.h"),
+        assetsenv["ASSETS_WORK_DIR"].File("locale_catalog.c"),
+    ]
+    locale_args += " --output-header ${TARGETS[1]} --output-c ${TARGETS[2]}"
+locale_catalog = assetsenv.Command(
+    locale_targets,
+    [
+        assetsenv.File("#/scripts/generate_locale_catalog.py"),
+        assetsenv.File("#/scripts/locale_resources.py"),
+        assetsenv.File("#/scripts/locale_pack.py"),
+    ] + locale_sources,
+    "${PYTHON3} ${SOURCES[0]} --root " + locale_root.abspath + locale_args,
+)
+
+# Extra system languages live on the SD card. APP language packs are bundled
+# by the external application builder and never enter this resource directory.
+if assetsenv["IS_BASE_FIRMWARE"]:
+    system_tags = sorted({
+        path.stem for path in locale_paths
+        if path.stem not in ("catalog", "en-US", "zh-CN")
+        and json.loads((path.parent / "catalog.json").read_text())["scope"] == "firmware"
+    })
+    if system_tags:
+        locale_sd_dir = assetsenv["ASSETS_WORK_DIR"].Dir("locales")
+        locale_sd = assetsenv.Command(
+            [locale_sd_dir.File(tag + ".l10n") for tag in system_tags],
+            [
+                assetsenv.File("#/scripts/locale_pack.py"),
+                assetsenv.File("#/scripts/locale_resources.py"),
+            ] + locale_sources,
+            "${PYTHON3} ${SOURCES[0]} system-all --root " + locale_root.abspath
+            + " --output " + locale_sd_dir.abspath,
+        )
+        env.Replace(LOCALE_EXTERNAL_OUT_DIRS=[locale_sd_dir], LOCALE_EXTERNAL_FILES=locale_sd)
+    else:
+        env.Replace(LOCALE_EXTERNAL_OUT_DIRS=[], LOCALE_EXTERNAL_FILES=[])
+
 # Gather everything into a static lib
-assets_parts = (icons, proto, dolphin_blocking, dolphin_internal, proto_ver)
+assets_parts = (icons, proto, dolphin_blocking, dolphin_internal, proto_ver, zpix[0]) + tuple(locale_catalog)
 env.Replace(FW_ASSETS_HEADERS=assets_parts)
 
 assetslib = assetsenv.Library("fw${FW_LIB_NAME}", assets_parts)

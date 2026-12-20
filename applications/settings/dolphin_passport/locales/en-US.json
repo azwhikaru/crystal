@@ -1,0 +1,12 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "CommonUnknown": "Unknown",
+    "DolphinPassportLevelHu": "Level: %hu",
+    "DolphinPassportMaxLevel": "Max Level!",
+    "DolphinPassportMoodAngry": "Mood: Angry",
+    "DolphinPassportMoodHappy": "Mood: Happy",
+    "DolphinPassportMoodOk": "Mood: Ok"
+  }
+}

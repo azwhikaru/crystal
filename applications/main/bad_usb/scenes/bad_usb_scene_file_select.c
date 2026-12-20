@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../bad_usb_app_i.h"
 #include <storage/storage.h>
 
@@ -8,14 +9,11 @@ static bool bad_usb_file_select(BadUsbApp* bad_usb) {
     Storage* storage = furi_record_open(RECORD_STORAGE);
     if(storage_dir_exists(storage, EXT_PATH("badkb"))) {
         DialogMessage* message = dialog_message_alloc();
-        dialog_message_set_header(message, "Migrate Scripts?", 64, 0, AlignCenter, AlignTop);
-        dialog_message_set_buttons(message, "No", NULL, "Yes");
-        dialog_message_set_text(
+        dialog_message_set_header_ref(message, L10N_REF(BadUsbMigrateScripts), 64, 0, AlignCenter, AlignTop);
+        dialog_message_set_buttons_ref(message, L10N_REF(NfcNo), (LocaleResource){0}, L10N_REF(NfcYes));
+        dialog_message_set_text_ref(
             message,
-            "Momentum uses the 'badusb'\n"
-            "folder for compatibility.\n"
-            "Want to migrate from\n"
-            "'badkb' folder?",
+            L10N_REF(BadUsbMomentumUsesTheBadusbFolderFor),
             64,
             32,
             AlignCenter,

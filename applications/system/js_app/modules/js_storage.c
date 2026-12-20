@@ -221,18 +221,19 @@ static void js_storage_read_directory(struct mjs* mjs) {
     Storage* storage = JS_GET_CONTEXT(mjs);
     File* dir = storage_file_alloc(storage);
     if(!storage_dir_open(dir, path)) {
+        storage_file_free(dir);
         mjs_return(mjs, MJS_UNDEFINED);
         return;
     }
 
     FileInfo file_info;
-    char name[128];
+    char* name = malloc(STORAGE_MAX_NAME_LENGTH);
     FuriString* file_path = furi_string_alloc_set_str(path);
     size_t path_size = furi_string_size(file_path);
     uint32_t timestamp;
 
     mjs_val_t ret = mjs_mk_array(mjs);
-    while(storage_dir_read(dir, &file_info, name, sizeof(name))) {
+    while(storage_dir_read(dir, &file_info, name, STORAGE_MAX_NAME_LENGTH)) {
         furi_string_left(file_path, path_size);
         path_append(file_path, name);
         furi_check(
@@ -249,6 +250,7 @@ static void js_storage_read_directory(struct mjs* mjs) {
     }
 
     storage_file_free(dir);
+    free(name);
     furi_string_free(file_path);
     mjs_return(mjs, ret);
 }

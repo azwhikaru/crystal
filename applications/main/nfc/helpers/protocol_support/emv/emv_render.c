@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "emv_render.h"
 
 #include "../iso14443_4a/iso14443_4a_render.h"
@@ -21,7 +22,7 @@ void nfc_render_emv_header(FuriString* str) {
 void nfc_render_emv_uid(const uint8_t* uid, const uint8_t uid_len, FuriString* str) {
     if(uid_len == 0) return;
 
-    furi_string_cat_printf(str, "UID: ");
+    furi_string_cat_printf(str, "%s", L10N(NfcUID2));
 
     for(uint8_t i = 0; i < uid_len; i++) {
         furi_string_cat_printf(str, "%02X ", uid[i]);
@@ -55,19 +56,19 @@ void nfc_render_emv_pan(const uint8_t* data, const uint8_t len, FuriString* str)
 void nfc_render_emv_currency(uint16_t cur_code, FuriString* str) {
     if(!cur_code) return;
 
-    furi_string_cat_printf(str, "Currency code: %04X\n", cur_code);
+    furi_string_cat_printf(str, L10N(NfcCurrencyCode04X), cur_code);
 }
 
 void nfc_render_emv_country(uint16_t country_code, FuriString* str) {
     if(!country_code) return;
 
-    furi_string_cat_printf(str, "Country code: %04X\n", country_code);
+    furi_string_cat_printf(str, L10N(NfcCountryCode04X), country_code);
 }
 
 void nfc_render_emv_application(const EmvApplication* apl, FuriString* str) {
     const uint8_t len = apl->aid_len;
 
-    furi_string_cat_printf(str, "AID: ");
+    furi_string_cat_printf(str, "%s", L10N(NfcAID));
     for(uint8_t i = 0; i < len; i++)
         furi_string_cat_printf(str, "%02X", apl->aid[i]);
     furi_string_cat_printf(str, "\n");
@@ -77,11 +78,11 @@ void nfc_render_emv_application_interchange_profile(const EmvApplication* apl, F
     uint16_t data = bit_lib_bytes_to_num_be(apl->application_interchange_profile, 2);
 
     if(!data) {
-        furi_string_cat_printf(str, "No Interchange profile found\n");
+        furi_string_cat_printf(str, "%s", L10N(NfcNoInterchangeProfileFound));
         return;
     }
 
-    furi_string_cat_printf(str, "Interchange profile: ");
+    furi_string_cat_printf(str, "%s", L10N(NfcInterchangeProfile));
     for(uint8_t i = 0; i < 2; i++)
         furi_string_cat_printf(str, "%02X", apl->application_interchange_profile[i]);
     furi_string_cat_printf(str, "\n");
@@ -89,20 +90,20 @@ void nfc_render_emv_application_interchange_profile(const EmvApplication* apl, F
 
 void nfc_render_emv_transactions(const EmvApplication* apl, FuriString* str) {
     if(apl->transaction_counter)
-        furi_string_cat_printf(str, "Transactions count: %d\n", apl->transaction_counter);
+        furi_string_cat_printf(str, L10N(NfcTransactionsCountD), apl->transaction_counter);
     if(apl->last_online_atc)
-        furi_string_cat_printf(str, "Last Online ATC: %d\n", apl->last_online_atc);
+        furi_string_cat_printf(str, L10N(NfcLastOnlineATCD), apl->last_online_atc);
 
     const uint8_t len = apl->active_tr;
     if(!len) {
-        furi_string_cat_printf(str, "No transactions info\n");
+        furi_string_cat_printf(str, "%s", L10N(NfcNoTransactionsInfo));
         return;
     }
 
     Storage* storage = furi_record_open(RECORD_STORAGE);
     FuriString* tmp = furi_string_alloc();
 
-    furi_string_cat_printf(str, "Transactions:\n");
+    furi_string_cat_printf(str, "%s", L10N(NfcTransactions2));
     for(int i = 0; i < len; i++) {
         // If no date and amount - skip
         if((!apl->trans[i].date) && (!apl->trans[i].amount)) continue;
@@ -125,15 +126,15 @@ void nfc_render_emv_transactions(const EmvApplication* apl, FuriString* str) {
         }
 
         if(apl->trans[i].currency) {
-            furi_string_set_str(tmp, "UNK");
+            furi_string_set_str(tmp, L10N(NfcUNK));
             nfc_emv_parser_get_currency_name(storage, apl->trans[i].currency, tmp);
             furi_string_cat_printf(str, " %s\n", furi_string_get_cstr(tmp));
         }
 
         if(apl->trans[i].country) {
-            furi_string_set_str(tmp, "UNK");
+            furi_string_set_str(tmp, L10N(NfcUNK));
             nfc_emv_parser_get_country_name(storage, apl->trans[i].country, tmp);
-            furi_string_cat_printf(str, "Country: %s\n", furi_string_get_cstr(tmp));
+            furi_string_cat_printf(str, L10N(NfcCountryS), furi_string_get_cstr(tmp));
         }
 
         if(apl->trans[i].date)

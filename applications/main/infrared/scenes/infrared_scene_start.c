@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../infrared_app_i.h"
 
 enum SubmenuIndex {
@@ -18,42 +19,39 @@ void infrared_scene_start_on_enter(void* context) {
     Submenu* submenu = infrared->submenu;
     SceneManager* scene_manager = infrared->scene_manager;
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Universal Remotes",
+        L10N_REF(InfraredUniversalRemotes),
         SubmenuIndexUniversalRemotes,
         infrared_scene_start_submenu_callback,
         infrared);
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Learn New Remote",
+        L10N_REF(InfraredLearnNewRemote),
         SubmenuIndexLearnNewRemote,
         infrared_scene_start_submenu_callback,
         infrared);
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Saved Remotes",
+        L10N_REF(InfraredSavedRemotes),
         SubmenuIndexSavedRemotes,
         infrared_scene_start_submenu_callback,
         infrared);
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "GPIO Settings",
+        L10N_REF(InfraredGPIOSettings),
         SubmenuIndexGpioSettings,
         infrared_scene_start_submenu_callback,
         infrared);
 
-    submenu_add_lockable_item(
+    submenu_add_lockable_item_ref(
         submenu,
-        "Debug RX",
+        L10N_REF(InfraredDebugRX),
         SubmenuIndexDebug,
         infrared_scene_start_submenu_callback,
         infrared,
         !infrared->app_state.is_debug_enabled,
-        "Enable\n"
-        "Settings >\n"
-        "System >\n"
-        "Debug");
+        L10N_REF(InfraredEnableSettingsSystemDebug));
 
     const uint32_t submenu_index =
         scene_manager_get_scene_state(scene_manager, InfraredSceneStart);

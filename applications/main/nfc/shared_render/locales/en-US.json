@@ -1,0 +1,19 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "NfcATQA02X02X": "\nATQA: %02X %02X  ",
+    "NfcAllPagesAreUnlocked": "\u001b#All Pages Are Unlocked!",
+    "NfcAlreadyUnlocked": "\u001b#Already Unlocked!",
+    "NfcCounterULu": "\nCounter %u: %lu",
+    "NfcPACK": "\nPACK: ",
+    "NfcPagesReadUU": "\nPages Read: %u/%u",
+    "NfcPassword": "\nPassword: ",
+    "NfcPasswordProtectedPages": "\nPassword-protected pages!",
+    "NfcSAK02X": "\nSAK: %02X",
+    "NfcSomePagesAreLocked": "\u001b#Some Pages Are Locked!",
+    "NfcTechISO14443CNFCA": "Tech: ISO 14443-%c (NFC-A)\n",
+    "NfcThisCardDoesNotSupportPasswordProtection": "\nThis card does not support\npassword protection!",
+    "NfcUID": "UID:"
+  }
+}

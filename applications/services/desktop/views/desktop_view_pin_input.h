@@ -1,4 +1,5 @@
 #pragma once
+#include <locale/locale_resource.h>
 
 #include <gui/view.h>
 
@@ -15,21 +16,47 @@ void desktop_view_pin_input_set_pin(DesktopViewPinInput* pin_input, const Deskto
 void desktop_view_pin_input_reset_pin(DesktopViewPinInput* pin_input);
 void desktop_view_pin_input_hide_pin(DesktopViewPinInput* pin_input, bool pin_hidden);
 void desktop_view_pin_input_set_label_button(DesktopViewPinInput* pin_input, const char* label);
+
+/** Localized reference resolved at display time. */
+void desktop_view_pin_input_set_label_button_ref(
+    DesktopViewPinInput* pin_input,
+    LocaleResource label);
 void desktop_view_pin_input_set_label_primary(
     DesktopViewPinInput* pin_input,
     uint8_t x,
     uint8_t y,
     const char* label);
+
+/** Localized reference resolved at display time. */
+void desktop_view_pin_input_set_label_primary_ref(
+    DesktopViewPinInput* pin_input,
+    uint8_t x,
+    uint8_t y,
+    LocaleResource label);
 void desktop_view_pin_input_set_label_secondary(
     DesktopViewPinInput* pin_input,
     uint8_t x,
     uint8_t y,
     const char* label);
+
+/** Localized reference resolved at display time. */
+void desktop_view_pin_input_set_label_secondary_ref(
+    DesktopViewPinInput* pin_input,
+    uint8_t x,
+    uint8_t y,
+    LocaleResource label);
 void desktop_view_pin_input_set_label_tertiary(
     DesktopViewPinInput* pin_input,
     uint8_t x,
     uint8_t y,
     const char* label);
+
+/** Localized reference resolved at display time. */
+void desktop_view_pin_input_set_label_tertiary_ref(
+    DesktopViewPinInput* pin_input,
+    uint8_t x,
+    uint8_t y,
+    LocaleResource label);
 void desktop_view_pin_input_set_pin_position(DesktopViewPinInput* pin_input, uint8_t x, uint8_t y);
 View* desktop_view_pin_input_get_view(DesktopViewPinInput*);
 void desktop_view_pin_input_set_done_callback(

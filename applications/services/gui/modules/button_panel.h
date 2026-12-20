@@ -4,6 +4,7 @@
  */
 
 #pragma once
+#include <locale/locale_resource.h>
 
 #include <gui/view.h>
 
@@ -99,6 +100,14 @@ void button_panel_add_label(
     uint16_t y,
     Font font,
     const char* label_str);
+
+/** Localized reference resolved at display time. */
+void button_panel_add_label_ref(
+    ButtonPanel* button_panel,
+    uint16_t x,
+    uint16_t y,
+    Font font,
+    LocaleResource label_str);
 
 /** Add a non-button icon to button_panel module.
  *

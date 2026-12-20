@@ -1,0 +1,15 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "CommonUnknown": "Unknown",
+    "ZolotayaKoronaOnlineSchool50Discount": "School (discount: 50%)",
+    "ZolotayaKoronaOnlineSocialHandicapped": "Social (handicapped)",
+    "ZolotayaKoronaOnlineSocialLargeFamilies": "Social (large families)",
+    "ZolotayaKoronaOnlineStandartAirtag": "Standart (airtag)",
+    "ZolotayaKoronaOnlineStandartOnline": "Standart (online)",
+    "ZolotayaKoronaOnlineStudent50Discount": "Student (discount: 50%)",
+    "ZolotayaKoronaOnlineStudentTravel": "Student (travel)",
+    "ZolotayaKoronaOnlineZolotayaKoronaCardNumberU015llu": "\u001b#Zolotaya korona\nCard number: %u%015llu\nTariff: %02X.%02X: %s\nRegion: %u\n"
+  }
+}

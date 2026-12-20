@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../power_settings_app.h"
 
 #include <lib/toolbox/value_index.h>
@@ -10,20 +11,20 @@ enum PowerSettingsSubmenuIndex {
 };
 
 #define AUTO_POWEROFF_DELAY_COUNT 13
-const char* const auto_poweroff_delay_text[AUTO_POWEROFF_DELAY_COUNT] = {
-    "OFF",
-    "5min",
-    "10min",
-    "15min",
-    "30min",
-    "45min",
-    "60min",
-    "90min",
-    "2h",
-    "6h",
-    "12h",
-    "24h",
-    "48h"};
+const LocaleResource auto_poweroff_delay_text[AUTO_POWEROFF_DELAY_COUNT] = {
+    L10N_REF(CommonOFF),
+    L10N_REF(Common5min),
+    L10N_REF(Common10min),
+    L10N_REF(PowerSettingsApp15min),
+    L10N_REF(NotificationSettings30min),
+    L10N_REF(PowerSettingsApp45min),
+    L10N_REF(PowerSettingsApp60min),
+    L10N_REF(PowerSettingsApp90min),
+    L10N_REF(PowerSettingsApp2h),
+    L10N_REF(PowerSettingsApp6h),
+    L10N_REF(System12h),
+    L10N_REF(System24h),
+    L10N_REF(PowerSettingsApp48h)};
 
 const uint32_t auto_poweroff_delay_value[AUTO_POWEROFF_DELAY_COUNT] = {
     0,
@@ -58,7 +59,7 @@ static void power_settings_scene_start_auto_poweroff_delay_changed(VariableItem*
     PowerSettingsApp* app = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, auto_poweroff_delay_text[index]);
+    variable_item_set_current_value_ref(item, auto_poweroff_delay_text[index]);
     app->settings.auto_poweroff_delay_ms = auto_poweroff_delay_value[index];
 }
 
@@ -76,15 +77,15 @@ void power_settings_scene_start_on_enter(void* context) {
     VariableItem* item;
     uint8_t value_index;
 
-    variable_item_list_add(variable_item_list, "Battery Info", 1, NULL, NULL);
+    variable_item_list_add_ref(variable_item_list, L10N_REF(PowerSettingsAppBatteryInfo), 1, NULL, NULL);
 
-    variable_item_list_add(variable_item_list, "Reboot", 1, NULL, NULL);
+    variable_item_list_add_ref(variable_item_list, L10N_REF(CommonReboot), 1, NULL, NULL);
 
-    variable_item_list_add(variable_item_list, "Power OFF", 1, NULL, NULL);
+    variable_item_list_add_ref(variable_item_list, L10N_REF(PowerSettingsAppPowerOFF), 1, NULL, NULL);
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         variable_item_list,
-        "Auto PowerOff",
+        L10N_REF(PowerSettingsAppAutoPowerOff),
         AUTO_POWEROFF_DELAY_COUNT,
         power_settings_scene_start_auto_poweroff_delay_changed,
         app);
@@ -94,11 +95,11 @@ void power_settings_scene_start_on_enter(void* context) {
         auto_poweroff_delay_value,
         AUTO_POWEROFF_DELAY_COUNT);
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, auto_poweroff_delay_text[value_index]);
+    variable_item_set_current_value_ref(item, auto_poweroff_delay_text[value_index]);
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         variable_item_list,
-        "Limit Charge",
+        L10N_REF(PowerSettingsAppLimitCharge),
         100 / CHARGE_SUPRESS_STEP,
         power_settings_scene_start_charge_supress_percent_changed,
         app);

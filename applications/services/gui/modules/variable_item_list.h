@@ -4,6 +4,7 @@
  */
 
 #pragma once
+#include <locale/locale_resource.h>
 
 #include <gui/view.h>
 
@@ -67,6 +68,21 @@ VariableItem* variable_item_list_add(
  * @return     VariableItem* item instance
  */
 VariableItem* variable_item_list_get(VariableItemList* variable_item_list, uint8_t position);
+/** Add a localized setting label which follows language changes. */
+VariableItem* variable_item_list_add_resource(
+    VariableItemList* variable_item_list,
+    LocaleText label,
+    uint8_t values_count,
+    VariableItemChangeCallback change_callback,
+    void* context);
+
+/** Localized reference resolved at display time. */
+VariableItem* variable_item_list_add_ref(
+    VariableItemList* variable_item_list,
+    LocaleResource label,
+    uint8_t values_count,
+    VariableItemChangeCallback change_callback,
+    void* context);
 
 /** Set enter callback
  *
@@ -83,6 +99,13 @@ void variable_item_list_set_selected_item(VariableItemList* variable_item_list, 
 
 uint8_t variable_item_list_get_selected_item_index(VariableItemList* variable_item_list);
 
+/** Update an item's value and copied display text while holding the view model. */
+void variable_item_list_set_value_at(
+    VariableItemList* variable_item_list,
+    uint8_t position,
+    uint8_t value_index,
+    const char* text);
+
 /** Set optional header for variable item list
  * Must be called before adding items OR after adding items and before set_selected_item()
  *
@@ -90,6 +113,10 @@ uint8_t variable_item_list_get_selected_item_index(VariableItemList* variable_it
  * @param      header              header to set
  */
 void variable_item_list_set_header(VariableItemList* variable_item_list, const char* header);
+void variable_item_list_set_header_ref(VariableItemList* variable_item_list, LocaleResource header);
+
+/** Localized reference resolved at display time. */
+void variable_item_set_item_label_ref(VariableItem* item, LocaleResource label);
 
 /** Set item current selected index
  *
@@ -127,6 +154,12 @@ void variable_item_set_current_value_text(VariableItem* item, const char* curren
  * @param      locked_message      The locked message text
  */
 void variable_item_set_locked(VariableItem* item, bool locked, const char* locked_message);
+void variable_item_set_locked_ref(VariableItem* item, bool locked, LocaleResource message);
+/** Set a static localized value, resolved each time the menu is drawn. */
+void variable_item_set_current_value_resource(VariableItem* item, LocaleText value);
+
+/** Localized reference resolved at display time. */
+void variable_item_set_current_value_ref(VariableItem* item, LocaleResource value);
 
 /** Get item current selected index
  *

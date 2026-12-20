@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 
@@ -218,16 +219,16 @@ static bool mizip_parse(const NfcDevice* device, FuriString* parsed_data) {
                                     (data->block[previous_credit_pointer].data[1]);
 
         //parse data
-        furi_string_cat_printf(parsed_data, "\e#MiZIP Card\n");
-        furi_string_cat_printf(parsed_data, "UID:");
+        furi_string_cat_printf(parsed_data, "%s", L10N(MizipMiZIPCard));
+        furi_string_cat_printf(parsed_data, "%s", L10N(MizipUID));
         for(size_t i = 0; i < UID_LENGTH; i++) {
             furi_string_cat_printf(parsed_data, " %02X", uid[i]);
         }
         furi_string_cat_printf(
-            parsed_data, "\nCurrent Credit: %d.%02d E \n", balance / 100, balance % 100);
+            parsed_data, L10N(MizipCurrentCreditE), balance / 100, balance % 100);
         furi_string_cat_printf(
             parsed_data,
-            "Previous Credit: %d.%02d E \n",
+            L10N(MicroelPreviousCreditD02dE),
             previous_balance / 100,
             previous_balance % 100);
 

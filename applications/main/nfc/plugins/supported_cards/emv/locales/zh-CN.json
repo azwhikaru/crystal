@@ -1,0 +1,14 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "EmvCardholderNameS": "持卡人姓名：%s\n",
+    "EmvCurrencyS": "货币：%s\n",
+    "EmvEffectiveS": "生效日期：%s\n",
+    "EmvExpiresS": "有效期：%s\n",
+    "EmvMobileYes": "移动支付：是\n",
+    "EmvNoDataWasParsed": "未解析到数据\n",
+    "EmvPINAttemptsLeftD": "PIN 剩余尝试次数：%d\n",
+    "NfcCountryS": "国家：%s\n"
+  }
+}

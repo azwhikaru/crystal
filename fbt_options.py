@@ -12,6 +12,8 @@ TARGET_HW = 7
 # Optimization flags
 ## Optimize for size
 COMPACT = 1
+## Link-time optimization for the compact firmware image
+FIRMWARE_LTO = True
 ## Optimize for debugging experience
 DEBUG = 0
 

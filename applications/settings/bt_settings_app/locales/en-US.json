@@ -1,0 +1,16 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "BtSettingsAppAllPreviousPairingsWillBeLost": "All previous pairings\nwill be lost!",
+    "BtSettingsAppBroken": "Broken",
+    "BtSettingsAppUnpairAllDevices": "Unpair All Devices?",
+    "BtSettingsAppUnpairAllDevices_4b68c5": "Unpair All Devices",
+    "CommonBluetooth": "Bluetooth",
+    "CommonCancel": "Cancel",
+    "CommonDone": "Done",
+    "CommonOFF": "OFF",
+    "CommonON": "ON",
+    "CommonUnpair": "Unpair"
+  }
+}

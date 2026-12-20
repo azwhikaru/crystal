@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 static void momentum_app_scene_interface_mainmenu_reset_dialog_callback(
@@ -12,10 +13,10 @@ void momentum_app_scene_interface_mainmenu_reset_on_enter(void* context) {
     MomentumApp* app = context;
     DialogEx* dialog_ex = app->dialog_ex;
 
-    dialog_ex_set_header(dialog_ex, "Reset Menu Items?", 64, 10, AlignCenter, AlignCenter);
-    dialog_ex_set_text(dialog_ex, "Your edits will be lost!", 64, 32, AlignCenter, AlignCenter);
-    dialog_ex_set_left_button_text(dialog_ex, "Cancel");
-    dialog_ex_set_right_button_text(dialog_ex, "Reset");
+    dialog_ex_set_header_ref(dialog_ex, L10N_REF(MomentumAppResetMenuItems), 64, 10, AlignCenter, AlignCenter);
+    dialog_ex_set_text_ref(dialog_ex, L10N_REF(MomentumAppYourEditsWillBeLost), 64, 32, AlignCenter, AlignCenter);
+    dialog_ex_set_left_button_text_ref(dialog_ex, L10N_REF(CommonCancel));
+    dialog_ex_set_right_button_text_ref(dialog_ex, L10N_REF(MomentumAppReset));
 
     dialog_ex_set_context(dialog_ex, app);
     dialog_ex_set_result_callback(

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "bad_usb_view.h"
 #include "../helpers/ducky_script.h"
 #include <toolbox/path.h>
@@ -32,12 +33,12 @@ static void bad_usb_draw_callback(Canvas* canvas, void* _model) {
     canvas_draw_str(canvas, 2, 8, furi_string_get_cstr(disp_str));
 
     if(strlen(model->layout) == 0) {
-        furi_string_set(disp_str, "(default)");
+        furi_string_set(disp_str, L10N(BadUsbDefault));
     } else {
         furi_string_printf(disp_str, "(%s)", model->layout);
     }
     if(model->interface == BadUsbHidInterfaceBle && model->bt->pin_code) {
-        furi_string_cat_printf(disp_str, "  PIN: %ld", model->bt->pin_code);
+        furi_string_cat_printf(disp_str, L10N(BadUsbPINLd), model->bt->pin_code);
     } else {
         uint32_t e = model->state.elapsed;
         furi_string_cat_printf(disp_str, "  %02lu:%02lu.%ld", e / 60 / 1000, e / 1000, e % 1000);
@@ -58,41 +59,41 @@ static void bad_usb_draw_callback(Canvas* canvas, void* _model) {
 
     if((state == BadUsbStateIdle) || (state == BadUsbStateDone) ||
        (state == BadUsbStateNotConnected)) {
-        elements_button_center(canvas, "Run");
-        elements_button_left(canvas, "Config");
-        elements_button_right(canvas, model->interface == BadUsbHidInterfaceBle ? "USB" : "BLE");
+        elements_button_center(canvas, L10N(CommonRun));
+        elements_button_left(canvas, L10N(CommonConfig));
+        elements_button_right(canvas, model->interface == BadUsbHidInterfaceBle ? L10N(BadUsbUSB) : L10N(BadUsbBLE));
     } else if((state == BadUsbStateRunning) || (state == BadUsbStateDelay)) {
-        elements_button_center(canvas, "Stop");
+        elements_button_center(canvas, L10N(CommonStop));
         if(!model->pause_wait) {
-            elements_button_right(canvas, "Pause");
+            elements_button_right(canvas, L10N(BadUsbPause));
         }
     } else if(state == BadUsbStatePaused) {
-        elements_button_center(canvas, "End");
-        elements_button_right(canvas, "Resume");
+        elements_button_center(canvas, L10N(BadUsbEnd));
+        elements_button_right(canvas, L10N(BadUsbResume));
     } else if(state == BadUsbStateWaitForBtn) {
-        elements_button_center(canvas, "Press to continue");
+        elements_button_center(canvas, L10N(BadUsbPressToContinue));
     } else if(state == BadUsbStateWillRun) {
-        elements_button_center(canvas, "Cancel");
+        elements_button_center(canvas, L10N(CommonCancel));
     }
 
     if(state == BadUsbStateNotConnected) {
         canvas_draw_icon(canvas, 4, 26, &I_Clock_18x18);
         canvas_set_font(canvas, FontPrimary);
-        canvas_draw_str_aligned(canvas, 127, 31, AlignRight, AlignBottom, "Connect");
-        canvas_draw_str_aligned(canvas, 127, 43, AlignRight, AlignBottom, "to device");
+        canvas_draw_str_aligned(canvas, 127, 31, AlignRight, AlignBottom, L10N(BadUsbConnect));
+        canvas_draw_str_aligned(canvas, 127, 43, AlignRight, AlignBottom, L10N(BadUsbToDevice));
     } else if(state == BadUsbStateWillRun) {
         canvas_draw_icon(canvas, 4, 26, &I_Clock_18x18);
         canvas_set_font(canvas, FontPrimary);
-        canvas_draw_str_aligned(canvas, 127, 31, AlignRight, AlignBottom, "Will run");
-        canvas_draw_str_aligned(canvas, 127, 43, AlignRight, AlignBottom, "on connect");
+        canvas_draw_str_aligned(canvas, 127, 31, AlignRight, AlignBottom, L10N(BadUsbWillRun));
+        canvas_draw_str_aligned(canvas, 127, 43, AlignRight, AlignBottom, L10N(BadUsbOnConnect));
     } else if(state == BadUsbStateFileError) {
         canvas_draw_icon(canvas, 4, 26, &I_Error_18x18);
         canvas_set_font(canvas, FontPrimary);
-        canvas_draw_str_aligned(canvas, 127, 31, AlignRight, AlignBottom, "File");
-        canvas_draw_str_aligned(canvas, 127, 43, AlignRight, AlignBottom, "ERROR");
+        canvas_draw_str_aligned(canvas, 127, 31, AlignRight, AlignBottom, L10N(BadUsbFile));
+        canvas_draw_str_aligned(canvas, 127, 43, AlignRight, AlignBottom, L10N(BadUsbERROR));
     } else if(state == BadUsbStateScriptError) {
         canvas_draw_icon(canvas, 4, 26, &I_Error_18x18);
-        furi_string_printf(disp_str, "line %zu", model->state.error_line);
+        furi_string_printf(disp_str, L10N(BadUsbLineZu), model->state.error_line);
         canvas_draw_str_aligned(
             canvas, 127, 46, AlignRight, AlignBottom, furi_string_get_cstr(disp_str));
         furi_string_set_str(disp_str, model->state.error);
@@ -100,14 +101,14 @@ static void bad_usb_draw_callback(Canvas* canvas, void* _model) {
         canvas_draw_str_aligned(
             canvas, 127, 56, AlignRight, AlignBottom, furi_string_get_cstr(disp_str));
         canvas_set_font(canvas, FontPrimary);
-        canvas_draw_str_aligned(canvas, 127, 33, AlignRight, AlignBottom, "ERROR:");
+        canvas_draw_str_aligned(canvas, 127, 33, AlignRight, AlignBottom, L10N(BadUsbERROR_f079aa));
     } else if(state == BadUsbStateIdle) {
         canvas_draw_icon(canvas, 4, 26, &I_Smile_18x18);
         furi_string_printf(disp_str, "0/%zu", model->state.line_nb);
         canvas_draw_str_aligned(
             canvas, 124, 47, AlignRight, AlignBottom, furi_string_get_cstr(disp_str));
         canvas_set_font(canvas, FontBigNumbers);
-        canvas_draw_str_aligned(canvas, 112, 37, AlignRight, AlignBottom, "0");
+        canvas_draw_str_aligned(canvas, 112, 37, AlignRight, AlignBottom, L10N(Common0));
         canvas_draw_icon(canvas, 115, 23, &I_Percent_10x14);
     } else if(state == BadUsbStateRunning) {
         if(model->anim_frame == 0) {
@@ -130,7 +131,7 @@ static void bad_usb_draw_callback(Canvas* canvas, void* _model) {
         canvas_draw_str_aligned(
             canvas, 124, 47, AlignRight, AlignBottom, furi_string_get_cstr(disp_str));
         canvas_set_font(canvas, FontBigNumbers);
-        canvas_draw_str_aligned(canvas, 112, 37, AlignRight, AlignBottom, "100");
+        canvas_draw_str_aligned(canvas, 112, 37, AlignRight, AlignBottom, L10N(BadUsb100));
         canvas_draw_icon(canvas, 115, 23, &I_Percent_10x14);
     } else if(state == BadUsbStateDelay) {
         if(model->anim_frame == 0) {
@@ -140,7 +141,7 @@ static void bad_usb_draw_callback(Canvas* canvas, void* _model) {
         }
         uint32_t delay = model->state.delay_remain / 10;
         if(delay) {
-            furi_string_printf(disp_str, "Delay %lus", delay);
+            furi_string_printf(disp_str, L10N(BadUsbDelayLus2), delay);
             canvas_draw_str_aligned(
                 canvas, 4, 61, AlignLeft, AlignBottom, furi_string_get_cstr(disp_str));
         }
@@ -160,7 +161,7 @@ static void bad_usb_draw_callback(Canvas* canvas, void* _model) {
             canvas_draw_icon(canvas, 4, 23, &I_EviWaiting2_18x21);
         }
         if(state != BadUsbStateWaitForBtn) {
-            canvas_draw_str_aligned(canvas, 4, 61, AlignLeft, AlignBottom, "Paused");
+            canvas_draw_str_aligned(canvas, 4, 61, AlignLeft, AlignBottom, L10N(CommonPaused));
         }
         furi_string_printf(disp_str, "%zu/%zu", model->state.line_cur, model->state.line_nb);
         canvas_draw_str_aligned(

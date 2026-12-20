@@ -16,7 +16,7 @@
 
 #define TAG "RpcStorage"
 
-#define MAX_NAME_LENGTH 254
+#define MAX_NAME_LENGTH STORAGE_MAX_NAME_LENGTH
 
 static const size_t MAX_DATA_SIZE = 512;
 

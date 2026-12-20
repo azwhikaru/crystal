@@ -1,0 +1,6 @@
+{
+  "scope": "app",
+  "includes": [
+    "../shared_render/locales"
+  ]
+}

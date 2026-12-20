@@ -1,0 +1,19 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "BanapassAccessCode": "\nAccess Code:\n",
+    "BanapassBCDValid": "\nBCD valid: %s\n",
+    "BanapassBanapass": "\u001b#Banapass\n",
+    "BanapassBandaiNamcoPassport": "\nBandai Namco Passport\n",
+    "BanapassChecksum": "\nChecksum:\n",
+    "BanapassMagic": "\nMagic:\n",
+    "BanapassNo": "No",
+    "BanapassPleaseCheckTheBackOfYourBandai": "\nPlease check the back of\nyour Bandai Namco Passport\nfor the Access Code.\n",
+    "BanapassPleaseScanTheCloneAtTheNearest": "\nPlease scan the clone at the\nnearest CHUNITHM or\nmaimai Cabinet for the\nAccess Code.\n",
+    "BanapassPotentialCloneAccessCodePreambleExpected3": "Potential clone:\nAccess Code preamble\nexpected 3, got %d\n",
+    "BanapassPotentialCloneInvalidValueBlock": "\nPotential clone:\nInvalid value block.",
+    "BanapassValue": "\nValue: %08lX",
+    "BanapassYes": "Yes"
+  }
+}

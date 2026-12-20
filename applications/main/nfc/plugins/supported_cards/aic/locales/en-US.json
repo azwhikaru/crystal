@@ -1,0 +1,23 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AicAccessCode": "\nAccess Code:\n",
+    "AicAccessCodePreambleWrongExpected5Got": "\nAccess code preamble wrong: expected 5, got %d\n",
+    "AicAmusementICCard": "\u001b#Amusement IC Card\n",
+    "AicBCDValid": "BCD valid: %s\n",
+    "AicBandaiNamcoPassport": "Bandai Namco Passport\n",
+    "AicBandaiNamcoPassportOld": "Bandai Namco Passport (Old)\n",
+    "AicCRCCheck": "CRC check: %s\n",
+    "AicDecryptedSPAD0": "\nDecrypted S-PAD 0:\n",
+    "AicDecryptedSerialNumber": "Decrypted serial number:\n%02d%02d%02d%02d%02d%02d\n",
+    "AicInvalid": "Invalid",
+    "AicKonamiEAmusementPass": "Konami e-amusement pass\n",
+    "AicNo": "No",
+    "AicPassed": "Passed",
+    "AicSEGAAime": "SEGA Aime\n",
+    "AicTaitoNESiCA": "Taito NESiCA\n",
+    "AicType": "\nType:\n",
+    "AicYes": "Yes"
+  }
+}

@@ -19,6 +19,8 @@ FuriString* cli_shell_line_get_selected(CliShellLine* line);
 FuriString* cli_shell_line_get_editing(CliShellLine* line);
 
 size_t cli_shell_line_prompt_length(CliShellLine* line);
+size_t cli_shell_line_cursor_column(CliShellLine* line);
+void cli_shell_line_feed_utf8(CliShellLine* line, uint8_t byte);
 
 void cli_shell_line_format_prompt(CliShellLine* line, char* buf, size_t length);
 

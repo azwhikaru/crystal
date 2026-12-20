@@ -4,6 +4,7 @@
  */
 
 #pragma once
+#include <locale/locale_resource.h>
 
 #include <gui/view.h>
 #include "validators.h"
@@ -94,6 +95,9 @@ void* text_input_get_validator_callback_context(TextInput* text_input);
  * @param      text        text to be shown
  */
 void text_input_set_header_text(TextInput* text_input, const char* text);
+
+/** Localized reference resolved at display time. */
+void text_input_set_header_text_ref(TextInput* text_input, LocaleResource text);
 
 #ifdef __cplusplus
 }

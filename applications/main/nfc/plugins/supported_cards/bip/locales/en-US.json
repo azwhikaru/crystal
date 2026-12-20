@@ -1,0 +1,9 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "BipLastChargesTrips": "\n\u001b#Last Charges (Trips)",
+    "BipLastTopUps": "\n\u001b#Last Top-ups",
+    "BipTarjetaBipCardNumberBalanceFlagsCurrent": "\u001b#Tarjeta Bip!\nCard Number: %lu\nBalance: $%hu (flags %hu)\nCurrent Trip Window Ends:\n  @"
+  }
+}

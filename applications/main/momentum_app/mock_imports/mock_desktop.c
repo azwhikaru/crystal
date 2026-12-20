@@ -3,5 +3,8 @@
 // Instead of copying the file, can (ab)use the preprocessor to insert the source code here
 // Then, we still use the Header from original code as if nothing happened
 
+// The imported desktop code uses firmware resource IDs, even in this FAP.
+#undef LOCALE_APP_CATALOG
+
 // desktop_api_get_settings(), desktop_api_set_settings()
 #include <applications/services/desktop/desktop.c>

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "date_time_input.h"
 #include "furi_hal_rtc.h"
 #include <furi.h>
@@ -117,7 +118,7 @@ static void date_time_input_draw_hour_24hr_callback(Canvas* canvas, DateTimeInpu
     char buffer[4];
 
     canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 0, ROW_1_Y - 2, "                 H    H       M   M      S    S");
+    canvas_draw_str(canvas, 0, ROW_1_Y - 2, L10N(GuiHHMMSS));
     canvas_set_font(canvas, FontPrimary);
 
     snprintf(buffer, sizeof(buffer), "%02u", model->datetime->hour);
@@ -131,7 +132,7 @@ static void date_time_input_draw_hour_12hr_callback(Canvas* canvas, DateTimeInpu
     char buffer[4];
 
     canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 0, ROW_1_Y - 2, "       H   H                  M   M      S    S");
+    canvas_draw_str(canvas, 0, ROW_1_Y - 2, L10N(GuiHHMMSS_ff6ffb));
     canvas_set_font(canvas, FontPrimary);
 
     uint8_t hour = model->datetime->hour % 12;
@@ -151,10 +152,24 @@ static void date_time_input_draw_hour_12hr_callback(Canvas* canvas, DateTimeInpu
     // The AM and PM text shift by 1 pixel so compensate to make them line up
     if(model->datetime->hour < 12) {
         date_time_input_draw_text(
-            canvas, 30, ROW_1_Y + 3, 30, ROW_1_H, FontPrimary, get_state(model, 1, 0, hour), "AM");
+            canvas,
+            30,
+            ROW_1_Y + 3,
+            30,
+            ROW_1_H,
+            FontPrimary,
+            get_state(model, 1, 0, hour),
+            L10N(GuiAM));
     } else {
         date_time_input_draw_text(
-            canvas, 31, ROW_1_Y + 3, 30, ROW_1_H, FontPrimary, get_state(model, 1, 0, hour), "PM");
+            canvas,
+            31,
+            ROW_1_Y + 3,
+            30,
+            ROW_1_H,
+            FontPrimary,
+            get_state(model, 1, 0, hour),
+            L10N(GuiPM));
     }
 }
 
@@ -187,7 +202,7 @@ static void date_time_input_draw_date_callback(Canvas* canvas, DateTimeInputMode
     char buffer[6];
 
     canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 0, ROW_0_Y - 2, "     Y   Y   Y   Y        M   M      D    D");
+    canvas_draw_str(canvas, 0, ROW_0_Y - 2, L10N(GuiYYYYMMD));
     canvas_set_font(canvas, FontPrimary);
     snprintf(buffer, sizeof(buffer), "%04u", model->datetime->year);
     date_time_input_draw_block(

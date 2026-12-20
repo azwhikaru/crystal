@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "detect_reader.h"
 #include <assets_icons.h>
 #include <gui/elements.h>
@@ -24,17 +25,17 @@ static void detect_reader_draw_callback(Canvas* canvas, void* model) {
     // Draw header and icon
     canvas_draw_icon(canvas, 0, 16, &I_Modern_reader_18x34);
     if(m->state == DetectReaderStateStart) {
-        snprintf(text, sizeof(text), "Touch the reader");
+        snprintf(text, sizeof(text), "%s", L10N(NfcTouchTheReader));
         canvas_draw_icon(canvas, 21, 13, &I_Move_flipper_26x39);
         if(furi_string_size(m->uid_str)) {
             elements_multiline_text_aligned(
                 canvas, 64, 64, AlignCenter, AlignBottom, furi_string_get_cstr(m->uid_str));
         }
     } else if(m->state == DetectReaderStateReaderDetected) {
-        snprintf(text, sizeof(text), "Move the Flipper away");
+        snprintf(text, sizeof(text), "%s", L10N(NfcMoveTheFlipperAway));
         canvas_draw_icon(canvas, 24, 25, &I_Release_arrow_18x15);
     } else if(m->state == DetectReaderStateReaderLost) {
-        snprintf(text, sizeof(text), "Touch the reader again");
+        snprintf(text, sizeof(text), "%s", L10N(NfcTouchTheReaderAgain));
         canvas_draw_icon(canvas, 21, 13, &I_Move_flipper_26x39);
     }
 
@@ -43,25 +44,25 @@ static void detect_reader_draw_callback(Canvas* canvas, void* model) {
     // Draw collected nonces
     if(m->state == DetectReaderStateStart) {
         canvas_set_font(canvas, FontPrimary);
-        canvas_draw_str_aligned(canvas, 51, 22, AlignLeft, AlignTop, "Emulating...");
+        canvas_draw_str_aligned(canvas, 51, 22, AlignLeft, AlignTop, L10N(NfcEmulating));
         canvas_set_font(canvas, FontSecondary);
-        canvas_draw_str_aligned(canvas, 51, 35, AlignLeft, AlignTop, "MIFARE MFkey32");
+        canvas_draw_str_aligned(canvas, 51, 35, AlignLeft, AlignTop, L10N(NfcMIFAREMFkey32));
     } else {
         if(m->state == DetectReaderStateDone) {
             canvas_set_font(canvas, FontPrimary);
-            canvas_draw_str_aligned(canvas, 51, 22, AlignLeft, AlignTop, "Completed!");
+            canvas_draw_str_aligned(canvas, 51, 22, AlignLeft, AlignTop, L10N(NfcCompleted));
             canvas_draw_icon(canvas, 24, 23, &I_check_big_20x17);
         } else {
             canvas_set_font(canvas, FontPrimary);
-            canvas_draw_str_aligned(canvas, 51, 22, AlignLeft, AlignTop, "Collecting...");
+            canvas_draw_str_aligned(canvas, 51, 22, AlignLeft, AlignTop, L10N(NfcCollecting));
         }
         canvas_set_font(canvas, FontSecondary);
-        snprintf(text, sizeof(text), "Nonce pairs: %d/%d", m->nonces, m->nonces_max);
+        snprintf(text, sizeof(text), L10N(NfcNoncePairsDD), m->nonces, m->nonces_max);
         canvas_draw_str_aligned(canvas, 51, 35, AlignLeft, AlignTop, text);
     }
     // Draw button
     if(m->nonces > 0) {
-        elements_button_center(canvas, "Done");
+        elements_button_center(canvas, L10N(CommonDone));
     }
 }
 
@@ -185,7 +186,7 @@ void detect_reader_set_uid(DetectReader* detect_reader, uint8_t* uid, uint8_t ui
         detect_reader->view,
         DetectReaderViewModel * model,
         {
-            furi_string_set_str(model->uid_str, "UID:");
+            furi_string_set_str(model->uid_str, L10N(NfcUID));
             for(size_t i = 0; i < uid_len; i++) {
                 furi_string_cat_printf(model->uid_str, " %02X", uid[i]);
             }

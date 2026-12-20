@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../bt_settings_app.h"
 #include <furi_hal_bt.h>
 
@@ -12,16 +13,16 @@ enum BtSettingIndex {
     BtSettingIndexForgetDev,
 };
 
-const char* const bt_settings_text[BtSettingNum] = {
-    "OFF",
-    "ON",
+const LocaleResource bt_settings_text[BtSettingNum] = {
+    L10N_REF(CommonOFF),
+    L10N_REF(CommonON),
 };
 
 static void bt_settings_scene_start_var_list_change_callback(VariableItem* item) {
     BtSettingsApp* app = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, bt_settings_text[index]);
+    variable_item_set_current_value_ref(item, bt_settings_text[index]);
     view_dispatcher_send_custom_event(app->view_dispatcher, index);
 }
 
@@ -40,25 +41,26 @@ void bt_settings_scene_start_on_enter(void* context) {
     VariableItem* item;
 
     if(furi_hal_bt_is_gatt_gap_supported()) {
-        item = variable_item_list_add(
+        item = variable_item_list_add_ref(
             var_item_list,
-            "Bluetooth",
+            L10N_REF(CommonBluetooth),
             BtSettingNum,
             bt_settings_scene_start_var_list_change_callback,
             app);
         if(app->settings.enabled) {
             variable_item_set_current_value_index(item, BtSettingOn);
-            variable_item_set_current_value_text(item, bt_settings_text[BtSettingOn]);
+            variable_item_set_current_value_ref(item, bt_settings_text[BtSettingOn]);
         } else {
             variable_item_set_current_value_index(item, BtSettingOff);
-            variable_item_set_current_value_text(item, bt_settings_text[BtSettingOff]);
+            variable_item_set_current_value_ref(item, bt_settings_text[BtSettingOff]);
         }
-        variable_item_list_add(var_item_list, "Unpair All Devices", 1, NULL, NULL);
+        variable_item_list_add_ref(
+            var_item_list, L10N_REF(BtSettingsAppUnpairAllDevices_4b68c5), 1, NULL, NULL);
         variable_item_list_set_enter_callback(
             var_item_list, bt_settings_scene_start_var_list_enter_callback, app);
     } else {
-        item = variable_item_list_add(var_item_list, "Bluetooth", 1, NULL, NULL);
-        variable_item_set_current_value_text(item, "Broken");
+        item = variable_item_list_add_ref(var_item_list, L10N_REF(CommonBluetooth), 1, NULL, NULL);
+        variable_item_set_current_value_ref(item, L10N_REF(BtSettingsAppBroken));
     }
 
     view_dispatcher_switch_to_view(app->view_dispatcher, BtSettingsAppViewVarItemList);

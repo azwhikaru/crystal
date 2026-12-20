@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 enum VarItemListIndex {
@@ -18,19 +19,19 @@ void momentum_app_scene_misc_on_enter(void* context) {
     VariableItemList* var_item_list = app->var_item_list;
     VariableItem* item;
 
-    item = variable_item_list_add(var_item_list, "Screen", 0, NULL, app);
-    variable_item_set_current_value_text(item, ">");
+    item = variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppScreen), 0, NULL, app);
+    variable_item_set_current_value_ref(item, L10N_REF(GuiRightArrow));
 
-    item = variable_item_list_add(var_item_list, "Dolphin", 0, NULL, app);
-    variable_item_set_current_value_text(item, ">");
+    item = variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppDolphin), 0, NULL, app);
+    variable_item_set_current_value_ref(item, L10N_REF(GuiRightArrow));
 
-    item = variable_item_list_add(var_item_list, "Spoofing Options", 0, NULL, app);
-    variable_item_set_current_value_text(item, ">");
+    item = variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppSpoofingOptions), 0, NULL, app);
+    variable_item_set_current_value_ref(item, L10N_REF(GuiRightArrow));
 
-    item = variable_item_list_add(var_item_list, "VGM Options", 0, NULL, app);
-    variable_item_set_current_value_text(item, ">");
+    item = variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppVGMOptions), 0, NULL, app);
+    variable_item_set_current_value_ref(item, L10N_REF(GuiRightArrow));
 
-    variable_item_list_add(var_item_list, "Show Momentum Intro", 0, NULL, app);
+    variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppShowMomentumIntro), 0, NULL, app);
 
     variable_item_list_set_enter_callback(
         var_item_list, momentum_app_scene_misc_var_item_list_callback, app);

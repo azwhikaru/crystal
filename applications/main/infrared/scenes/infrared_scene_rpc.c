@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../infrared_app_i.h"
 #include <gui/canvas.h>
 
@@ -26,8 +27,8 @@ void infrared_scene_rpc_on_enter(void* context) {
 static void infrared_scene_rpc_show(InfraredApp* infrared) {
     Popup* popup = infrared->popup;
 
-    popup_set_header(popup, "Infrared", 89, 42, AlignCenter, AlignBottom);
-    popup_set_text(popup, "RPC mode", 89, 44, AlignCenter, AlignTop);
+    popup_set_header_ref(popup, L10N_REF(CommonInfrared), 89, 42, AlignCenter, AlignBottom);
+    popup_set_text_ref(popup, L10N_REF(InfraredRPCMode), 89, 44, AlignCenter, AlignTop);
     popup_set_text(popup, infrared->text_store[0], 89, 44, AlignCenter, AlignTop);
 
     popup_set_icon(popup, 0, 12, &I_RFIDDolphinSend_97x61);
@@ -61,13 +62,13 @@ bool infrared_scene_rpc_on_event(void* context, SceneManagerEvent event) {
 
             if(!INFRARED_ERROR_PRESENT(task_error)) {
                 const char* remote_name = infrared_remote_get_name(infrared->remote);
-                infrared_text_store_set(infrared, 0, "loaded\n%s", remote_name);
+                infrared_text_store_set(infrared, 0, L10N(SubghzLoadedS), remote_name);
                 scene_manager_set_scene_state(
                     infrared->scene_manager, InfraredSceneRpc, InfraredRpcStateLoaded);
             } else {
                 FuriString* str = furi_string_alloc();
                 furi_string_printf(
-                    str, "Failed to load\n%s", furi_string_get_cstr(infrared->file_path));
+                    str, L10N(InfraredFailedToLoadS), furi_string_get_cstr(infrared->file_path));
 
                 rpc_system_app_set_error_code(infrared->rpc_ctx, RpcAppSystemErrorCodeParseFile);
                 rpc_system_app_set_error_text(infrared->rpc_ctx, furi_string_get_cstr(str));
@@ -97,7 +98,8 @@ bool infrared_scene_rpc_on_event(void* context, SceneManagerEvent event) {
                         infrared_tx_start_button_index(infrared, app_state->current_button_index);
                     if(!INFRARED_ERROR_PRESENT(error)) {
                         const char* remote_name = infrared_remote_get_name(infrared->remote);
-                        infrared_text_store_set(infrared, 0, "emulating\n%s", remote_name);
+                        infrared_text_store_set(
+                            infrared, 0, L10N(InfraredEmulatingS), remote_name);
 
                         infrared_scene_rpc_show(infrared);
                         result = true;
@@ -105,7 +107,7 @@ bool infrared_scene_rpc_on_event(void* context, SceneManagerEvent event) {
                         rpc_system_app_set_error_code(
                             infrared->rpc_ctx, RpcAppSystemErrorCodeInternalParse);
                         rpc_system_app_set_error_text(
-                            infrared->rpc_ctx, "Cannot load button data");
+                            infrared->rpc_ctx, L10N(InfraredCannotLoadButtonData));
                         result = false;
                     }
                 }
@@ -148,7 +150,8 @@ bool infrared_scene_rpc_on_event(void* context, SceneManagerEvent event) {
                         infrared, app_state->current_button_index);
                     if(!INFRARED_ERROR_PRESENT(error)) {
                         const char* remote_name = infrared_remote_get_name(infrared->remote);
-                        infrared_text_store_set(infrared, 0, "emulating\n%s", remote_name);
+                        infrared_text_store_set(
+                            infrared, 0, L10N(InfraredEmulatingS), remote_name);
 
                         infrared_scene_rpc_show(infrared);
                         result = true;
@@ -156,7 +159,7 @@ bool infrared_scene_rpc_on_event(void* context, SceneManagerEvent event) {
                         rpc_system_app_set_error_code(
                             infrared->rpc_ctx, RpcAppSystemErrorCodeInternalParse);
                         rpc_system_app_set_error_text(
-                            infrared->rpc_ctx, "Cannot load button data");
+                            infrared->rpc_ctx, L10N(InfraredCannotLoadButtonData));
                         result = false;
                     }
                 }

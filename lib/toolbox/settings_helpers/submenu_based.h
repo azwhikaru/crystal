@@ -9,7 +9,7 @@ extern "C" {
 typedef void (*SubmenuSettingsHelpherCallback)(void* context, uint32_t index);
 
 typedef struct {
-    const char* name;
+    LocaleResource name;
     uint32_t scene_id;
 } SubmenuSettingsHelperOption;
 

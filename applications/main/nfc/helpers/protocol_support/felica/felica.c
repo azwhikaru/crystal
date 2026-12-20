@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "felica.h"
 #include "felica_render.h"
 
@@ -107,10 +108,10 @@ static void nfc_scene_read_success_on_enter_felica(NfcApp* instance) {
             furi_string_cat_printf(
                 temp_str,
                 "\e#%s\n",
-                all_unlocked ? "All Blocks Are Unlocked" : "Some Blocks Are Locked");
+                all_unlocked ? L10N(NfcAllBlocksAreUnlocked) : L10N(NfcSomeBlocksAreLocked));
             nfc_render_felica_idm(data, NfcProtocolFormatTypeShort, temp_str);
             uint8_t* ck_data = instance->felica_auth->card_key.data;
-            furi_string_cat_printf(temp_str, "Key:");
+            furi_string_cat_printf(temp_str, "%s", L10N(NfcKey));
             for(uint8_t i = 0; i < 7; i++) {
                 furi_string_cat_printf(temp_str, " %02X", ck_data[i]);
                 if(i == 6) furi_string_cat_printf(temp_str, "...");
@@ -135,9 +136,9 @@ static void nfc_scene_emulate_on_enter_felica(NfcApp* instance) {
 static void nfc_scene_read_menu_on_enter_felica(NfcApp* instance) {
     const FelicaData* data = nfc_device_get_data(instance->nfc_device, NfcProtocolFelica);
     if(data->blocks_read != data->blocks_total) {
-        submenu_add_item(
+        submenu_add_item_ref(
             instance->submenu,
-            "Unlock",
+            L10N_REF(NfcUnlock),
             SubmenuIndexUnlock,
             nfc_protocol_support_common_submenu_callback,
             instance);

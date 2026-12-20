@@ -1,0 +1,20 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "CommonEllipsis": "...",
+    "CommonGoBack": "返回",
+    "JsAppAt": "位置 %s",
+    "JsAppDONE": "--- 已完成 ---",
+    "JsAppERROR": "--- 错误 ---",
+    "JsAppErr": "错误 %s ",
+    "JsAppFullTrace": "完整堆栈请查看日志",
+    "JsAppIncompatibleScript": "不兼容的脚本",
+    "JsAppOutdatedFirmware": "固件版本过旧",
+    "JsAppOutdatedScript": "脚本版本过旧",
+    "JsAppRunAnyway": "继续运行",
+    "JsAppRunning": "正在运行 %s",
+    "JsAppThisScriptMayNotWorkAsExpected": "此脚本可能\n无法正常运行",
+    "JsAppUnsupportedFeature": "不支持的功能"
+  }
+}

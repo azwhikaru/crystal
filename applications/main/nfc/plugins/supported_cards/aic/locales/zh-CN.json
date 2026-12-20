@@ -1,0 +1,23 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AicAccessCode": "\n访问码：\n",
+    "AicAccessCodePreambleWrongExpected5Got": "\n访问码前缀错误：应为 5，实际 %d\n",
+    "AicAmusementICCard": "\u001b#游艺 IC 卡\n",
+    "AicBCDValid": "BCD 有效：%s\n",
+    "AicBandaiNamcoPassport": "Bandai Namco Passport\n",
+    "AicBandaiNamcoPassportOld": "Bandai Namco Passport（旧版）\n",
+    "AicCRCCheck": "CRC 校验：%s\n",
+    "AicDecryptedSPAD0": "\n解密 S-PAD 0：\n",
+    "AicDecryptedSerialNumber": "解密序列号：\n%02d%02d%02d%02d%02d%02d\n",
+    "AicInvalid": "无效",
+    "AicKonamiEAmusementPass": "Konami e-amusement 卡\n",
+    "AicNo": "否",
+    "AicPassed": "通过",
+    "AicSEGAAime": "SEGA Aime\n",
+    "AicTaitoNESiCA": "Taito NESiCA\n",
+    "AicType": "\n类型：\n",
+    "AicYes": "是"
+  }
+}

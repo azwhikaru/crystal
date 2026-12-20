@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../archive_i.h"
 #include "../helpers/archive_browser.h"
 #include <mbedtls/md5.h>
@@ -28,10 +29,10 @@ static uint32_t archive_scene_info_dirwalk(void* context) {
         while(scene_manager_get_scene_state(instance->scene_manager, ArchiveAppSceneInfo)) {
             DirWalkResult result = dir_walk_read(dir_walk, NULL, &fileinfo);
             if(result == DirWalkError) {
-                widget_element_text_box_set_text(instance->size_element, "Size: \e#Error\e#");
+                widget_element_text_box_set_text(instance->size_element, L10N(ArchiveSizeError));
                 if(instance->count_element) {
                     widget_element_text_box_set_text(
-                        instance->count_element, "Items: \e#Error\e#");
+                        instance->count_element, L10N(ArchiveItemsError));
                 }
                 break;
             }
@@ -63,9 +64,9 @@ static uint32_t archive_scene_info_dirwalk(void* context) {
             if(is_last) break;
         }
     } else {
-        widget_element_text_box_set_text(instance->size_element, "Size: \e#Error\e#");
+        widget_element_text_box_set_text(instance->size_element, L10N(ArchiveSizeError));
         if(instance->count_element) {
-            widget_element_text_box_set_text(instance->count_element, "Items: \e#Error\e#");
+            widget_element_text_box_set_text(instance->count_element, L10N(ArchiveItemsError));
         }
     }
     dir_walk_free(dir_walk);
@@ -137,8 +138,8 @@ void archive_scene_info_on_enter(void* context) {
     furi_assert(context);
     ArchiveApp* instance = context;
 
-    widget_add_button_element(
-        instance->widget, GuiButtonTypeLeft, "Back", archive_scene_info_widget_callback, instance);
+    widget_add_button_element_ref(
+        instance->widget, GuiButtonTypeLeft, L10N_REF(CommonBack), archive_scene_info_widget_callback, instance);
 
     FuriString* filename = furi_string_alloc();
     FuriString* dirname = furi_string_alloc();

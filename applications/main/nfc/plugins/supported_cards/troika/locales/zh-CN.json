@@ -1,0 +1,10 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "TroikaEdiny": "统一票",
+    "TroikaMetro": "地铁通票",
+    "TroikaTAT": "TAT 票",
+    "TroikaTroykaCard": "\u001b#Troika 卡\n"
+  }
+}

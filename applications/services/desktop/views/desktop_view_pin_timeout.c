@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <furi.h>
 
 #include <gui/canvas.h>
@@ -57,11 +58,11 @@ static void desktop_view_pin_timeout_draw(Canvas* canvas, void* _model) {
     DesktopViewPinTimeoutModel* model = _model;
 
     canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 36, 31, "Wrong PIN!");
+    canvas_draw_str(canvas, 36, 31, L10N(CommonWrongPIN));
 
     canvas_set_font(canvas, FontSecondary);
     char str[30] = {0};
-    snprintf(str, sizeof(str), "Timeout: %lus", model->time_left);
+    snprintf(str, sizeof(str), L10N(DesktopTimeoutLus), model->time_left);
     canvas_draw_str_aligned(canvas, 64, 38, AlignCenter, AlignCenter, str);
 }
 

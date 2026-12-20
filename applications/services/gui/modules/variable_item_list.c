@@ -1,4 +1,6 @@
 #include "variable_item_list.h"
+#include "localized_text_i.h"
+#include <locale/locale_strings.h>
 #include <gui/elements.h>
 #include <gui/canvas.h>
 #include <furi.h>
@@ -8,15 +10,15 @@
 #include <momentum/settings.h>
 
 struct VariableItem {
-    FuriString* label;
+    GuiLocalizedText label;
     uint8_t current_value_index;
-    FuriString* current_value_text;
+    GuiLocalizedText current_value_text;
     uint8_t values_count;
     VariableItemChangeCallback change_callback;
     void* context;
 
     bool locked;
-    FuriString* locked_message;
+    GuiLocalizedText locked_message;
 };
 
 ARRAY_DEF(VariableItemArray, VariableItem, M_POD_OPLIST); //-V658
@@ -35,7 +37,7 @@ typedef struct {
     uint8_t position;
     uint8_t window_position;
 
-    FuriString* header;
+    GuiLocalizedText header;
     size_t scroll_counter;
     bool locked_message_visible;
 } VariableItemListModel;
@@ -46,9 +48,14 @@ static void variable_item_list_process_left(VariableItemList* variable_item_list
 static void variable_item_list_process_right(VariableItemList* variable_item_list);
 static void variable_item_list_process_ok(VariableItemList* variable_item_list);
 
+static bool variable_item_list_has_header(const VariableItemListModel* model) {
+    return locale_resource_valid(model->header.resource) ||
+           (model->header.owned && !furi_string_empty(model->header.owned));
+}
+
 static size_t variable_item_list_items_on_screen(VariableItemListModel* model) {
     size_t res = 4;
-    return (furi_string_empty(model->header)) ? res : res - 1;
+    return variable_item_list_has_header(model) ? res - 1 : res;
 }
 
 static void variable_item_list_draw_callback(Canvas* canvas, void* _model) {
@@ -59,11 +66,13 @@ static void variable_item_list_draw_callback(Canvas* canvas, void* _model) {
 
     canvas_clear(canvas);
 
-    if(!furi_string_empty(model->header)) {
+    if(variable_item_list_has_header(model)) {
         canvas_set_font(canvas, FontPrimary);
-        canvas_draw_str(canvas, 4, 11, furi_string_get_cstr(model->header));
+        canvas_draw_str(canvas, 4, 11, gui_localized_text_get(&model->header));
     }
 
+    FuriString* display_text = furi_string_alloc();
+    FuriString* value_text = furi_string_alloc();
     uint8_t position = 0;
     VariableItemArray_it_t it;
 
@@ -72,7 +81,7 @@ static void variable_item_list_draw_callback(Canvas* canvas, void* _model) {
         VariableItemArray_next(it)) {
         uint8_t item_position = position - model->window_position;
         uint8_t items_on_screen = variable_item_list_items_on_screen(model);
-        uint8_t y_offset = furi_string_empty(model->header) ? 0 : item_height;
+        uint8_t y_offset = variable_item_list_has_header(model) ? item_height : 0;
 
         if(item_position < items_on_screen) {
             const VariableItem* item = VariableItemArray_cref(it);
@@ -94,49 +103,40 @@ static void variable_item_list_draw_callback(Canvas* canvas, void* _model) {
                 canvas_set_color(canvas, ColorBlack);
             }
 
-            uint8_t value_pos_x = 73;
-            uint8_t label_width = 66;
-            if(item->locked) {
-                // Span label up to lock icon
-                value_pos_x = 110;
-                label_width = 100;
-            } else if(item->current_value_index == 0 && furi_string_empty(item->current_value_text)) {
-                // Only label text, no value text, show longer label
-                label_width = 109;
-            } else if(furi_string_size(item->current_value_text) < 4U) {
-                // Smaller value section for short values
-                value_pos_x = 80;
-                label_width = 71;
-            }
-
+            furi_string_set_str(display_text, gui_localized_text_get(&item->label));
+            furi_string_set_str(value_text, gui_localized_text_get(&item->current_value_text));
+            bool has_value = !furi_string_empty(value_text) || item->values_count > 1;
+            uint8_t value_right = 113;
+            uint8_t value_width = CLAMP(
+                canvas_string_width(canvas, furi_string_get_cstr(value_text)), 62U, 27U);
+            uint8_t value_left = value_right - value_width;
+            uint8_t label_width = item->locked ? 100 : (has_value ? value_left - 14 : 109);
             elements_scrollable_text_line(
                 canvas,
                 6,
                 item_text_y,
                 label_width,
-                item->label,
+                display_text,
                 scroll_counter,
-                (position != model->position));
+                position != model->position);
 
             if(item->locked) {
-                canvas_draw_icon(canvas, value_pos_x, item_text_y - 8, &I_Lock_7x8);
-            } else {
+                canvas_draw_icon(canvas, 110, item_text_y - 8, &I_Lock_7x8);
+            } else if(has_value) {
                 if(item->current_value_index > 0) {
-                    canvas_draw_str(canvas, value_pos_x, item_text_y, "<");
+                    canvas_draw_str(canvas, value_left - 7, item_text_y, L10N(GuiLeftArrow));
                 }
-
                 elements_scrollable_text_line_centered(
                     canvas,
-                    (115 + value_pos_x) / 2 + 1,
+                    value_left + value_width / 2,
                     item_text_y,
-                    37,
-                    item->current_value_text,
+                    value_width,
+                    value_text,
                     scroll_counter,
                     false,
                     true);
-
-                if(item->current_value_index < (item->values_count - 1)) {
-                    canvas_draw_str(canvas, 115, item_text_y, ">");
+                if(item->values_count > 0 && item->current_value_index < item->values_count - 1) {
+                    canvas_draw_str(canvas, 115, item_text_y, L10N(GuiRightArrow));
                 }
             }
         }
@@ -144,6 +144,8 @@ static void variable_item_list_draw_callback(Canvas* canvas, void* _model) {
         position++;
     }
 
+    furi_string_free(display_text);
+    furi_string_free(value_text);
     elements_scrollbar(canvas, model->position, VariableItemArray_size(model->items));
 
     if(model->locked_message_visible) {
@@ -162,8 +164,8 @@ static void variable_item_list_draw_callback(Canvas* canvas, void* _model) {
             32,
             AlignCenter,
             AlignCenter,
-            furi_string_get_cstr(
-                VariableItemArray_get(model->items, model->position)->locked_message));
+            gui_localized_text_get(
+                &VariableItemArray_get(model->items, model->position)->locked_message));
     }
 }
 
@@ -216,9 +218,10 @@ void variable_item_list_set_header(VariableItemList* variable_item_list, const c
         VariableItemListModel * model,
         {
             if(header == NULL) {
-                furi_string_reset(model->header);
+                gui_localized_text_clear(&model->header);
+            model->locked_message_visible = false;
             } else {
-                furi_string_set_str(model->header, header);
+                gui_localized_text_set(&model->header, header);
             }
         },
         true);
@@ -457,7 +460,7 @@ VariableItemList* variable_item_list_alloc(void) {
             VariableItemArray_init(model->items);
             model->position = 0;
             model->window_position = 0;
-            model->header = furi_string_alloc();
+            model->header = (GuiLocalizedText){0};
             model->scroll_counter = 0;
         },
         true);
@@ -475,13 +478,13 @@ void variable_item_list_free(VariableItemList* variable_item_list) {
         variable_item_list->view,
         VariableItemListModel * model,
         {
-            furi_string_free(model->header);
+            gui_localized_text_clear(&model->header);
             VariableItemArray_it_t it;
             for(VariableItemArray_it(it, model->items); !VariableItemArray_end_p(it);
                 VariableItemArray_next(it)) {
-                furi_string_free(VariableItemArray_ref(it)->label);
-                furi_string_free(VariableItemArray_ref(it)->current_value_text);
-                furi_string_free(VariableItemArray_ref(it)->locked_message);
+                gui_localized_text_clear(&VariableItemArray_ref(it)->label);
+                gui_localized_text_clear(&VariableItemArray_ref(it)->current_value_text);
+                gui_localized_text_clear(&VariableItemArray_ref(it)->locked_message);
             }
             VariableItemArray_clear(model->items);
         },
@@ -504,12 +507,12 @@ void variable_item_list_reset(VariableItemList* variable_item_list) {
             VariableItemArray_it_t it;
             for(VariableItemArray_it(it, model->items); !VariableItemArray_end_p(it);
                 VariableItemArray_next(it)) {
-                furi_string_free(VariableItemArray_ref(it)->label);
-                furi_string_free(VariableItemArray_ref(it)->current_value_text);
-                furi_string_free(VariableItemArray_ref(it)->locked_message);
+                gui_localized_text_clear(&VariableItemArray_ref(it)->label);
+                gui_localized_text_clear(&VariableItemArray_ref(it)->current_value_text);
+                gui_localized_text_clear(&VariableItemArray_ref(it)->locked_message);
             }
             VariableItemArray_reset(model->items);
-            furi_string_reset(model->header);
+            gui_localized_text_clear(&model->header);
         },
         false);
 }
@@ -519,33 +522,63 @@ View* variable_item_list_get_view(VariableItemList* variable_item_list) {
     return variable_item_list->view;
 }
 
+static VariableItem* variable_item_list_add_impl(
+    VariableItemList* variable_item_list,
+    const char* label,
+    LocaleResource resource,
+    uint8_t values_count,
+    VariableItemChangeCallback change_callback,
+    void* context) {
+    VariableItem* item = NULL;
+    furi_check(label || locale_resource_valid(resource));
+    furi_check(variable_item_list);
+    with_view_model(
+        variable_item_list->view,
+        VariableItemListModel * model,
+        {
+            item = VariableItemArray_push_new(model->items);
+            *item = (VariableItem){0};
+            if(label) {
+                gui_localized_text_set(&item->label, label);
+            } else {
+                gui_localized_text_set_ref(&item->label, resource);
+            }
+            item->values_count = values_count;
+            item->change_callback = change_callback;
+            item->context = context;
+        },
+        true);
+    return item;
+}
+
 VariableItem* variable_item_list_add(
     VariableItemList* variable_item_list,
     const char* label,
     uint8_t values_count,
     VariableItemChangeCallback change_callback,
     void* context) {
-    VariableItem* item = NULL;
-    furi_check(label);
-    furi_check(variable_item_list);
+    return variable_item_list_add_impl(
+        variable_item_list, label, (LocaleResource){0}, values_count, change_callback, context);
+}
 
-    with_view_model(
-        variable_item_list->view,
-        VariableItemListModel * model,
-        {
-            item = VariableItemArray_push_new(model->items);
-            item->label = furi_string_alloc_set(label);
-            item->values_count = values_count;
-            item->change_callback = change_callback;
-            item->context = context;
-            item->current_value_index = 0;
-            item->current_value_text = furi_string_alloc();
-            item->locked = false;
-            item->locked_message = furi_string_alloc();
-        },
-        true);
+VariableItem* variable_item_list_add_ref(
+    VariableItemList* variable_item_list,
+    LocaleResource label,
+    uint8_t values_count,
+    VariableItemChangeCallback change_callback,
+    void* context) {
+    return variable_item_list_add_impl(
+        variable_item_list, NULL, label, values_count, change_callback, context);
+}
 
-    return item;
+VariableItem* variable_item_list_add_resource(
+    VariableItemList* variable_item_list,
+    LocaleText label,
+    uint8_t values_count,
+    VariableItemChangeCallback change_callback,
+    void* context) {
+    return variable_item_list_add_ref(
+        variable_item_list, locale_resource_legacy(label), values_count, change_callback, context);
 }
 
 VariableItem* variable_item_list_get(VariableItemList* variable_item_list, uint8_t position) {
@@ -594,21 +627,21 @@ void variable_item_set_values_count(VariableItem* item, uint8_t values_count) {
 void variable_item_set_item_label(VariableItem* item, const char* label) {
     furi_check(item);
     furi_check(label);
-    furi_string_set(item->label, label);
+    gui_localized_text_set(&item->label, label);
 }
 
 void variable_item_set_current_value_text(VariableItem* item, const char* current_value_text) {
     furi_check(item);
-    furi_string_set(item->current_value_text, current_value_text);
+    gui_localized_text_set(&item->current_value_text, current_value_text);
 }
 
 void variable_item_set_locked(VariableItem* item, bool locked, const char* locked_message) {
     furi_check(item);
     item->locked = locked;
     if(locked_message) {
-        furi_string_set(item->locked_message, locked_message);
-    } else if(locked && furi_string_empty(item->locked_message)) {
-        furi_string_set(item->locked_message, "Locked!");
+        gui_localized_text_set(&item->locked_message, locked_message);
+    } else if(locked && !*gui_localized_text_get(&item->locked_message)) {
+        gui_localized_text_set_ref(&item->locked_message, L10N_REF(CommonLocked));
     }
 }
 
@@ -620,4 +653,54 @@ uint8_t variable_item_get_current_value_index(VariableItem* item) {
 void* variable_item_get_context(VariableItem* item) {
     furi_check(item);
     return item->context;
+}
+
+void variable_item_set_locked_ref(VariableItem* item, bool locked, LocaleResource message) {
+    furi_check(item);
+    item->locked = locked;
+    if(locale_resource_valid(message)) {
+        gui_localized_text_set_ref(&item->locked_message, message);
+    } else if(locked && !*gui_localized_text_get(&item->locked_message)) {
+        gui_localized_text_set_ref(&item->locked_message, L10N_REF(CommonLocked));
+    }
+}
+
+void variable_item_set_item_label_ref(VariableItem* item, LocaleResource label) {
+    furi_check(item);
+    furi_check(locale_resource_valid(label));
+    gui_localized_text_set_ref(&item->label, label);
+}
+
+void variable_item_set_current_value_ref(VariableItem* item, LocaleResource value) {
+    furi_check(item);
+    gui_localized_text_set_ref(&item->current_value_text, value);
+}
+
+void variable_item_set_current_value_resource(VariableItem* item, LocaleText value) {
+    variable_item_set_current_value_ref(item, locale_resource_legacy(value));
+}
+
+void variable_item_list_set_header_ref(VariableItemList* list, LocaleResource header) {
+    furi_check(list);
+    with_view_model(
+        list->view,
+        VariableItemListModel * model,
+        { gui_localized_text_set_ref(&model->header, header); },
+        true);
+}
+
+void variable_item_list_set_value_at(
+    VariableItemList* list, uint8_t position, uint8_t value_index, const char* text) {
+    furi_check(list);
+    with_view_model(
+        list->view,
+        VariableItemListModel * model,
+        {
+            if(position < VariableItemArray_size(model->items)) {
+                VariableItem* item = VariableItemArray_get(model->items, position);
+                variable_item_set_current_value_index(item, value_index);
+                variable_item_set_current_value_text(item, text);
+            }
+        },
+        true);
 }

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <furi.h>
 #include <furi_hal.h>
 #include <gui/elements.h>
@@ -27,12 +28,10 @@ static void desktop_settings_view_pin_setup_howto2_draw(Canvas* canvas, void* mo
         0,
         AlignCenter,
         AlignTop,
-        "Forgotten PIN can only be\n"
-        "reset with entire device.\n"
-        "Read docs: How to reset PIN.");
+        L10N(DesktopSettingsForgottenPINCanOnlyBeReset));
 
-    elements_button_right(canvas, "OK");
-    elements_button_left(canvas, "Cancel");
+    elements_button_right(canvas, L10N(CommonOK));
+    elements_button_left(canvas, L10N(CommonCancel));
 }
 
 static bool desktop_settings_view_pin_setup_howto2_input(InputEvent* event, void* context) {

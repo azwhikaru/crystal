@@ -1,0 +1,13 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "UmarshExpires": "\nExpires: %02u.%02u.%u",
+    "UmarshExpiresS": "\nExpires: %s",
+    "UmarshLastRefill": "\nLast refill: %02u.%02u.%u",
+    "UmarshLastRefillS": "\nLast refill: %s",
+    "UmarshUmarshCardNumberRegionTerminalNumberRefill": "\u001b#Umarsh\nCard number: %lu\nRegion: %02u\nTerminal number: %lu\nRefill counter: %u\nBalance: %u.%02u RUR",
+    "UmarshValidTo": "\nValid to: %02u.%02u.%u",
+    "UmarshValidToS": "\nValid to: %s"
+  }
+}

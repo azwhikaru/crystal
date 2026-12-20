@@ -16,8 +16,25 @@ appenv = ENV["APPENV"] = ENV.Clone(
     ],
 )
 
+# FAPs are relocatable ELF objects loaded independently by the firmware.
+# Use the native portion of fat library objects and keep the SDK flags
+# independent of firmware-only link-time optimization.
 appenv.Replace(
     LINKER_SCRIPT_PATH=appenv["APP_LINKER_SCRIPT_PATH"],
+    CPPDEFINES=[
+        define
+        for define in appenv["CPPDEFINES"]
+        if not (isinstance(define, (list, tuple)) and define[0] == "FURI_LOG_MAX_LEVEL")
+    ],
+    CCFLAGS=[
+        "-Os" if flag == "-Oz" else flag
+        for flag in appenv["CCFLAGS"]
+        if flag not in ("-flto", "-ffat-lto-objects")
+    ],
+    LINKFLAGS=[
+        *[flag for flag in appenv["LINKFLAGS"] if flag not in ("-flto=auto", "-flto-partition=1to1", "-Oz")],
+        "-fno-lto",
+    ],
 )
 
 appenv.AppendUnique(
@@ -58,6 +75,7 @@ appenv.AppendUnique(
 class FlipperExtAppBuildArtifacts:
     application_map: dict = field(default_factory=dict)
     sdk_tree: NodeList = field(default_factory=NodeList)
+    locale_app_validators: list = field(default_factory=list)
 
 
 for app in appenv["APPBUILD"].get_ext_apps():
@@ -65,6 +83,11 @@ for app in appenv["APPBUILD"].get_ext_apps():
 
 extapps = FlipperExtAppBuildArtifacts()
 extapps.application_map = appenv["EXT_APPS"]
+extapps.locale_app_validators = [
+    extapps.application_map[app.appid].validator
+    for app in appenv["APPBUILD"].get_ext_apps()
+    if app.fap_locales and app.is_default_deployable
+]
 
 
 if appenv["FORCE"]:
@@ -110,6 +133,18 @@ Depends(sdk_source, appenv.ProcessSdkDepends(f"{amalgamated_api}.d"))
 appenv["SDK_DIR"] = appenv.Dir("${BUILD_DIR}/sdk_headers")
 sdk_header_tree = appenv.SDKHeaderTreeExtractor(appenv["SDK_DIR"], amalgamated_api)
 Depends(sdk_header_tree, appenv["SDK_DEFINITION"])
+Depends(
+    sdk_header_tree,
+    [
+        File("#/documentation/Localization.md"),
+        File("#/assets/fonts/Zpix-upstream-README.md"),
+        File("#/scripts/locale_pack.py"),
+        File("#/scripts/locale_resources.py"),
+        File("#/applications/examples/example_locale/application.fam"),
+        File("#/applications/examples/example_locale/example_locale.c"),
+        *Glob("#/applications/examples/example_locale/locales/*.json", source=True),
+    ],
+)
 # AlwaysBuild(sdk_tree)
 Alias("sdk_tree", sdk_header_tree)
 extapps.sdk_tree = sdk_header_tree

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../storage_settings.h"
 
 static void
@@ -13,22 +14,29 @@ void storage_settings_scene_unmount_confirm_on_enter(void* context) {
 
     FS_Error sd_status = storage_sd_status(app->fs_api);
     if(sd_status == FSE_NOT_READY) {
-        dialog_ex_set_header(dialog_ex, "Mount SD Card?", 64, 10, AlignCenter, AlignCenter);
-        dialog_ex_set_text(
+        dialog_ex_set_header_ref(
+            dialog_ex, L10N_REF(StorageSettingsMountSDCard), 64, 10, AlignCenter, AlignCenter);
+        dialog_ex_set_text_ref(
             dialog_ex,
-            "This may turn off power\nfor external modules",
+            L10N_REF(StorageSettingsThisMayTurnOffPowerForExternal),
             64,
             32,
             AlignCenter,
             AlignCenter);
-        dialog_ex_set_left_button_text(dialog_ex, "Cancel");
-        dialog_ex_set_right_button_text(dialog_ex, "Mount");
+        dialog_ex_set_left_button_text_ref(dialog_ex, L10N_REF(CommonCancel));
+        dialog_ex_set_right_button_text_ref(dialog_ex, L10N_REF(StorageSettingsMount));
     } else {
-        dialog_ex_set_header(dialog_ex, "Unmount SD Card?", 64, 10, AlignCenter, AlignCenter);
-        dialog_ex_set_text(
-            dialog_ex, "SD card will be\nunavailable", 64, 32, AlignCenter, AlignCenter);
-        dialog_ex_set_left_button_text(dialog_ex, "Cancel");
-        dialog_ex_set_right_button_text(dialog_ex, "Unmount");
+        dialog_ex_set_header_ref(
+            dialog_ex, L10N_REF(StorageSettingsUnmountSDCard), 64, 10, AlignCenter, AlignCenter);
+        dialog_ex_set_text_ref(
+            dialog_ex,
+            L10N_REF(StorageSettingsSDCardWillBeUnavailable),
+            64,
+            32,
+            AlignCenter,
+            AlignCenter);
+        dialog_ex_set_left_button_text_ref(dialog_ex, L10N_REF(CommonCancel));
+        dialog_ex_set_right_button_text_ref(dialog_ex, L10N_REF(StorageSettingsUnmount));
     }
 
     dialog_ex_set_context(dialog_ex, app);

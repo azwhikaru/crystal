@@ -1,0 +1,19 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "BanapassAccessCode": "\n访问码：\n",
+    "BanapassBCDValid": "\nBCD 有效：%s\n",
+    "BanapassBanapass": "\u001b#Banapass\n",
+    "BanapassBandaiNamcoPassport": "\nBandai Namco Passport\n",
+    "BanapassChecksum": "\n校验和：\n",
+    "BanapassMagic": "\n魔数：\n",
+    "BanapassNo": "否",
+    "BanapassPleaseCheckTheBackOfYourBandai": "\n请查看 Bandai Namco\nPassport 卡背面的访问码。\n",
+    "BanapassPleaseScanTheCloneAtTheNearest": "\n请在附近的 CHUNITHM\n或 maimai 机台刷此复制卡\n以获取访问码。\n",
+    "BanapassPotentialCloneAccessCodePreambleExpected3": "疑似复制卡：\n访问码前缀应为 3，实际 %d\n",
+    "BanapassPotentialCloneInvalidValueBlock": "\n疑似复制卡：\n数值块无效。",
+    "BanapassValue": "\n数值：%08lX",
+    "BanapassYes": "是"
+  }
+}

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../ibutton_i.h"
 
 void ibutton_scene_rpc_on_enter(void* context) {
@@ -7,7 +8,7 @@ void ibutton_scene_rpc_on_enter(void* context) {
 static void ibutton_rpc_start_emulation(iButton* ibutton) {
     Popup* popup = ibutton->popup;
 
-    popup_set_header(popup, "iButton", 82, 28, AlignCenter, AlignBottom);
+    popup_set_header_ref(popup, L10N_REF(CommonIButton), 82, 28, AlignCenter, AlignBottom);
     popup_set_text(popup, ibutton->key_name, 82, 32, AlignCenter, AlignTop);
     popup_set_icon(popup, 2, 14, &I_iButtonKey_49x44);
 
@@ -35,7 +36,7 @@ bool ibutton_scene_rpc_on_event(void* context, SceneManagerEvent event) {
                 result = true;
             } else {
                 rpc_system_app_set_error_code(ibutton->rpc, RpcAppSystemErrorCodeParseFile);
-                rpc_system_app_set_error_text(ibutton->rpc, "Cannot load key file");
+                rpc_system_app_set_error_text(ibutton->rpc, L10N(CommonCannotLoadKeyFile));
             }
             rpc_system_app_confirm(ibutton->rpc, result);
         } else if(event.event == iButtonCustomEventRpcExit) {

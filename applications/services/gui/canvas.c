@@ -7,17 +7,35 @@
 #include <u8g2_glue.h>
 #include <momentum/asset_packs_i.h>
 #include <momentum/settings.h>
+#include <toolbox/utf8.h>
 
 const CanvasFontParameters canvas_font_params[FontTotalNumber] = {
-    [FontPrimary] = {.leading_default = 12, .leading_min = 11, .height = 8, .descender = 2},
-    [FontSecondary] = {.leading_default = 11, .leading_min = 9, .height = 7, .descender = 2},
+    [FontPrimary] =
+        {.leading_default = ZPIX_LINE_HEIGHT,
+         .leading_min = ZPIX_LINE_HEIGHT,
+         .height = ZPIX_ASCENT,
+         .descender = ZPIX_DESCENT},
+    [FontSecondary] =
+        {.leading_default = ZPIX_LINE_HEIGHT,
+         .leading_min = ZPIX_LINE_HEIGHT,
+         .height = ZPIX_ASCENT,
+         .descender = ZPIX_DESCENT},
     [FontKeyboard] = {.leading_default = 11, .leading_min = 9, .height = 7, .descender = 2},
     [FontBigNumbers] = {.leading_default = 18, .leading_min = 16, .height = 15, .descender = 0},
     [FontBatteryPercent] = {.leading_default = 11, .leading_min = 9, .height = 6, .descender = 0},
+    [FontCompact] =
+        {.leading_default = ZPIX_COMPACT_HEIGHT,
+         .leading_min = ZPIX_COMPACT_HEIGHT,
+         .height = ZPIX_COMPACT_ASCENT,
+         .descender = ZPIX_DESCENT},
 };
 
 Canvas* canvas_init(void) {
     Canvas* canvas = malloc(sizeof(Canvas));
+    memset(&canvas->zpix, 0, sizeof(canvas->zpix));
+    canvas->use_zpix = false;
+    canvas->compact_zpix = false;
+    canvas->font_direction = CanvasDirectionLeftToRight;
     canvas->compress_icon = compress_icon_alloc(ICON_DECOMPRESSOR_BUFFER_SIZE);
 
     // Initialize mutex
@@ -121,6 +139,7 @@ size_t canvas_height(const Canvas* canvas) {
 
 size_t canvas_current_font_height(const Canvas* canvas) {
     furi_check(canvas);
+    if(canvas->use_zpix) return canvas->compact_zpix ? ZPIX_COMPACT_HEIGHT : ZPIX_LINE_HEIGHT;
     size_t font_height = u8g2_GetMaxCharHeight(&canvas->fb);
 
     if(canvas->fb.font == u8g2_font_haxrcorp4089_tr) {
@@ -132,7 +151,20 @@ size_t canvas_current_font_height(const Canvas* canvas) {
 
 size_t canvas_current_font_width(const Canvas* canvas) {
     furi_check(canvas);
+    if(canvas->use_zpix) return ZPIX_MAX_WIDTH;
     return u8g2_GetMaxCharWidth(&canvas->fb);
+}
+
+size_t canvas_current_font_ascent(const Canvas* canvas) {
+    furi_check(canvas);
+    if(canvas->use_zpix) return canvas->compact_zpix ? ZPIX_COMPACT_ASCENT : ZPIX_ASCENT;
+    return MAX(0, u8g2_GetAscent(&canvas->fb));
+}
+
+size_t canvas_current_font_descender(const Canvas* canvas) {
+    furi_check(canvas);
+    if(canvas->use_zpix) return ZPIX_DESCENT;
+    return MAX(0, -u8g2_GetDescent(&canvas->fb));
 }
 
 const CanvasFontParameters* canvas_get_font_params(const Canvas* canvas, Font font) {
@@ -167,6 +199,7 @@ void canvas_set_color(Canvas* canvas, Color color) {
 
 void canvas_set_font_direction(Canvas* canvas, CanvasDirection dir) {
     furi_check(canvas);
+    canvas->font_direction = dir;
     u8g2_SetFontDirection(&canvas->fb, dir);
 }
 
@@ -184,36 +217,134 @@ void canvas_invert_color(Canvas* canvas) {
 void canvas_set_font(Canvas* canvas, Font font) {
     furi_check(canvas);
     u8g2_SetFontMode(&canvas->fb, 1);
-    if(asset_packs && asset_packs->fonts[font]) {
+    canvas->compact_zpix = font == FontCompact;
+    canvas->use_zpix = font == FontPrimary || font == FontSecondary || canvas->compact_zpix;
+    // Default fonts are Zpix. An explicitly selected Momentum asset pack may
+    // still provide a different native font with Unicode fallback.
+    if(font != FontCompact && asset_packs && asset_packs->fonts[font]) {
+        canvas->use_zpix = false;
         u8g2_SetFont(&canvas->fb, asset_packs->fonts[font]);
         return;
     }
-    switch(font) {
-    case FontPrimary:
-        u8g2_SetFont(&canvas->fb, u8g2_font_helvB08_tr);
-        break;
-    case FontSecondary:
-        u8g2_SetFont(&canvas->fb, u8g2_font_haxrcorp4089_tr);
-        break;
-    case FontKeyboard:
+    if(canvas->use_zpix || font == FontKeyboard) {
         u8g2_SetFont(&canvas->fb, u8g2_font_profont11_mr);
-        break;
-    case FontBigNumbers:
+    } else if(font == FontBigNumbers) {
         u8g2_SetFont(&canvas->fb, u8g2_font_profont22_tn);
-        break;
-    case FontBatteryPercent:
-        u8g2_SetFont(&canvas->fb, u8g2_font_5x7_tr); //u8g2_font_micro_tr);
-        break;
-    default:
+    } else if(font == FontBatteryPercent) {
+        u8g2_SetFont(&canvas->fb, u8g2_font_5x7_tr);
+    } else {
         furi_crash();
-        break;
     }
 }
 
 void canvas_set_custom_u8g2_font(Canvas* canvas, const uint8_t* font) {
     furi_check(canvas);
+    canvas->use_zpix = false;
+    canvas->compact_zpix = false;
     u8g2_SetFontMode(&canvas->fb, 1);
     u8g2_SetFont(&canvas->fb, font);
+}
+
+static void canvas_transform_text(
+    CanvasDirection direction,
+    int32_t x,
+    int32_t y,
+    int32_t dx,
+    int32_t dy,
+    int32_t* out_x,
+    int32_t* out_y) {
+    switch(direction) {
+    case CanvasDirectionLeftToRight:
+        *out_x = x + dx;
+        *out_y = y + dy;
+        break;
+    case CanvasDirectionTopToBottom:
+        *out_x = x - dy;
+        *out_y = y + dx;
+        break;
+    case CanvasDirectionRightToLeft:
+        *out_x = x - dx;
+        *out_y = y - dy;
+        break;
+    case CanvasDirectionBottomToTop:
+        *out_x = x + dy;
+        *out_y = y - dx;
+        break;
+    }
+}
+
+static int32_t
+    canvas_zpix_row(const ZpixGlyph* glyph, size_t row, int32_t ascent, int32_t descender) {
+    // A few BDF glyphs extend above FONT_ASCENT. Merge that row into the
+    // visible area, and fit fallback glyphs into the selected native font's
+    // metrics when a line mixes ASCII and Unicode.
+    int32_t dy = MAX(-ZPIX_ASCENT, (int32_t)row - glyph->height - glyph->y_offset);
+    if(dy < 0) {
+        return -((-dy * ascent + ZPIX_ASCENT - 1) / ZPIX_ASCENT);
+    }
+    return MIN(dy, descender - 1);
+}
+
+static size_t canvas_zpix_draw(Canvas* canvas, int32_t x, int32_t y, uint32_t codepoint) {
+    ZpixGlyph glyph;
+    zpix_get_glyph(&canvas->zpix, codepoint, &glyph);
+    const size_t row_bytes = (glyph.width + 7) / 8;
+    const int32_t ascent = CLAMP((int32_t)canvas_current_font_ascent(canvas), ZPIX_ASCENT, 1);
+    const int32_t descender = MIN((int32_t)canvas_current_font_descender(canvas), ZPIX_DESCENT);
+    for(size_t row = 0; row < glyph.height;) {
+        int32_t dy = canvas_zpix_row(&glyph, row, ascent, descender);
+        size_t next = row + 1;
+        uint8_t merged[(ZPIX_MAX_WIDTH + 7) / 8];
+        const uint8_t* bits = glyph.bitmap + row * row_bytes;
+        if(next < glyph.height && canvas_zpix_row(&glyph, next, ascent, descender) == dy) {
+            memcpy(merged, bits, row_bytes);
+            do {
+                for(size_t byte = 0; byte < row_bytes; byte++)
+                    merged[byte] |= glyph.bitmap[next * row_bytes + byte];
+                next++;
+            } while(next < glyph.height && canvas_zpix_row(&glyph, next, ascent, descender) == dy);
+            bits = merged;
+        }
+        // Draw each destination pixel once. This also preserves XOR drawing
+        // when more than one source row contributes to the same compact row.
+        for(size_t column = 0; column < glyph.width; column++) {
+            if(!(bits[column / 8] & (0x80 >> (column % 8)))) continue;
+            int32_t dx = (int32_t)column + glyph.x_offset;
+            int32_t pixel_x = 0;
+            int32_t pixel_y = 0;
+            canvas_transform_text(canvas->font_direction, x, y, dx, dy, &pixel_x, &pixel_y);
+            if(pixel_x >= 0 && pixel_y >= 0 && pixel_x < u8g2_GetDisplayWidth(&canvas->fb) &&
+               pixel_y < u8g2_GetDisplayHeight(&canvas->fb)) {
+                u8g2_DrawPixel(&canvas->fb, pixel_x, pixel_y);
+            }
+        }
+        row = next;
+    }
+    return glyph.advance;
+}
+
+static size_t canvas_u8g2_width(Canvas* canvas, uint32_t codepoint) {
+    if(canvas->use_zpix || codepoint > UINT16_MAX) return 0;
+    int8_t width = u8g2_GetGlyphWidth(&canvas->fb, (uint16_t)codepoint);
+    return width > 0 ? (size_t)width : 0;
+}
+
+static size_t
+    canvas_draw_codepoint_absolute(Canvas* canvas, int32_t x, int32_t y, uint32_t codepoint) {
+    size_t native_width = canvas_u8g2_width(canvas, codepoint);
+    if(native_width) {
+        u8g2_DrawGlyph(&canvas->fb, x, y, (uint16_t)codepoint);
+        return native_width;
+    }
+    if(codepoint < 0x20) return 0;
+    return canvas_zpix_draw(canvas, x, y, codepoint);
+}
+
+static bool canvas_is_ascii(const char* str) {
+    for(; *str; str++) {
+        if((uint8_t)*str >= 0x80) return false;
+    }
+    return true;
 }
 
 void canvas_draw_str(Canvas* canvas, int32_t x, int32_t y, const char* str) {
@@ -221,7 +352,14 @@ void canvas_draw_str(Canvas* canvas, int32_t x, int32_t y, const char* str) {
     if(!str) return;
     x += canvas->offset_x;
     y += canvas->offset_y;
-    u8g2_DrawUTF8(&canvas->fb, x, y, str);
+    if(!canvas->use_zpix && canvas_is_ascii(str)) {
+        u8g2_DrawUTF8(&canvas->fb, x, y, str);
+        return;
+    }
+    while(*str) {
+        size_t advance = canvas_draw_codepoint_absolute(canvas, x, y, utf8_next(&str));
+        canvas_transform_text(canvas->font_direction, x, y, advance, 0, &x, &y);
+    }
 }
 
 void canvas_draw_str_aligned(
@@ -233,49 +371,62 @@ void canvas_draw_str_aligned(
     const char* str) {
     furi_check(canvas);
     if(!str) return;
-    x += canvas->offset_x;
-    y += canvas->offset_y;
 
     switch(horizontal) {
     case AlignLeft:
         break;
     case AlignRight:
-        x -= u8g2_GetUTF8Width(&canvas->fb, str);
+        x -= canvas_string_width(canvas, str);
         break;
     case AlignCenter:
-        x -= (u8g2_GetUTF8Width(&canvas->fb, str) / 2);
+        x -= canvas_string_width(canvas, str) / 2;
         break;
     default:
         furi_crash();
         break;
     }
 
+    int32_t ascent = canvas_current_font_ascent(canvas);
     switch(vertical) {
     case AlignTop:
-        y += u8g2_GetAscent(&canvas->fb);
+        y += ascent;
         break;
     case AlignBottom:
         break;
     case AlignCenter:
-        y += (u8g2_GetAscent(&canvas->fb) / 2);
+        y += ascent / 2;
         break;
     default:
         furi_crash();
         break;
     }
 
-    u8g2_DrawUTF8(&canvas->fb, x, y, str);
+    canvas_draw_str(canvas, x, y, str);
 }
 
 uint16_t canvas_string_width(Canvas* canvas, const char* str) {
     furi_check(canvas);
     if(!str) return 0;
-    return u8g2_GetUTF8Width(&canvas->fb, str);
+    if(!canvas->use_zpix && canvas_is_ascii(str)) return u8g2_GetUTF8Width(&canvas->fb, str);
+
+    uint32_t width = 0;
+    while(*str && width < UINT16_MAX) {
+        width += canvas_codepoint_width(canvas, utf8_next(&str));
+    }
+    return MIN(width, (uint32_t)UINT16_MAX);
+}
+
+size_t canvas_codepoint_width(Canvas* canvas, uint32_t codepoint) {
+    furi_check(canvas);
+    size_t native_width = canvas_u8g2_width(canvas, codepoint);
+    if(native_width || codepoint < 0x20) return native_width;
+    ZpixGlyph glyph;
+    zpix_get_glyph(&canvas->zpix, codepoint, &glyph);
+    return glyph.advance;
 }
 
 size_t canvas_glyph_width(Canvas* canvas, uint16_t symbol) {
-    furi_check(canvas);
-    return u8g2_GetGlyphWidth(&canvas->fb, symbol);
+    return canvas_codepoint_width(canvas, symbol);
 }
 
 void canvas_draw_bitmap(
@@ -615,11 +766,13 @@ void canvas_draw_xbm_ex(
     canvas_draw_u8g2_bitmap(&canvas->fb, x, y, width, height, bitmap_data, rotation);
 }
 
-void canvas_draw_glyph(Canvas* canvas, int32_t x, int32_t y, uint16_t ch) {
+void canvas_draw_codepoint(Canvas* canvas, int32_t x, int32_t y, uint32_t codepoint) {
     furi_check(canvas);
-    x += canvas->offset_x;
-    y += canvas->offset_y;
-    u8g2_DrawGlyph(&canvas->fb, x, y, ch);
+    canvas_draw_codepoint_absolute(canvas, x + canvas->offset_x, y + canvas->offset_y, codepoint);
+}
+
+void canvas_draw_glyph(Canvas* canvas, int32_t x, int32_t y, uint16_t ch) {
+    canvas_draw_codepoint(canvas, x, y, ch);
 }
 
 void canvas_set_bitmap_mode(Canvas* canvas, bool alpha) {

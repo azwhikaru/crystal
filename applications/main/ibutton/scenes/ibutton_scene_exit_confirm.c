@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../ibutton_i.h"
 
 static void ibutton_scene_exit_confirm_widget_callback(
@@ -14,14 +15,28 @@ void ibutton_scene_exit_confirm_on_enter(void* context) {
     iButton* ibutton = context;
     Widget* widget = ibutton->widget;
 
-    widget_add_button_element(
-        widget, GuiButtonTypeLeft, "Exit", ibutton_scene_exit_confirm_widget_callback, ibutton);
-    widget_add_button_element(
-        widget, GuiButtonTypeRight, "Stay", ibutton_scene_exit_confirm_widget_callback, ibutton);
-    widget_add_string_element(
-        widget, 64, 19, AlignCenter, AlignBottom, FontPrimary, "Exit to iButton Menu?");
-    widget_add_string_element(
-        widget, 64, 31, AlignCenter, AlignBottom, FontSecondary, "All unsaved data will be lost!");
+    widget_add_button_element_ref(
+        widget,
+        GuiButtonTypeLeft,
+        L10N_REF(CommonExit),
+        ibutton_scene_exit_confirm_widget_callback,
+        ibutton);
+    widget_add_button_element_ref(
+        widget,
+        GuiButtonTypeRight,
+        L10N_REF(CommonStay),
+        ibutton_scene_exit_confirm_widget_callback,
+        ibutton);
+    widget_add_string_element_ref(
+        widget, 64, 19, AlignCenter, AlignBottom, FontPrimary, L10N_REF(IbuttonExitToIButtonMenu));
+    widget_add_string_element_ref(
+        widget,
+        64,
+        31,
+        AlignCenter,
+        AlignBottom,
+        FontSecondary,
+        L10N_REF(IbuttonAllUnsavedDataWillBeLost));
 
     view_dispatcher_switch_to_view(ibutton->view_dispatcher, iButtonViewWidget);
 }

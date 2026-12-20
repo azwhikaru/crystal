@@ -1,3 +1,6 @@
+#include <locale/locale_strings.h>
+#include <locale/locale.h>
+#include <toolbox/utf8.h>
 #include "assets_icons.h"
 #include "toolbox/path.h"
 #include <furi.h>
@@ -8,20 +11,20 @@
 #define SCROLL_INTERVAL (333)
 #define SCROLL_DELAY    (2)
 
-static const char* ArchiveTabNames[] = {
-    [ArchiveTabFavorites] = "Favorites",
-    [ArchiveTabIButton] = "iButton",
-    [ArchiveTabNFC] = "NFC",
-    [ArchiveTabSubGhz] = "Sub-GHz",
-    [ArchiveTabLFRFID] = "RFID LF",
-    [ArchiveTabInfrared] = "Infrared",
-    [ArchiveTabBadUsb] = "Bad KB",
-    [ArchiveTabU2f] = "U2F",
-    [ArchiveTabApplications] = "Apps",
-    [ArchiveTabSearch] = "Search",
-    [ArchiveTabDiskImage] = "Disk Image",
-    [ArchiveTabInternal] = "Internal",
-    [ArchiveTabBrowser] = "Browser",
+static const LocaleResource ArchiveTabNames[] = {
+    [ArchiveTabFavorites] = L10N_REF(ArchiveFavorites),
+    [ArchiveTabIButton] = L10N_REF(CommonIButton),
+    [ArchiveTabNFC] = L10N_REF(CommonNFC),
+    [ArchiveTabSubGhz] = L10N_REF(CommonSubGHz),
+    [ArchiveTabLFRFID] = L10N_REF(ArchiveRFIDLF),
+    [ArchiveTabInfrared] = L10N_REF(CommonInfrared),
+    [ArchiveTabBadUsb] = L10N_REF(ArchiveBadKb),
+    [ArchiveTabU2f] = L10N_REF(CommonU2F),
+    [ArchiveTabApplications] = L10N_REF(CommonApps),
+    [ArchiveTabSearch] = L10N_REF(ArchiveSearch),
+    [ArchiveTabDiskImage] = L10N_REF(ArchiveDiskImage),
+    [ArchiveTabInternal] = L10N_REF(SubghzInternal),
+    [ArchiveTabBrowser] = L10N_REF(ArchiveBrowser),
 };
 
 static const Icon* ArchiveItemIcons[] = {
@@ -63,12 +66,13 @@ void archive_browser_set_callback(
 
 static void archive_update_formatted_path(ArchiveBrowserViewModel* model) {
     ArchiveBrowserView* browser = model->archive->browser;
-    if(!browser->path_changed) {
+    uint32_t generation = locale_get_generation();
+    if(!browser->path_changed && browser->formatted_path_generation == generation) {
         return;
     }
 
     if(momentum_settings.browser_path_mode == BrowserPathOff || archive_is_home(browser)) {
-        furi_string_set(browser->formatted_path, ArchiveTabNames[model->tab_idx]);
+        furi_string_set_str(browser->formatted_path, locale_resource_text(ArchiveTabNames[model->tab_idx]));
     } else {
         const char* path = furi_string_get_cstr(browser->path);
         switch(momentum_settings.browser_path_mode) {
@@ -90,8 +94,11 @@ static void archive_update_formatted_path(ArchiveBrowserViewModel* model) {
                 }
                 furi_string_set_n(token, remaining, 0, slash_pos);
                 if(furi_string_size(token) > 0) {
+                    const char* first = furi_string_get_cstr(token);
+                    const char* next = first;
+                    utf8_next(&next);
                     furi_string_cat_printf(
-                        browser->formatted_path, "/%c", furi_string_get_char(token, 0));
+                        browser->formatted_path, "/%.*s", (int)(next - first), first);
                 }
                 furi_string_right(remaining, slash_pos + 1);
             }
@@ -111,6 +118,7 @@ static void archive_update_formatted_path(ArchiveBrowserViewModel* model) {
     }
 
     browser->path_changed = false;
+    browser->formatted_path_generation = generation;
 }
 
 static void render_item_menu(Canvas* canvas, ArchiveBrowserViewModel* model) {
@@ -125,82 +133,82 @@ static void render_item_menu(Canvas* canvas, ArchiveBrowserViewModel* model) {
         if(model->menu_manage) {
             if(!model->is_app_tab && !favorites) {
                 if(model->clipboard != NULL) {
-                    archive_menu_add_item(
+                    archive_menu_add_item_ref(
                         menu_array_push_raw(model->context_menu),
-                        "Paste",
+                        L10N_REF(ArchivePaste),
                         ArchiveBrowserEventFileMenuPaste);
                 } else if(selected) {
-                    archive_menu_add_item(
+                    archive_menu_add_item_ref(
                         menu_array_push_raw(model->context_menu),
-                        "Cut",
+                        L10N_REF(ArchiveCut),
                         ArchiveBrowserEventFileMenuCut);
-                    archive_menu_add_item(
+                    archive_menu_add_item_ref(
                         menu_array_push_raw(model->context_menu),
-                        "Copy",
+                        L10N_REF(ArchiveCopy),
                         ArchiveBrowserEventFileMenuCopy);
                 }
-                archive_menu_add_item(
+                archive_menu_add_item_ref(
                     menu_array_push_raw(model->context_menu),
-                    "New Dir",
+                    L10N_REF(ArchiveNewDir),
                     ArchiveBrowserEventFileMenuNewDir);
             }
             if(selected) {
                 if(!selected->is_app) {
-                    archive_menu_add_item(
+                    archive_menu_add_item_ref(
                         menu_array_push_raw(model->context_menu),
-                        "Rename",
+                        L10N_REF(CommonRename),
                         ArchiveBrowserEventFileMenuRename);
                 }
-                archive_menu_add_item(
+                archive_menu_add_item_ref(
                     menu_array_push_raw(model->context_menu),
-                    "Delete",
+                    L10N_REF(CommonDelete),
                     ArchiveBrowserEventFileMenuDelete);
             }
         } else if(selected) {
             if(archive_is_known_app(selected->type)) {
                 if(selected->type != ArchiveFileTypeFolder) {
-                    archive_menu_add_item(
+                    archive_menu_add_item_ref(
                         menu_array_push_raw(model->context_menu),
-                        "Run In App",
+                        L10N_REF(ArchiveRunInApp2),
                         ArchiveBrowserEventFileMenuRun);
                 }
-                archive_menu_add_item(
+                archive_menu_add_item_ref(
                     menu_array_push_raw(model->context_menu),
-                    (selected->fav || favorites) ? "Unfavorite" : "Favorite",
+                    (selected->fav || favorites) ? L10N_REF(ArchiveUnfavorite) : L10N_REF(ArchiveFavorite),
                     ArchiveBrowserEventFileMenuFavorite);
             }
             if(!selected->is_app) {
-                archive_menu_add_item(
+                archive_menu_add_item_ref(
                     menu_array_push_raw(model->context_menu),
-                    "Info",
+                    L10N_REF(ArchiveInfo),
                     ArchiveBrowserEventFileMenuInfo);
                 if(selected->type != ArchiveFileTypeFolder) {
-                    archive_menu_add_item(
+                    archive_menu_add_item_ref(
                         menu_array_push_raw(model->context_menu),
-                        selected->type == ArchiveFileTypeDiskImage ? "Mount" : "Show",
+                        selected->type == ArchiveFileTypeDiskImage ? L10N_REF(ArchiveMount) : L10N_REF(ArchiveShow),
                         ArchiveBrowserEventFileMenuShow);
                 }
             }
             if(favorites) {
-                archive_menu_add_item(
+                archive_menu_add_item_ref(
                     menu_array_push_raw(model->context_menu),
-                    "Move",
+                    L10N_REF(ArchiveMove),
                     ArchiveBrowserEventEnterFavMove);
             }
         }
     }
     size_t size_menu = menu_array_size(model->context_menu);
-    const uint8_t menu_height = 48;
     const uint8_t line_height = 10;
-    const uint8_t calc_height = menu_height - ((MENU_ITEMS - size_menu - 1) * line_height);
+    const uint8_t menu_height = MIN(62u, (size_menu + 1) * line_height + 2);
+    canvas_set_font(canvas, FontCompact);
 
     canvas_set_color(canvas, ColorWhite);
-    canvas_draw_rbox(canvas, 72, 2, 56, calc_height + 4, 3);
+    canvas_draw_rbox(canvas, 72, 2, 56, menu_height, 3);
     canvas_set_color(canvas, ColorBlack);
-    canvas_draw_rframe(canvas, 71, 2, 57, calc_height + 4, 3);
+    canvas_draw_rframe(canvas, 71, 2, 57, menu_height, 3);
 
     canvas_draw_str_aligned(
-        canvas, 100, 11, AlignCenter, AlignBottom, model->menu_manage ? "Manage:" : "Actions:");
+        canvas, 100, 11, AlignCenter, AlignBottom, model->menu_manage ? L10N(ArchiveManage) : L10N(ArchiveActions));
     if(model->menu_can_switch) {
         if(model->menu_manage) {
             canvas_draw_icon(canvas, 74, 4, &I_ButtonLeft_4x7);
@@ -211,7 +219,7 @@ static void render_item_menu(Canvas* canvas, ArchiveBrowserViewModel* model) {
     for(size_t i = 0; i < size_menu; i++) {
         ArchiveContextMenuItem_t* current = menu_array_get(model->context_menu, i);
         canvas_draw_str(
-            canvas, 82, 11 + (i + 1) * line_height, furi_string_get_cstr(current->text));
+            canvas, 82, 11 + (i + 1) * line_height, locale_resource_text(current->label));
     }
 
     canvas_draw_icon(canvas, 74, 4 + (model->menu_idx + 1) * line_height, &I_ButtonRight_4x7);
@@ -271,13 +279,18 @@ static void draw_list_item(
         if(file_type == ArchiveFileTypeApplication) {
             if(file->custom_icon_data) {
                 custom_icon_data = file->custom_icon_data;
-                furi_string_set(str_buf, file->custom_name);
+                furi_string_set_str(str_buf, locale_resource_text(
+                    locale_app_ref(furi_string_get_cstr(file->custom_name))));
             } else {
                 file_type = ArchiveFileTypeUnknown;
                 path_extract_filename(file->path, str_buf, !ext);
             }
         } else {
             path_extract_filename(file->path, str_buf, !ext);
+            if(file_type == ArchiveFileTypeSetting) {
+                LocaleResource label = locale_app_ref(furi_string_get_cstr(str_buf));
+                if(label.id) furi_string_set_str(str_buf, locale_resource_text(label));
+            }
         }
     } else {
         furi_string_set(str_buf, "---");
@@ -347,13 +360,14 @@ static void draw_list(Canvas* canvas, ArchiveBrowserViewModel* model) {
 
 static void archive_render_status_bar(Canvas* canvas, ArchiveBrowserViewModel* model) {
     furi_assert(model);
+    canvas_set_font(canvas, FontCompact);
 
     const char* tab_name = NULL;
     if(model->tab_idx == ArchiveTabSearch) {
         if(scene_manager_get_scene_state(model->archive->scene_manager, ArchiveAppSceneSearch)) {
-            tab_name = "Searching";
+            tab_name = locale_resource_text(L10N_REF(ArchiveSearching));
         } else {
-            tab_name = ArchiveTabNames[model->tab_idx];
+            tab_name = locale_resource_text(ArchiveTabNames[model->tab_idx]);
         }
     } else {
         archive_update_formatted_path(model);
@@ -390,7 +404,7 @@ static void archive_render_status_bar(Canvas* canvas, ArchiveBrowserViewModel* m
         canvas_draw_line(canvas, 92, 1, 92, 11);
         canvas_draw_line(canvas, 70, 11, 92, 11);
         canvas_draw_str_aligned(
-            canvas, 81, 9, AlignCenter, AlignBottom, model->clipboard_copy ? "Copy" : "Cut");
+            canvas, 81, 9, AlignCenter, AlignBottom, model->clipboard_copy ? L10N(ArchiveCopy) : L10N(ArchiveCut));
     }
 
     canvas_draw_rframe(canvas, 107, 0, 21, 13, 1);
@@ -411,6 +425,7 @@ static void archive_render_status_bar(Canvas* canvas, ArchiveBrowserViewModel* m
     canvas_draw_dot(canvas, 127, 0);
 
     canvas_set_color(canvas, ColorBlack);
+    canvas_set_font(canvas, FontSecondary);
 }
 
 static void archive_view_render(Canvas* canvas, void* mdl) {
@@ -424,7 +439,7 @@ static void archive_view_render(Canvas* canvas, void* mdl) {
         draw_list(canvas, model);
     } else {
         canvas_draw_str_aligned(
-            canvas, GUI_DISPLAY_WIDTH / 2, 40, AlignCenter, AlignCenter, "Empty");
+            canvas, GUI_DISPLAY_WIDTH / 2, 40, AlignCenter, AlignCenter, L10N(CommonEmpty));
         if(model->menu) {
             render_item_menu(canvas, model);
         }
@@ -685,6 +700,7 @@ ArchiveBrowserView* browser_alloc(void) {
     browser->path = furi_string_alloc_set(archive_get_default_path(TAB_DEFAULT));
     browser->formatted_path = furi_string_alloc();
     browser->path_changed = true;
+    browser->formatted_path_generation = 0;
 
     with_view_model(
         browser->view,

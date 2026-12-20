@@ -1,4 +1,5 @@
 #include "dialog_ex.h"
+#include "localized_text_i.h"
 #include <gui/elements.h>
 #include <furi.h>
 
@@ -10,7 +11,7 @@ struct DialogEx {
 };
 
 typedef struct {
-    FuriString* text;
+    GuiLocalizedText text;
     uint8_t x;
     uint8_t y;
     Align horizontal;
@@ -28,9 +29,9 @@ typedef struct {
     TextElement text;
     IconElement icon;
 
-    FuriString* left_text;
-    FuriString* center_text;
-    FuriString* right_text;
+    GuiLocalizedText left_text;
+    GuiLocalizedText center_text;
+    GuiLocalizedText right_text;
 } DialogExModel;
 
 static void dialog_ex_view_draw_callback(Canvas* canvas, void* _model) {
@@ -45,39 +46,44 @@ static void dialog_ex_view_draw_callback(Canvas* canvas, void* _model) {
 
     // Draw header
     canvas_set_font(canvas, FontPrimary);
-    if(furi_string_size(model->header.text)) {
+    const char* header = gui_localized_text_get(&model->header.text);
+    if(*header) {
         elements_multiline_text_aligned(
             canvas,
             model->header.x,
             model->header.y,
             model->header.horizontal,
             model->header.vertical,
-            furi_string_get_cstr(model->header.text));
+            header);
     }
 
     // Draw text
     canvas_set_font(canvas, FontSecondary);
-    if(furi_string_size(model->text.text)) {
+    const char* body = gui_localized_text_get(&model->text.text);
+    if(*body) {
         elements_multiline_text_aligned(
             canvas,
             model->text.x,
             model->text.y,
             model->text.horizontal,
             model->text.vertical,
-            furi_string_get_cstr(model->text.text));
+            body);
     }
 
     // Draw buttons
-    if(furi_string_size(model->left_text)) {
-        elements_button_left(canvas, furi_string_get_cstr(model->left_text));
+    const char* left = gui_localized_text_get(&model->left_text);
+    if(*left) {
+        elements_button_left(canvas, left);
     }
 
-    if(furi_string_size(model->center_text)) {
-        elements_button_center(canvas, furi_string_get_cstr(model->center_text));
+    const char* center = gui_localized_text_get(&model->center_text);
+    if(*center) {
+        elements_button_center(canvas, center);
     }
 
-    if(furi_string_size(model->right_text)) {
-        elements_button_right(canvas, furi_string_get_cstr(model->right_text));
+    const char* right = gui_localized_text_get(&model->right_text);
+    if(*right) {
+        elements_button_right(canvas, right);
     }
 }
 
@@ -92,9 +98,9 @@ static bool dialog_ex_view_input_callback(InputEvent* event, void* context) {
         dialog_ex->view,
         DialogExModel * model,
         {
-            left_text_present = furi_string_size(model->left_text);
-            center_text_present = furi_string_size(model->center_text);
-            right_text_present = furi_string_size(model->right_text);
+            left_text_present = *gui_localized_text_get(&model->left_text);
+            center_text_present = *gui_localized_text_get(&model->center_text);
+            right_text_present = *gui_localized_text_get(&model->right_text);
         },
         false);
 
@@ -153,13 +159,13 @@ DialogEx* dialog_ex_alloc(void) {
         dialog_ex->view,
         DialogExModel * model,
         {
-            model->header.text = furi_string_alloc();
+            model->header.text = (GuiLocalizedText){0};
             model->header.x = 0;
             model->header.y = 0;
             model->header.horizontal = AlignLeft;
             model->header.vertical = AlignBottom;
 
-            model->text.text = furi_string_alloc();
+            model->text.text = (GuiLocalizedText){0};
             model->text.x = 0;
             model->text.y = 0;
             model->text.horizontal = AlignLeft;
@@ -169,9 +175,9 @@ DialogEx* dialog_ex_alloc(void) {
             model->icon.y = 0;
             model->icon.icon = NULL;
 
-            model->left_text = furi_string_alloc();
-            model->center_text = furi_string_alloc();
-            model->right_text = furi_string_alloc();
+            model->left_text = (GuiLocalizedText){0};
+            model->center_text = (GuiLocalizedText){0};
+            model->right_text = (GuiLocalizedText){0};
         },
         false);
     dialog_ex->enable_extended_events = false;
@@ -184,11 +190,11 @@ void dialog_ex_free(DialogEx* dialog_ex) {
         dialog_ex->view,
         DialogExModel * model,
         {
-            furi_string_free(model->header.text);
-            furi_string_free(model->text.text);
-            furi_string_free(model->left_text);
-            furi_string_free(model->center_text);
-            furi_string_free(model->right_text);
+            gui_localized_text_clear(&model->header.text);
+            gui_localized_text_clear(&model->text.text);
+            gui_localized_text_clear(&model->left_text);
+            gui_localized_text_clear(&model->center_text);
+            gui_localized_text_clear(&model->right_text);
         },
         false);
     view_free(dialog_ex->view);
@@ -222,7 +228,28 @@ void dialog_ex_set_header(
         dialog_ex->view,
         DialogExModel * model,
         {
-            furi_string_set(model->header.text, text ? text : "");
+            gui_localized_text_set(&model->header.text, text);
+            model->header.x = x;
+            model->header.y = y;
+            model->header.horizontal = horizontal;
+            model->header.vertical = vertical;
+        },
+        true);
+}
+
+void dialog_ex_set_header_ref(
+    DialogEx* dialog_ex,
+    LocaleResource text,
+    uint8_t x,
+    uint8_t y,
+    Align horizontal,
+    Align vertical) {
+    furi_check(dialog_ex);
+    with_view_model(
+        dialog_ex->view,
+        DialogExModel * model,
+        {
+            gui_localized_text_set_ref(&model->header.text, text);
             model->header.x = x;
             model->header.y = y;
             model->header.horizontal = horizontal;
@@ -243,7 +270,28 @@ void dialog_ex_set_text(
         dialog_ex->view,
         DialogExModel * model,
         {
-            furi_string_set(model->text.text, text ? text : "");
+            gui_localized_text_set(&model->text.text, text);
+            model->text.x = x;
+            model->text.y = y;
+            model->text.horizontal = horizontal;
+            model->text.vertical = vertical;
+        },
+        true);
+}
+
+void dialog_ex_set_text_ref(
+    DialogEx* dialog_ex,
+    LocaleResource text,
+    uint8_t x,
+    uint8_t y,
+    Align horizontal,
+    Align vertical) {
+    furi_check(dialog_ex);
+    with_view_model(
+        dialog_ex->view,
+        DialogExModel * model,
+        {
+            gui_localized_text_set_ref(&model->text.text, text);
             model->text.x = x;
             model->text.y = y;
             model->text.horizontal = horizontal;
@@ -270,7 +318,16 @@ void dialog_ex_set_left_button_text(DialogEx* dialog_ex, const char* text) {
     with_view_model(
         dialog_ex->view,
         DialogExModel * model,
-        { furi_string_set(model->left_text, text ? text : ""); },
+        { gui_localized_text_set(&model->left_text, text); },
+        true);
+}
+
+void dialog_ex_set_left_button_text_ref(DialogEx* dialog_ex, LocaleResource text) {
+    furi_check(dialog_ex);
+    with_view_model(
+        dialog_ex->view,
+        DialogExModel * model,
+        { gui_localized_text_set_ref(&model->left_text, text); },
         true);
 }
 
@@ -279,7 +336,16 @@ void dialog_ex_set_center_button_text(DialogEx* dialog_ex, const char* text) {
     with_view_model(
         dialog_ex->view,
         DialogExModel * model,
-        { furi_string_set(model->center_text, text ? text : ""); },
+        { gui_localized_text_set(&model->center_text, text); },
+        true);
+}
+
+void dialog_ex_set_center_button_text_ref(DialogEx* dialog_ex, LocaleResource text) {
+    furi_check(dialog_ex);
+    with_view_model(
+        dialog_ex->view,
+        DialogExModel * model,
+        { gui_localized_text_set_ref(&model->center_text, text); },
         true);
 }
 
@@ -288,7 +354,16 @@ void dialog_ex_set_right_button_text(DialogEx* dialog_ex, const char* text) {
     with_view_model(
         dialog_ex->view,
         DialogExModel * model,
-        { furi_string_set(model->right_text, text ? text : ""); },
+        { gui_localized_text_set(&model->right_text, text); },
+        true);
+}
+
+void dialog_ex_set_right_button_text_ref(DialogEx* dialog_ex, LocaleResource text) {
+    furi_check(dialog_ex);
+    with_view_model(
+        dialog_ex->view,
+        DialogExModel * model,
+        { gui_localized_text_set_ref(&model->right_text, text); },
         true);
 }
 
@@ -299,12 +374,12 @@ void dialog_ex_reset(DialogEx* dialog_ex) {
         DialogExModel * model,
         {
             model->icon.icon = NULL;
-            furi_string_reset(model->header.text);
-            furi_string_reset(model->text.text);
+            gui_localized_text_clear(&model->header.text);
+            gui_localized_text_clear(&model->text.text);
 
-            furi_string_reset(model->left_text);
-            furi_string_reset(model->center_text);
-            furi_string_reset(model->right_text);
+            gui_localized_text_clear(&model->left_text);
+            gui_localized_text_clear(&model->center_text);
+            gui_localized_text_clear(&model->right_text);
         },
         true);
     dialog_ex->context = NULL;

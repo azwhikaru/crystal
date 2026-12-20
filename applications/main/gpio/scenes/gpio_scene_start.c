@@ -1,6 +1,7 @@
 #ifndef __GPIO_SCENE_START_H__
 #define __GPIO_SCENE_START_H__
 
+#include <locale/locale_strings.h>
 #include "../gpio_app_i.h"
 #include <furi_hal_power.h>
 #include <furi_hal_usb.h>
@@ -20,9 +21,9 @@ enum GpioOtg {
     GpioOtgSettingsNum,
 };
 
-const char* const gpio_otg_text[GpioOtgSettingsNum] = {
-    "OFF",
-    "ON",
+const LocaleResource gpio_otg_text[GpioOtgSettingsNum] = {
+    L10N_REF(CommonOFF),
+    L10N_REF(CommonON),
 };
 
 static void gpio_scene_start_var_list_enter_callback(void* context, uint32_t index) {
@@ -43,7 +44,7 @@ static void gpio_scene_start_var_list_change_callback(VariableItem* item) {
     GpioApp* app = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, gpio_otg_text[index]);
+    variable_item_set_current_value_ref(item, gpio_otg_text[index]);
     if(index == GpioOtgOff) {
         view_dispatcher_send_custom_event(app->view_dispatcher, GpioStartEventOtgOff);
     } else if(index == GpioOtgOn) {
@@ -59,26 +60,26 @@ void gpio_scene_start_on_enter(void* context) {
     variable_item_list_set_enter_callback(
         var_item_list, gpio_scene_start_var_list_enter_callback, app);
 
-    variable_item_list_add(var_item_list, "USB-UART Bridge", 0, NULL, NULL);
+    variable_item_list_add_ref(var_item_list, L10N_REF(GpioUSBUARTBridge), 0, NULL, NULL);
 
-    variable_item_list_add(var_item_list, "GPIO Manual Control", 0, NULL, NULL);
+    variable_item_list_add_ref(var_item_list, L10N_REF(GpioGPIOManualControl), 0, NULL, NULL);
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "5V on GPIO",
+        L10N_REF(Common5VOnGPIO),
         GpioOtgSettingsNum,
         gpio_scene_start_var_list_change_callback,
         app);
     if(power_is_otg_enabled(app->power)) {
         variable_item_set_current_value_index(item, GpioOtgOn);
-        variable_item_set_current_value_text(item, gpio_otg_text[GpioOtgOn]);
+        variable_item_set_current_value_ref(item, gpio_otg_text[GpioOtgOn]);
     } else {
         variable_item_set_current_value_index(item, GpioOtgOff);
-        variable_item_set_current_value_text(item, gpio_otg_text[GpioOtgOff]);
+        variable_item_set_current_value_ref(item, gpio_otg_text[GpioOtgOff]);
     }
 
-    variable_item_list_add(var_item_list, "I2C-Scanner", 0, NULL, NULL);
-    variable_item_list_add(var_item_list, "I2C-SFP", 0, NULL, NULL);
+    variable_item_list_add_ref(var_item_list, L10N_REF(GpioI2CScanner), 0, NULL, NULL);
+    variable_item_list_add_ref(var_item_list, L10N_REF(GpioI2CSFP), 0, NULL, NULL);
 
     variable_item_list_set_selected_item(
         var_item_list, scene_manager_get_scene_state(app->scene_manager, GpioSceneStart));

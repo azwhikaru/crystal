@@ -1,5 +1,6 @@
 /* Abandon hope, all ye who enter here. */
 
+#include <locale/locale_strings.h>
 #include <furi/core/log.h>
 #include <subghz/types.h>
 #include <lib/toolbox/path.h>
@@ -433,7 +434,7 @@ int32_t subghz_app(char* p) {
                 subghz->scene_manager, SubGhzSceneShowError, SubGhzCustomEventManagerSet);
             furi_string_set(
                 subghz->error_str,
-                "No SD card or\ndatabase found.\nSome app function\nmay be reduced.");
+                L10N(SubghzNoSDCardOrDatabaseFoundSome));
             scene_manager_next_scene(subghz->scene_manager, SubGhzSceneShowError);
         }
     }

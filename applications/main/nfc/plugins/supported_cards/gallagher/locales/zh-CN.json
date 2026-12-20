@@ -1,0 +1,7 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "GallagherGallagherNZFacilityCardIL": "\u001b#Gallagher NZ\n设施 %c%u\n卡号 %lu（IL %u）"
+  }
+}

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <gui/modules/menu.h>
 #include <gui/modules/submenu.h>
 #include <assets_icons.h>
@@ -222,9 +223,9 @@ static void loader_menu_add_app_entry(
     const Icon* icon,
     const char* path) {
     MenuAppList_push_back(app->apps_list, (MenuApp){name, icon, path});
-    menu_add_item(
+    menu_add_item_ref(
         app->primary_menu,
-        name,
+        locale_app_ref(name),
         icon,
         MenuAppList_size(app->apps_list) - 1,
         loader_menu_apps_callback,
@@ -292,9 +293,9 @@ static void loader_menu_find_add_app(LoaderMenuApp* app, Storage* storage, FuriS
 }
 
 static void loader_menu_build_menu(LoaderMenuApp* app, LoaderMenu* menu) {
-    menu_add_item(
+    menu_add_item_ref(
         app->primary_menu,
-        LOADER_APPLICATIONS_NAME,
+        L10N_REF(CommonApps),
         &A_Plugins_14,
         LoaderMenuIndexApplications,
         loader_menu_applications_callback,
@@ -338,16 +339,16 @@ static void loader_menu_build_menu(LoaderMenuApp* app, LoaderMenu* menu) {
 
     const FlipperExternalApplication* last =
         &FLIPPER_EXTERNAL_APPS[FLIPPER_EXTERNAL_APPS_COUNT - 1];
-    menu_add_item(
+    menu_add_item_ref(
         app->primary_menu,
-        last->name,
+        locale_app_ref(last->name),
         last->icon,
         LoaderMenuIndexLast,
         loader_menu_last_callback,
         NULL);
-    menu_add_item(
+    menu_add_item_ref(
         app->primary_menu,
-        "Settings",
+        L10N_REF(CommonSettings),
         &A_Settings_14,
         LoaderMenuIndexSettings,
         loader_menu_switch_to_settings,
@@ -358,9 +359,9 @@ static void loader_menu_build_menu(LoaderMenuApp* app, LoaderMenu* menu) {
 
 static void loader_menu_build_submenu(LoaderMenuApp* app, LoaderMenu* loader_menu) {
     for(size_t i = 0; i < FLIPPER_SETTINGS_APPS_COUNT; i++) {
-        submenu_add_item_ex(
+        submenu_add_item_ex_ref(
             app->settings_menu,
-            FLIPPER_SETTINGS_APPS[i].name,
+            locale_app_ref(FLIPPER_SETTINGS_APPS[i].name),
             i,
             loader_menu_settings_menu_callback,
             NULL);

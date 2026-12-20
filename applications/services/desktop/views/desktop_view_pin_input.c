@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <gui/canvas.h>
 #include <furi.h>
 #include <gui/view.h>
@@ -31,16 +32,16 @@ typedef struct {
     bool locked_input;
     uint8_t pin_x;
     uint8_t pin_y;
-    const char* primary_str;
+    LocaleResource primary_str;
     uint8_t primary_str_x;
     uint8_t primary_str_y;
-    const char* secondary_str;
+    LocaleResource secondary_str;
     uint8_t secondary_str_x;
     uint8_t secondary_str_y;
-    const char* tertiary_str;
+    LocaleResource tertiary_str;
     uint8_t tertiary_str_x;
     uint8_t tertiary_str_y;
-    const char* button_label;
+    LocaleResource button_label;
 } DesktopViewPinInputModel;
 
 static bool desktop_view_pin_input_input(InputEvent* event, void* context) {
@@ -154,26 +155,34 @@ static void desktop_view_pin_input_draw(Canvas* canvas, void* context) {
 
     if((model->pin.length > 0) && !model->locked_input) {
         canvas_draw_icon(canvas, 4, 53, &I_Pin_back_arrow_10x8);
-        canvas_draw_str(canvas, 16, 60, "= clear");
+        canvas_draw_str(canvas, 16, 60, L10N(DesktopClear));
     }
 
-    if(model->button_label && ((model->pin.length >= MIN_PIN_LENGTH) || model->locked_input)) {
-        elements_button_center(canvas, model->button_label);
+    if(locale_resource_valid(model->button_label) &&
+       ((model->pin.length >= MIN_PIN_LENGTH) || model->locked_input)) {
+        elements_button_center(canvas, locale_resource_text(model->button_label));
     }
 
-    if(model->primary_str) {
+    if(locale_resource_valid(model->primary_str)) {
         canvas_set_font(canvas, FontPrimary);
-        canvas_draw_str(canvas, model->primary_str_x, model->primary_str_y, model->primary_str);
+        canvas_draw_str(
+            canvas,
+            model->primary_str_x,
+            model->primary_str_y,
+            locale_resource_text(model->primary_str));
         canvas_set_font(canvas, FontSecondary);
     }
 
-    if(model->secondary_str) {
+    if(locale_resource_valid(model->secondary_str)) {
         canvas_set_font(canvas, FontSecondary);
         canvas_draw_str(
-            canvas, model->secondary_str_x, model->secondary_str_y, model->secondary_str);
+            canvas,
+            model->secondary_str_x,
+            model->secondary_str_y,
+            locale_resource_text(model->secondary_str));
     }
 
-    if(model->tertiary_str && model->pin.length == 0) {
+    if(locale_resource_valid(model->tertiary_str) && model->pin.length == 0) {
         canvas_set_font(canvas, FontSecondary);
         canvas_draw_str_aligned(
             canvas,
@@ -181,7 +190,7 @@ static void desktop_view_pin_input_draw(Canvas* canvas, void* context) {
             model->tertiary_str_y,
             AlignCenter,
             AlignBottom,
-            model->tertiary_str);
+            locale_resource_text(model->tertiary_str));
     }
 }
 
@@ -274,7 +283,9 @@ void desktop_view_pin_input_hide_pin(DesktopViewPinInput* pin_input, bool pin_hi
     view_commit_model(pin_input->view, true);
 }
 
-void desktop_view_pin_input_set_label_button(DesktopViewPinInput* pin_input, const char* label) {
+void desktop_view_pin_input_set_label_button_ref(
+    DesktopViewPinInput* pin_input,
+    LocaleResource label) {
     furi_assert(pin_input);
 
     DesktopViewPinInputModel* model = view_get_model(pin_input->view);
@@ -282,11 +293,15 @@ void desktop_view_pin_input_set_label_button(DesktopViewPinInput* pin_input, con
     view_commit_model(pin_input->view, true);
 }
 
-void desktop_view_pin_input_set_label_primary(
+void desktop_view_pin_input_set_label_button(DesktopViewPinInput* pin_input, const char* label) {
+    desktop_view_pin_input_set_label_button_ref(pin_input, locale_resource_literal(label));
+}
+
+void desktop_view_pin_input_set_label_primary_ref(
     DesktopViewPinInput* pin_input,
     uint8_t x,
     uint8_t y,
-    const char* label) {
+    LocaleResource label) {
     furi_assert(pin_input);
 
     DesktopViewPinInputModel* model = view_get_model(pin_input->view);
@@ -296,11 +311,19 @@ void desktop_view_pin_input_set_label_primary(
     view_commit_model(pin_input->view, true);
 }
 
-void desktop_view_pin_input_set_label_secondary(
+void desktop_view_pin_input_set_label_primary(
     DesktopViewPinInput* pin_input,
     uint8_t x,
     uint8_t y,
     const char* label) {
+    desktop_view_pin_input_set_label_primary_ref(pin_input, x, y, locale_resource_literal(label));
+}
+
+void desktop_view_pin_input_set_label_secondary_ref(
+    DesktopViewPinInput* pin_input,
+    uint8_t x,
+    uint8_t y,
+    LocaleResource label) {
     furi_assert(pin_input);
 
     DesktopViewPinInputModel* model = view_get_model(pin_input->view);
@@ -310,11 +333,20 @@ void desktop_view_pin_input_set_label_secondary(
     view_commit_model(pin_input->view, true);
 }
 
-void desktop_view_pin_input_set_label_tertiary(
+void desktop_view_pin_input_set_label_secondary(
     DesktopViewPinInput* pin_input,
     uint8_t x,
     uint8_t y,
     const char* label) {
+    desktop_view_pin_input_set_label_secondary_ref(
+        pin_input, x, y, locale_resource_literal(label));
+}
+
+void desktop_view_pin_input_set_label_tertiary_ref(
+    DesktopViewPinInput* pin_input,
+    uint8_t x,
+    uint8_t y,
+    LocaleResource label) {
     furi_assert(pin_input);
 
     DesktopViewPinInputModel* model = view_get_model(pin_input->view);
@@ -322,6 +354,14 @@ void desktop_view_pin_input_set_label_tertiary(
     model->tertiary_str_x = x;
     model->tertiary_str_y = y;
     view_commit_model(pin_input->view, true);
+}
+
+void desktop_view_pin_input_set_label_tertiary(
+    DesktopViewPinInput* pin_input,
+    uint8_t x,
+    uint8_t y,
+    const char* label) {
+    desktop_view_pin_input_set_label_tertiary_ref(pin_input, x, y, locale_resource_literal(label));
 }
 
 void desktop_view_pin_input_set_pin_position(DesktopViewPinInput* pin_input, uint8_t x, uint8_t y) {

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <stdint.h>
 #include "input_settings_app.h"
 
@@ -7,26 +8,26 @@
 #define VIBRO_TOUCH_TRIGGER_MASK_COUNT 3
 
 // vibro touch human readable levels
-const char* const vibro_touch_level_text[VIBRO_TOUCH_LEVEL_COUNT] = {
-    "OFF",
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6",
-    "7",
-    "8",
-    "9",
+const LocaleResource vibro_touch_level_text[VIBRO_TOUCH_LEVEL_COUNT] = {
+    L10N_REF(CommonOFF),
+    L10N_REF(Gpio1),
+    L10N_REF(Locale2),
+    L10N_REF(Locale3),
+    L10N_REF(Gpio4),
+    L10N_REF(Locale5),
+    L10N_REF(Locale6),
+    L10N_REF(Locale7),
+    L10N_REF(Locale8),
+    L10N_REF(Locale9),
 };
 // vibro touch levels tick valies delay
 const uint32_t vibro_touch_level_value[VIBRO_TOUCH_LEVEL_COUNT] =
     {0, 13, 16, 19, 21, 24, 27, 30, 33, 36};
 // vibro touch trigger mask human readable values
-const char* const vibro_touch_trigger_mask_text[VIBRO_TOUCH_TRIGGER_MASK_COUNT] = {
-    "Press",
-    "Release",
-    "Both",
+const LocaleResource vibro_touch_trigger_mask_text[VIBRO_TOUCH_TRIGGER_MASK_COUNT] = {
+    L10N_REF(DesktopSettingsPress),
+    L10N_REF(LocaleRelease),
+    L10N_REF(LocaleBoth),
 };
 // vibro touch trigger mask values
 const uint32_t vibro_touch_trigger_mask_value[VIBRO_TOUCH_TRIGGER_MASK_COUNT] = {
@@ -37,7 +38,7 @@ const uint32_t vibro_touch_trigger_mask_value[VIBRO_TOUCH_TRIGGER_MASK_COUNT] = 
 
 static void input_settings_vibro_touch_level_changed(VariableItem* item) {
     uint8_t index = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, vibro_touch_level_text[index]);
+    variable_item_set_current_value_ref(item, vibro_touch_level_text[index]);
 
     InputSettingsApp* app = variable_item_get_context(item);
     app->settings->vibro_touch_level = vibro_touch_level_value[index];
@@ -50,7 +51,7 @@ static void input_settings_vibro_touch_level_changed(VariableItem* item) {
 
 static void input_settings_vibro_touch_trigger_mask_changed(VariableItem* item) {
     uint8_t index = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, vibro_touch_trigger_mask_text[index]);
+    variable_item_set_current_value_ref(item, vibro_touch_trigger_mask_text[index]);
 
     InputSettingsApp* app = variable_item_get_context(item);
     app->settings->vibro_touch_trigger_mask = vibro_touch_trigger_mask_value[index];
@@ -80,9 +81,9 @@ InputSettingsApp* input_settings_app_alloc(void) {
     VariableItem* item;
     uint8_t value_index;
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         app->variable_item_list,
-        "Buttons Vibro",
+        L10N_REF(LocaleButtonsVibro),
         VIBRO_TOUCH_LEVEL_COUNT,
         input_settings_vibro_touch_level_changed,
         app);
@@ -90,11 +91,11 @@ InputSettingsApp* input_settings_app_alloc(void) {
     value_index = value_index_uint32(
         app->settings->vibro_touch_level, vibro_touch_level_value, VIBRO_TOUCH_LEVEL_COUNT);
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, vibro_touch_level_text[value_index]);
+    variable_item_set_current_value_ref(item, vibro_touch_level_text[value_index]);
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         app->variable_item_list,
-        "Vibro Trigger",
+        L10N_REF(LocaleVibroTrigger),
         VIBRO_TOUCH_TRIGGER_MASK_COUNT,
         input_settings_vibro_touch_trigger_mask_changed,
         app);
@@ -104,7 +105,7 @@ InputSettingsApp* input_settings_app_alloc(void) {
         vibro_touch_trigger_mask_value,
         VIBRO_TOUCH_TRIGGER_MASK_COUNT);
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, vibro_touch_trigger_mask_text[value_index]);
+    variable_item_set_current_value_ref(item, vibro_touch_trigger_mask_text[value_index]);
 
     // create and setup view and view dispatcher
     app->view_dispatcher = view_dispatcher_alloc();

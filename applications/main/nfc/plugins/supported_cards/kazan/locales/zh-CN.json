@@ -1,0 +1,19 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "CommonUnknown": "未知",
+    "KazanGroundElectricTransport1Month": "地面电动交通，1 个月",
+    "KazanKazanTransportCardCardNumberLu": "\u001b#喀山交通卡\n卡号：%lu\n",
+    "KazanLastTripSAtS": "\n上次乘车：%s %s",
+    "KazanSocialAdult": "成人社会优惠",
+    "KazanStandartPurse": "普通电子钱包",
+    "KazanToken": "代币",
+    "KazanTram60MinutesTransfer10Trips": "有轨电车，60 分钟换乘，10 次",
+    "KazanTypeAbonnementTariffSTotalValid": "类型：定期票\n票价：%s\n总有效期：%lu 天\n卡片有效期：\n自：%s\n至：%s",
+    "KazanTypeAbonnementTariffSTripsLeft": "类型：定期票\n票价：%s\n剩余次数：%lu\n卡片有效期：\n自：%s\n至：%s",
+    "KazanTypePurseBalanceLuRURBalance": "类型：电子钱包\n余额：%lu RUR\n余额有效期：\n自：%s\n至：%s",
+    "KazanTypeUnknownTariffSCounterLu": "类型：未知\n票价：%s\n计数：%lu\n生效：%s\n有效至：%s",
+    "KazanUndergroundOnly": "仅限地铁"
+  }
+}

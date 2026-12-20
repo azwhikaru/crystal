@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "findmy_main.h"
 #include "../findmy_i.h"
 
@@ -21,18 +22,18 @@ static void findmy_main_draw_callback(Canvas* canvas, void* _model) {
     canvas_set_bitmap_mode(canvas, true);
     canvas_set_font(canvas, FontPrimary);
 
-    canvas_draw_str(canvas, 4, 11, "FindMy Flipper");
+    canvas_draw_str(canvas, 4, 11, L10N(FindMyTitle));
 
     const char* network_text = "";
     switch(model->type) {
     case FindMyTypeApple:
-        network_text = "Apple Network";
+        network_text = L10N(FindMyAppleNetwork);
         break;
     case FindMyTypeSamsung:
-        network_text = "Samsung Network";
+        network_text = L10N(FindMySamsungNetwork);
         break;
     case FindMyTypeTile:
-        network_text = "Tile Network";
+        network_text = L10N(FindMyTileNetwork);
         break;
     default:
         break;
@@ -48,7 +49,7 @@ static void findmy_main_draw_callback(Canvas* canvas, void* _model) {
         snprintf(
             mac_str,
             sizeof(mac_str),
-            "MAC: %02X:%02X:%02X:%02X:%02X:%02X",
+            L10N(FindmyMAC02X02X02X02X02X),
             model->mac[0],
             model->mac[1],
             model->mac[2],
@@ -61,20 +62,20 @@ static void findmy_main_draw_callback(Canvas* canvas, void* _model) {
     }
     canvas_set_font(canvas, FontSecondary);
     if(model->active) {
-        canvas_draw_str(canvas, 4, 49, "Broadcast Active");
+        canvas_draw_str(canvas, 4, 49, L10N(FindmyBroadcastActive));
         canvas_draw_icon(canvas, 78, 41, &I_Ok_btn_9x9);
     } else {
-        canvas_draw_str(canvas, 4, 49, "Broadcast Inactive");
+        canvas_draw_str(canvas, 4, 49, L10N(FindmyBroadcastInactive));
     }
     canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 4, 21, "Press <- to run in background");
+    canvas_draw_str(canvas, 4, 21, L10N(FindmyPressToRunInBackground));
     canvas_set_font(canvas, FontSecondary);
-    char interval_str[20];
-    snprintf(interval_str, sizeof(interval_str), "Ping Interval: %ds", model->interval);
+    char interval_str[40];
+    snprintf(interval_str, sizeof(interval_str), L10N(FindmyPingIntervalDs), model->interval);
     canvas_draw_str(canvas, 4, 62, interval_str);
 
     canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 100, 61, "Config");
+    canvas_draw_str(canvas, 100, 61, L10N(CommonConfig));
     canvas_draw_line(canvas, 100, 51, 127, 51);
     canvas_draw_line(canvas, 97, 53, 97, 63);
     canvas_draw_line(canvas, 97, 53, 99, 51);

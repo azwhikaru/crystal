@@ -1,0 +1,10 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "ExampleActiveLanguage": "Tag: %s",
+    "ExampleFallback": "Fallback label",
+    "ExampleGreeting": "Hello!",
+    "ExampleTitle": "Locale demo"
+  }
+}

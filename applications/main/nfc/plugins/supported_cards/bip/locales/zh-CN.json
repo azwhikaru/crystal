@@ -1,0 +1,9 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "BipLastChargesTrips": "\n\u001b#最近扣款（行程）",
+    "BipLastTopUps": "\n\u001b#最近充值",
+    "BipTarjetaBipCardNumberBalanceFlagsCurrent": "\u001b#Tarjeta Bip!\n卡号：%lu\n余额：$%hu（标志 %hu）\n当前行程窗口结束：\n  @"
+  }
+}

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <furi.h>
 #include <gui/elements.h>
 #include <assets_icons.h>
@@ -172,9 +173,9 @@ void desktop_lock_menu_draw_callback(Canvas* canvas, void* model) {
         }
         canvas_set_font(canvas, FontSecondary);
         elements_bold_rounded_frame(canvas, 24, 4, 80, 56);
-        canvas_draw_str_aligned(canvas, 64, 16, AlignCenter, AlignCenter, "Keypad Lock");
-        canvas_draw_str_aligned(canvas, 64, 32, AlignCenter, AlignCenter, "PIN Code Lock");
-        canvas_draw_str_aligned(canvas, 64, 48, AlignCenter, AlignCenter, "PIN Lock + OFF");
+        canvas_draw_str_aligned(canvas, 64, 16, AlignCenter, AlignCenter, L10N(LocaleKeypadLock));
+        canvas_draw_str_aligned(canvas, 64, 32, AlignCenter, AlignCenter, L10N(LocalePINCodeLock));
+        canvas_draw_str_aligned(canvas, 64, 48, AlignCenter, AlignCenter, L10N(LocalePINLockOFF));
         elements_frame(canvas, 28, 8 + m->lock_popup_index * 16, 72, 15);
     }
 }

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <furi.h>
 #include <furi_hal.h>
 #include <gui/elements.h>
@@ -20,13 +21,14 @@ static void desktop_settings_view_pin_setup_howto_draw(Canvas* canvas, void* mod
     UNUSED(model);
 
     canvas_draw_icon(canvas, 16, 18, &I_Pin_attention_dpad_29x29);
-    elements_button_right(canvas, "Next");
+    elements_button_right(canvas, L10N(CommonNext));
 
     canvas_set_font(canvas, FontPrimary);
-    elements_multiline_text_aligned(canvas, 64, 0, AlignCenter, AlignTop, "Setting Up PIN");
+    elements_multiline_text_aligned(
+        canvas, 64, 0, AlignCenter, AlignTop, L10N(DesktopSettingsSettingUpPIN));
 
     canvas_set_font(canvas, FontSecondary);
-    elements_multiline_text(canvas, 58, 24, "Prepare to use\narrows as\nPIN symbols");
+    elements_multiline_text(canvas, 58, 24, L10N(DesktopSettingsPrepareToUseArrowsAsPINSymbols));
 }
 
 static bool desktop_settings_view_pin_setup_howto_input(InputEvent* event, void* context) {

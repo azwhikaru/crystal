@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "gpio_test.h"
 #include "../gpio_items.h"
 
@@ -21,10 +22,11 @@ static bool gpio_test_process_ok(GpioTest* gpio_test, InputEvent* event);
 static void gpio_test_draw_callback(Canvas* canvas, void* _model) {
     GpioTestModel* model = _model;
     canvas_set_font(canvas, FontPrimary);
-    elements_multiline_text_aligned(canvas, 64, 2, AlignCenter, AlignTop, "GPIO Output Mode Test");
+    elements_multiline_text_aligned(
+        canvas, 64, 2, AlignCenter, AlignTop, L10N(GpioGPIOOutputModeTest));
     canvas_set_font(canvas, FontSecondary);
     elements_multiline_text_aligned(
-        canvas, 64, 16, AlignCenter, AlignTop, "Press < or > to change pin");
+        canvas, 64, 16, AlignCenter, AlignTop, L10N(GpioPressOrToChangePin));
     elements_multiline_text_aligned(
         canvas,
         64,

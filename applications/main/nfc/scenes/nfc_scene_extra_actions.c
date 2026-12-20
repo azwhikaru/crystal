@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 enum SubmenuIndex {
@@ -18,33 +19,33 @@ void nfc_scene_extra_actions_on_enter(void* context) {
     NfcApp* instance = context;
     Submenu* submenu = instance->submenu;
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Read Specific Card Type",
+        L10N_REF(NfcReadSpecificCardType),
         SubmenuIndexReadCardType,
         nfc_scene_extra_actions_submenu_callback,
         instance);
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "MIFARE Classic Keys",
+        L10N_REF(NfcMIFAREClassicKeys),
         SubmenuIndexMfClassicKeys,
         nfc_scene_extra_actions_submenu_callback,
         instance);
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "MIFARE Ultralight C Keys",
+        L10N_REF(NfcMIFAREUltralightCKeys),
         SubmenuIndexMfUltralightCKeys,
         nfc_scene_extra_actions_submenu_callback,
         instance);
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Unlock NTAG/Ultralight",
+        L10N_REF(NfcUnlockNTAGUltralight),
         SubmenuIndexMfUltralightUnlock,
         nfc_scene_extra_actions_submenu_callback,
         instance);
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Unlock SLIX-L",
+        L10N_REF(NfcUnlockSLIXL),
         SubmenuIndexSlixUnlock,
         nfc_scene_extra_actions_submenu_callback,
         instance);

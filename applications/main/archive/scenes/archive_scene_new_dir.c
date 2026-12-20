@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../archive_i.h"
 #include "../helpers/archive_favorites.h"
 #include "../helpers/archive_files.h"
@@ -21,7 +22,7 @@ void archive_scene_new_dir_on_enter(void* context) {
     TextInput* text_input = archive->text_input;
 
     archive->text_store[0] = '\0';
-    text_input_set_header_text(text_input, "New directory:");
+    text_input_set_header_text_ref(text_input, L10N_REF(ArchiveNewDirectory));
 
     text_input_set_result_callback(
         text_input,

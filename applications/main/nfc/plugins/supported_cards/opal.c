@@ -28,6 +28,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 
@@ -170,7 +171,7 @@ static bool opal_parse(const NfcDevice* device, FuriString* parsed_data) {
 
         furi_string_printf(
             parsed_data,
-            "\e#Opal: $%s%ld.%02hu\nNo.: 3085 22%02hhu %04hu %03hu%01hhu\n%s, %s\n",
+            L10N(OpalOpalNo308522),
             sign,
             balance_dollars,
             balance_cents,
@@ -185,7 +186,7 @@ static bool opal_parse(const NfcDevice* device, FuriString* parsed_data) {
 
         locale_format_date(timestamp_str, &timestamp, locale_get_date_format(), "-");
         furi_string_cat(parsed_data, timestamp_str);
-        furi_string_cat(parsed_data, " at ");
+        furi_string_cat(parsed_data, L10N(OpalAt));
 
         locale_format_time(timestamp_str, &timestamp, locale_get_time_format(), false);
         furi_string_cat(parsed_data, timestamp_str);
@@ -194,16 +195,16 @@ static bool opal_parse(const NfcDevice* device, FuriString* parsed_data) {
 
         furi_string_cat_printf(
             parsed_data,
-            "\nWeekly journeys: %hhu, Txn #%hu\n",
+            L10N(OpalWeeklyJourneysTxn),
             opal_file->weekly_journeys,
             opal_file->txn_number);
 
         if(opal_file->auto_topup) {
-            furi_string_cat_str(parsed_data, "Auto-topup enabled\n");
+            furi_string_cat_str(parsed_data, L10N(OpalAutoTopupEnabled));
         }
 
         if(opal_file->blocked) {
-            furi_string_cat_str(parsed_data, "Card blocked\n");
+            furi_string_cat_str(parsed_data, L10N(OpalCardBlocked));
         }
 
         parsed = true;

@@ -1,4 +1,5 @@
 #include "mosgortrans_util.h"
+#include <locale/locale_strings.h>
 
 #define TAG "Mosgortrans"
 
@@ -453,21 +454,21 @@ void parse_transport_type(BlockData* data_block, FuriString* transport) {
              data_block->transport_type3 || data_block->transport_type4);
         switch(transport_type) {
         case 1:
-            furi_string_cat(transport, "Metro");
+            furi_string_cat(transport, L10N(NfcMoscowMetro));
             break;
         case 2:
-            furi_string_cat(transport, "Monorail");
+            furi_string_cat(transport, L10N(NfcMoscowMonorail));
             break;
         case 3:
-            furi_string_cat(transport, "MCC");
+            furi_string_cat(transport, L10N(NfcMoscowMCC));
             break;
         default:
-            furi_string_cat(transport, "Unknown");
+            furi_string_cat(transport, L10N(NfcMoscowUnknown));
             break;
         }
         break;
     case 2:
-        furi_string_cat(transport, "Ground");
+        furi_string_cat(transport, L10N(NfcMoscowGround));
         break;
     default:
         furi_string_cat(transport, "");
@@ -480,7 +481,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
     const uint16_t valid_departments[] = {0x106, 0x108, 0x10A, 0x10E, 0x110, 0x117};
     uint16_t transport_department = bit_lib_get_bits_16(block->data, 0, 10);
     if(furi_hal_rtc_is_flag_set(FuriHalRtcFlagDebug)) {
-        furi_string_cat_printf(result, "Transport department: %x\n", transport_department);
+        furi_string_cat_printf(result, L10N(NfcMoscowTransportDepartment), transport_department);
     }
     bool department_valid = false;
     for(uint8_t i = 0; i < 6; i++) {
@@ -500,36 +501,36 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
         layout_type = bit_lib_get_bits_16(block->data, 52, 14);
     }
     if(furi_hal_rtc_is_flag_set(FuriHalRtcFlagDebug)) {
-        furi_string_cat_printf(result, "Layout: %x\n", layout_type);
+        furi_string_cat_printf(result, L10N(NfcMoscowLayout), layout_type);
     }
     FURI_LOG_D(TAG, "Layout type %x", layout_type);
     switch(layout_type) {
     case 0x02: {
         parse_layout_2(&data_block, block);
         //number
-        furi_string_cat_printf(result, "Number: %010lu\n", data_block.number);
+        furi_string_cat_printf(result, L10N(NfcMoscowNumber), data_block.number);
         //use_before_date
         DateTime card_use_before_date_s = {0};
         from_days_to_datetime(data_block.use_before_date, &card_use_before_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Use before: %02d.%02d.%04d\n",
+            L10N(NfcMoscowUseBefore),
             card_use_before_date_s.day,
             card_use_before_date_s.month,
             card_use_before_date_s.year);
 
         if(data_block.valid_from_date == 0 || data_block.valid_to_date == 0) {
-            furi_string_cat(result, "\e#No ticket");
+            furi_string_cat(result, L10N(NfcMoscowNoTicket));
             return false;
         }
         //remaining_trips
-        furi_string_cat_printf(result, "Trips: %d\n", data_block.total_trips);
+        furi_string_cat_printf(result, L10N(NfcMoscowTrips), data_block.total_trips);
         //valid_from_date
         DateTime card_valid_from_date_s = {0};
         from_days_to_datetime(data_block.valid_from_date, &card_valid_from_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Valid from: %02d.%02d.%04d\n",
+            L10N(NfcMoscowValidFrom),
             card_valid_from_date_s.day,
             card_valid_from_date_s.month,
             card_valid_from_date_s.year);
@@ -538,12 +539,12 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
         from_days_to_datetime(data_block.valid_to_date, &card_valid_to_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Valid to: %02d.%02d.%04d\n",
+            L10N(NfcMoscowValidTo),
             card_valid_to_date_s.day,
             card_valid_to_date_s.month,
             card_valid_to_date_s.year);
         //trip_number
-        furi_string_cat_printf(result, "Trips: %d\n", data_block.total_trips);
+        furi_string_cat_printf(result, L10N(NfcMoscowTrips), data_block.total_trips);
         //trip_from
         DateTime card_start_trip_minutes_s = {0};
         from_seconds_to_datetime(
@@ -553,7 +554,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
             1992);
         furi_string_cat_printf(
             result,
-            "Trip from: %02d.%02d.%04d %02d:%02d",
+            L10N(NfcMoscowTripFrom),
             card_start_trip_minutes_s.day,
             card_start_trip_minutes_s.month,
             card_start_trip_minutes_s.year,
@@ -564,24 +565,24 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
     case 0x06: {
         parse_layout_6(&data_block, block);
         //number
-        furi_string_cat_printf(result, "Number: %010lu\n", data_block.number);
+        furi_string_cat_printf(result, L10N(NfcMoscowNumber), data_block.number);
         //use_before_date
         DateTime card_use_before_date_s = {0};
         from_days_to_datetime(data_block.use_before_date, &card_use_before_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Use before: %02d.%02d.%04d\n",
+            L10N(NfcMoscowUseBefore),
             card_use_before_date_s.day,
             card_use_before_date_s.month,
             card_use_before_date_s.year);
         //remaining_trips
-        furi_string_cat_printf(result, "Trips left: %d\n", data_block.remaining_trips);
+        furi_string_cat_printf(result, L10N(NfcMoscowTripsLeft), data_block.remaining_trips);
         //valid_from_date
         DateTime card_valid_from_date_s = {0};
         from_days_to_datetime(data_block.valid_from_date, &card_valid_from_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Valid from: %02d.%02d.%04d\n",
+            L10N(NfcMoscowValidFrom),
             card_valid_from_date_s.day,
             card_valid_from_date_s.month,
             card_valid_from_date_s.year);
@@ -590,12 +591,12 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
         from_days_to_datetime(data_block.valid_to_date, &card_valid_to_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Valid to: %02d.%02d.%04d\n",
+            L10N(NfcMoscowValidTo),
             card_valid_to_date_s.day,
             card_valid_to_date_s.month,
             card_valid_to_date_s.year);
         //trip_number
-        furi_string_cat_printf(result, "Trips: %d\n", data_block.total_trips);
+        furi_string_cat_printf(result, L10N(NfcMoscowTrips), data_block.total_trips);
         //trip_from
         DateTime card_start_trip_minutes_s = {0};
         from_minutes_to_datetime(
@@ -604,7 +605,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
             1992);
         furi_string_cat_printf(
             result,
-            "Trip from: %02d.%02d.%04d %02d:%02d\n",
+            L10N(NfcMoscowTripFromd090ed),
             card_start_trip_minutes_s.day,
             card_start_trip_minutes_s.month,
             card_start_trip_minutes_s.year,
@@ -612,24 +613,26 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
             card_start_trip_minutes_s.minute);
         //validator
         furi_string_cat_printf(
-            result, "Validator: %05d", data_block.validator1 * 1024 + data_block.validator2);
+            result,
+            L10N(NfcMoscowValidator),
+            data_block.validator1 * 1024 + data_block.validator2);
         break;
     }
     case 0x08: {
         parse_layout_8(&data_block, block);
         //number
-        furi_string_cat_printf(result, "Number: %010lu\n", data_block.number);
+        furi_string_cat_printf(result, L10N(NfcMoscowNumber), data_block.number);
         //use_before_date
         DateTime card_use_before_date_s = {0};
         from_days_to_datetime(data_block.use_before_date, &card_use_before_date_s, 1992);
         //remaining_trips
-        furi_string_cat_printf(result, "Trips left: %d\n", data_block.remaining_trips);
+        furi_string_cat_printf(result, L10N(NfcMoscowTripsLeft), data_block.remaining_trips);
         //valid_from_date
         DateTime card_valid_from_date_s = {0};
         from_days_to_datetime(data_block.valid_from_date, &card_valid_from_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Valid from: %02d.%02d.%04d\n",
+            L10N(NfcMoscowValidFrom),
             card_valid_from_date_s.day,
             card_valid_from_date_s.month,
             card_valid_from_date_s.year);
@@ -639,7 +642,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
             data_block.valid_from_date + data_block.valid_for_days, &card_valid_to_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Valid to: %02d.%02d.%04d",
+            L10N(NfcMoscowValidTo051ae4),
             card_valid_to_date_s.day,
             card_valid_to_date_s.month,
             card_valid_to_date_s.year);
@@ -648,24 +651,24 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
     case 0x0A: {
         parse_layout_A(&data_block, block);
         //number
-        furi_string_cat_printf(result, "Number: %010lu\n", data_block.number);
+        furi_string_cat_printf(result, L10N(NfcMoscowNumber), data_block.number);
         //use_before_date
         DateTime card_use_before_date_s = {0};
         from_days_to_datetime(data_block.use_before_date, &card_use_before_date_s, 2016);
         furi_string_cat_printf(
             result,
-            "Use before: %02d.%02d.%04d\n",
+            L10N(NfcMoscowUseBefore),
             card_use_before_date_s.day,
             card_use_before_date_s.month,
             card_use_before_date_s.year);
         //remaining_trips
-        furi_string_cat_printf(result, "Trips left: %d\n", data_block.remaining_trips);
+        furi_string_cat_printf(result, L10N(NfcMoscowTripsLeft), data_block.remaining_trips);
         //valid_from_date
         DateTime card_valid_from_date_s = {0};
         from_days_to_datetime(data_block.valid_from_date, &card_valid_from_date_s, 2016);
         furi_string_cat_printf(
             result,
-            "Valid from: %02d.%02d.%04d\n",
+            L10N(NfcMoscowValidFrom),
             card_valid_from_date_s.day,
             card_valid_from_date_s.month,
             card_valid_from_date_s.year);
@@ -677,7 +680,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
             2016);
         furi_string_cat_printf(
             result,
-            "Valid to: %02d.%02d.%04d",
+            L10N(NfcMoscowValidTo051ae4),
             card_valid_to_date_s.day,
             card_valid_to_date_s.month,
             card_valid_to_date_s.year);
@@ -690,7 +693,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
                 2016);
             furi_string_cat_printf(
                 result,
-                "\nTrip from: %02d.%02d.%04d %02d:%02d",
+                L10N(NfcMoscowTripFrom07460b),
                 card_start_trip_minutes_s.day,
                 card_start_trip_minutes_s.month,
                 card_start_trip_minutes_s.year,
@@ -707,7 +710,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
                 2016);
             furi_string_cat_printf(
                 result,
-                "\nTrip switch: %02d.%02d.%04d %02d:%02d",
+                L10N(NfcMoscowTripSwitch),
                 card_start_switch_trip_minutes_s.day,
                 card_start_switch_trip_minutes_s.month,
                 card_start_switch_trip_minutes_s.year,
@@ -717,10 +720,10 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
         //transport
         FuriString* transport = furi_string_alloc();
         parse_transport_type(&data_block, transport);
-        furi_string_cat_printf(result, "\nTransport: %s", furi_string_get_cstr(transport));
+        furi_string_cat_printf(result, L10N(NfcMoscowTransport), furi_string_get_cstr(transport));
         //validator
         if(data_block.validator) {
-            furi_string_cat_printf(result, "\nValidator: %05d", data_block.validator);
+            furi_string_cat_printf(result, L10N(NfcMoscowValidator192746), data_block.validator);
         }
         furi_string_free(transport);
         break;
@@ -728,18 +731,18 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
     case 0x0C: {
         parse_layout_C(&data_block, block);
         //number
-        furi_string_cat_printf(result, "Number: %010lu\n", data_block.number);
+        furi_string_cat_printf(result, L10N(NfcMoscowNumber), data_block.number);
         //use_before_date
         DateTime card_use_before_date_s = {0};
         from_days_to_datetime(data_block.use_before_date, &card_use_before_date_s, 1992);
         //remaining_trips
-        furi_string_cat_printf(result, "Trips left: %d\n", data_block.remaining_trips);
+        furi_string_cat_printf(result, L10N(NfcMoscowTripsLeft), data_block.remaining_trips);
         //valid_from_date
         DateTime card_valid_from_date_s = {0};
         from_days_to_datetime(data_block.valid_from_date, &card_valid_from_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Valid from: %02d.%02d.%04d\n",
+            L10N(NfcMoscowValidFrom),
             card_valid_from_date_s.day,
             card_valid_from_date_s.month,
             card_valid_from_date_s.year);
@@ -749,12 +752,12 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
             data_block.valid_from_date + data_block.valid_for_days, &card_valid_to_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Valid to: %02d.%02d.%04d\n",
+            L10N(NfcMoscowValidTo),
             card_valid_to_date_s.day,
             card_valid_to_date_s.month,
             card_valid_to_date_s.year);
         //remaining_trips
-        furi_string_cat_printf(result, "Trips left: %d", data_block.remaining_trips);
+        furi_string_cat_printf(result, L10N(NfcMoscowTripsLeft201ba1), data_block.remaining_trips);
         //trip_from
         if(data_block.start_trip_date) { // TODO: (-nofl) unused
             DateTime card_start_trip_minutes_s = {0};
@@ -765,31 +768,31 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
         }
         //validator
         if(data_block.validator) {
-            furi_string_cat_printf(result, "\nValidator: %05d", data_block.validator);
+            furi_string_cat_printf(result, L10N(NfcMoscowValidator192746), data_block.validator);
         }
         break;
     }
     case 0x0D: {
         parse_layout_D(&data_block, block);
         //number
-        furi_string_cat_printf(result, "Number: %010lu\n", data_block.number);
+        furi_string_cat_printf(result, L10N(NfcMoscowNumber), data_block.number);
         //use_before_date
         DateTime card_use_before_date_s = {0};
         from_days_to_datetime(data_block.use_before_date, &card_use_before_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Use before: %02d.%02d.%04d\n",
+            L10N(NfcMoscowUseBefore),
             card_use_before_date_s.day,
             card_use_before_date_s.month,
             card_use_before_date_s.year);
         //remaining_trips
-        furi_string_cat_printf(result, "Trips left: %d\n", data_block.remaining_trips);
+        furi_string_cat_printf(result, L10N(NfcMoscowTripsLeft), data_block.remaining_trips);
         //valid_from_date
         DateTime card_valid_from_date_s = {0};
         from_days_to_datetime(data_block.valid_from_date, &card_valid_from_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Valid from: %02d.%02d.%04d\n",
+            L10N(NfcMoscowValidFrom),
             card_valid_from_date_s.day,
             card_valid_from_date_s.month,
             card_valid_from_date_s.year);
@@ -799,7 +802,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
             data_block.valid_from_date + data_block.valid_for_days, &card_valid_to_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Valid to: %02d.%02d.%04d",
+            L10N(NfcMoscowValidTo051ae4),
             card_valid_to_date_s.day,
             card_valid_to_date_s.month,
             card_valid_to_date_s.year);
@@ -822,7 +825,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
         }
         //validator
         if(data_block.validator) {
-            furi_string_cat_printf(result, "\nValidator: %05d", data_block.validator);
+            furi_string_cat_printf(result, L10N(NfcMoscowValidator192746), data_block.validator);
         }
         break;
     }
@@ -830,18 +833,19 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
     case 0x1C1: {
         parse_layout_E1(&data_block, block);
         //number
-        furi_string_cat_printf(result, "Number: %010lu\n", data_block.number);
+        furi_string_cat_printf(result, L10N(NfcMoscowNumber), data_block.number);
         //use_before_date
         DateTime card_use_before_date_s = {0};
         from_days_to_datetime(data_block.use_before_date, &card_use_before_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Use before: %02d.%02d.%04d\n",
+            L10N(NfcMoscowUseBefore),
             card_use_before_date_s.day,
             card_use_before_date_s.month,
             card_use_before_date_s.year);
         //remaining_funds
-        furi_string_cat_printf(result, "Balance: %ld rub\n", data_block.remaining_funds / 100);
+        furi_string_cat_printf(
+            result, L10N(NfcMoscowBalanceRub), data_block.remaining_funds / 100);
         //trip_from
         if(data_block.start_trip_date) {
             DateTime card_start_trip_minutes_s = {0};
@@ -851,7 +855,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
                 1992);
             furi_string_cat_printf(
                 result,
-                "Trip from: %02d.%02d.%04d %02d:%02d\n",
+                L10N(NfcMoscowTripFromd090ed),
                 card_start_trip_minutes_s.day,
                 card_start_trip_minutes_s.month,
                 card_start_trip_minutes_s.year,
@@ -864,30 +868,31 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
         case 1:
             switch(data_block.transport_type2) {
             case 1:
-                furi_string_cat(transport, "Metro");
+                furi_string_cat(transport, L10N(NfcMoscowMetro));
                 break;
             case 2:
-                furi_string_cat(transport, "Monorail");
+                furi_string_cat(transport, L10N(NfcMoscowMonorail));
                 break;
             default:
-                furi_string_cat(transport, "Unknown");
+                furi_string_cat(transport, L10N(NfcMoscowUnknown));
                 break;
             }
             break;
         case 2:
-            furi_string_cat(transport, "Ground");
+            furi_string_cat(transport, L10N(NfcMoscowGround));
             break;
         case 3:
-            furi_string_cat(transport, "MCC");
+            furi_string_cat(transport, L10N(NfcMoscowMCC));
             break;
         default:
             furi_string_cat(transport, "");
             break;
         }
-        furi_string_cat_printf(result, "Transport: %s", furi_string_get_cstr(transport));
+        furi_string_cat_printf(
+            result, L10N(NfcMoscowTransport5e6f38), furi_string_get_cstr(transport));
         //validator
         if(data_block.validator) {
-            furi_string_cat_printf(result, "\nValidator: %05d", data_block.validator);
+            furi_string_cat_printf(result, L10N(NfcMoscowValidator192746), data_block.validator);
         }
         furi_string_free(transport);
         break;
@@ -896,24 +901,24 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
     case 0x1C2: {
         parse_layout_E2(&data_block, block);
         //number
-        furi_string_cat_printf(result, "Number: %010lu\n", data_block.number);
+        furi_string_cat_printf(result, L10N(NfcMoscowNumber), data_block.number);
         //use_before_date
         DateTime card_use_before_date_s = {0};
         from_days_to_datetime(data_block.use_before_date, &card_use_before_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Use before: %02d.%02d.%04d\n",
+            L10N(NfcMoscowUseBefore),
             card_use_before_date_s.day,
             card_use_before_date_s.month,
             card_use_before_date_s.year);
         //remaining_trips
-        furi_string_cat_printf(result, "Trips left: %d\n", data_block.remaining_trips);
+        furi_string_cat_printf(result, L10N(NfcMoscowTripsLeft), data_block.remaining_trips);
         //valid_from_date
         DateTime card_valid_from_date_s = {0};
         from_days_to_datetime(data_block.valid_from_date, &card_valid_from_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Valid from: %02d.%02d.%04d",
+            L10N(NfcMoscowValidFrom360110),
             card_valid_from_date_s.day,
             card_valid_from_date_s.month,
             card_valid_from_date_s.year);
@@ -926,7 +931,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
                 1992);
             furi_string_cat_printf(
                 result,
-                "\nValid to: %02d.%02d.%04d",
+                L10N(NfcMoscowValidTo666ba1),
                 card_valid_to_date_s.day,
                 card_valid_to_date_s.month,
                 card_valid_to_date_s.year);
@@ -938,7 +943,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
                 1992);
             furi_string_cat_printf(
                 result,
-                "\nValid to: %02d.%02d.%04d",
+                L10N(NfcMoscowValidTo666ba1),
                 card_valid_to_date_s.day,
                 card_valid_to_date_s.month,
                 card_valid_to_date_s.year);
@@ -953,7 +958,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
                 1992); //-time
             furi_string_cat_printf(
                 result,
-                "\nTrip from: %02d.%02d.%04d %02d:%02d",
+                L10N(NfcMoscowTripFrom07460b),
                 card_start_trip_minutes_s.day,
                 card_start_trip_minutes_s.month,
                 card_start_trip_minutes_s.year,
@@ -970,7 +975,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
                 1992);
             furi_string_cat_printf(
                 result,
-                "\nTrip switch: %02d.%02d.%04d %02d:%02d",
+                L10N(NfcMoscowTripSwitch),
                 card_start_switch_trip_minutes_s.day,
                 card_start_switch_trip_minutes_s.month,
                 card_start_switch_trip_minutes_s.year,
@@ -981,21 +986,21 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
         FuriString* transport = furi_string_alloc();
         switch(data_block.transport_type) { // TODO: (-nofl) unused
         case 1:
-            furi_string_cat(transport, "Metro");
+            furi_string_cat(transport, L10N(NfcMoscowMetro));
             break;
         case 2:
-            furi_string_cat(transport, "Monorail");
+            furi_string_cat(transport, L10N(NfcMoscowMonorail));
             break;
         case 3:
-            furi_string_cat(transport, "Ground");
+            furi_string_cat(transport, L10N(NfcMoscowGround));
             break;
         default:
-            furi_string_cat(transport, "Unknown");
+            furi_string_cat(transport, L10N(NfcMoscowUnknown));
             break;
         }
         //validator
         if(data_block.validator) {
-            furi_string_cat_printf(result, "\nValidator: %05d", data_block.validator);
+            furi_string_cat_printf(result, L10N(NfcMoscowValidator192746), data_block.validator);
         }
         furi_string_free(transport);
         break;
@@ -1004,24 +1009,25 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
     case 0x1C3: {
         parse_layout_E3(&data_block, block);
         // number
-        furi_string_cat_printf(result, "Number: %010lu\n", data_block.number);
+        furi_string_cat_printf(result, L10N(NfcMoscowNumber), data_block.number);
         // use_before_date
         DateTime card_use_before_date_s = {0};
         from_days_to_datetime(data_block.use_before_date, &card_use_before_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Use before: %02d.%02d.%04d\n",
+            L10N(NfcMoscowUseBefore),
             card_use_before_date_s.day,
             card_use_before_date_s.month,
             card_use_before_date_s.year);
         // remaining_funds
-        furi_string_cat_printf(result, "Balance: %lu rub\n", data_block.remaining_funds);
+        furi_string_cat_printf(
+            result, L10N(NfcMoscowBalanceRub6383bc), data_block.remaining_funds);
         // start_trip_minutes
         DateTime card_start_trip_minutes_s = {0};
         from_minutes_to_datetime(data_block.start_trip_minutes, &card_start_trip_minutes_s, 2016);
         furi_string_cat_printf(
             result,
-            "Trip from: %02d.%02d.%04d %02d:%02d\n",
+            L10N(NfcMoscowTripFromd090ed),
             card_start_trip_minutes_s.day,
             card_start_trip_minutes_s.month,
             card_start_trip_minutes_s.year,
@@ -1030,9 +1036,10 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
         // transport
         FuriString* transport = furi_string_alloc();
         parse_transport_type(&data_block, transport);
-        furi_string_cat_printf(result, "Transport: %s\n", furi_string_get_cstr(transport));
+        furi_string_cat_printf(
+            result, L10N(NfcMoscowTransport51e062), furi_string_get_cstr(transport));
         // validator
-        furi_string_cat_printf(result, "Validator: %05d\n", data_block.validator);
+        furi_string_cat_printf(result, L10N(NfcMoscowValidatoraa9ea0), data_block.validator);
         // fare
         FuriString* fare = furi_string_alloc();
         switch(data_block.fare_trip) {
@@ -1040,16 +1047,16 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
             furi_string_cat(fare, "");
             break;
         case 1:
-            furi_string_cat(fare, "Single");
+            furi_string_cat(fare, L10N(NfcMoscowSingle));
             break;
         case 2:
-            furi_string_cat(fare, "90 minutes");
+            furi_string_cat(fare, L10N(NfcMoscow90Minutes));
             break;
         default:
-            furi_string_cat(fare, "Unknown");
+            furi_string_cat(fare, L10N(NfcMoscowUnknown));
             break;
         }
-        furi_string_cat_printf(result, "Fare: %s", furi_string_get_cstr(fare));
+        furi_string_cat_printf(result, L10N(NfcMoscowFare), furi_string_get_cstr(fare));
         furi_string_free(fare);
         furi_string_free(transport);
         break;
@@ -1059,24 +1066,25 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
         parse_layout_E4(&data_block, block);
 
         // number
-        furi_string_cat_printf(result, "Number: %010lu\n", data_block.number);
+        furi_string_cat_printf(result, L10N(NfcMoscowNumber), data_block.number);
         // use_before_date
         DateTime card_use_before_date_s = {0};
         from_days_to_datetime(data_block.use_before_date, &card_use_before_date_s, 2016);
         furi_string_cat_printf(
             result,
-            "Use before: %02d.%02d.%04d\n",
+            L10N(NfcMoscowUseBefore),
             card_use_before_date_s.day,
             card_use_before_date_s.month,
             card_use_before_date_s.year);
         // remaining_funds
-        furi_string_cat_printf(result, "Balance: %lu rub\n", data_block.remaining_funds);
+        furi_string_cat_printf(
+            result, L10N(NfcMoscowBalanceRub6383bc), data_block.remaining_funds);
         // valid_from_date
         DateTime card_use_from_date_s = {0};
         from_days_to_datetime(data_block.valid_from_date, &card_use_from_date_s, 2016);
         furi_string_cat_printf(
             result,
-            "Valid from: %02d.%02d.%04d\n",
+            L10N(NfcMoscowValidFrom),
             card_use_from_date_s.day,
             card_use_from_date_s.month,
             card_use_from_date_s.year);
@@ -1096,7 +1104,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
 
         furi_string_cat_printf(
             result,
-            "Valid to: %02d.%02d.%04d\n",
+            L10N(NfcMoscowValidTo),
             card_use_to_date_s.day,
             card_use_to_date_s.month,
             card_use_to_date_s.year);
@@ -1112,10 +1120,11 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
         //transport
         FuriString* transport = furi_string_alloc();
         parse_transport_type(&data_block, transport);
-        furi_string_cat_printf(result, "Transport: %s", furi_string_get_cstr(transport));
+        furi_string_cat_printf(
+            result, L10N(NfcMoscowTransport5e6f38), furi_string_get_cstr(transport));
         // validator
         if(data_block.validator) {
-            furi_string_cat_printf(result, "\nValidator: %05d", data_block.validator);
+            furi_string_cat_printf(result, L10N(NfcMoscowValidator192746), data_block.validator);
         }
         furi_string_free(transport);
         break;
@@ -1124,18 +1133,19 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
     case 0x1C5: {
         parse_layout_E5(&data_block, block);
         //number
-        furi_string_cat_printf(result, "Number: %010lu\n", data_block.number);
+        furi_string_cat_printf(result, L10N(NfcMoscowNumber), data_block.number);
         //use_before_date
         DateTime card_use_before_date_s = {0};
         from_days_to_datetime(data_block.use_before_date, &card_use_before_date_s, 2019);
         furi_string_cat_printf(
             result,
-            "Use before: %02d.%02d.%04d\n",
+            L10N(NfcMoscowUseBefore),
             card_use_before_date_s.day,
             card_use_before_date_s.month,
             card_use_before_date_s.year);
         //remaining_funds
-        furi_string_cat_printf(result, "Balance: %ld rub", data_block.remaining_funds / 100);
+        furi_string_cat_printf(
+            result, L10N(NfcMoscowBalanceRubad2549), data_block.remaining_funds / 100);
         //start_trip_minutes
         if(data_block.start_trip_minutes) {
             DateTime card_start_trip_minutes_s = {0};
@@ -1143,7 +1153,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
                 data_block.start_trip_minutes, &card_start_trip_minutes_s, 2019);
             furi_string_cat_printf(
                 result,
-                "\nTrip from: %02d.%02d.%04d %02d:%02d",
+                L10N(NfcMoscowTripFrom07460b),
                 card_start_trip_minutes_s.day,
                 card_start_trip_minutes_s.month,
                 card_start_trip_minutes_s.year,
@@ -1159,7 +1169,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
                 2019);
             furi_string_cat_printf(
                 result,
-                "\n(M) from: %02d.%02d.%04d %02d:%02d",
+                L10N(NfcMoscowMFrom),
                 card_start_m_trip_minutes_s.day,
                 card_start_m_trip_minutes_s.month,
                 card_start_m_trip_minutes_s.year,
@@ -1174,7 +1184,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
                 2019);
             furi_string_cat_printf(
                 result,
-                "\nTrip edit: %02d.%02d.%04d %02d:%02d",
+                L10N(NfcMoscowTripEdit),
                 card_start_change_trip_minutes_s.day,
                 card_start_change_trip_minutes_s.month,
                 card_start_change_trip_minutes_s.year,
@@ -1184,7 +1194,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
         //transport
         //validator
         if(data_block.validator) {
-            furi_string_cat_printf(result, "\nValidator: %05d", data_block.validator);
+            furi_string_cat_printf(result, L10N(NfcMoscowValidator192746), data_block.validator);
         }
         break;
     }
@@ -1192,24 +1202,24 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
     case 0x1C6: {
         parse_layout_E6(&data_block, block);
         //number
-        furi_string_cat_printf(result, "Number: %010lu\n", data_block.number);
+        furi_string_cat_printf(result, L10N(NfcMoscowNumber), data_block.number);
         //use_before_date
         DateTime card_use_before_date_s = {0};
         from_days_to_datetime(data_block.use_before_date, &card_use_before_date_s, 2019);
         furi_string_cat_printf(
             result,
-            "Use before: %02d.%02d.%04d\n",
+            L10N(NfcMoscowUseBefore),
             card_use_before_date_s.day,
             card_use_before_date_s.month,
             card_use_before_date_s.year);
         //remaining_trips
-        furi_string_cat_printf(result, "Trips left: %d\n", data_block.remaining_trips);
+        furi_string_cat_printf(result, L10N(NfcMoscowTripsLeft), data_block.remaining_trips);
         //valid_from_date
         DateTime card_use_from_date_s = {0};
         from_minutes_to_datetime(data_block.valid_from_date, &card_use_from_date_s, 2019);
         furi_string_cat_printf(
             result,
-            "Valid from: %02d.%02d.%04d\n",
+            L10N(NfcMoscowValidFrom),
             card_use_from_date_s.day,
             card_use_from_date_s.month,
             card_use_from_date_s.year);
@@ -1221,7 +1231,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
             2019);
         furi_string_cat_printf(
             result,
-            "Valid to: %02d.%02d.%04d",
+            L10N(NfcMoscowValidTo051ae4),
             card_use_to_date_s.day,
             card_use_to_date_s.month,
             card_use_to_date_s.year);
@@ -1235,7 +1245,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
                 2019); //-time
             furi_string_cat_printf(
                 result,
-                "\nTrip from: %02d.%02d.%04d %02d:%02d",
+                L10N(NfcMoscowTripFrom07460b),
                 card_start_trip_minutes_s.day,
                 card_start_trip_minutes_s.month,
                 card_start_trip_minutes_s.year,
@@ -1252,7 +1262,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
                 2019);
             furi_string_cat_printf(
                 result,
-                "\n(M) from: %02d.%02d.%04d %02d:%02d",
+                L10N(NfcMoscowMFrom),
                 card_start_trip_m_minutes_s.day,
                 card_start_trip_m_minutes_s.month,
                 card_start_trip_m_minutes_s.year,
@@ -1262,20 +1272,20 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
         //transport
         //validator
         if(data_block.validator) {
-            furi_string_cat_printf(result, "\nValidator: %05d", data_block.validator);
+            furi_string_cat_printf(result, L10N(NfcMoscowValidator192746), data_block.validator);
         }
         break;
     }
     case 0x3CCB: {
         parse_layout_FCB(&data_block, block);
         //number
-        furi_string_cat_printf(result, "Number: %010lu\n", data_block.number);
+        furi_string_cat_printf(result, L10N(NfcMoscowNumber), data_block.number);
         //valid_from_date
         DateTime card_use_from_date_s = {0};
         from_days_to_datetime(data_block.valid_from_date, &card_use_from_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Valid from: %02d.%02d.%04d\n",
+            L10N(NfcMoscowValidFrom),
             card_use_from_date_s.day,
             card_use_from_date_s.month,
             card_use_from_date_s.year);
@@ -1284,7 +1294,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
         from_days_to_datetime(data_block.valid_to_date, &card_use_to_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Valid to: %02d.%02d.%04d",
+            L10N(NfcMoscowValidTo051ae4),
             card_use_to_date_s.day,
             card_use_to_date_s.month,
             card_use_to_date_s.year);
@@ -1292,13 +1302,13 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
     }
     case 0x3C0B: {
         //number
-        furi_string_cat_printf(result, "Number: %010lu\n", data_block.number);
+        furi_string_cat_printf(result, L10N(NfcMoscowNumber), data_block.number);
         //valid_from_date
         DateTime card_use_from_date_s = {0};
         from_days_to_datetime(data_block.valid_from_date, &card_use_from_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Valid from: %02d.%02d.%04d\n",
+            L10N(NfcMoscowValidFrom),
             card_use_from_date_s.day,
             card_use_from_date_s.month,
             card_use_from_date_s.year);
@@ -1307,7 +1317,7 @@ bool mosgortrans_parse_transport_block(const MfClassicBlock* block, FuriString* 
         from_days_to_datetime(data_block.valid_to_date, &card_use_to_date_s, 1992);
         furi_string_cat_printf(
             result,
-            "Valid to: %02d.%02d.%04d",
+            L10N(NfcMoscowValidTo051ae4),
             card_use_to_date_s.day,
             card_use_to_date_s.month,
             card_use_to_date_s.year);

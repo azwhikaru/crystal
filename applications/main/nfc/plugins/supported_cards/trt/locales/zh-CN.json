@@ -1,0 +1,10 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "TrtBalanceRMB": "余额：%u.%02u 元\n",
+    "TrtSaleDate": "销售日期：\n%04u-%02d-%02d %02d:%02d",
+    "TrtSingleUseTicket": "单程票\n",
+    "TrtTRTTianjinMetro": "\u001b#天津地铁 TRT\n"
+  }
+}

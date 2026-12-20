@@ -1,4 +1,7 @@
 #include "text_input.h"
+#include "keyboard_common.h"
+#include <locale/locale_strings.h>
+#include <toolbox/utf8.h>
 #include <gui/elements.h>
 #include <assets_icons.h>
 #include <furi.h>
@@ -20,7 +23,7 @@ typedef struct {
 } Keyboard;
 
 typedef struct {
-    const char* header;
+    LocaleResource header;
     char* text_buffer;
     size_t text_buffer_size;
     size_t minimum_length;
@@ -267,71 +270,113 @@ static char char_to_illegal_symbol(char original) {
     }
 }
 
+static void text_input_cursor_left(TextInputModel* model) {
+    if(!model->text_buffer) return;
+    const char* start = model->text_buffer;
+    const char* cursor = start + MIN(model->cursor_pos, strlen(start));
+    model->cursor_pos = utf8_previous(start, cursor) - start;
+}
+
+static void text_input_cursor_right(TextInputModel* model) {
+    if(!model->text_buffer) return;
+    const char* start = model->text_buffer;
+    const char* cursor = start + MIN(model->cursor_pos, strlen(start));
+    if(*cursor) utf8_next(&cursor);
+    model->cursor_pos = cursor - start;
+}
+
 static void text_input_backspace_cb(TextInputModel* model) {
+    if(!model->text_buffer) return;
     if(model->clear_default_text) {
         model->text_buffer[0] = 0;
         model->cursor_pos = 0;
     } else if(model->cursor_pos > 0) {
-        char* move = model->text_buffer + model->cursor_pos;
-        memmove(move - 1, move, strlen(move) + 1);
-        model->cursor_pos--;
+        char* start = model->text_buffer;
+        char* cursor = start + MIN(model->cursor_pos, strlen(start));
+        char* previous = (char*)utf8_previous(start, cursor);
+        memmove(previous, cursor, strlen(cursor) + 1);
+        model->cursor_pos = previous - start;
     }
+}
+
+static FuriString* text_input_visible_text(Canvas* canvas, TextInputModel* model, size_t width) {
+    const char* text = model->text_buffer ? model->text_buffer : "";
+    const char* end = text + strlen(text);
+    const char* first = text;
+    const char* cursor = text + MIN(model->cursor_pos, (size_t)(end - text));
+    if(model->clear_default_text) cursor = text;
+
+    const char* dots = L10N(CommonEllipsis);
+    size_t dots_width = canvas_string_width(canvas, dots);
+    const char* marker = model->clear_default_text ? "" : L10N(GuiTextCursor);
+    size_t marker_width = canvas_string_width(canvas, marker);
+
+    size_t left_width = 0;
+    for(const char* p = first; p < cursor;) {
+        left_width += canvas_codepoint_width(canvas, utf8_next(&p));
+    }
+    size_t tail_reserve = cursor < end ? dots_width : 0;
+    while(first < cursor &&
+          left_width + marker_width + tail_reserve + (first == text ? 0 : dots_width) > width) {
+        left_width -= canvas_codepoint_width(canvas, utf8_next(&first));
+    }
+
+    FuriString* visible = furi_string_alloc();
+    size_t prefix_width = 0;
+    if(first != text && dots_width <= width) {
+        furi_string_cat(visible, dots);
+        prefix_width = dots_width;
+    }
+    for(const char* p = first; p < cursor; p++) furi_string_push_back(visible, *p);
+    furi_string_cat(visible, marker);
+
+    size_t used = prefix_width + left_width + marker_width;
+    size_t available = width > used ? width - used : 0;
+    size_t tail_width = 0;
+    const char* last = cursor;
+    while(last < end) {
+        const char* next = last;
+        size_t glyph_width = canvas_codepoint_width(canvas, utf8_next(&next));
+        if(glyph_width > available - tail_width) break;
+        tail_width += glyph_width;
+        last = next;
+    }
+
+    if(last < end && dots_width <= available) {
+        while(last > cursor && tail_width + dots_width > available) {
+            const char* previous = utf8_previous(cursor, last);
+            const char* next = previous;
+            tail_width -= canvas_codepoint_width(canvas, utf8_next(&next));
+            last = previous;
+        }
+    }
+    for(const char* p = cursor; p < last; p++) furi_string_push_back(visible, *p);
+    if(last < end && tail_width + dots_width <= available) furi_string_cat(visible, dots);
+    return visible;
 }
 
 static void text_input_view_draw_callback(Canvas* canvas, void* _model) {
     TextInputModel* model = _model;
-    uint8_t text_length = model->text_buffer ? strlen(model->text_buffer) : 0;
-    uint8_t needed_string_width = canvas_width(canvas) - 8;
+    size_t text_length = model->text_buffer ? strlen(model->text_buffer) : 0;
+    size_t needed_string_width = canvas_width(canvas) - 8;
     uint8_t start_pos = 4;
-
-    model->cursor_pos = model->cursor_pos > text_length ? text_length : model->cursor_pos;
-    size_t cursor_pos = model->cursor_pos;
+    model->cursor_pos = MIN(model->cursor_pos, text_length);
 
     canvas_clear(canvas);
     canvas_set_color(canvas, ColorBlack);
-
-    canvas_draw_str(canvas, 2, 8, model->header);
+    canvas_set_font(canvas, FontCompact);
+    canvas_draw_str(canvas, 2, 10, locale_resource_text(model->header));
     elements_slightly_rounded_frame(canvas, 1, 12, 126, 15);
 
-    char buf[text_length + 1];
-    if(model->text_buffer) {
-        strlcpy(buf, model->text_buffer, sizeof(buf));
-    }
-    char* str = buf;
-
+    canvas_set_font(canvas, FontSecondary);
+    FuriString* visible = text_input_visible_text(canvas, model, needed_string_width);
     if(model->clear_default_text) {
         elements_slightly_rounded_box(
-            canvas, start_pos - 1, 14, canvas_string_width(canvas, str) + 2, 10);
+            canvas, start_pos - 1, 13, canvas_string_width(canvas, furi_string_get_cstr(visible)) + 2, 13);
         canvas_set_color(canvas, ColorWhite);
-    } else {
-        char* move = str + cursor_pos;
-        memmove(move + 1, move, strlen(move) + 1);
-        str[cursor_pos] = '|';
     }
-
-    if(cursor_pos > 0 && canvas_string_width(canvas, str) > needed_string_width) {
-        canvas_draw_str(canvas, start_pos, 22, "...");
-        start_pos += 6;
-        needed_string_width -= 8;
-        for(uint32_t off = 0;
-            strlen(str) && canvas_string_width(canvas, str) > needed_string_width &&
-            off < cursor_pos;
-            off++) {
-            str++;
-        }
-    }
-
-    if(canvas_string_width(canvas, str) > needed_string_width) {
-        needed_string_width -= 4;
-        size_t len = strlen(str);
-        while(len && canvas_string_width(canvas, str) > needed_string_width) {
-            str[len--] = '\0';
-        }
-        strlcat(str, "...", sizeof(buf) - (str - buf));
-    }
-
-    canvas_draw_str(canvas, start_pos, 22, str);
-
+    canvas_draw_str(canvas, start_pos, 23, furi_string_get_cstr(visible));
+    furi_string_free(visible);
     canvas_set_font(canvas, FontKeyboard);
 
     bool uppercase = model->clear_default_text || text_length == 0;
@@ -345,7 +390,12 @@ static void text_input_view_draw_callback(Canvas* canvas, void* _model) {
                             model->selected_column == column;
             const Icon* icon = NULL;
             if(keys[column].text == ENTER_KEY) {
-                icon = selected ? &I_KeySaveSelected_22x11 : &I_KeySave_22x11;
+                keyboard_draw_save(
+                    canvas,
+                    keyboard_origin_x + keys[column].x,
+                    keyboard_origin_y + keys[column].y,
+                    selected);
+                continue;
             } else if(keys[column].text == SWITCH_KEYBOARD_KEY) {
                 icon = selected ? &I_KeyKeyboardSelected_10x11 : &I_KeyKeyboard_10x11;
             } else if(keys[column].text == BACKSPACE_KEY) {
@@ -449,7 +499,7 @@ static void text_input_handle_left(TextInput* text_input, TextInputModel* model)
     if(model->cursor_select) {
         model->clear_default_text = false;
         if(model->cursor_pos > 0) {
-            model->cursor_pos = CLAMP(model->cursor_pos - 1, strlen(model->text_buffer), 0u);
+            text_input_cursor_left(model);
         }
     } else if(model->selected_column > 0) {
         model->selected_column--;
@@ -463,7 +513,7 @@ static void text_input_handle_right(TextInput* text_input, TextInputModel* model
     UNUSED(text_input);
     if(model->cursor_select) {
         model->clear_default_text = false;
-        model->cursor_pos = CLAMP(model->cursor_pos + 1, strlen(model->text_buffer), 0u);
+        text_input_cursor_right(model);
     } else if(
         model->selected_column <
         get_row_size(keyboards[model->selected_keyboard], model->selected_row) - 1) {
@@ -634,12 +684,10 @@ static bool text_input_view_ascii_callback(AsciiEvent* event, void* context) {
                 model->clear_default_text = false;
                 model->selected_row = 0;
                 if(event->value == AsciiValueDC3) {
-                    model->cursor_pos =
-                        CLAMP(model->cursor_pos + 1, strlen(model->text_buffer), 0u);
+                    text_input_cursor_right(model);
                 } else {
                     if(model->cursor_pos > 0) {
-                        model->cursor_pos =
-                            CLAMP(model->cursor_pos - 1, strlen(model->text_buffer), 0u);
+                        text_input_cursor_left(model);
                     }
                 }
             },
@@ -654,7 +702,7 @@ static bool text_input_view_ascii_callback(AsciiEvent* event, void* context) {
         return true;
     default: // Look in keyboards
         TextInputModel* model = view_get_model(text_input->view);
-        uint8_t text_length = model->text_buffer ? strlen(model->text_buffer) : 0;
+        size_t text_length = model->text_buffer ? strlen(model->text_buffer) : 0;
         bool uppercase = model->clear_default_text || text_length == 0;
         for(size_t k = 0; k < keyboard_count; k++) {
             bool symbols = k == symbol_keyboard.keyboard_index;
@@ -750,7 +798,7 @@ void text_input_reset(TextInput* text_input) {
         text_input->view,
         TextInputModel * model,
         {
-            model->header = "";
+            model->header = locale_resource_literal("");
             model->selected_row = 0;
             model->selected_column = 0;
             model->selected_keyboard = 0;
@@ -861,5 +909,10 @@ void* text_input_get_validator_callback_context(TextInput* text_input) {
 
 void text_input_set_header_text(TextInput* text_input, const char* text) {
     furi_check(text_input);
-    with_view_model(text_input->view, TextInputModel * model, { model->header = text; }, true);
+    with_view_model(text_input->view, TextInputModel * model, { model->header = locale_resource_literal(text); }, true);
+}
+
+void text_input_set_header_text_ref(TextInput* input, LocaleResource text) {
+    furi_check(input);
+    with_view_model(input->view, TextInputModel * model, { model->header = text; }, true);
 }

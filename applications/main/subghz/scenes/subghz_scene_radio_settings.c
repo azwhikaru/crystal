@@ -1,12 +1,13 @@
+#include <locale/locale_strings.h>
 #include "../subghz_i.h"
 #include "../helpers/subghz_custom_event.h"
 #include <lib/toolbox/value_index.h>
 #include <applications/drivers/subghz/cc1101_ext/cc1101_ext_interconnect.h>
 
 #define RADIO_DEVICE_COUNT 2
-const char* const radio_device_text[RADIO_DEVICE_COUNT] = {
-    "Internal",
-    "External",
+const LocaleResource radio_device_text[RADIO_DEVICE_COUNT] = {
+    L10N_REF(SubghzInternal),
+    L10N_REF(SubghzExternal),
 };
 
 const uint32_t radio_device_value[RADIO_DEVICE_COUNT] = {
@@ -15,46 +16,46 @@ const uint32_t radio_device_value[RADIO_DEVICE_COUNT] = {
 };
 
 #define ON_OFF_COUNT 2
-const char* const on_off_text[ON_OFF_COUNT] = {
-    "OFF",
-    "ON",
+const LocaleResource on_off_text[ON_OFF_COUNT] = {
+    L10N_REF(CommonOFF),
+    L10N_REF(CommonON),
 };
 
 #define DEBUG_P_COUNT 2
-const char* const debug_pin_text[DEBUG_P_COUNT] = {
-    "OFF",
-    "17(1W)",
+const LocaleResource debug_pin_text[DEBUG_P_COUNT] = {
+    L10N_REF(CommonOFF),
+    L10N_REF(Subghz171W),
 };
 
 #define GPS_COUNT 6
-const char* const gps_text[GPS_COUNT] = {
-    "OFF",
-    "9600",
-    "19200",
-    "38400",
-    "57600",
-    "115200",
+const LocaleResource gps_text[GPS_COUNT] = {
+    L10N_REF(CommonOFF),
+    L10N_REF(System9600),
+    L10N_REF(Subghz19200),
+    L10N_REF(System38400),
+    L10N_REF(System57600),
+    L10N_REF(System115200),
 };
 
 #define DEBUG_COUNTER_COUNT 17
-const char* const debug_counter_text[DEBUG_COUNTER_COUNT] = {
-    "+1",
-    "+2",
-    "+3",
-    "+4",
-    "+5",
-    "+10",
-    "+50",
-    "OVFL",
-    "OFEX",
-    "No",
-    "-1",
-    "-2",
-    "-3",
-    "-4",
-    "-5",
-    "-10",
-    "-50",
+const LocaleResource debug_counter_text[DEBUG_COUNTER_COUNT] = {
+    L10N_REF(NotificationSettingsPlus1),
+    L10N_REF(NotificationSettingsPlus2),
+    L10N_REF(NotificationSettingsPlus3),
+    L10N_REF(NotificationSettingsPlus4),
+    L10N_REF(NotificationSettingsPlus5),
+    L10N_REF(Subghz10),
+    L10N_REF(Subghz50),
+    L10N_REF(SubghzOVFL),
+    L10N_REF(SubghzOFEX),
+    L10N_REF(SystemNo),
+    L10N_REF(NotificationSettingsMinus1),
+    L10N_REF(NotificationSettingsMinus2),
+    L10N_REF(NotificationSettingsMinus3),
+    L10N_REF(NotificationSettingsMinus4),
+    L10N_REF(NotificationSettingsMinus5),
+    L10N_REF(Subghz102),
+    L10N_REF(Subghz502),
 };
 const int32_t debug_counter_val[DEBUG_COUNTER_COUNT] = {
     1,
@@ -86,7 +87,7 @@ static void subghz_scene_radio_settings_set_device(VariableItem* item) {
         //ToDo correct if there is more than 1 module
         index = 0;
     }
-    variable_item_set_current_value_text(item, radio_device_text[index]);
+    variable_item_set_current_value_ref(item, radio_device_text[index]);
     subghz_txrx_radio_device_set(subghz->txrx, radio_device_value[index]);
 }
 
@@ -94,7 +95,7 @@ static void subghz_scene_receiver_config_set_debug_pin(VariableItem* item) {
     SubGhz* subghz = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, debug_pin_text[index]);
+    variable_item_set_current_value_ref(item, debug_pin_text[index]);
 
     subghz_txrx_set_debug_pin_state(subghz->txrx, index == 1);
 }
@@ -102,7 +103,7 @@ static void subghz_scene_receiver_config_set_debug_pin(VariableItem* item) {
 static void subghz_scene_receiver_config_set_debug_counter(VariableItem* item) {
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, debug_counter_text[index]);
+    variable_item_set_current_value_ref(item, debug_counter_text[index]);
     furi_hal_subghz_set_rolling_counter_mult(debug_counter_val[index]);
 }
 
@@ -110,7 +111,7 @@ static void subghz_scene_receiver_config_set_gps(VariableItem* item) {
     SubGhz* subghz = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, gps_text[index]);
+    variable_item_set_current_value_ref(item, gps_text[index]);
 
     switch(index) {
     case 0:
@@ -147,7 +148,7 @@ static void subghz_scene_receiver_config_set_protocol_file_names(VariableItem* i
     SubGhz* subghz = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, on_off_text[index]);
+    variable_item_set_current_value_ref(item, on_off_text[index]);
 
     subghz->last_settings->protocol_file_names = (index == 1);
     subghz_last_settings_save(subghz->last_settings);
@@ -164,20 +165,20 @@ void subghz_scene_radio_settings_on_enter(void* context) {
     if(subghz_txrx_radio_device_get(subghz->txrx) == SubGhzRadioDeviceTypeInternal &&
        !subghz_txrx_radio_device_is_external_connected(subghz->txrx, SUBGHZ_DEVICE_CC1101_EXT_NAME))
         value_count_device = 1; // Only 1 item if external disconnected
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         subghz->variable_item_list,
-        "Module",
+        L10N_REF(SubghzModule),
         value_count_device,
         subghz_scene_radio_settings_set_device,
         subghz);
     value_index = value_index_uint32(
         subghz_txrx_radio_device_get(subghz->txrx), radio_device_value, value_count_device);
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, radio_device_text[value_index]);
+    variable_item_set_current_value_ref(item, radio_device_text[value_index]);
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         variable_item_list,
-        "GPS Baudrate",
+        L10N_REF(SubghzGPSBaudrate),
         GPS_COUNT,
         subghz_scene_receiver_config_set_gps,
         subghz);
@@ -186,21 +187,21 @@ void subghz_scene_radio_settings_on_enter(void* context) {
         (const uint32_t[]){0, 9600, 19200, 38400, 57600, 115200},
         GPS_COUNT);
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, gps_text[value_index]);
+    variable_item_set_current_value_ref(item, gps_text[value_index]);
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         variable_item_list,
-        "Protocol Names",
+        L10N_REF(SubghzProtocolNames),
         ON_OFF_COUNT,
         subghz_scene_receiver_config_set_protocol_file_names,
         subghz);
     value_index = subghz->last_settings->protocol_file_names;
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, on_off_text[value_index]);
+    variable_item_set_current_value_ref(item, on_off_text[value_index]);
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         variable_item_list,
-        "Counter Incr.",
+        L10N_REF(SubghzCounterIncr),
         furi_hal_rtc_is_flag_set(FuriHalRtcFlagDebug) ? DEBUG_COUNTER_COUNT : 3,
         subghz_scene_receiver_config_set_debug_counter,
         subghz);
@@ -211,24 +212,21 @@ void subghz_scene_radio_settings_on_enter(void* context) {
     furi_hal_subghz_set_rolling_counter_mult(debug_counter_val[value_index]);
 
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, debug_counter_text[value_index]);
+    variable_item_set_current_value_ref(item, debug_counter_text[value_index]);
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         variable_item_list,
-        "Debug Pin",
+        L10N_REF(SubghzDebugPin),
         DEBUG_P_COUNT,
         subghz_scene_receiver_config_set_debug_pin,
         subghz);
     value_index = subghz_txrx_get_debug_pin_state(subghz->txrx);
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, debug_pin_text[value_index]);
-    variable_item_set_locked(
+    variable_item_set_current_value_ref(item, debug_pin_text[value_index]);
+    variable_item_set_locked_ref(
         item,
         !furi_hal_rtc_is_flag_set(FuriHalRtcFlagDebug),
-        "Enable\n"
-        "Settings >\n"
-        "System >\n"
-        "Debug");
+        L10N_REF(InfraredEnableSettingsSystemDebug));
 
     view_dispatcher_switch_to_view(subghz->view_dispatcher, SubGhzViewIdVariableItemList);
 }

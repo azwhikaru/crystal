@@ -1,0 +1,7 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "TwoCitiesTroikaPlantainPNXPBRurTN": "\u001b#Troika+Plantain\nPN：%lluX\nPB：%lu 卢布\nTN：%lu\nTB：%u 卢布\n"
+  }
+}

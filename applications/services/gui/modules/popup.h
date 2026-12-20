@@ -4,6 +4,7 @@
  */
 
 #pragma once
+#include <locale/locale_resource.h>
 
 #include <gui/view.h>
 
@@ -74,6 +75,15 @@ void popup_set_header(
     Align horizontal,
     Align vertical);
 
+/** Localized reference resolved at display time. */
+void popup_set_header_ref(
+    Popup* popup,
+    LocaleResource text,
+    uint8_t x,
+    uint8_t y,
+    Align horizontal,
+    Align vertical);
+
 /** Set popup text
  *
  * If text is null, popup text will not be rendered
@@ -88,6 +98,15 @@ void popup_set_header(
 void popup_set_text(
     Popup* popup,
     const char* text,
+    uint8_t x,
+    uint8_t y,
+    Align horizontal,
+    Align vertical);
+
+/** Localized reference resolved at display time. */
+void popup_set_text_ref(
+    Popup* popup,
+    LocaleResource text,
     uint8_t x,
     uint8_t y,
     Align horizontal,

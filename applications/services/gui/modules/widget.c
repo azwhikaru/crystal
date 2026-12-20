@@ -133,6 +133,20 @@ void widget_add_string_multiline_element(
     widget_add_element(widget, string_multiline_element);
 }
 
+void widget_add_string_multiline_element_ref(
+    Widget* widget,
+    uint8_t x,
+    uint8_t y,
+    Align horizontal,
+    Align vertical,
+    Font font,
+    LocaleResource text) {
+    furi_check(widget);
+    WidgetElement* string_multiline_element =
+        widget_element_string_multiline_create_ref(x, y, horizontal, vertical, font, text);
+    widget_add_element(widget, string_multiline_element);
+}
+
 void widget_add_string_element(
     Widget* widget,
     uint8_t x,
@@ -144,6 +158,20 @@ void widget_add_string_element(
     furi_check(widget);
     WidgetElement* string_element =
         widget_element_string_create(x, y, horizontal, vertical, font, text);
+    widget_add_element(widget, string_element);
+}
+
+void widget_add_string_element_ref(
+    Widget* widget,
+    uint8_t x,
+    uint8_t y,
+    Align horizontal,
+    Align vertical,
+    Font font,
+    LocaleResource text) {
+    furi_check(widget);
+    WidgetElement* string_element =
+        widget_element_string_create_ref(x, y, horizontal, vertical, font, text);
     widget_add_element(widget, string_element);
 }
 
@@ -164,6 +192,23 @@ WidgetElement* widget_add_text_box_element(
     return text_box_element;
 }
 
+WidgetElement* widget_add_text_box_element_ref(
+    Widget* widget,
+    uint8_t x,
+    uint8_t y,
+    uint8_t width,
+    uint8_t height,
+    Align horizontal,
+    Align vertical,
+    LocaleResource text,
+    bool strip_to_dots) {
+    furi_check(widget);
+    WidgetElement* text_box_element = widget_element_text_box_create_ref(
+        x, y, width, height, horizontal, vertical, text, strip_to_dots);
+    widget_add_element(widget, text_box_element);
+    return text_box_element;
+}
+
 void widget_add_text_scroll_element(
     Widget* widget,
     uint8_t x,
@@ -177,6 +222,19 @@ void widget_add_text_scroll_element(
     widget_add_element(widget, text_scroll_element);
 }
 
+void widget_add_text_scroll_element_ref(
+    Widget* widget,
+    uint8_t x,
+    uint8_t y,
+    uint8_t width,
+    uint8_t height,
+    LocaleResource text) {
+    furi_check(widget);
+    WidgetElement* text_scroll_element =
+        widget_element_text_scroll_create_ref(x, y, width, height, text);
+    widget_add_element(widget, text_scroll_element);
+}
+
 void widget_add_button_element(
     Widget* widget,
     GuiButtonType button_type,
@@ -186,6 +244,18 @@ void widget_add_button_element(
     furi_check(widget);
     WidgetElement* button_element =
         widget_element_button_create(button_type, text, callback, context);
+    widget_add_element(widget, button_element);
+}
+
+void widget_add_button_element_ref(
+    Widget* widget,
+    GuiButtonType button_type,
+    LocaleResource text,
+    ButtonCallback callback,
+    void* context) {
+    furi_check(widget);
+    WidgetElement* button_element =
+        widget_element_button_create_ref(button_type, text, callback, context);
     widget_add_element(widget, button_element);
 }
 

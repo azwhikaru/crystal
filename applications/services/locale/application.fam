@@ -5,5 +5,5 @@ App(
     entry_point="locale_on_system_start",
     cdefines=["SRV_LOCALE"],
     order=70,
-    sdk_headers=["locale.h"],
+    sdk_headers=["locale.h", "locale_text.h", "locale_resource.h", "locale_strings.h"],
 )

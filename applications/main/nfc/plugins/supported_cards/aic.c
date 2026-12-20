@@ -1,6 +1,7 @@
 // https://sega.bsnk.me/allnet/amusement_ic/
 
 #include "nfc_supported_card_plugin.h"
+#include <locale/locale_strings.h>
 #include <flipper_application.h>
 #include <nfc/protocols/felica/felica.h>
 #include <bit_lib.h>
@@ -541,7 +542,7 @@ static void parse_access_code(const uint8_t* access_code, FuriString* parsed_dat
 
     furi_string_cat_printf(
         parsed_data,
-        "Decrypted serial number:\n%02d%02d%02d%02d%02d%02d\n",
+        L10N(AicDecryptedSerialNumber),
         decrypted[0],
         decrypted[1],
         decrypted[2],
@@ -551,8 +552,8 @@ static void parse_access_code(const uint8_t* access_code, FuriString* parsed_dat
 
     furi_string_cat_printf(
         parsed_data,
-        "CRC check: %s\n",
-        check_access_code_crc(access_code, decrypted, crc) ? "Passed" : "Invalid");
+        L10N(AicCRCCheck),
+        check_access_code_crc(access_code, decrypted, crc) ? L10N(AicPassed) : L10N(AicInvalid));
 }
 
 bool aic_parse(const NfcDevice* device, FuriString* parsed_data) {
@@ -577,28 +578,28 @@ bool aic_parse(const NfcDevice* device, FuriString* parsed_data) {
     }
 
     parsed = true;
-    furi_string_printf(parsed_data, "\e#Amusement IC Card\n");
+    furi_string_printf(parsed_data, L10N(AicAmusementICCard));
     furi_string_cat_str(
         parsed_data, "::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::");
-    furi_string_cat_str(parsed_data, "\nType:\n");
+    furi_string_cat_str(parsed_data, L10N(AicType));
 
     // Determine card brand and type
     const uint8_t data_format_code_2 = data->data.fs.id.data[9];
     switch(data_format_code_2) {
     case 0x2A:
-        furi_string_cat_str(parsed_data, "Bandai Namco Passport\n");
+        furi_string_cat_str(parsed_data, L10N(AicBandaiNamcoPassport));
         break;
     case 0x3A:
-        furi_string_cat_str(parsed_data, "Bandai Namco Passport (Old)\n");
+        furi_string_cat_str(parsed_data, L10N(AicBandaiNamcoPassportOld));
         break;
     case 0x68:
-        furi_string_cat_str(parsed_data, "Konami e-amusement pass\n");
+        furi_string_cat_str(parsed_data, L10N(AicKonamiEAmusementPass));
         break;
     case 0x78:
-        furi_string_cat_str(parsed_data, "SEGA Aime\n");
+        furi_string_cat_str(parsed_data, L10N(AicSEGAAime));
         break;
     case 0x79:
-        furi_string_cat_str(parsed_data, "Taito NESiCA\n");
+        furi_string_cat_str(parsed_data, L10N(AicTaitoNESiCA));
         break;
     default:
         parsed = false;
@@ -617,7 +618,7 @@ bool aic_parse(const NfcDevice* device, FuriString* parsed_data) {
         access_code[i * 2] = (decrypted[i + 6] & 0xF0) >> 4; // Get upper nibble
         access_code[i * 2 + 1] = decrypted[i + 6] & 0x0F; // Get lower nibble
     }
-    furi_string_cat_str(parsed_data, "\nAccess Code:\n");
+    furi_string_cat_str(parsed_data, L10N(AicAccessCode));
     bool access_code_is_bcd = true;
     for(int i = 0; i < 20; i++) {
         furi_string_cat_printf(parsed_data, "%d", access_code[i]);
@@ -628,7 +629,8 @@ bool aic_parse(const NfcDevice* device, FuriString* parsed_data) {
     }
     furi_string_cat_str(parsed_data, "\n");
 
-    furi_string_cat_printf(parsed_data, "BCD valid: %s\n", access_code_is_bcd ? "Yes" : "No");
+    furi_string_cat_printf(
+        parsed_data, L10N(AicBCDValid), access_code_is_bcd ? L10N(AicYes) : L10N(AicNo));
     furi_string_cat_str(
         parsed_data, "::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::");
 
@@ -638,12 +640,12 @@ bool aic_parse(const NfcDevice* device, FuriString* parsed_data) {
         parse_access_code(access_code, parsed_data);
     } else {
         furi_string_cat_printf(
-            parsed_data, "\nAccess code preamble wrong: expected 5, got %d\n", access_code[0]);
+            parsed_data, L10N(AicAccessCodePreambleWrongExpected5Got), access_code[0]);
     }
 
     furi_string_cat_str(
         parsed_data, "::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::");
-    furi_string_cat_str(parsed_data, "\nDecrypted S-PAD 0:\n");
+    furi_string_cat_str(parsed_data, L10N(AicDecryptedSPAD0));
     for(int i = 0; i < 16; i++) {
         furi_string_cat_printf(parsed_data, "%02X ", decrypted[i]);
         if(i == 7) {

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <dialogs/dialogs.h>
 #include "js_thread.h"
 #include <storage/storage.h>
@@ -37,7 +38,7 @@ static void js_app_compact_trace(FuriString* trace_str) {
         filename_start++;
         furi_string_set_n(
             file_name, trace_str, filename_start, furi_string_size(trace_str) - filename_start);
-        furi_string_printf(trace_str, "at %s", furi_string_get_cstr(file_name));
+        furi_string_printf(trace_str, L10N(JsAppAt), furi_string_get_cstr(file_name));
     }
 
     furi_string_free(file_name);
@@ -49,18 +50,18 @@ static void js_callback(JsThreadEvent event, const char* msg, void* context) {
 
     if(event == JsThreadEventDone) {
         FURI_LOG_I(TAG, "Script done");
-        console_view_print(app->console_view, "--- DONE ---");
+        console_view_print(app->console_view, L10N(JsAppDONE));
     } else if(event == JsThreadEventPrint) {
         console_view_print(app->console_view, msg);
     } else if(event == JsThreadEventError) {
-        console_view_print(app->console_view, "--- ERROR ---");
+        console_view_print(app->console_view, L10N(JsAppERROR));
         console_view_print(app->console_view, msg);
     } else if(event == JsThreadEventErrorTrace) {
         FuriString* compact_trace = furi_string_alloc_set_str(msg);
         js_app_compact_trace(compact_trace);
         console_view_print(app->console_view, furi_string_get_cstr(compact_trace));
         furi_string_free(compact_trace);
-        console_view_print(app->console_view, "See logs for full trace");
+        console_view_print(app->console_view, L10N(JsAppFullTrace));
     }
 }
 
@@ -114,7 +115,7 @@ int32_t js_app(void* arg) {
         FuriString* name = furi_string_alloc();
         path_extract_filename(script_path, name, false);
         FuriString* start_text =
-            furi_string_alloc_printf("Running %s", furi_string_get_cstr(name));
+            furi_string_alloc_printf(L10N(JsAppRunning), furi_string_get_cstr(name));
         console_view_print(app->console_view, furi_string_get_cstr(start_text));
         console_view_print(app->console_view, "-------------");
         furi_string_free(name);

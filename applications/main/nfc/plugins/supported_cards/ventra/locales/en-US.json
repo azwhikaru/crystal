@@ -1,0 +1,16 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "NfcMoscowSingle": "Single",
+    "Ventra1Day": "1-Day",
+    "Ventra3Day": "3-Day",
+    "VentraEmpty": "-- EMPTY --",
+    "VentraExp04d02d02d02d02d": "Exp: %04d-%02d-%02d %02d:%02d\n",
+    "VentraHardExpiry04d02d02d": "Hard Expiry: %04d-%02d-%02d",
+    "VentraRidesLeftD": "Rides left: %d\n",
+    "VentraTVMID02X02X": "TVM ID: %02X%02X\n",
+    "VentraTxCountD": "Tx count: %d\n",
+    "VentraVentraSS": "\u001b#Ventra %s (%s)\n"
+  }
+}

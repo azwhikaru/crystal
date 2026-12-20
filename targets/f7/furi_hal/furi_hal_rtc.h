@@ -207,6 +207,12 @@ void furi_hal_rtc_set_heap_track_mode(FuriHalRtcHeapTrackMode mode);
  */
 FuriHalRtcHeapTrackMode furi_hal_rtc_get_heap_track_mode(void);
 
+/** Store the UI language in the RTC backup register. */
+void furi_hal_rtc_set_locale_language(uint8_t language);
+
+/** Read the persisted UI language identifier. */
+uint8_t furi_hal_rtc_get_locale_language(void);
+
 /** Set locale units
  *
  * @param[in]  value  The RTC Locale Units

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../lfrfid_i.h"
 #include "bit_lib.h"
 #include "gui/scene_manager.h"
@@ -20,7 +21,7 @@ void lfrfid_scene_enter_password_on_enter(void* context) {
         bit_lib_num_to_bytes_be(pass, 4, app->password);
     }
 
-    byte_input_set_header_text(byte_input, "Enter the password in hex");
+    byte_input_set_header_text_ref(byte_input, L10N_REF(NfcEnterThePasswordInHex));
 
     byte_input_set_result_callback(
         byte_input, lfrfid_text_input_callback, NULL, app, app->password, 4);

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../bad_usb_app_i.h"
 
 typedef enum {
@@ -19,16 +20,16 @@ void bad_usb_scene_error_on_enter(void* context) {
 
     if(app->error == BadUsbAppErrorNoFiles) {
         widget_add_icon_element(app->widget, 0, 0, &I_SDQuestion_35x43);
-        widget_add_string_multiline_element(
+        widget_add_string_multiline_element_ref(
             app->widget,
             81,
             4,
             AlignCenter,
             AlignTop,
             FontSecondary,
-            "No SD card or\napp data found.\nThis app will not\nwork without\nrequired files.");
-        widget_add_button_element(
-            app->widget, GuiButtonTypeLeft, "Back", bad_usb_scene_error_event_callback, app);
+            L10N_REF(CommonNoSDCardOrAppDataFound));
+        widget_add_button_element_ref(
+            app->widget, GuiButtonTypeLeft, L10N_REF(CommonBack), bad_usb_scene_error_event_callback, app);
     }
 
     view_dispatcher_switch_to_view(app->view_dispatcher, BadUsbAppViewWidget);

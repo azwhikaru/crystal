@@ -14,6 +14,7 @@
 // card using state in Ndef struct, skipping blocks or sectors as needed. This
 // way, NDEF parsing code does not need to know details of card layout.
 
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 
@@ -402,13 +403,13 @@ static bool ndef_parse_uri(Ndef* ndef, size_t pos, size_t len) {
 }
 
 static bool ndef_parse_text(Ndef* ndef, size_t pos, size_t len) {
-    furi_string_cat(ndef->output, "Text\n");
+    furi_string_cat(ndef->output, L10N(NdefText));
     if(!ndef_dump(ndef, NULL, pos + 3, len - 3, false)) return false;
     return true;
 }
 
 static bool ndef_parse_bt(Ndef* ndef, size_t pos, size_t len) {
-    furi_string_cat(ndef->output, "BT MAC\n");
+    furi_string_cat(ndef->output, L10N(NdefBTMAC));
     if(len != 8) return false;
     if(!ndef_dump(ndef, NULL, pos + 2, len - 2, true)) return false;
     return true;
@@ -473,7 +474,7 @@ static bool ndef_parse_vcard(Ndef* ndef, size_t pos, size_t len) {
         }
     }
 
-    furi_string_cat(ndef->output, "Contact\n");
+    furi_string_cat(ndef->output, L10N(NdefContact));
     ndef_dump(ndef, NULL, pos, len, false);
 
     return true;
@@ -495,7 +496,7 @@ static bool ndef_parse_wifi(Ndef* ndef, size_t pos, size_t len) {
 #define AUTH_TYPE_WPA_AND_WPA2_PSK (0x0022)
 #define MAX_NETWORK_KEY_SIZE_BYTES (64)
 
-    furi_string_cat(ndef->output, "WiFi\n");
+    furi_string_cat(ndef->output, L10N(NdefWiFi));
     size_t end = pos + len;
 
     uint8_t tmp_buf[2];
@@ -582,7 +583,7 @@ static bool ndef_parse_wifi(Ndef* ndef, size_t pos, size_t len) {
         pos += field_len;
     }
 
-    furi_string_cat(ndef->output, "No data parsed\n");
+    furi_string_cat(ndef->output, L10N(NdefNoDataParsed));
     return true;
 }
 
@@ -607,14 +608,14 @@ bool ndef_parse_record(
     uint8_t type_len) {
     FURI_LOG_D(TAG, "payload type: %.*s len: %hu pos: %zu", type_len, type, len, pos);
     if(!len) {
-        furi_string_cat(ndef->output, "Empty\n");
+        furi_string_cat(ndef->output, L10N(NdefEmpty));
         return true;
     }
 
     switch(tnf) {
     case NdefTnfWellKnownType:
         if(strncmp("Sp", type, type_len) == 0) {
-            furi_string_cat(ndef->output, "SmartPoster\nContained records below\n\n");
+            furi_string_cat(ndef->output, L10N(NdefSmartPosterContainedRecordsBelow));
             return ndef_parse_message(ndef, pos, len, 0, true);
         } else if(strncmp("U", type, type_len) == 0) {
             return ndef_parse_uri(ndef, pos, len);
@@ -622,7 +623,7 @@ bool ndef_parse_record(
             return ndef_parse_text(ndef, pos, len);
         }
         // Dump data without parsing
-        furi_string_cat(ndef->output, "Unknown\n");
+        furi_string_cat(ndef->output, L10N(NdefUnknown));
         ndef_print(ndef, "Well-known Type", type, type_len, false);
         if(!ndef_dump(ndef, "Payload", pos, len, false)) return false;
         return true;
@@ -636,7 +637,7 @@ bool ndef_parse_record(
             return ndef_parse_wifi(ndef, pos, len);
         }
         // Dump data without parsing
-        furi_string_cat(ndef->output, "Unknown\n");
+        furi_string_cat(ndef->output, L10N(NdefUnknown));
         ndef_print(ndef, "Media Type", type, type_len, false);
         if(!ndef_dump(ndef, "Payload", pos, len, false)) return false;
         return true;
@@ -649,7 +650,7 @@ bool ndef_parse_record(
     case NdefTnfReserved:
     default:
         // Dump data without parsing
-        furi_string_cat(ndef->output, "Unsupported\n");
+        furi_string_cat(ndef->output, L10N(NdefUnsupported));
         ndef_print(ndef, "Type name format", &tnf, 1, true);
         ndef_print(ndef, "Type", type, type_len, false);
         if(!ndef_dump(ndef, "Payload", pos, len, false)) return false;
@@ -725,7 +726,7 @@ bool ndef_parse_message(Ndef* ndef, size_t pos, size_t len, size_t message_num, 
         pos += id_len;
 
         if(smart_poster) {
-            furi_string_cat_printf(ndef->output, "\e*> SP-R%zu: ", record_num);
+            furi_string_cat_printf(ndef->output, L10N(NdefSPR), record_num);
         } else {
             furi_string_cat_printf(ndef->output, "\e*> M%zu-R%zu: ", message_num, record_num);
         }
@@ -742,9 +743,9 @@ bool ndef_parse_message(Ndef* ndef, size_t pos, size_t len, size_t message_num, 
 
     if(record_num == 0) {
         if(smart_poster) {
-            furi_string_cat(ndef->output, "\e*> SP: Empty\n\n");
+            furi_string_cat(ndef->output, L10N(NdefSPEmpty));
         } else {
-            furi_string_cat_printf(ndef->output, "\e*> M%zu: Empty\n\n", message_num);
+            furi_string_cat_printf(ndef->output, L10N(NdefMEmpty), message_num);
         }
     }
 
@@ -1068,7 +1069,7 @@ static bool ndef_t4t_parse(const NfcDevice* device, FuriString* parsed_data) {
     furi_string_replace(parsed_data, "Card: ", "Protocol: ");
     if(data->is_tag_specific && !furi_string_empty(data->platform_name)) {
         furi_string_cat_printf(
-            parsed_data, "Card: %s\n", furi_string_get_cstr(data->platform_name));
+            parsed_data, L10N(NfcCardS), furi_string_get_cstr(data->platform_name));
     }
 
     Ndef ndef = {

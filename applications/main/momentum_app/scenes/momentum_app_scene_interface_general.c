@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 enum VarItemListIndex {
@@ -13,7 +14,7 @@ void momentum_app_scene_interface_general_var_item_list_callback(void* context, 
 static void momentum_app_scene_interface_general_scroll_marquee_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "Marquee" : "Standard");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(MomentumAppMarquee) : L10N_REF(MomentumAppStandard));
     momentum_settings.scroll_marquee = value;
     app->save_settings = true;
 }
@@ -21,7 +22,7 @@ static void momentum_app_scene_interface_general_scroll_marquee_changed(Variable
 static void momentum_app_scene_interface_general_midnight_format_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "00:XX" : "12:00");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(MomentumApp00XX) : L10N_REF(MomentumApp1200));
     momentum_settings.midnight_format_00 = value;
     app->save_settings = true;
 }
@@ -29,7 +30,7 @@ static void momentum_app_scene_interface_general_midnight_format_changed(Variabl
 static void momentum_app_scene_interface_general_popup_overlay_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     momentum_settings.popup_overlay = value;
     app->save_settings = true;
 }
@@ -39,34 +40,34 @@ void momentum_app_scene_interface_general_on_enter(void* context) {
     VariableItemList* var_item_list = app->var_item_list;
     VariableItem* item;
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Text Scroll",
+        L10N_REF(MomentumAppTextScroll),
         2,
         momentum_app_scene_interface_general_scroll_marquee_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.scroll_marquee);
-    variable_item_set_current_value_text(
-        item, momentum_settings.scroll_marquee ? "Marquee" : "Standard");
+    variable_item_set_current_value_ref(
+        item, momentum_settings.scroll_marquee ? L10N_REF(MomentumAppMarquee) : L10N_REF(MomentumAppStandard));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Clock Midnight Format",
+        L10N_REF(MomentumAppClockMidnightFormat),
         2,
         momentum_app_scene_interface_general_midnight_format_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.midnight_format_00);
-    variable_item_set_current_value_text(
-        item, momentum_settings.midnight_format_00 ? "00:XX" : "12:XX");
+    variable_item_set_current_value_ref(
+        item, momentum_settings.midnight_format_00 ? L10N_REF(MomentumApp00XX) : L10N_REF(MomentumApp12XX));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Popup Overlay",
+        L10N_REF(MomentumAppPopupOverlay),
         2,
         momentum_app_scene_interface_general_popup_overlay_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.popup_overlay);
-    variable_item_set_current_value_text(item, momentum_settings.popup_overlay ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, momentum_settings.popup_overlay ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
     variable_item_list_set_enter_callback(
         var_item_list, momentum_app_scene_interface_general_var_item_list_callback, app);

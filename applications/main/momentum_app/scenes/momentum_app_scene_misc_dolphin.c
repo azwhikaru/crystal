@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 enum VarItemListIndex {
@@ -76,17 +77,17 @@ static void momentum_app_scene_misc_dolphin_dolphin_angry_changed(VariableItem* 
     app->save_dolphin = true;
 }
 
-const char* const butthurt_timer_names[] = {
-    "OFF",
-    "30 M",
-    "1 H",
-    "2 H",
-    "4 H",
-    "6 H",
-    "8 H",
-    "12 H",
-    "24 H",
-    "48 H",
+const LocaleResource butthurt_timer_names[] = {
+    L10N_REF(CommonOFF),
+    L10N_REF(MomentumApp30M),
+    L10N_REF(MomentumApp1H),
+    L10N_REF(MomentumApp2H),
+    L10N_REF(MomentumApp4H),
+    L10N_REF(MomentumApp6H),
+    L10N_REF(MomentumApp8H),
+    L10N_REF(MomentumApp12H),
+    L10N_REF(MomentumApp24H),
+    L10N_REF(MomentumApp48H),
 };
 const uint32_t butthurt_timer_values[COUNT_OF(butthurt_timer_names)] = {
     0,
@@ -103,7 +104,7 @@ const uint32_t butthurt_timer_values[COUNT_OF(butthurt_timer_names)] = {
 static void momentum_app_scene_misc_dolphin_butthurt_timer_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, butthurt_timer_names[index]);
+    variable_item_set_current_value_ref(item, butthurt_timer_names[index]);
     momentum_settings.butthurt_timer = butthurt_timer_values[index];
     app->save_settings = true;
     app->save_dolphin = true;
@@ -120,9 +121,9 @@ void momentum_app_scene_misc_dolphin_on_enter(void* context) {
     uint8_t level = dolphin_get_level(app->dolphin_xp);
     char level_str[4];
     snprintf(level_str, sizeof(level_str), "%u", level);
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Dolphin Level",
+        L10N_REF(MomentumAppDolphinLevel),
         DOLPHIN_LEVEL_COUNT + 1,
         momentum_app_scene_misc_dolphin_dolphin_level_changed,
         app);
@@ -133,8 +134,8 @@ void momentum_app_scene_misc_dolphin_on_enter(void* context) {
     snprintf(xp_str, sizeof(xp_str), "%lu", app->dolphin_xp);
     // uin8_t index too small for all levels, use 3 fake items to
     // show buttons and change values in callback
-    item = variable_item_list_add(
-        var_item_list, "Dolphin XP", 3, momentum_app_scene_misc_dolphin_dolphin_xp_changed, app);
+    item = variable_item_list_add_ref(
+        var_item_list, L10N_REF(MomentumAppDolphinXP), 3, momentum_app_scene_misc_dolphin_dolphin_xp_changed, app);
     variable_item_set_current_value_index(
         item,
         app->dolphin_xp == 0              ? 0 :
@@ -144,39 +145,33 @@ void momentum_app_scene_misc_dolphin_on_enter(void* context) {
 
     char angry_str[4];
     snprintf(angry_str, sizeof(angry_str), "%lu", app->dolphin_angry);
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Dolphin Angry",
+        L10N_REF(MomentumAppDolphinAngry),
         BUTTHURT_MAX + 1,
         momentum_app_scene_misc_dolphin_dolphin_angry_changed,
         app);
     variable_item_set_current_value_index(item, app->dolphin_angry);
     variable_item_set_current_value_text(item, angry_str);
-    variable_item_set_locked(
+    variable_item_set_locked_ref(
         item,
         settings.happy_mode,
-        "Settings >\n"
-        "Desktop >\n"
-        "Happy Mode\n"
-        "is enabled!");
+        L10N_REF(MomentumAppSettingsDesktopHappyModeIsEnabled));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Butthurt Timer",
+        L10N_REF(MomentumAppButthurtTimer),
         COUNT_OF(butthurt_timer_names),
         momentum_app_scene_misc_dolphin_butthurt_timer_changed,
         app);
     value_index = value_index_uint32(
         momentum_settings.butthurt_timer, butthurt_timer_values, COUNT_OF(butthurt_timer_values));
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, butthurt_timer_names[value_index]);
-    variable_item_set_locked(
+    variable_item_set_current_value_ref(item, butthurt_timer_names[value_index]);
+    variable_item_set_locked_ref(
         item,
         settings.happy_mode,
-        "Settings >\n"
-        "Desktop >\n"
-        "Happy Mode\n"
-        "is enabled!");
+        L10N_REF(MomentumAppSettingsDesktopHappyModeIsEnabled));
 
     variable_item_list_set_enter_callback(
         var_item_list, momentum_app_scene_misc_dolphin_var_item_list_callback, app);

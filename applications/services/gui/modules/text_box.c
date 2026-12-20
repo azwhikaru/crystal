@@ -3,6 +3,7 @@
 #include <gui/elements.h>
 #include <furi.h>
 #include <stdint.h>
+#include <toolbox/utf8.h>
 
 #define TEXT_BOX_TEXT_WIDTH           (120)
 #define TEXT_BOX_TEXT_HEIGHT          (56)
@@ -113,18 +114,17 @@ static void text_box_seek_next_line(Canvas* canvas, TextBoxModel* model) {
     size_t line_width = 0;
 
     while(!text_box_end_of_text_reached(model)) {
-        char symb = model->text[model->text_offset];
-        if(symb == '\n') {
+        const char* current = model->text + model->text_offset;
+        const char* next = current;
+        uint32_t codepoint = utf8_next(&next);
+        if(codepoint == '\n') {
             model->text_offset++;
             break;
-        } else {
-            size_t glyph_width = canvas_glyph_width(canvas, symb);
-            if(line_width + glyph_width > TEXT_BOX_TEXT_WIDTH) {
-                break;
-            }
-            line_width += glyph_width;
-            model->text_offset++;
         }
+        size_t glyph_width = canvas_codepoint_width(canvas, codepoint);
+        if(line_width && line_width + glyph_width > TEXT_BOX_TEXT_WIDTH) break;
+        line_width += glyph_width;
+        model->text_offset = next - model->text;
     }
 }
 
@@ -193,7 +193,7 @@ static void text_box_update_screen_text(Canvas* canvas, TextBoxModel* model) {
             &model->text[current_line_text_offset],
             next_line_text_offset - current_line_text_offset);
         size_t str_len = furi_string_size(model->text_line);
-        if(furi_string_get_char(model->text_line, str_len - 1) != '\n') {
+        if(!str_len || furi_string_get_char(model->text_line, str_len - 1) != '\n') {
             furi_string_push_back(model->text_line, '\n');
         }
         furi_string_cat(model->text_on_screen, model->text_line);

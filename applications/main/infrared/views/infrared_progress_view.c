@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "infrared_progress_view.h"
 
 #include <assets_icons.h>
@@ -41,7 +42,7 @@ static void infrared_progress_view_draw_callback(Canvas* canvas, void* _model) {
         y + 9,
         AlignCenter,
         AlignCenter,
-        model->is_paused ? "Paused" : "Sending...");
+        model->is_paused ? L10N(CommonPaused) : L10N(InfraredSending));
 
     float progress_value = (float)model->progress / model->progress_total;
     elements_progress_bar(canvas, x + 4, y + 19, width - 7, progress_value);
@@ -65,15 +66,23 @@ static void infrared_progress_view_draw_callback(Canvas* canvas, void* _model) {
     uint8_t buttons_y = y + (model->is_paused ? 46 : 50);
 
     canvas_draw_icon(canvas, buttons_x + 0, buttons_y + 0, &I_Pin_back_arrow_10x8);
-    canvas_draw_str(canvas, buttons_x + 14, buttons_y + 8, model->is_paused ? "resume" : "stop");
+    canvas_draw_str(
+        canvas,
+        buttons_x + 14,
+        buttons_y + 8,
+        model->is_paused ? L10N(InfraredResume) : L10N(InfraredStop));
 
     canvas_draw_icon(canvas, buttons_x + 1, buttons_y + 10, &I_Ok_btn_9x9);
-    canvas_draw_str(canvas, buttons_x + 14, buttons_y + 17, model->is_paused ? "send 1" : "pause");
+    canvas_draw_str(
+        canvas,
+        buttons_x + 14,
+        buttons_y + 17,
+        model->is_paused ? L10N(InfraredSend1) : L10N(InfraredPause));
 
     if(model->is_paused) {
         canvas_draw_icon(canvas, buttons_x + 2, buttons_y + 21, &I_ButtonLeftSmall_3x5);
         canvas_draw_icon(canvas, buttons_x + 7, buttons_y + 21, &I_ButtonRightSmall_3x5);
-        canvas_draw_str(canvas, buttons_x + 14, buttons_y + 26, "select");
+        canvas_draw_str(canvas, buttons_x + 14, buttons_y + 26, L10N(InfraredSelect));
     }
 }
 

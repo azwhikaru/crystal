@@ -4,6 +4,7 @@
  * Original pull request URL: https://github.com/flipperdevices/flipperzero-firmware/pull/2326
  * Reference: https://github.com/metrodroid/metrodroid/wiki/Myki
  */
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 
@@ -73,7 +74,7 @@ static bool myki_parse(const NfcDevice* device, FuriString* parsed_data) {
         // Stored card number doesn't include check digit
         card_number += myki_calculate_luhn(card_number);
 
-        furi_string_set(parsed_data, "\e#myki\nNo.: ");
+        furi_string_set(parsed_data, L10N(MykiMykiNo));
 
         // Stylise card number according to the physical card
         char card_string[20];

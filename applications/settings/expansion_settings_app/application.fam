@@ -2,6 +2,7 @@ App(
     appid="expansion_settings",
     name="Expansion Modules",
     apptype=FlipperAppType.SETTINGS,
+    fap_locales="locales",
     entry_point="expansion_settings_app",
     requires=["gui"],
     flags=["InsomniaSafe"],

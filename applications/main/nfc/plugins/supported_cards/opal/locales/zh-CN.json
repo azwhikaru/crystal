@@ -1,0 +1,27 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "OpalAt": " 于 ",
+    "OpalAutoTopupEnabled": "已启用自动充值\n",
+    "OpalAutomatedTapOffFailedToTapOff": "自动出站：未刷出站",
+    "OpalBus": "公交车",
+    "OpalCardBlocked": "卡片已封锁\n",
+    "OpalFerryLightRail": "渡轮 / 轻轨",
+    "OpalManlyFerry": "曼利渡轮",
+    "OpalNewUnused": "新卡 / 未使用",
+    "OpalOpalNo308522": "\u001b#Opal：$%s%ld.%02hu\n卡号：3085 22%02hhu %04hu %03hu%01hhu\n%s，%s\n",
+    "OpalRailMetro": "铁路 / 地铁",
+    "OpalTapOffDistanceFare": "出站：按距离计费",
+    "OpalTapOffEndOfTripWithoutStart": "出站：无进站记录",
+    "OpalTapOffFlatFare": "出站：固定票价",
+    "OpalTapOffReversal": "出站：交易撤销",
+    "OpalTapOnNewJourney": "进站：新行程",
+    "OpalTapOnRejected": "进站：拒绝",
+    "OpalTapOnTransferFromOtherMode": "进站：跨类交通换乘",
+    "OpalTapOnTransferFromSameMode": "进站：同类交通换乘",
+    "OpalUnknownMode": "未知交通方式",
+    "OpalUnknownUsage": "未知用途",
+    "OpalWeeklyJourneysTxn": "\n本周行程：%hhu，交易 #%hu\n"
+  }
+}

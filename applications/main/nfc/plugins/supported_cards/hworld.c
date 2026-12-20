@@ -2,6 +2,7 @@
 // H World operates around 10,000 hotels, most of which in mainland China
 // Reverse engineering and parser written by @Torron (Github: @zinongli)
 #include "nfc_supported_card_plugin.h"
+#include <locale/locale_strings.h>
 #include <flipper_application.h>
 #include <nfc/protocols/mf_classic/mf_classic_poller_sync.h>
 #include <bit_lib.h>
@@ -197,13 +198,15 @@ bool hworld_parse(const NfcDevice* device, FuriString* parsed_data) {
         uint8_t expire_hour = data->block[ACCESS_INFO_BLOCK].data[10];
         uint8_t expire_minute = data->block[ACCESS_INFO_BLOCK].data[11];
 
-        furi_string_cat_printf(parsed_data, "\e#H World Card\n");
-        furi_string_cat_printf(
-            parsed_data, "%s\n", is_hworld_vip ? "VIP card" : "Standard room key");
-        furi_string_cat_printf(parsed_data, "Room Num: %u%02u\n", room_floor, room_num);
+        furi_string_cat_printf(parsed_data, L10N(HworldHWorldCard));
         furi_string_cat_printf(
             parsed_data,
-            "Check-in Date: \n%04u-%02d-%02d\n%02d:%02d:00\n",
+            "%s\n",
+            is_hworld_vip ? L10N(HworldVIPCard) : L10N(HworldStandardRoomKey));
+        furi_string_cat_printf(parsed_data, L10N(HworldRoomNum), room_floor, room_num);
+        furi_string_cat_printf(
+            parsed_data,
+            L10N(HworldCheckInDate00),
             check_in_year,
             check_in_month,
             check_in_day,
@@ -211,7 +214,7 @@ bool hworld_parse(const NfcDevice* device, FuriString* parsed_data) {
             check_in_minute);
         furi_string_cat_printf(
             parsed_data,
-            "Expiration Date: \n%04u-%02d-%02d\n%02d:%02d:00",
+            L10N(HworldExpirationDate00),
             expire_year,
             expire_month,
             expire_day,

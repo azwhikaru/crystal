@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 enum SubmenuIndex {
@@ -15,6 +16,10 @@ static bool fap_selector_item_callback(
     Storage* storage = furi_record_open(RECORD_STORAGE);
     bool success = flipper_application_load_name_and_icon(file_path, storage, icon_ptr, item_name);
     furi_record_close(RECORD_STORAGE);
+    if(success) {
+        LocaleResource label = locale_app_ref(furi_string_get_cstr(item_name));
+        if(label.id) furi_string_set_str(item_name, locale_resource_text(label));
+    }
     return success;
 }
 
@@ -61,25 +66,25 @@ void momentum_app_scene_interface_mainmenu_add_on_enter(void* context) {
     MomentumApp* app = context;
     Submenu* submenu = app->submenu;
 
-    submenu_set_header(submenu, "Add Menu Item:");
+    submenu_set_header_ref(submenu, L10N_REF(MomentumAppAddMenuItem));
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Main App",
+        L10N_REF(MomentumAppMainApp),
         SubmenuIndexMainApp,
         momentum_app_scene_interface_mainmenu_add_submenu_callback,
         app);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "External App",
+        L10N_REF(MomentumAppExternalApp),
         SubmenuIndexExternalApp,
         momentum_app_scene_interface_mainmenu_add_submenu_callback,
         app);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "File / Directory (right btn)",
+        L10N_REF(MomentumAppFileDirectoryRightBtn),
         SubmenuIndexFileDirectory,
         momentum_app_scene_interface_mainmenu_add_submenu_callback,
         app);

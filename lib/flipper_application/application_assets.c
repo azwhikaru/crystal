@@ -1,6 +1,7 @@
 #include "application_assets.h"
 #include <toolbox/path.h>
 #include <storage/storage_i.h>
+#include <locale/locale_pack_i.h>
 
 // #define ELF_ASSETS_DEBUG_LOG 1
 
@@ -11,11 +12,12 @@
 #define FURI_LOG_E(...)
 #endif
 
-#define FLIPPER_APPLICATION_ASSETS_MAGIC 0x4F4C5A44
-#define FLIPPER_APPLICATION_ASSETS_VERSION 1
+#define FLIPPER_APPLICATION_ASSETS_MAGIC              0x4F4C5A44
+#define FLIPPER_APPLICATION_ASSETS_VERSION            1
 #define FLIPPER_APPLICATION_ASSETS_SIGNATURE_FILENAME ".assets.signature"
 
-#define BUFFER_SIZE 512
+#define BUFFER_SIZE               512
+#define ASSETS_SIGNATURE_MAX_SIZE 64u
 
 #define TAG "FapAssets"
 
@@ -58,6 +60,9 @@ static uint8_t* flipper_application_assets_alloc_and_load_data(File* file, size_
         return NULL;
     }
 
+    uint64_t position = storage_file_tell(file);
+    uint64_t file_size = storage_file_size(file);
+    if(!length || position > file_size || length > file_size - position) return NULL;
     data = malloc(length);
 
     // read data
@@ -210,41 +215,33 @@ static AssetsSignatureResult flipper_application_assets_process_signature(
         flipper_application_assets_alloc_signature_file_path(app_name);
 
     do {
-        // read signature
-        *signature_data =
-            flipper_application_assets_alloc_and_load_data(file, signature_data_size);
-
-        if(*signature_data == NULL) { //-V547
-            FURI_LOG_E(TAG, "Can't read signature");
+        uint32_t length;
+        if(storage_file_read(file, &length, sizeof(length)) != sizeof(length) || !length ||
+           length > ASSETS_SIGNATURE_MAX_SIZE)
+            break;
+        *signature_data_size = length;
+        *signature_data = malloc(length);
+        if(storage_file_read(file, *signature_data, length) != length) {
+            free(*signature_data);
+            *signature_data = NULL;
             break;
         }
 
         result = AssetsSignatureResultNotEqual;
-
         if(!storage_file_open(
                signature_file,
                furi_string_get_cstr(signature_file_path),
-               FSAM_READ_WRITE,
-               FSOM_OPEN_EXISTING)) {
-            FURI_LOG_E(TAG, "Can't open signature file");
+               FSAM_READ,
+               FSOM_OPEN_EXISTING))
             break;
-        }
 
-        size_t signature_size = storage_file_size(signature_file);
-        uint8_t* signature_file_data = malloc(signature_size);
-        if(storage_file_read(signature_file, signature_file_data, signature_size) !=
-           signature_size) {
-            FURI_LOG_E(TAG, "Can't read signature file");
-            free(signature_file_data);
-            break;
-        }
-
-        if(memcmp(*signature_data, signature_file_data, signature_size) == 0) {
-            FURI_LOG_D(TAG, "Assets signature is equal");
+        // A truncated or oversized installed signature must never be
+        // compared beyond the packaged signature's allocation.
+        if(storage_file_size(signature_file) != length) break;
+        uint8_t signature_file_data[ASSETS_SIGNATURE_MAX_SIZE];
+        if(storage_file_read(signature_file, signature_file_data, length) != length) break;
+        if(memcmp(*signature_data, signature_file_data, length) == 0)
             result = AssetsSignatureResultEqual;
-        }
-
-        free(signature_file_data);
     } while(0);
 
     storage_file_free(signature_file);
@@ -253,9 +250,131 @@ static AssetsSignatureResult flipper_application_assets_process_signature(
     return result;
 }
 
+typedef enum {
+    AssetsLocaleFilesValid,
+    AssetsLocaleFilesNeedRefresh,
+    AssetsLocaleFilesInvalid,
+} AssetsLocaleFilesResult;
+
+static bool assets_read_bounded(File* file, uint32_t end, void* data, uint32_t length) {
+    const uint64_t position = storage_file_tell(file);
+    return position <= end && length <= end - position &&
+           storage_file_read(file, data, length) == length;
+}
+
+static bool assets_skip_bounded(File* file, uint32_t end, uint32_t length) {
+    const uint64_t position = storage_file_tell(file);
+    return position <= end && length <= end - position &&
+           storage_file_seek(file, (uint32_t)(position + length), true);
+}
+
+static bool assets_read_name(File* file, uint32_t end, char* name, size_t capacity) {
+    uint32_t length;
+    if(!assets_read_bounded(file, end, &length, sizeof(length)) || !length) return false;
+    if(length > capacity) {
+        name[0] = '\0';
+        return assets_skip_bounded(file, end, length);
+    }
+    return assets_read_bounded(file, end, name, length) && name[length - 1] == '\0' &&
+           strlen(name) == length - 1;
+}
+
+/** Packaged locale files are a recoverable cache, just like other FAP assets.
+ * An equal asset signature alone does not prove that those files are present.
+ * Inspect the pack headers and sizes without loading their indexes or text.
+ */
+static AssetsLocaleFilesResult flipper_application_assets_check_locales(
+    Storage* storage,
+    File* file,
+    const FuriString* full_path,
+    const FlipperApplicationAssetsHeader* header,
+    uint32_t end) {
+    uint32_t start = storage_file_tell(file);
+    AssetsLocaleFilesResult result = AssetsLocaleFilesValid;
+    bool has_locales = false;
+    char name[LOCALE_TAG_SIZE + 16];
+    for(uint32_t i = 0; i < header->dirs_count; i++) {
+        if(!assets_read_name(file, end, name, sizeof(name))) {
+            result = AssetsLocaleFilesInvalid;
+            break;
+        }
+        if(strcmp(name, "locales") == 0) has_locales = true;
+    }
+
+    if(has_locales && result == AssetsLocaleFilesValid) {
+        File* installed = storage_file_alloc(storage);
+        FuriString* path = furi_string_alloc();
+        for(uint32_t i = 0; i < header->files_count; i++) {
+            uint32_t length;
+            if(!assets_read_name(file, end, name, sizeof(name)) ||
+               !assets_read_bounded(file, end, &length, sizeof(length))) {
+                result = AssetsLocaleFilesInvalid;
+                break;
+            }
+            uint32_t remaining = length;
+            size_t name_length = strlen(name);
+            const size_t prefix_length = sizeof("locales/") - 1;
+            const size_t suffix_length = sizeof(LOCALE_PACK_SUFFIX) - 1;
+            if(name_length > prefix_length + suffix_length &&
+               strncmp(name, "locales/", prefix_length) == 0 &&
+               strcmp(name + name_length - suffix_length, LOCALE_PACK_SUFFIX) == 0 &&
+               !strchr(name + prefix_length, '/')) {
+                LocalePackHeader expected;
+                LocalePackHeader actual;
+                if(length < sizeof(expected) ||
+                   !assets_read_bounded(file, end, &expected, sizeof(expected))) {
+                    result = AssetsLocaleFilesInvalid;
+                    break;
+                }
+                remaining -= sizeof(expected);
+                furi_string_printf(path, "%s/%s", furi_string_get_cstr(full_path), name);
+                bool valid =
+                    storage_file_open(
+                        installed, furi_string_get_cstr(path), FSAM_READ, FSOM_OPEN_EXISTING) &&
+                    storage_file_size(installed) == length &&
+                    storage_file_read(installed, &actual, sizeof(actual)) == sizeof(actual) &&
+                    memcmp(&expected, &actual, sizeof(expected)) == 0;
+                // Check the English fallback completely. Other translations
+                // have per-entry checksums and may fall back to this pack.
+                if(valid && strcmp(name, "locales/" LOCALE_DEFAULT_TAG LOCALE_PACK_SUFFIX) == 0) {
+                    uint8_t* buffers = malloc(2 * BUFFER_SIZE);
+                    while(remaining) {
+                        uint32_t count = MIN(remaining, (uint32_t)BUFFER_SIZE);
+                        if(!assets_read_bounded(file, end, buffers, count)) {
+                            result = AssetsLocaleFilesInvalid;
+                            valid = false;
+                            break;
+                        }
+                        remaining -= count;
+                        if(storage_file_read(installed, buffers + BUFFER_SIZE, count) != count ||
+                           memcmp(buffers, buffers + BUFFER_SIZE, count) != 0) {
+                            valid = false;
+                            break;
+                        }
+                    }
+                    free(buffers);
+                }
+                storage_file_close(installed);
+                if(result == AssetsLocaleFilesInvalid) break;
+                if(!valid) result = AssetsLocaleFilesNeedRefresh;
+            }
+            if(!assets_skip_bounded(file, end, remaining)) {
+                result = AssetsLocaleFilesInvalid;
+                break;
+            }
+        }
+        furi_string_free(path);
+        storage_file_free(installed);
+    }
+    if(!storage_file_seek(file, start, true)) result = AssetsLocaleFilesInvalid;
+    return result;
+}
+
 bool flipper_application_assets_load(File* file, const char* elf_path, size_t offset, size_t size) {
-    UNUSED(size);
     furi_assert(file);
+    if(size > UINT32_MAX - offset || offset + size > storage_file_size(file) ||
+       size < sizeof(FlipperApplicationAssetsHeader))
+        return false;
     furi_assert(elf_path);
     FlipperApplicationAssetsHeader header;
     bool result = false;
@@ -294,20 +413,22 @@ bool flipper_application_assets_load(File* file, const char* elf_path, size_t of
         if(signature_result == AssetsSignatureResultError) {
             FURI_LOG_E(TAG, "Assets signature error");
             break;
-        } else if(signature_result == AssetsSignatureResultEqual) {
-            FURI_LOG_D(TAG, "Assets signature equal, skip loading");
-            result = true;
-            break;
-        } else {
-            FURI_LOG_D(TAG, "Assets signature not equal, loading");
-
-            // remove old assets
-            FuriString* full_path = flipper_application_assets_alloc_app_full_path(app_name);
-            storage_simply_remove_recursive(storage, furi_string_get_cstr(full_path));
-            furi_string_free(full_path);
-
-            FURI_LOG_D(TAG, "Assets removed");
         }
+        if(signature_result == AssetsSignatureResultEqual) {
+            AssetsLocaleFilesResult locale_result = flipper_application_assets_check_locales(
+                storage, file, full_path, &header, offset + size);
+            if(locale_result == AssetsLocaleFilesInvalid) break;
+            if(locale_result == AssetsLocaleFilesValid) {
+                FURI_LOG_D(TAG, "Assets signature equal, skip loading");
+                result = true;
+                break;
+            }
+            FURI_LOG_W(TAG, "Restoring missing or damaged locale assets");
+        }
+
+        // Asset paths belong to the installed package. A changed signature
+        // or missing packaged locale file requires a fresh extraction.
+        storage_simply_remove_recursive(storage, furi_string_get_cstr(full_path));
 
         if(!storage_simply_mkdir(storage, APPS_ASSETS_PATH)) {
             break;

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <furi.h>
 
 #include <gui/elements.h>
@@ -103,7 +104,7 @@ void desktop_view_locked_draw_lockscreen(Canvas* canvas, void* m) {
         if(momentum_settings.lockscreen_seconds) {
             canvas_set_font(canvas, FontSecondary);
             canvas_draw_str(canvas, 0 + offset, 64 + y, second_str);
-            offset += canvas_string_width(canvas, ":00") + 2;
+            offset += canvas_string_width(canvas, L10N(Locale00)) + 2;
         }
         if(time_format == LocaleTimeFormat12h) {
             canvas_set_font(canvas, FontKeyboard);

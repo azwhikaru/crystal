@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 
@@ -122,7 +123,7 @@ static bool hid_parse(const NfcDevice* device, FuriString* parsed_data) {
         uint64_t credential = get_pacs_bits(credential_block, bitLength);
         if(credential == 0) break;
 
-        furi_string_printf(parsed_data, "\e#HID Card\n%dbit\n%llx", bitLength, credential);
+        furi_string_printf(parsed_data, L10N(HidHIDCardBit), bitLength, credential);
 
         parsed = true;
 

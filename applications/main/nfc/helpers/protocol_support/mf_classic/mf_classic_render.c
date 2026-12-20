@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "mf_classic_render.h"
 
 #include "../iso14443_3a/iso14443_3a_render.h"
@@ -14,8 +15,8 @@ void nfc_render_mf_classic_info(
     uint8_t sectors_read = 0;
     mf_classic_get_read_sectors_and_keys(data, &sectors_read, &keys_found);
 
-    furi_string_cat_printf(str, "\nKeys Found: %u/%u", keys_found, keys_total);
-    furi_string_cat_printf(str, "\nSectors Read: %u/%u", sectors_read, sectors_total);
+    furi_string_cat_printf(str, L10N(NfcKeysFoundUU), keys_found, keys_total);
+    furi_string_cat_printf(str, L10N(NfcSectorsReadUU), sectors_read, sectors_total);
 }
 
 static void

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../u2f_app_i.h"
 #include <momentum/momentum.h>
 
@@ -15,16 +16,16 @@ void u2f_scene_error_on_enter(void* context) {
 
     if(app->error == U2fAppErrorNoFiles) {
         widget_add_icon_element(app->widget, 0, 0, &I_SDQuestion_35x43);
-        widget_add_string_multiline_element(
+        widget_add_string_multiline_element_ref(
             app->widget,
             81,
             4,
             AlignCenter,
             AlignTop,
             FontSecondary,
-            "No SD card or\napp data found.\nThis app will not\nwork without\nrequired files.");
-        widget_add_button_element(
-            app->widget, GuiButtonTypeLeft, "Back", u2f_scene_error_event_callback, app);
+            L10N_REF(CommonNoSDCardOrAppDataFound));
+        widget_add_button_element_ref(
+            app->widget, GuiButtonTypeLeft, L10N_REF(CommonBack), u2f_scene_error_event_callback, app);
     }
 
     view_dispatcher_switch_to_view(app->view_dispatcher, U2fAppViewError);

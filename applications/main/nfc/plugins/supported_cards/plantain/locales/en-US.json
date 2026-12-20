@@ -1,0 +1,17 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "PlantainAmountRub": "Amount: %d rub",
+    "PlantainBalanceRub": "Balance: %ld rub\n",
+    "PlantainLastPay": "Last pay: %02d.%02d.%04d %02d:%02d\n",
+    "PlantainNumber": "Number: ",
+    "PlantainPlantainCard": "\u001b#Plantain card\n",
+    "PlantainTariffRub": "Tariff: %d rub\n",
+    "PlantainTripStart": "Trip start: %02d.%02d.%04d %02d:%02d\n",
+    "PlantainTrips": "Trips: %d\n",
+    "PlantainTripsGround": "Trips (Ground): %d\n",
+    "PlantainTripsMetro": "Trips (Metro): %d\n",
+    "PlantainValidator": "Validator: %d\n"
+  }
+}

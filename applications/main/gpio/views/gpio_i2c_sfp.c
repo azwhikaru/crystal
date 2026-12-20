@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <gui/elements.h>
 #include "gpio_i2c_sfp.h"
 #include "../gpio_items.h"
@@ -34,9 +35,9 @@ static void gpio_i2c_sfp_draw_callback(Canvas* canvas, void* _model) {
     char temp_str[280];
 
     canvas_set_font(canvas, FontSecondary);
-    elements_button_center(canvas, "Read");
-    canvas_draw_str(canvas, 2, 63, "P15 SCL");
-    canvas_draw_str(canvas, 92, 63, "P16 SDA");
+    elements_button_center(canvas, L10N(CommonRead));
+    canvas_draw_str(canvas, 2, 63, L10N(GpioP15SCL));
+    canvas_draw_str(canvas, 92, 63, L10N(GpioP16SDA));
 
     snprintf(temp_str, 280, "Vendor: %s", model->vendor);
     canvas_draw_str(canvas, 2, 9, temp_str);

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <gui/scene_manager.h>
 #include <applications.h>
 
@@ -17,30 +18,30 @@ void desktop_settings_scene_pin_menu_on_enter(void* context) {
     submenu_reset(submenu);
 
     if(!desktop_pin_code_is_set()) {
-        submenu_add_item(
+        submenu_add_item_ref(
             submenu,
-            "Set PIN",
+            L10N_REF(DesktopSettingsSetPIN),
             DesktopSettingsCustomEventSetPin,
             desktop_settings_scene_pin_menu_submenu_callback,
             app);
 
     } else {
-        submenu_add_item(
+        submenu_add_item_ref(
             submenu,
-            "Change PIN",
+            L10N_REF(DesktopSettingsChangePIN),
             DesktopSettingsCustomEventChangePin,
             desktop_settings_scene_pin_menu_submenu_callback,
             app);
 
-        submenu_add_item(
+        submenu_add_item_ref(
             submenu,
-            "Remove PIN",
+            L10N_REF(DesktopSettingsRemovePIN),
             DesktopSettingsCustomEventDisablePin,
             desktop_settings_scene_pin_menu_submenu_callback,
             app);
     }
 
-    submenu_set_header(app->submenu, "PIN Code Settings");
+    submenu_set_header_ref(app->submenu, L10N_REF(DesktopSettingsPINCodeSettings));
     submenu_set_selected_item(app->submenu, app->pin_menu_idx);
     view_dispatcher_switch_to_view(app->view_dispatcher, DesktopSettingsAppViewMenu);
 }

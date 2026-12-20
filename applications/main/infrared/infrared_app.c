@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "infrared_app_i.h"
 
 #include "infrared_settings.h"
@@ -28,7 +29,7 @@ static const NotificationSequence*
 
 static void infrared_make_app_folder(InfraredApp* infrared) {
     if(!storage_simply_mkdir(infrared->storage, INFRARED_APP_FOLDER)) {
-        infrared_show_error_message(infrared, "Cannot create\napp folder");
+        infrared_show_error_message(infrared, "%s", L10N(InfraredCannotCreateAppFolder));
     }
 }
 

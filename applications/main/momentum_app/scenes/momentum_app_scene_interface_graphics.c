@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 enum VarItemListIndex {
@@ -16,7 +17,7 @@ static void momentum_app_scene_interface_graphics_asset_pack_changed(VariableIte
     MomentumApp* app = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
     variable_item_set_current_value_text(
-        item, index == 0 ? "Default" : *CharList_get(app->asset_pack_names, index - 1));
+        item, index == 0 ? L10N(SystemDefault) : *CharList_get(app->asset_pack_names, index - 1));
     strlcpy(
         momentum_settings.asset_pack,
         index == 0 ? "" : *CharList_get(app->asset_pack_names, index - 1),
@@ -62,22 +63,22 @@ static void momentum_app_scene_interface_graphics_anim_speed_changed(VariableIte
     app->save_settings = true;
 }
 
-const char* const cycle_anims_names[] = {
-    "OFF",
-    "Meta.txt",
-    "15 S",
-    "30 S",
-    "1 M",
-    "2 M",
-    "5 M",
-    "10 M",
-    "15 M",
-    "30 M",
-    "1 H",
-    "2 H",
-    "6 H",
-    "12 H",
-    "24 H",
+const LocaleResource cycle_anims_names[] = {
+    L10N_REF(CommonOFF),
+    L10N_REF(MomentumAppMetaTxt),
+    L10N_REF(MomentumApp15S),
+    L10N_REF(MomentumApp30S),
+    L10N_REF(MomentumApp1M),
+    L10N_REF(MomentumApp2M),
+    L10N_REF(MomentumApp5M),
+    L10N_REF(MomentumApp10M),
+    L10N_REF(MomentumApp15M),
+    L10N_REF(MomentumApp30M),
+    L10N_REF(MomentumApp1H),
+    L10N_REF(MomentumApp2H),
+    L10N_REF(MomentumApp6H),
+    L10N_REF(MomentumApp12H),
+    L10N_REF(MomentumApp24H),
 };
 const int32_t cycle_anims_values[COUNT_OF(cycle_anims_names)] = {
     -1,
@@ -99,7 +100,7 @@ const int32_t cycle_anims_values[COUNT_OF(cycle_anims_names)] = {
 static void momentum_app_scene_interface_graphics_cycle_anims_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, cycle_anims_names[index]);
+    variable_item_set_current_value_ref(item, cycle_anims_names[index]);
     momentum_settings.cycle_anims = cycle_anims_values[index];
     app->save_settings = true;
 }
@@ -107,7 +108,7 @@ static void momentum_app_scene_interface_graphics_cycle_anims_changed(VariableIt
 static void momentum_app_scene_interface_graphics_unlock_anims_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     momentum_settings.unlock_anims = value;
     app->save_settings = true;
 }
@@ -118,9 +119,9 @@ void momentum_app_scene_interface_graphics_on_enter(void* context) {
     VariableItem* item;
     uint8_t value_index;
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Asset Pack",
+        L10N_REF(MomentumAppAssetPack),
         CharList_size(app->asset_pack_names) + 1,
         momentum_app_scene_interface_graphics_asset_pack_changed,
         app);
@@ -128,12 +129,12 @@ void momentum_app_scene_interface_graphics_on_enter(void* context) {
     variable_item_set_current_value_text(
         item,
         app->asset_pack_index == 0 ?
-            "Default" :
+            L10N(SystemDefault) :
             *CharList_get(app->asset_pack_names, app->asset_pack_index - 1));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Anim Speed",
+        L10N_REF(MomentumAppAnimSpeed),
         COUNT_OF(anim_speed_names),
         momentum_app_scene_interface_graphics_anim_speed_changed,
         app);
@@ -142,25 +143,25 @@ void momentum_app_scene_interface_graphics_on_enter(void* context) {
     variable_item_set_current_value_index(item, value_index);
     variable_item_set_current_value_text(item, anim_speed_names[value_index]);
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Cycle Anims",
+        L10N_REF(MomentumAppCycleAnims),
         COUNT_OF(cycle_anims_names),
         momentum_app_scene_interface_graphics_cycle_anims_changed,
         app);
     value_index = value_index_int32(
         momentum_settings.cycle_anims, cycle_anims_values, COUNT_OF(cycle_anims_values));
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, cycle_anims_names[value_index]);
+    variable_item_set_current_value_ref(item, cycle_anims_names[value_index]);
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Unlock Anims",
+        L10N_REF(MomentumAppUnlockAnims),
         2,
         momentum_app_scene_interface_graphics_unlock_anims_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.unlock_anims);
-    variable_item_set_current_value_text(item, momentum_settings.unlock_anims ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, momentum_settings.unlock_anims ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
     variable_item_list_set_enter_callback(
         var_item_list, momentum_app_scene_interface_graphics_var_item_list_callback, app);

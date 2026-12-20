@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../infrared_app_i.h"
 
 static void infrared_scene_edit_button_select_submenu_callback(void* context, uint32_t index) {
@@ -11,10 +12,10 @@ void infrared_scene_edit_button_select_on_enter(void* context) {
     InfraredRemote* remote = infrared->remote;
     InfraredAppState* app_state = &infrared->app_state;
 
-    const char* header = infrared->app_state.edit_mode == InfraredEditModeRename ?
-                             "Rename Button:" :
-                             "Delete Button:";
-    submenu_set_header(submenu, header);
+    LocaleResource header = infrared->app_state.edit_mode == InfraredEditModeRename ?
+                                L10N_REF(InfraredRenameButton_8c7b6d) :
+                                L10N_REF(InfraredDeleteButton_8f5bbe);
+    submenu_set_header_ref(submenu, header);
 
     const size_t button_count = infrared_remote_get_signal_count(remote);
     for(size_t i = 0; i < button_count; ++i) {

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "iso15693_3_render.h"
 
 #define NFC_RENDER_ISO15693_3_MAX_BYTES (128U)
@@ -7,7 +8,7 @@ void nfc_render_iso15693_3_info(
     NfcProtocolFormatType format_type,
     FuriString* str) {
     if(format_type == NfcProtocolFormatTypeFull) {
-        furi_string_cat(str, "ISO15693-3 (NFC-V)\n");
+        furi_string_cat(str, L10N(NfcISO156933NFCV));
     }
 
     nfc_render_iso15693_3_brief(data, str);
@@ -18,7 +19,7 @@ void nfc_render_iso15693_3_info(
 }
 
 void nfc_render_iso15693_3_brief(const Iso15693_3Data* data, FuriString* str) {
-    furi_string_cat_printf(str, "UID:\n");
+    furi_string_cat_printf(str, "%s", L10N(NfcUID_fd8516));
 
     size_t uid_len;
     const uint8_t* uid = iso15693_3_get_uid(data, &uid_len);
@@ -31,8 +32,8 @@ void nfc_render_iso15693_3_brief(const Iso15693_3Data* data, FuriString* str) {
         const uint16_t block_count = iso15693_3_get_block_count(data);
         const uint8_t block_size = iso15693_3_get_block_size(data);
 
-        furi_string_cat_printf(str, "\nMemory: %u bytes\n", block_count * block_size);
-        furi_string_cat_printf(str, "(%u blocks x %u bytes)", block_count, block_size);
+        furi_string_cat_printf(str, L10N(NfcMemoryUBytes), block_count * block_size);
+        furi_string_cat_printf(str, L10N(NfcUBlocksXUBytes), block_count, block_size);
     }
 }
 
@@ -42,7 +43,7 @@ void nfc_render_iso15693_3_system_info(const Iso15693_3Data* data, FuriString* s
 
     if((data->system_info.flags & ISO15693_3_SYSINFO_FLAG_MEMORY) &&
        (block_count > 0 && block_size > 0)) {
-        furi_string_cat(str, "\e#Memory data\n\e*--------------------\n");
+        furi_string_cat(str, L10N(NfcMemoryData));
 
         const uint16_t display_block_count =
             MIN(NFC_RENDER_ISO15693_3_MAX_BYTES / block_size, block_count);
@@ -55,44 +56,42 @@ void nfc_render_iso15693_3_system_info(const Iso15693_3Data* data, FuriString* s
                 furi_string_cat_printf(str, "%02X ", block_data[j]);
             }
 
-            const char* lock_str = iso15693_3_is_block_locked(data, i) ? "[LOCK]" : "";
+            const char* lock_str = iso15693_3_is_block_locked(data, i) ? L10N(NfcLOCK) : "";
             furi_string_cat_printf(str, "| %s\n", lock_str);
         }
 
         if(block_count != display_block_count) {
             furi_string_cat_printf(
-                str,
-                "(Data is too big. Showing only the first %u bytes.)",
-                display_block_count * block_size);
+                str, L10N(NfcDataIsTooBigShowingOnlyThe), display_block_count * block_size);
         }
     } else {
-        furi_string_cat(str, "\e#No available data\n");
+        furi_string_cat(str, L10N(NfcNoAvailableData));
     }
 }
 
 void nfc_render_iso15693_3_extra(const Iso15693_3Data* data, FuriString* str) {
-    furi_string_cat(str, "\n::::::::::::::::[General info]:::::::::::::::::\n");
+    furi_string_cat(str, L10N(NfcGeneralInfo));
     if(data->system_info.flags & ISO15693_3_SYSINFO_FLAG_DSFID) {
-        furi_string_cat_printf(str, "DSFID: %02X\n", data->system_info.dsfid);
+        furi_string_cat_printf(str, L10N(NfcDSFID02X), data->system_info.dsfid);
     }
 
     if(data->system_info.flags & ISO15693_3_SYSINFO_FLAG_AFI) {
-        furi_string_cat_printf(str, "AFI: %02X\n", data->system_info.afi);
+        furi_string_cat_printf(str, L10N(NfcAFI02X), data->system_info.afi);
     }
 
     if(data->system_info.flags & ISO15693_3_SYSINFO_FLAG_IC_REF) {
-        furi_string_cat_printf(str, "IC Reference: %02X\n", data->system_info.ic_ref);
+        furi_string_cat_printf(str, L10N(NfcICReference02X), data->system_info.ic_ref);
     }
 
-    furi_string_cat(str, ":::::::::::::::::::[Lock bits]::::::::::::::::::::\n");
+    furi_string_cat(str, L10N(NfcLockBits));
 
     if(data->system_info.flags & ISO15693_3_SYSINFO_FLAG_DSFID) {
         furi_string_cat_printf(
-            str, "DSFID: %s locked\n", data->settings.lock_bits.dsfid ? "" : "not");
+            str, L10N(NfcDSFIDSLocked), data->settings.lock_bits.dsfid ? "" : L10N(NfcNot_557f25));
     }
 
     if(data->system_info.flags & ISO15693_3_SYSINFO_FLAG_AFI) {
         furi_string_cat_printf(
-            str, "AFI: %s locked\n", data->settings.lock_bits.dsfid ? "" : "not");
+            str, L10N(NfcAFISLocked), data->settings.lock_bits.dsfid ? "" : L10N(NfcNot_557f25));
     }
 }

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../updater_i.h"
 #include "updater_scene.h"
 
@@ -24,8 +25,14 @@ void updater_scene_loadcfg_on_enter(void* context) {
     UpdateManifest* loaded_manifest = updater->loaded_manifest = update_manifest_alloc();
 
     if(update_manifest_init(loaded_manifest, furi_string_get_cstr(updater->startup_arg))) {
-        widget_add_string_element(
-            updater->widget, 64, 12, AlignCenter, AlignCenter, FontPrimary, "Update");
+        widget_add_string_element_ref(
+            updater->widget,
+            64,
+            12,
+            AlignCenter,
+            AlignCenter,
+            FontPrimary,
+            L10N_REF(UpdaterUpdate));
 
         widget_add_text_box_element(
             updater->widget,
@@ -38,21 +45,27 @@ void updater_scene_loadcfg_on_enter(void* context) {
             furi_string_get_cstr(loaded_manifest->version),
             true);
 
-        widget_add_button_element(
+        widget_add_button_element_ref(
             updater->widget,
             GuiButtonTypeRight,
-            "Install",
+            L10N_REF(UpdaterInstall),
             updater_scene_loadcfg_apply_callback,
             updater);
     } else {
-        widget_add_string_element(
-            updater->widget, 64, 24, AlignCenter, AlignCenter, FontPrimary, "Invalid manifest");
+        widget_add_string_element_ref(
+            updater->widget,
+            64,
+            24,
+            AlignCenter,
+            AlignCenter,
+            FontPrimary,
+            L10N_REF(UpdaterInvalidManifest));
     }
 
-    widget_add_button_element(
+    widget_add_button_element_ref(
         updater->widget,
         GuiButtonTypeLeft,
-        "Cancel",
+        L10N_REF(CommonCancel),
         updater_scene_loadcfg_apply_callback,
         updater);
 

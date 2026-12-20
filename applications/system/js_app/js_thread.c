@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <common/cs_dbg.h>
 #include <toolbox/path.h>
 #include <toolbox/stream/file_stream.h>
@@ -31,7 +32,7 @@ static void js_str_print(FuriString* msg_str, struct mjs* mjs) {
         mjs_val_t arg = mjs_arg(mjs, i);
         mjs_err_t err = mjs_to_string(mjs, &arg, &name, &name_len, &need_free);
         if(err != MJS_OK) {
-            furi_string_cat_printf(msg_str, "err %s ", mjs_strerror(mjs, err));
+            furi_string_cat_printf(msg_str, L10N(JsAppErr), mjs_strerror(mjs, err));
         } else {
             furi_string_cat_printf(msg_str, "%s ", name);
         }

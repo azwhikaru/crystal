@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../hid.h"
 #include "../views.h"
 #include "hid_icons.h"
@@ -29,15 +30,15 @@ void hid_scene_unpair_on_enter(void* context) {
     dialog_ex_reset(app->dialog);
     dialog_ex_set_result_callback(app->dialog, hid_scene_unpair_dialog_callback);
     dialog_ex_set_context(app->dialog, app);
-    dialog_ex_set_header(app->dialog, "Unpair All Devices?", 64, 3, AlignCenter, AlignTop);
-    dialog_ex_set_text(
-        app->dialog, "All previous pairings\nwill be lost!", 64, 22, AlignCenter, AlignTop);
-    dialog_ex_set_left_button_text(app->dialog, "Back");
-    dialog_ex_set_right_button_text(app->dialog, "Unpair");
+    dialog_ex_set_header_ref(app->dialog, L10N_REF(BtSettingsAppUnpairAllDevices), 64, 3, AlignCenter, AlignTop);
+    dialog_ex_set_text_ref(
+        app->dialog, L10N_REF(BtSettingsAppAllPreviousPairingsWillBeLost), 64, 22, AlignCenter, AlignTop);
+    dialog_ex_set_left_button_text_ref(app->dialog, L10N_REF(CommonBack));
+    dialog_ex_set_right_button_text_ref(app->dialog, L10N_REF(CommonUnpair));
 
     // Un-pair success popup view
     popup_set_icon(app->popup, 48, 6, &I_DolphinDone_80x58);
-    popup_set_header(app->popup, "Done", 14, 15, AlignLeft, AlignTop);
+    popup_set_header_ref(app->popup, L10N_REF(CommonDone), 14, 15, AlignLeft, AlignTop);
     popup_set_timeout(app->popup, 1500);
     popup_set_context(app->popup, app);
     popup_set_callback(app->popup, hid_scene_unpair_popup_callback);

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../lfrfid_i.h"
 
 #include <momentum/momentum.h>
@@ -13,7 +14,7 @@ void lfrfid_scene_emulate_on_enter(void* context) {
     LfRfid* app = context;
     Widget* widget = app->widget;
 
-    FuriString* display_text = furi_string_alloc_set("\e#Emulating\e#\n");
+    FuriString* display_text = furi_string_alloc_set(L10N(LfrfidEmulating));
 
     furi_string_cat_printf(
         display_text,

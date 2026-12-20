@@ -1,0 +1,11 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "HotelsHotel": "\u001b#酒店卡\n%s",
+    "HotelsOnity": "Onity",
+    "HotelsSaflok": "Saflok",
+    "HotelsUnknown": "未知",
+    "HotelsVingCard": "VingCard"
+  }
+}

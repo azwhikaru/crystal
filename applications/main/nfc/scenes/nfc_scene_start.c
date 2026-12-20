@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 #include <dolphin/dolphin.h>
 
@@ -27,30 +28,27 @@ void nfc_scene_start_on_enter(void* context) {
     // Reset detected protocols list
     nfc_detected_protocols_reset(nfc->detected_protocols);
 
-    submenu_add_item(submenu, "Read", SubmenuIndexRead, nfc_scene_start_submenu_callback, nfc);
-    submenu_add_item(
+    submenu_add_item_ref(submenu, L10N_REF(CommonRead), SubmenuIndexRead, nfc_scene_start_submenu_callback, nfc);
+    submenu_add_item_ref(
         submenu,
-        "Extract MFC Keys",
+        L10N_REF(NfcExtractMFCKeys),
         SubmenuIndexDetectReader,
         nfc_scene_start_submenu_callback,
         nfc);
-    submenu_add_item(submenu, "Saved", SubmenuIndexSaved, nfc_scene_start_submenu_callback, nfc);
-    submenu_add_item(
-        submenu, "Extra Actions", SubmenuIndexExtraAction, nfc_scene_start_submenu_callback, nfc);
-    submenu_add_item(
-        submenu, "Add Manually", SubmenuIndexAddManually, nfc_scene_start_submenu_callback, nfc);
+    submenu_add_item_ref(submenu, L10N_REF(CommonSaved), SubmenuIndexSaved, nfc_scene_start_submenu_callback, nfc);
+    submenu_add_item_ref(
+        submenu, L10N_REF(CommonExtraActions), SubmenuIndexExtraAction, nfc_scene_start_submenu_callback, nfc);
+    submenu_add_item_ref(
+        submenu, L10N_REF(CommonAddManually), SubmenuIndexAddManually, nfc_scene_start_submenu_callback, nfc);
 
-    submenu_add_lockable_item(
+    submenu_add_lockable_item_ref(
         submenu,
-        "Debug",
+        L10N_REF(CommonDebug),
         SubmenuIndexDebug,
         nfc_scene_start_submenu_callback,
         nfc,
         !furi_hal_rtc_is_flag_set(FuriHalRtcFlagDebug),
-        "Enable\n"
-        "Settings >\n"
-        "System >\n"
-        "Debug");
+        L10N_REF(InfraredEnableSettingsSystemDebug));
 
     submenu_set_selected_item(
         submenu, scene_manager_get_scene_state(nfc->scene_manager, NfcSceneStart));

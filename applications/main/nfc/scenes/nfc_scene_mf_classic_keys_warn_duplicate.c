@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 void nfc_scene_mf_classic_keys_warn_duplicate_popup_callback(void* context) {
@@ -12,15 +13,8 @@ void nfc_scene_mf_classic_keys_warn_duplicate_on_enter(void* context) {
     // Setup view
     Popup* popup = instance->popup;
     popup_set_icon(popup, 83, 22, &I_WarningDolphinFlip_45x42);
-    popup_set_header(popup, "Key Already Exists!", 64, 3, AlignCenter, AlignTop);
-    popup_set_text(
-        popup,
-        "Please enter a\n"
-        "different key.",
-        4,
-        24,
-        AlignLeft,
-        AlignTop);
+    popup_set_header_ref(popup, L10N_REF(NfcKeyAlreadyExists), 64, 3, AlignCenter, AlignTop);
+    popup_set_text_ref(popup, L10N_REF(NfcPleaseEnterADifferentKey), 4, 24, AlignLeft, AlignTop);
     popup_set_timeout(popup, 1500);
     popup_set_context(popup, instance);
     popup_set_callback(popup, nfc_scene_mf_classic_keys_warn_duplicate_popup_callback);

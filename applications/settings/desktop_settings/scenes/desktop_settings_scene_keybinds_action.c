@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../desktop_settings_app.h"
 #include "applications.h"
 #include "desktop_settings_scene.h"
@@ -23,9 +24,9 @@ void desktop_settings_scene_keybinds_action_on_enter(void* context) {
 
     if(action_type == DesktopSettingsAppKeybindActionTypeMainApp) {
         for(size_t i = 0; i < FLIPPER_APPS_COUNT; i++) {
-            submenu_add_item(
+            submenu_add_item_ref(
                 submenu,
-                FLIPPER_APPS[i].name,
+                locale_app_ref(FLIPPER_APPS[i].name),
                 (uint32_t)FLIPPER_APPS[i].name,
                 desktop_settings_scene_keybinds_action_submenu_callback,
                 app);
@@ -36,9 +37,9 @@ void desktop_settings_scene_keybinds_action_on_enter(void* context) {
             }
         }
         for(size_t i = 0; i < FLIPPER_EXTERNAL_APPS_COUNT; i++) {
-            submenu_add_item(
+            submenu_add_item_ref(
                 submenu,
-                FLIPPER_EXTERNAL_APPS[i].name,
+                locale_app_ref(FLIPPER_EXTERNAL_APPS[i].name),
                 (uint32_t)FLIPPER_EXTERNAL_APPS[i].name,
                 desktop_settings_scene_keybinds_action_submenu_callback,
                 app);
@@ -50,9 +51,9 @@ void desktop_settings_scene_keybinds_action_on_enter(void* context) {
         }
     } else if(action_type == DesktopSettingsAppKeybindActionTypeMoreActions) {
         for(size_t i = 0; i < EXTRA_KEYBINDS_COUNT; i++) {
-            submenu_add_item(
+            submenu_add_item_ref(
                 submenu,
-                EXTRA_KEYBINDS[i],
+                locale_app_ref(EXTRA_KEYBINDS[i]),
                 (uint32_t)EXTRA_KEYBINDS[i],
                 desktop_settings_scene_keybinds_action_submenu_callback,
                 app);

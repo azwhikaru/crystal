@@ -6,6 +6,7 @@
 #pragma once
 
 #include <gui/view.h>
+#include <locale/locale_resource.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -63,6 +64,9 @@ void number_input_set_result_callback(
  * @param      text          text to be shown
  */
 void number_input_set_header_text(NumberInput* number_input, const char* text);
+
+/** Retain a resource reference for the heading so it follows the system language. */
+void number_input_set_header_text_ref(NumberInput* number_input, LocaleResource text);
 
 #ifdef __cplusplus
 }

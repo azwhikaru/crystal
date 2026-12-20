@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 enum SubmenuIndex {
@@ -24,29 +25,29 @@ void nfc_scene_mf_ultralight_unlock_menu_on_enter(void* context) {
             nfc_device_get_data(nfc->nfc_device, NfcProtocolMfUltralight);
         // Hide for MFU-C since it uses 3DES
         if(mfu_data->type != MfUltralightTypeMfulC) {
-            submenu_add_item(
+            submenu_add_item_ref(
                 submenu,
-                "Unlock With Reader",
+                L10N_REF(NfcUnlockWithReader),
                 SubmenuIndexMfUlUnlockMenuReader,
                 nfc_scene_mf_ultralight_unlock_menu_submenu_callback,
                 nfc);
         }
     }
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Auth As Ameebo",
+        L10N_REF(NfcAuthAsAmeebo),
         SubmenuIndexMfUlUnlockMenuAmeebo,
         nfc_scene_mf_ultralight_unlock_menu_submenu_callback,
         nfc);
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Auth As Xiaomi Air Purifier",
+        L10N_REF(NfcAuthAsXiaomiAirPurifier),
         SubmenuIndexMfUlUnlockMenuXiaomi,
         nfc_scene_mf_ultralight_unlock_menu_submenu_callback,
         nfc);
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Enter Password Manually",
+        L10N_REF(NfcEnterPasswordManually),
         SubmenuIndexMfUlUnlockMenuManual,
         nfc_scene_mf_ultralight_unlock_menu_submenu_callback,
         nfc);

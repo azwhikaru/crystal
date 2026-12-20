@@ -1,5 +1,6 @@
 App(
     appid="js_app",
+    fap_locales="locales",
     name="JS Runner",
     apptype=FlipperAppType.EXTERNAL,
     cdefines=["JS_RUNNER_FAP"],
@@ -24,6 +25,7 @@ App(
 
 App(
     appid="cli_js",
+    fap_locales="locales",
     targets=["f7"],
     apptype=FlipperAppType.PLUGIN,
     entry_point="cli_js_ep",

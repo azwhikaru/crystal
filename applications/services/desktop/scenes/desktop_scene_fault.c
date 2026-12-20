@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <furi_hal.h>
 
 #include "../desktop_i.h"
@@ -14,9 +15,9 @@ void desktop_scene_fault_on_enter(void* context) {
 
     Popup* popup = desktop->popup;
     popup_set_context(popup, desktop);
-    popup_set_header(
+    popup_set_header_ref(
         popup,
-        "Flipper crashed\n and was rebooted",
+        L10N_REF(DesktopFlipperCrashedAndWasRebooted),
         64,
         14 + STATUS_BAR_Y_SHIFT,
         AlignCenter,

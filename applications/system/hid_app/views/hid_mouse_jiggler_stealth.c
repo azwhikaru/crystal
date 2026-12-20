@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "hid_mouse_jiggler_stealth.h"
 #include <gui/elements.h>
 #include "../hid.h"
@@ -35,9 +36,9 @@ static void hid_mouse_jiggler_stealth_draw_callback(Canvas* canvas, void* contex
     // Title "Mouse Jiggler"
     canvas_set_font(canvas, FontPrimary);
 #ifdef HID_TRANSPORT_BLE
-    elements_multiline_text_aligned(canvas, 17, 4, AlignLeft, AlignTop, "Mouse Jiggler Stealth");
+    elements_multiline_text_aligned(canvas, 17, 4, AlignLeft, AlignTop, L10N(HidAppMouseJigglerStealth));
 #else
-    elements_multiline_text_aligned(canvas, 10, 2, AlignLeft, AlignTop, "Mouse Jiggler Stealth");
+    elements_multiline_text_aligned(canvas, 10, 2, AlignLeft, AlignTop, L10N(HidAppMouseJigglerStealth));
 #endif
 
     // Display the current min interval in minutes
@@ -55,7 +56,7 @@ static void hid_mouse_jiggler_stealth_draw_callback(Canvas* canvas, void* contex
 
     // "Press Start to jiggle"
     canvas_set_font(canvas, FontPrimary);
-    elements_multiline_text(canvas, AlignLeft, 50, "Press Start\nto jiggle");
+    elements_multiline_text(canvas, AlignLeft, 50, L10N(HidAppPressStartToJiggle));
 
     // Ok
     canvas_draw_icon(canvas, 63, 30, &I_Space_65x18);
@@ -65,15 +66,15 @@ static void hid_mouse_jiggler_stealth_draw_callback(Canvas* canvas, void* contex
     }
     canvas_draw_icon(canvas, 74, 34, &I_Ok_btn_9x9);
     if(model->running) {
-        elements_multiline_text_aligned(canvas, 91, 41, AlignLeft, AlignBottom, "Stop");
+        elements_multiline_text_aligned(canvas, 91, 41, AlignLeft, AlignBottom, L10N(CommonStop));
     } else {
-        elements_multiline_text_aligned(canvas, 91, 41, AlignLeft, AlignBottom, "Start");
+        elements_multiline_text_aligned(canvas, 91, 41, AlignLeft, AlignBottom, L10N(HidAppStart));
     }
     canvas_set_color(canvas, ColorBlack);
 
     // Back
     canvas_draw_icon(canvas, 74, 54, &I_Pin_back_arrow_10x8);
-    elements_multiline_text_aligned(canvas, 91, 62, AlignLeft, AlignBottom, "Quit");
+    elements_multiline_text_aligned(canvas, 91, 62, AlignLeft, AlignBottom, L10N(BtQuit));
 }
 
 static void hid_mouse_jiggler_stealth_timer_callback(void* context) {

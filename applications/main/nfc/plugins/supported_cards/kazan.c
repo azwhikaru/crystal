@@ -16,6 +16,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 
@@ -99,25 +100,25 @@ enum SubscriptionType {
 enum SubscriptionType get_subscription_type(uint8_t value, FuriString* tariff_name) {
     switch(value) {
     case 0x51:
-        furi_string_printf(tariff_name, "Social. Adult");
+        furi_string_printf(tariff_name, "%s", L10N(KazanSocialAdult));
         return SUBSCRIPTION_TYPE_ABONNEMENT_BY_TIME;
     case 0x67:
-        furi_string_printf(tariff_name, "Ground electric transport. 1 month");
+        furi_string_printf(tariff_name, "%s", L10N(KazanGroundElectricTransport1Month));
         return SUBSCRIPTION_TYPE_ABONNEMENT_BY_TIME;
     case 0x0F:
-        furi_string_printf(tariff_name, "Underground only");
+        furi_string_printf(tariff_name, "%s", L10N(KazanUndergroundOnly));
         return SUBSCRIPTION_TYPE_ABONNEMENT_BY_TRIPS;
     case 0x6D:
-        furi_string_printf(tariff_name, "Tram. 60 minutes. Transfer. 10 trips");
+        furi_string_printf(tariff_name, "%s", L10N(KazanTram60MinutesTransfer10Trips));
         return SUBSCRIPTION_TYPE_ABONNEMENT_BY_TRIPS;
     case 0x53:
-        furi_string_printf(tariff_name, "Standart purse");
+        furi_string_printf(tariff_name, "%s", L10N(KazanStandartPurse));
         return SUBSCRIPTION_TYPE_PURSE;
     case 0x01:
-        furi_string_printf(tariff_name, "Token");
+        furi_string_printf(tariff_name, "%s", L10N(KazanToken));
         return SUBSCRIPTION_TYPE_ABONNEMENT_BY_TRIPS;
     default:
-        furi_string_printf(tariff_name, "Unknown");
+        furi_string_printf(tariff_name, "%s", L10N(CommonUnknown));
         return SUBSCRIPTION_TYPE_UNKNOWN;
     }
 }
@@ -316,7 +317,7 @@ static bool kazan_parse(const NfcDevice* device, FuriString* parsed_data) {
         const uint32_t card_number = bit_lib_bytes_to_num_le(uid, 4);
 
         furi_string_cat_printf(
-            parsed_data, "\e#Kazan transport card\nCard number: %lu\n", card_number);
+            parsed_data, L10N(KazanKazanTransportCardCardNumberLu), card_number);
 
         LocaleDateFormat date_format = locale_get_date_format();
         const char* separator = (date_format == LocaleDateFormatDMY) ? "." : "/";
@@ -336,7 +337,7 @@ static bool kazan_parse(const NfcDevice* device, FuriString* parsed_data) {
         if(subscription_type == SUBSCRIPTION_TYPE_PURSE) {
             furi_string_cat_printf(
                 parsed_data,
-                "Type: purse\nBalance: %lu RUR\nBalance valid:\nfrom: %s\nto: %s",
+                L10N(KazanTypePurseBalanceLuRURBalance),
                 trip_counter,
                 furi_string_get_cstr(valid_from_str),
                 furi_string_get_cstr(valid_to_str));
@@ -345,7 +346,7 @@ static bool kazan_parse(const NfcDevice* device, FuriString* parsed_data) {
         if(subscription_type == SUBSCRIPTION_TYPE_ABONNEMENT_BY_TRIPS) {
             furi_string_cat_printf(
                 parsed_data,
-                "Type: abonnement\nTariff: %s\nTrips left: %lu\nCard valid:\nfrom: %s\nto: %s",
+                L10N(KazanTypeAbonnementTariffSTripsLeft),
                 furi_string_get_cstr(tariff_name),
                 trip_counter,
                 furi_string_get_cstr(valid_from_str),
@@ -355,7 +356,7 @@ static bool kazan_parse(const NfcDevice* device, FuriString* parsed_data) {
         if(subscription_type == SUBSCRIPTION_TYPE_ABONNEMENT_BY_TIME) {
             furi_string_cat_printf(
                 parsed_data,
-                "Type: abonnement\nTariff: %s\nTotal valid time: %lu days\nCard valid:\nfrom: %s\nto: %s",
+                L10N(KazanTypeAbonnementTariffSTotalValid),
                 furi_string_get_cstr(tariff_name),
                 trip_counter,
                 furi_string_get_cstr(valid_from_str),
@@ -365,7 +366,7 @@ static bool kazan_parse(const NfcDevice* device, FuriString* parsed_data) {
         if(subscription_type == SUBSCRIPTION_TYPE_UNKNOWN) {
             furi_string_cat_printf(
                 parsed_data,
-                "Type: unknown\nTariff: %s\nCounter: %lu\nValid from: %s\nValid to: %s",
+                L10N(KazanTypeUnknownTariffSCounterLu),
                 furi_string_get_cstr(tariff_name),
                 trip_counter,
                 furi_string_get_cstr(valid_from_str),
@@ -375,7 +376,7 @@ static bool kazan_parse(const NfcDevice* device, FuriString* parsed_data) {
         if(is_last_trip_valid) {
             furi_string_cat_printf(
                 parsed_data,
-                "\nLast trip: %s at %s",
+                L10N(KazanLastTripSAtS),
                 furi_string_get_cstr(last_trip_date_str),
                 furi_string_get_cstr(last_trip_time_str));
         }

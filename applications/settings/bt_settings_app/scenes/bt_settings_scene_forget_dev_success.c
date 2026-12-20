@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../bt_settings_app.h"
 #include <furi_hal_bt.h>
 
@@ -11,7 +12,7 @@ void bt_settings_scene_forget_dev_success_on_enter(void* context) {
     Popup* popup = app->popup;
 
     popup_set_icon(popup, 48, 6, &I_DolphinDone_80x58);
-    popup_set_header(popup, "Done", 14, 15, AlignLeft, AlignTop);
+    popup_set_header_ref(popup, L10N_REF(CommonDone), 14, 15, AlignLeft, AlignTop);
     popup_set_timeout(popup, 1500);
     popup_set_context(popup, app);
     popup_set_callback(popup, bt_settings_app_scene_forget_dev_success_popup_callback);

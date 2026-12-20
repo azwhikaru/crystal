@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 void nfc_scene_mf_ultralight_c_keys_delete_widget_callback(
@@ -17,18 +18,18 @@ void nfc_scene_mf_ultralight_c_keys_delete_on_enter(void* context) {
         scene_manager_get_scene_state(instance->scene_manager, NfcSceneMfUltralightCKeysDelete);
     FuriString* key_str = furi_string_alloc();
 
-    widget_add_string_element(
-        instance->widget, 64, 0, AlignCenter, AlignTop, FontPrimary, "Delete this key?");
-    widget_add_button_element(
+    widget_add_string_element_ref(
+        instance->widget, 64, 0, AlignCenter, AlignTop, FontPrimary, L10N_REF(NfcDeleteThisKey));
+    widget_add_button_element_ref(
         instance->widget,
         GuiButtonTypeLeft,
-        "Cancel",
+        L10N_REF(CommonCancel),
         nfc_scene_mf_ultralight_c_keys_delete_widget_callback,
         instance);
-    widget_add_button_element(
+    widget_add_button_element_ref(
         instance->widget,
         GuiButtonTypeRight,
-        "Delete",
+        L10N_REF(CommonDelete),
         nfc_scene_mf_ultralight_c_keys_delete_widget_callback,
         instance);
 

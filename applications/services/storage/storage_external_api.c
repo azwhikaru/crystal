@@ -7,7 +7,8 @@
 #include <toolbox/dir_walk.h>
 #include "toolbox/path.h"
 
-#define MAX_NAME_LENGTH  254
+#define MAX_NAME_LENGTH  STORAGE_MAX_NAME_LENGTH
+#define MAX_EXT_LEN      16
 #define FILE_BUFFER_SIZE 512
 
 #define TAG "StorageApi"

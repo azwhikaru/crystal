@@ -1,0 +1,7 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AimeAimeCardAccessCodeChecksum": "\u001b#Aime Card\nAccess Code: \n%s\nChecksum: %02X%02X%02X\n"
+  }
+}

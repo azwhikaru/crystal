@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../subghz.h"
 #include "../subghz_i.h"
 
@@ -22,14 +23,14 @@ void subghz_scene_delete_raw_on_enter(void* context) {
     FuriString* file_name;
     file_name = furi_string_alloc();
     path_extract_filename(subghz->file_path, file_name, true);
-    snprintf(delete_str, sizeof(delete_str), "\e#Delete %s?\e#", furi_string_get_cstr(file_name));
+    snprintf(delete_str, sizeof(delete_str), L10N(ArchiveDeleteS), furi_string_get_cstr(file_name));
     furi_string_free(file_name);
 
     widget_add_text_box_element(
         subghz->widget, 0, 0, 128, 23, AlignCenter, AlignCenter, delete_str, false);
 
-    widget_add_string_element(
-        subghz->widget, 38, 25, AlignLeft, AlignTop, FontSecondary, "RAW signal");
+    widget_add_string_element_ref(
+        subghz->widget, 38, 25, AlignLeft, AlignTop, FontSecondary, L10N_REF(SubghzRAWSignal));
     subghz_txrx_get_frequency_and_modulation(subghz->txrx, frequency_str, modulation_str, false);
     widget_add_string_element(
         subghz->widget,
@@ -52,10 +53,10 @@ void subghz_scene_delete_raw_on_enter(void* context) {
     furi_string_free(frequency_str);
     furi_string_free(modulation_str);
 
-    widget_add_button_element(
-        subghz->widget, GuiButtonTypeRight, "Delete", subghz_scene_delete_raw_callback, subghz);
-    widget_add_button_element(
-        subghz->widget, GuiButtonTypeLeft, "Back", subghz_scene_delete_raw_callback, subghz);
+    widget_add_button_element_ref(
+        subghz->widget, GuiButtonTypeRight, L10N_REF(CommonDelete), subghz_scene_delete_raw_callback, subghz);
+    widget_add_button_element_ref(
+        subghz->widget, GuiButtonTypeLeft, L10N_REF(CommonBack), subghz_scene_delete_raw_callback, subghz);
 
     view_dispatcher_switch_to_view(subghz->view_dispatcher, SubGhzViewIdWidget);
 }

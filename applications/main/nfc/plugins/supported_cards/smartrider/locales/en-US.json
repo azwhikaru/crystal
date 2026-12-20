@@ -1,0 +1,17 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "SmartRiderUnknown": "Unknown",
+    "SmartriderFreeTravel": "Free Travel",
+    "SmartriderHealthCare": "Health Care",
+    "SmartriderPTAStaff": "PTA Staff",
+    "SmartriderPensioner": "Pensioner",
+    "SmartriderPreIssue": "Pre-issue",
+    "SmartriderSeniors": "Seniors",
+    "SmartriderSmartriderBalanceLu02luConcession": "\u001b#SmartRider\nBalance: $%lu.%02lu\nConcession: %s\nSerial: %s%s\nTotal Cost: $%u.%02u\nAuto-Load: $%u.%02u/$%u.%02u\n\u001b#Tag On/Off History\n",
+    "SmartriderStandardFare": "Standard Fare",
+    "SmartriderStudent": "Student",
+    "SmartriderTertiary": "Tertiary"
+  }
+}

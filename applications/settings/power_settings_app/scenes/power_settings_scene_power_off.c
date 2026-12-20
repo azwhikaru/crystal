@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../power_settings_app.h"
 #include <dolphin/dolphin.h>
 
@@ -15,20 +16,20 @@ void power_settings_scene_power_off_on_enter(void* context) {
     dolphin_get_settings(dolphin, &settings);
     furi_record_close(RECORD_DOLPHIN);
 
-    dialog_ex_set_header(
+    dialog_ex_set_header_ref(
         dialog,
-        "Turn Off Device?",
+        L10N_REF(PowerSettingsAppTurnOffDevice),
         64,
         settings.happy_mode ? 32 : 0,
         AlignCenter,
         settings.happy_mode ? AlignCenter : AlignTop);
     if(!settings.happy_mode) {
-        dialog_ex_set_text(
-            dialog, "   I will be\nwaiting for\n you here...", 78, 14, AlignLeft, AlignTop);
+        dialog_ex_set_text_ref(
+            dialog, L10N_REF(PowerSettingsAppIWillBeWaitingForYouHere), 78, 14, AlignLeft, AlignTop);
         dialog_ex_set_icon(dialog, 14, 10, &I_dolph_cry_49x54);
     }
-    dialog_ex_set_left_button_text(dialog, "Battery");
-    dialog_ex_set_right_button_text(dialog, "Power Off");
+    dialog_ex_set_left_button_text_ref(dialog, L10N_REF(PowerSettingsAppBattery));
+    dialog_ex_set_right_button_text_ref(dialog, L10N_REF(PowerSettingsAppPowerOff));
     dialog_ex_set_result_callback(dialog, power_settings_scene_power_off_dialog_callback);
     dialog_ex_set_context(dialog, app);
 

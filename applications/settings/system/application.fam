@@ -2,6 +2,7 @@ App(
     appid="system_settings",
     name="System",
     apptype=FlipperAppType.SETTINGS,
+    fap_locales="locales",
     entry_point="system_settings_app",
     requires=["gui", "locale"],
     flags=["InsomniaSafe"],

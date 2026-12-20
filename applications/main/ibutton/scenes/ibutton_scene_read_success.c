@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../ibutton_i.h"
 
 #include <dolphin/dolphin.h>
@@ -11,10 +12,10 @@ void ibutton_scene_read_success_on_enter(void* context) {
 
     const iButtonProtocolId protocol_id = ibutton_key_get_protocol_id(key);
 
-    widget_add_button_element(
-        widget, GuiButtonTypeLeft, "Retry", ibutton_widget_callback, context);
-    widget_add_button_element(
-        widget, GuiButtonTypeRight, "More", ibutton_widget_callback, context);
+    widget_add_button_element_ref(
+        widget, GuiButtonTypeLeft, L10N_REF(CommonRetry), ibutton_widget_callback, context);
+    widget_add_button_element_ref(
+        widget, GuiButtonTypeRight, L10N_REF(CommonMore), ibutton_widget_callback, context);
 
     furi_string_printf(
         tmp,

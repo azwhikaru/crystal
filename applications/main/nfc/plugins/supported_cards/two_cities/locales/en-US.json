@@ -1,0 +1,7 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "TwoCitiesTroikaPlantainPNXPBRurTN": "\u001b#Troika+Plantain\nPN: %lluX\nPB: %lu rur.\nTN: %lu\nTB: %u rur.\n"
+  }
+}

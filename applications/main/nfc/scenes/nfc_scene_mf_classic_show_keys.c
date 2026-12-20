@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 #include <bit_lib/bit_lib.h>
@@ -63,10 +64,10 @@ void nfc_scene_mf_classic_show_keys_on_enter(void* context) {
 
     widget_add_text_scroll_element(
         instance->widget, 2, 2, 124, 60, furi_string_get_cstr(instance->text_box_store));
-    widget_add_button_element(
+    widget_add_button_element_ref(
         instance->widget,
         GuiButtonTypeLeft,
-        "Back",
+        L10N_REF(CommonBack),
         nfc_scene_mf_classic_show_keys_callback,
         instance);
     view_dispatcher_switch_to_view(instance->view_dispatcher, NfcViewWidget);

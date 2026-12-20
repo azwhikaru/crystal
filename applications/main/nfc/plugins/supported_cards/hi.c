@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 
@@ -193,8 +194,8 @@ static bool hi_parse(const NfcDevice* device, FuriString* parsed_data) {
         memcpy(uid, data->iso14443_3a_data->uid, UID_LENGTH);
 
         //parse data
-        furi_string_cat_printf(parsed_data, "\e#HI! Card\n");
-        furi_string_cat_printf(parsed_data, "UID:");
+        furi_string_cat_printf(parsed_data, "%s", L10N(HiHICard));
+        furi_string_cat_printf(parsed_data, "%s", L10N(HiUID));
         for(size_t i = 0; i < UID_LENGTH; i++) {
             furi_string_cat_printf(parsed_data, " %02X", uid[i]);
         }

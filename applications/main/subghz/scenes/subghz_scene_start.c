@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../subghz_i.h"
 #include "subghz_scene_start.h"
 #include <dolphin/dolphin.h>
@@ -15,37 +16,37 @@ void subghz_scene_start_on_enter(void* context) {
         subghz->state_notifications = SubGhzNotificationStateIDLE;
     }
 
-    submenu_add_item(
-        subghz->submenu, "Read", SubmenuIndexRead, subghz_scene_start_submenu_callback, subghz);
-    submenu_add_item(
+    submenu_add_item_ref(
+        subghz->submenu, L10N_REF(CommonRead), SubmenuIndexRead, subghz_scene_start_submenu_callback, subghz);
+    submenu_add_item_ref(
         subghz->submenu,
-        "Read RAW",
+        L10N_REF(SubghzReadRAW),
         SubmenuIndexReadRAW,
         subghz_scene_start_submenu_callback,
         subghz);
-    submenu_add_item(
-        subghz->submenu, "Saved", SubmenuIndexSaved, subghz_scene_start_submenu_callback, subghz);
-    submenu_add_item(
+    submenu_add_item_ref(
+        subghz->submenu, L10N_REF(CommonSaved), SubmenuIndexSaved, subghz_scene_start_submenu_callback, subghz);
+    submenu_add_item_ref(
         subghz->submenu,
-        "Add Manually",
+        L10N_REF(CommonAddManually),
         SubmenuIndexAddManually,
         subghz_scene_start_submenu_callback,
         subghz);
-    submenu_add_item(
+    submenu_add_item_ref(
         subghz->submenu,
-        "Add Manually [Advanced]",
+        L10N_REF(SubghzAddManuallyAdvanced),
         SubmenuIndexAddManuallyAdvanced,
         subghz_scene_start_submenu_callback,
         subghz);
-    submenu_add_item(
+    submenu_add_item_ref(
         subghz->submenu,
-        "Frequency Analyzer",
+        L10N_REF(SubghzFrequencyAnalyzer),
         SubmenuIndexFrequencyAnalyzer,
         subghz_scene_start_submenu_callback,
         subghz);
-    submenu_add_item(
+    submenu_add_item_ref(
         subghz->submenu,
-        "Radio Settings",
+        L10N_REF(SubghzRadioSettings),
         SubmenuIndexExtSettings,
         subghz_scene_start_submenu_callback,
         subghz);

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../infrared_app_i.h"
 
 void infrared_scene_debug_on_enter(void* context) {
@@ -9,7 +10,8 @@ void infrared_scene_debug_on_enter(void* context) {
     infrared_worker_rx_enable_blink_on_receiving(worker, true);
     infrared_worker_rx_start(worker);
 
-    infrared_debug_view_set_text(infrared->debug_view, "Received signals\nwill appear here");
+    infrared_debug_view_set_text(
+        infrared->debug_view, "%s", L10N(InfraredReceivedSignalsWillAppearHere));
     view_dispatcher_switch_to_view(infrared->view_dispatcher, InfraredViewDebugView);
 }
 
@@ -24,7 +26,8 @@ bool infrared_scene_debug_on_event(void* context, SceneManagerEvent event) {
 
             if(infrared_signal_is_raw(signal)) {
                 const InfraredRawSignal* raw = infrared_signal_get_raw_signal(signal);
-                infrared_debug_view_set_text(debug_view, "RAW\n%d samples\n", raw->timings_size);
+                infrared_debug_view_set_text(
+                    debug_view, L10N(InfraredRAWDSamples), raw->timings_size);
 
                 printf("RAW, %zu samples:\r\n", raw->timings_size);
                 for(size_t i = 0; i < raw->timings_size; ++i) {
@@ -36,7 +39,7 @@ bool infrared_scene_debug_on_event(void* context, SceneManagerEvent event) {
                 const InfraredMessage* message = infrared_signal_get_message(signal);
                 infrared_debug_view_set_text(
                     debug_view,
-                    "%s\nA:0x%0*lX\nC:0x%0*lX\n%s\n",
+                    L10N(InfraredSA0x0LXC0x),
                     infrared_get_protocol_name(message->protocol),
                     ROUND_UP_TO(infrared_get_protocol_address_length(message->protocol), 4),
                     message->address,

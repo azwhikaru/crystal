@@ -1,0 +1,11 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "MicroelCurrentCreditE": "\n当前余额：%d.%02d 欧元\n",
+    "MicroelMicroelCard": "\u001b#Microel 卡\n",
+    "MicroelPreviousCreditD02dE": "上次余额：%d.%02d E \n",
+    "MicroelPreviusCreditE": "上次余额：%d.%02d 欧元\n",
+    "MicroelUID": "UID："
+  }
+}

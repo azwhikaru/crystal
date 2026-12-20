@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "iso14443_3a_render.h"
 
 void nfc_render_iso14443_3a_format_bytes(FuriString* str, const uint8_t* data, size_t size) {
@@ -8,7 +9,7 @@ void nfc_render_iso14443_3a_format_bytes(FuriString* str, const uint8_t* data, s
 
 void nfc_render_iso14443_tech_type(const Iso14443_3aData* data, FuriString* str) {
     const char iso_type = iso14443_3a_supports_iso14443_4(data) ? '4' : '3';
-    furi_string_cat_printf(str, "Tech: ISO 14443-%c (NFC-A)\n", iso_type);
+    furi_string_cat_printf(str, L10N(NfcTechISO14443CNFCA), iso_type);
 }
 
 void nfc_render_iso14443_3a_info(
@@ -27,12 +28,12 @@ void nfc_render_iso14443_3a_info(
 }
 
 void nfc_render_iso14443_3a_brief(const Iso14443_3aData* data, FuriString* str) {
-    furi_string_cat_printf(str, "UID:");
+    furi_string_cat_printf(str, "%s", L10N(NfcUID));
 
     nfc_render_iso14443_3a_format_bytes(str, data->uid, data->uid_len);
 }
 
 void nfc_render_iso14443_3a_extra(const Iso14443_3aData* data, FuriString* str) {
-    furi_string_cat_printf(str, "\nATQA: %02X %02X  ", data->atqa[1], data->atqa[0]);
-    furi_string_cat_printf(str, "\nSAK: %02X", data->sak);
+    furi_string_cat_printf(str, L10N(NfcATQA02X02X), data->atqa[1], data->atqa[0]);
+    furi_string_cat_printf(str, L10N(NfcSAK02X), data->sak);
 }

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../lfrfid_i.h"
 
 #define LFRFID_SCENE_DELETE_MAX_HEX_WIDTH (7UL)
@@ -6,10 +7,8 @@ void lfrfid_scene_delete_confirm_on_enter(void* context) {
     LfRfid* app = context;
     Widget* widget = app->widget;
 
-    FuriString* display_text = furi_string_alloc_printf(
-        "\e#Delete %s?\e#\n"
-        "Hex: ",
-        furi_string_get_cstr(app->file_name));
+    FuriString* display_text =
+        furi_string_alloc_printf(L10N(LfrfidDeleteSHex), furi_string_get_cstr(app->file_name));
 
     const size_t data_size = protocol_dict_get_data_size(app->dict, app->protocol_id);
     uint8_t* data = malloc(data_size);
@@ -40,8 +39,10 @@ void lfrfid_scene_delete_confirm_on_enter(void* context) {
 
     widget_add_text_box_element(
         widget, 0, 0, 128, 64, AlignCenter, AlignTop, furi_string_get_cstr(display_text), true);
-    widget_add_button_element(widget, GuiButtonTypeLeft, "Cancel", lfrfid_widget_callback, app);
-    widget_add_button_element(widget, GuiButtonTypeRight, "Delete", lfrfid_widget_callback, app);
+    widget_add_button_element_ref(
+        widget, GuiButtonTypeLeft, L10N_REF(CommonCancel), lfrfid_widget_callback, app);
+    widget_add_button_element_ref(
+        widget, GuiButtonTypeRight, L10N_REF(CommonDelete), lfrfid_widget_callback, app);
 
     view_dispatcher_switch_to_view(app->view_dispatcher, LfRfidViewWidget);
     furi_string_free(display_text);

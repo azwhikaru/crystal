@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../subghz_i.h"
 #include "../views/subghz_read_raw.h"
 #include <dolphin/dolphin.h>
@@ -312,7 +313,7 @@ bool subghz_scene_read_raw_on_event(void* context, SceneManagerEvent event) {
                     subghz->state_notifications = SubGhzNotificationStateRx;
                     subghz_rx_key_state_set(subghz, SubGhzRxKeyStateAddKey);
                 } else {
-                    furi_string_set(subghz->error_str, "Function requires\nan SD card.");
+                    furi_string_set(subghz->error_str, L10N(SubghzFunctionRequiresAnSDCard));
                     scene_manager_next_scene(subghz->scene_manager, SubGhzSceneShowError);
                 }
             }

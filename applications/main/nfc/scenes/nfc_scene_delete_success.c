@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 void nfc_scene_delete_success_popup_callback(void* context) {
@@ -11,7 +12,7 @@ void nfc_scene_delete_success_on_enter(void* context) {
     // Setup view
     Popup* popup = nfc->popup;
     popup_set_icon(popup, 0, 2, &I_DolphinMafia_119x62);
-    popup_set_header(popup, "Deleted", 80, 19, AlignLeft, AlignBottom);
+    popup_set_header_ref(popup, L10N_REF(CommonDeleted), 80, 19, AlignLeft, AlignBottom);
     popup_set_timeout(popup, 1500);
     popup_set_context(popup, nfc);
     popup_set_callback(popup, nfc_scene_delete_success_popup_callback);

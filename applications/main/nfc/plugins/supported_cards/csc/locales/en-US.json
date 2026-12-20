@@ -1,0 +1,8 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "CscCSCServiceWorksUIDLuBalance": "\u001b#CSC Service Works\nUID: %lu\nBalance: %lu.%02u USD\nLast Top-up: %lu.%02u USD\nTop-up Count: %lu\nCard Usages Left: %lu",
+    "CscCscServiceWorksUidLu": "\u001b#CSC Service Works\nUID: %lu\nNew Card\nCard Value: %lu.%02u USD\nCard Usages Left: %lu"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "scope": "app",
+  "includes": [
+    "../../about/locales"
+  ]
+}

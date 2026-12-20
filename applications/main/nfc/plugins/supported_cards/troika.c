@@ -1,4 +1,5 @@
 #include "nfc_supported_card_plugin.h"
+#include <locale/locale_strings.h>
 #include <core/check.h>
 
 #include <flipper_application/flipper_application.h>
@@ -204,19 +205,19 @@ static bool troika_parse(const NfcDevice* device, FuriString* parsed_data) {
             mosgortrans_parse_transport_block(&data->block[28], ground_result);
         bool is_tat_data_present = mosgortrans_parse_transport_block(&data->block[16], tat_result);
 
-        furi_string_cat_printf(parsed_data, "\e#Troyka card\n");
+        furi_string_cat_printf(parsed_data, L10N(TroikaTroykaCard));
         if(is_metro_data_present && !furi_string_empty(metro_result)) {
-            render_section_header(parsed_data, "Metro", 22, 21);
+            render_section_header(parsed_data, L10N(TroikaMetro), 22, 21);
             furi_string_cat_printf(parsed_data, "%s\n", furi_string_get_cstr(metro_result));
         }
 
         if(is_ground_data_present && !furi_string_empty(ground_result)) {
-            render_section_header(parsed_data, "Ediny", 22, 22);
+            render_section_header(parsed_data, L10N(TroikaEdiny), 22, 22);
             furi_string_cat_printf(parsed_data, "%s\n", furi_string_get_cstr(ground_result));
         }
 
         if(is_tat_data_present && !furi_string_empty(tat_result)) {
-            render_section_header(parsed_data, "TAT", 24, 23);
+            render_section_header(parsed_data, L10N(TroikaTAT), 24, 23);
             furi_string_cat_printf(parsed_data, "%s\n", furi_string_get_cstr(tat_result));
         }
 

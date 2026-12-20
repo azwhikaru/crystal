@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../lfrfid_i.h"
 #include <dolphin/dolphin.h>
 
@@ -21,24 +22,24 @@ void lfrfid_scene_saved_key_menu_on_enter(void* context) {
     LfRfid* app = context;
     Submenu* submenu = app->submenu;
 
-    submenu_add_item(
-        submenu, "Emulate", SubmenuIndexEmulate, lfrfid_scene_saved_key_menu_submenu_callback, app);
-    submenu_add_item(
-        submenu, "Write", SubmenuIndexWrite, lfrfid_scene_saved_key_menu_submenu_callback, app);
-    submenu_add_item(
+    submenu_add_item_ref(
+        submenu, L10N_REF(CommonEmulate), SubmenuIndexEmulate, lfrfid_scene_saved_key_menu_submenu_callback, app);
+    submenu_add_item_ref(
+        submenu, L10N_REF(CommonWrite), SubmenuIndexWrite, lfrfid_scene_saved_key_menu_submenu_callback, app);
+    submenu_add_item_ref(
         submenu,
-        "Write and set password",
+        L10N_REF(LfrfidWriteAndSetPassword),
         SubmenuIndexWriteAndSetPass,
         lfrfid_scene_saved_key_menu_submenu_callback,
         app);
-    submenu_add_item(
-        submenu, "Edit", SubmenuIndexEdit, lfrfid_scene_saved_key_menu_submenu_callback, app);
-    submenu_add_item(
-        submenu, "Rename", SubmenuIndexRename, lfrfid_scene_saved_key_menu_submenu_callback, app);
-    submenu_add_item(
-        submenu, "Delete", SubmenuIndexDelete, lfrfid_scene_saved_key_menu_submenu_callback, app);
-    submenu_add_item(
-        submenu, "Info", SubmenuIndexInfo, lfrfid_scene_saved_key_menu_submenu_callback, app);
+    submenu_add_item_ref(
+        submenu, L10N_REF(CommonEdit), SubmenuIndexEdit, lfrfid_scene_saved_key_menu_submenu_callback, app);
+    submenu_add_item_ref(
+        submenu, L10N_REF(CommonRename), SubmenuIndexRename, lfrfid_scene_saved_key_menu_submenu_callback, app);
+    submenu_add_item_ref(
+        submenu, L10N_REF(CommonDelete), SubmenuIndexDelete, lfrfid_scene_saved_key_menu_submenu_callback, app);
+    submenu_add_item_ref(
+        submenu, L10N_REF(CommonInfo), SubmenuIndexInfo, lfrfid_scene_saved_key_menu_submenu_callback, app);
 
     submenu_set_selected_item(
         submenu, scene_manager_get_scene_state(app->scene_manager, LfRfidSceneSavedKeyMenu));

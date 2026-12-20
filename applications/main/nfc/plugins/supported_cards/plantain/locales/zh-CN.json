@@ -1,0 +1,17 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "PlantainAmountRub": "金额：%d 卢布",
+    "PlantainBalanceRub": "余额：%ld 卢布\n",
+    "PlantainLastPay": "上次付款：%02d.%02d.%04d %02d:%02d\n",
+    "PlantainNumber": "卡号：",
+    "PlantainPlantainCard": "\u001b#Plantain 卡\n",
+    "PlantainTariffRub": "票价：%d 卢布\n",
+    "PlantainTripStart": "行程开始：%02d.%02d.%04d %02d:%02d\n",
+    "PlantainTrips": "行程：%d\n",
+    "PlantainTripsGround": "地面交通行程：%d\n",
+    "PlantainTripsMetro": "地铁行程：%d\n",
+    "PlantainValidator": "验票机：%d\n"
+  }
+}

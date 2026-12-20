@@ -1,0 +1,19 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "MykeyBlank": "空白：%s\n",
+    "MykeyBrickedBlock6Is0": "\u001b#已锁死！\n第 6 块为 0！",
+    "MykeyCurrentCreditEuros": "当前余额：%d.%02d 欧元\n",
+    "MykeyLockID": "锁 ID：%s",
+    "MykeyMaybe": "可能",
+    "MykeyMyKey": "\u001b#MyKey\n",
+    "MykeyNo": "否",
+    "MykeyNoHistoryAvailable": "无历史记录！",
+    "MykeyOpCount": "\n操作次数：%zu\n",
+    "MykeyOpHistoryNewestFirst": "操作历史（最新优先）：",
+    "MykeyProdDate": "生产日期：%02X/%02X/%04X\n",
+    "MykeySerial": "序列号：%08lX\n",
+    "MykeyYes": "是"
+  }
+}

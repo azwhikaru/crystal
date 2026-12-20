@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 enum VarItemListIndex {
@@ -86,9 +87,9 @@ void momentum_app_scene_misc_vgm_on_enter(void* context) {
     VariableItem* item;
     uint8_t value_index;
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Foreground",
+        L10N_REF(MomentumAppForeground),
         vgm_colors_count,
         momentum_app_scene_misc_vgm_foreground_changed,
         app);
@@ -119,9 +120,9 @@ void momentum_app_scene_misc_vgm_on_enter(void* context) {
         variable_item_set_current_value_text(item, str);
     }
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Background",
+        L10N_REF(MomentumAppBackground),
         vgm_colors_count,
         momentum_app_scene_misc_vgm_background_changed,
         app);

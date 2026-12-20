@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 void nfc_scene_delete_widget_callback(GuiButtonType result, InputType type, void* context) {
@@ -14,18 +15,26 @@ void nfc_scene_delete_on_enter(void* context) {
     FuriString* temp_str;
     temp_str = furi_string_alloc();
 
-    furi_string_printf(temp_str, "\e#Delete %s?\e#", furi_string_get_cstr(nfc->file_name));
+    furi_string_printf(temp_str, L10N(ArchiveDeleteS), furi_string_get_cstr(nfc->file_name));
     widget_add_text_box_element(
         nfc->widget, 0, 0, 128, 23, AlignCenter, AlignCenter, furi_string_get_cstr(temp_str), false);
-    widget_add_button_element(
-        nfc->widget, GuiButtonTypeLeft, "Cancel", nfc_scene_delete_widget_callback, nfc);
-    widget_add_button_element(
-        nfc->widget, GuiButtonTypeRight, "Delete", nfc_scene_delete_widget_callback, nfc);
+    widget_add_button_element_ref(
+        nfc->widget,
+        GuiButtonTypeLeft,
+        L10N_REF(CommonCancel),
+        nfc_scene_delete_widget_callback,
+        nfc);
+    widget_add_button_element_ref(
+        nfc->widget,
+        GuiButtonTypeRight,
+        L10N_REF(CommonDelete),
+        nfc_scene_delete_widget_callback,
+        nfc);
 
     size_t uid_len;
     const uint8_t* uid = nfc_device_get_uid(nfc->nfc_device, &uid_len);
 
-    furi_string_set(temp_str, "UID:");
+    furi_string_set(temp_str, L10N(NfcUID));
     for(size_t i = 0; i < uid_len; i++) {
         furi_string_cat_printf(temp_str, " %02X", uid[i]);
     }

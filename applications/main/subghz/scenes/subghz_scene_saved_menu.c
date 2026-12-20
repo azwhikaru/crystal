@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../subghz_i.h" // IWYU pragma: keep
 
 enum SubmenuIndex {
@@ -15,48 +16,45 @@ void subghz_scene_saved_menu_submenu_callback(void* context, uint32_t index) {
 
 void subghz_scene_saved_menu_on_enter(void* context) {
     SubGhz* subghz = context;
-    submenu_add_item(
+    submenu_add_item_ref(
         subghz->submenu,
-        "Emulate",
+        L10N_REF(CommonEmulate),
         SubmenuIndexEmulate,
         subghz_scene_saved_menu_submenu_callback,
         subghz);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         subghz->submenu,
-        "Rename",
+        L10N_REF(CommonRename),
         SubmenuIndexEdit,
         subghz_scene_saved_menu_submenu_callback,
         subghz);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         subghz->submenu,
-        "Delete",
+        L10N_REF(CommonDelete),
         SubmenuIndexDelete,
         subghz_scene_saved_menu_submenu_callback,
         subghz);
 
     if(!isnanf(subghz_txrx_get_latitude(subghz->txrx)) ||
        !isnanf(subghz_txrx_get_longitude(subghz->txrx)) || subghz->gps) {
-        submenu_add_item(
+        submenu_add_item_ref(
             subghz->submenu,
-            "Geographic info",
+            L10N_REF(SubghzGeographicInfo),
             SubmenuIndexGeo,
             subghz_scene_saved_menu_submenu_callback,
             subghz);
     }
 
-    submenu_add_lockable_item(
+    submenu_add_lockable_item_ref(
         subghz->submenu,
-        "Signal Settings",
+        L10N_REF(SubghzSignalSettings),
         SubmenuIndexSignalSettings,
         subghz_scene_saved_menu_submenu_callback,
         subghz,
         !furi_hal_rtc_is_flag_set(FuriHalRtcFlagDebug),
-        "Enable\n"
-        "Settings >\n"
-        "System >\n"
-        "Debug");
+        L10N_REF(InfraredEnableSettingsSystemDebug));
 
     submenu_set_selected_item(
         subghz->submenu,

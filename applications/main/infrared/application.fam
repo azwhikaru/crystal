@@ -2,6 +2,7 @@ App(
     appid="infrared",
     name="Infrared",
     apptype=FlipperAppType.MENUEXTERNAL,
+    fap_locales="locales",
     entry_point="infrared_app",
     targets=["f7"],
     icon="A_Infrared_14",

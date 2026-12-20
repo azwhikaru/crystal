@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 void momentum_app_scene_interface_graphics_pack_submenu_callback(void* context, uint32_t index) {
@@ -9,8 +10,8 @@ void momentum_app_scene_interface_graphics_pack_on_enter(void* context) {
     MomentumApp* app = context;
     Submenu* submenu = app->submenu;
 
-    submenu_add_item(
-        submenu, "Default", 0, momentum_app_scene_interface_graphics_pack_submenu_callback, app);
+    submenu_add_item_ref(
+        submenu, L10N_REF(SystemDefault), 0, momentum_app_scene_interface_graphics_pack_submenu_callback, app);
 
     for(size_t i = 0; i < CharList_size(app->asset_pack_names); i++) {
         submenu_add_item(
@@ -21,7 +22,7 @@ void momentum_app_scene_interface_graphics_pack_on_enter(void* context) {
             app);
     }
 
-    submenu_set_header(submenu, "Choose Asset Pack:");
+    submenu_set_header_ref(submenu, L10N_REF(MomentumAppChooseAssetPack));
 
     submenu_set_selected_item(submenu, app->asset_pack_index);
 

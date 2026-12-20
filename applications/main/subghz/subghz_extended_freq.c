@@ -12,7 +12,7 @@ static int32_t subghz_extended_freq_apply(void* context) {
     FURI_LOG_D(TAG, "Loading settings");
 
     bool is_extended_i = false;
-    bool is_bypassed = false;
+    bool is_bypassed = true;
     Storage* storage = furi_record_open(RECORD_STORAGE);
     FlipperFormat* file = flipper_format_file_alloc(storage);
 

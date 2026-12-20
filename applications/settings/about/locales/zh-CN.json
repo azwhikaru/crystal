@@ -1,0 +1,22 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AboutDFDBDCDSS": "%d.F%dB%dC%d %s:%s %s\n",
+    "AboutFCCIDSICS": "FCC ID: %s\nIC: %s",
+    "AboutFWVersionInfo": "固件版本：",
+    "AboutFirmwareInfo": "固件信息：",
+    "AboutFlipperDevicesIncSuiteB5512803": "Flipper Devices Inc.\nSuite B #551, 2803\nPhiladelphia Pike, Claymont\nDE, USA 19703\n",
+    "AboutForAllComplianceCertificatesPleaseVisitWww": "合规认证资料\n请访问：\nwww.flipp.dev/compliance",
+    "AboutHWVersionInfo": "硬件版本：",
+    "AboutHardwareInfo": "硬件信息：",
+    "AboutMomentumFwDev": "momentum-fw.dev",
+    "AboutNoInfo": "无信息\n",
+    "AboutNone": "无",
+    "AboutPrev": "上一页",
+    "AboutProductSModelS": "产品：%s\n型号：%s",
+    "AboutSerialNumber": "序列号：\n",
+    "CommonNext": "下一页",
+    "CommonUnknown": "未知"
+  }
+}

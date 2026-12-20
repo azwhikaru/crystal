@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "momentum_app.h"
 #include <string.h>
 
@@ -124,8 +125,8 @@ bool momentum_app_apply(MomentumApp* app) {
     if(app->show_slideshow) {
         callback_reboot(NULL);
     } else if(app->require_reboot) {
-        popup_set_header(app->popup, "Rebooting...", 64, 26, AlignCenter, AlignCenter);
-        popup_set_text(app->popup, "Applying changes...", 64, 40, AlignCenter, AlignCenter);
+        popup_set_header_ref(app->popup, L10N_REF(MomentumAppRebooting), 64, 26, AlignCenter, AlignCenter);
+        popup_set_text_ref(app->popup, L10N_REF(MomentumAppApplyingChanges), 64, 40, AlignCenter, AlignCenter);
         popup_set_callback(app->popup, callback_reboot);
         popup_set_context(app->popup, app);
         popup_set_timeout(app->popup, 1000);
@@ -134,8 +135,8 @@ bool momentum_app_apply(MomentumApp* app) {
         return true;
     } else if(app->apply_pack) {
         asset_packs_free();
-        popup_set_header(app->popup, "Reloading...", 64, 26, AlignCenter, AlignCenter);
-        popup_set_text(app->popup, "Applying asset pack...", 64, 40, AlignCenter, AlignCenter);
+        popup_set_header_ref(app->popup, L10N_REF(MomentumAppReloading), 64, 26, AlignCenter, AlignCenter);
+        popup_set_text_ref(app->popup, L10N_REF(MomentumAppApplyingAssetPack), 64, 40, AlignCenter, AlignCenter);
         popup_set_callback(app->popup, NULL);
         popup_set_context(app->popup, NULL);
         popup_set_timeout(app->popup, 0);
@@ -175,7 +176,8 @@ static void
             furi_string_right(label, trim + 2);
         }
     }
-    CharList_push_back(app->mainmenu_app_labels, strdup(furi_string_get_cstr(label)));
+    LocaleResource display_label = locale_app_ref(furi_string_get_cstr(label));
+    CharList_push_back(app->mainmenu_app_labels, strdup(locale_resource_text(display_label)));
 }
 
 void momentum_app_push_mainmenu_app(MomentumApp* app, FuriString* exe) {
@@ -386,6 +388,7 @@ MomentumApp* momentum_app_alloc() {
     flipper_format_free(file);
 
     file = flipper_format_file_alloc(app->storage);
+    app->subghz_bypass = true;
     if(flipper_format_file_open_existing(file, "/ext/subghz/assets/extend_range.txt")) {
         flipper_format_read_bool(file, "use_ext_range_at_own_risk", &app->subghz_extend, 1);
         flipper_format_read_bool(file, "ignore_default_tx_region", &app->subghz_bypass, 1);

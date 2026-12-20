@@ -1,0 +1,11 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "HotelsHotel": "\u001b#Hotel\n%s",
+    "HotelsOnity": "Onity",
+    "HotelsSaflok": "Saflok",
+    "HotelsUnknown": "Unknown",
+    "HotelsVingCard": "VingCard"
+  }
+}

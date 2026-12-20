@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../lfrfid_i.h"
 #include <dolphin/dolphin.h>
 
@@ -19,47 +20,41 @@ void lfrfid_scene_extra_actions_on_enter(void* context) {
     LfRfid* app = context;
     Submenu* submenu = app->submenu;
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Read ASK (FDX,Regular)",
+        L10N_REF(LfrfidReadASKFDXRegular),
         SubmenuIndexASK,
         lfrfid_scene_extra_actions_submenu_callback,
         app);
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Read PSK (Indala)",
+        L10N_REF(LfrfidReadPSKIndala),
         SubmenuIndexPSK,
         lfrfid_scene_extra_actions_submenu_callback,
         app);
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Clear T5577 Password",
+        L10N_REF(LfrfidClearT5577Password),
         SubmenuIndexClearT5577,
         lfrfid_scene_extra_actions_submenu_callback,
         app);
 
-    submenu_add_lockable_item(
+    submenu_add_lockable_item_ref(
         submenu,
-        "Read RAW RFID data",
+        L10N_REF(LfrfidReadRAWRFIDData),
         SubmenuIndexRAW,
         lfrfid_scene_extra_actions_submenu_callback,
         app,
         !furi_hal_rtc_is_flag_set(FuriHalRtcFlagDebug),
-        "Enable\n"
-        "Settings >\n"
-        "System >\n"
-        "Debug");
-    submenu_add_lockable_item(
+        L10N_REF(InfraredEnableSettingsSystemDebug));
+    submenu_add_lockable_item_ref(
         submenu,
-        "Emulate RAW RFID data",
+        L10N_REF(LfrfidEmulateRAWRFIDData),
         SubmenuIndexRAWEmulate,
         lfrfid_scene_extra_actions_submenu_callback,
         app,
         !furi_hal_rtc_is_flag_set(FuriHalRtcFlagDebug),
-        "Enable\n"
-        "Settings >\n"
-        "System >\n"
-        "Debug");
+        L10N_REF(InfraredEnableSettingsSystemDebug));
 
     submenu_set_selected_item(
         submenu, scene_manager_get_scene_state(app->scene_manager, LfRfidSceneExtraActions));

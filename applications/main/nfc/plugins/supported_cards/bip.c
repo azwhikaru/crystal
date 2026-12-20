@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 
@@ -274,10 +275,7 @@ static bool bip_parse(const NfcDevice* device, FuriString* parsed_data) {
         // Print basic info
         furi_string_printf(
             parsed_data,
-            "\e#Tarjeta Bip!\n"
-            "Card Number: %lu\n"
-            "Balance: $%hu (flags %hu)\n"
-            "Current Trip Window Ends:\n  @",
+            L10N(BipTarjetaBipCardNumberBalanceFlagsCurrent),
             bip_data.card_id,
             bip_data.balance,
             bip_data.flags);
@@ -295,7 +293,7 @@ static bool bip_parse(const NfcDevice* device, FuriString* parsed_data) {
         }
 
         // Print top-ups, newest first
-        furi_string_cat_printf(parsed_data, "\n\e#Last Top-ups");
+        furi_string_cat_printf(parsed_data, "%s", L10N(BipLastTopUps));
         for(size_t i = 0; i < 3; i++) {
             const BipTransaction* top_up = &bip_data.top_ups[(3u + newest_top_up - i) % 3];
             furi_string_cat_printf(parsed_data, "\n+$%d\n  @", top_up->amount);
@@ -313,7 +311,7 @@ static bool bip_parse(const NfcDevice* device, FuriString* parsed_data) {
         }
 
         // Print charges
-        furi_string_cat_printf(parsed_data, "\n\e#Last Charges (Trips)");
+        furi_string_cat_printf(parsed_data, "%s", L10N(BipLastChargesTrips));
         for(size_t i = 0; i < 3; i++) {
             const BipTransaction* charge = &bip_data.charges[(3u + newest_charge - i) % 3];
             furi_string_cat_printf(parsed_data, "\n-$%d\n  @", charge->amount);

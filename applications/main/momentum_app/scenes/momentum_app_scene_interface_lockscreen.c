@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 enum VarItemListIndex {
@@ -19,7 +20,7 @@ void momentum_app_scene_interface_lockscreen_var_item_list_callback(void* contex
 static void momentum_app_scene_interface_lockscreen_lock_on_boot_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     momentum_settings.lock_on_boot = value;
     app->save_settings = true;
 }
@@ -27,7 +28,7 @@ static void momentum_app_scene_interface_lockscreen_lock_on_boot_changed(Variabl
 static void momentum_app_scene_interface_lockscreen_bad_pins_format_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     momentum_settings.bad_pins_format = value;
     app->save_settings = true;
 }
@@ -36,7 +37,7 @@ static void
     momentum_app_scene_interface_lockscreen_allow_locked_rpc_usb_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     momentum_settings.allow_locked_rpc_usb = value;
     app->save_settings = true;
 }
@@ -45,7 +46,7 @@ static void
     momentum_app_scene_interface_lockscreen_allow_locked_rpc_ble_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     momentum_settings.allow_locked_rpc_ble = value;
     app->save_settings = true;
 }
@@ -54,7 +55,7 @@ static void
     momentum_app_scene_interface_lockscreen_lockscreen_poweroff_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     momentum_settings.lockscreen_poweroff = value;
     app->save_settings = true;
 }
@@ -62,7 +63,7 @@ static void
 static void momentum_app_scene_interface_lockscreen_lockscreen_time_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     momentum_settings.lockscreen_time = value;
     app->save_settings = true;
 }
@@ -71,7 +72,7 @@ static void
     momentum_app_scene_interface_lockscreen_lockscreen_seconds_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     momentum_settings.lockscreen_seconds = value;
     app->save_settings = true;
 }
@@ -79,7 +80,7 @@ static void
 static void momentum_app_scene_interface_lockscreen_lockscreen_date_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     momentum_settings.lockscreen_date = value;
     app->save_settings = true;
 }
@@ -88,7 +89,7 @@ static void
     momentum_app_scene_interface_lockscreen_lockscreen_statusbar_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     momentum_settings.lockscreen_statusbar = value;
     app->save_settings = true;
 }
@@ -96,7 +97,7 @@ static void
 static void momentum_app_scene_interface_lockscreen_lockscreen_prompt_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     momentum_settings.lockscreen_prompt = value;
     app->save_settings = true;
 }
@@ -105,7 +106,7 @@ static void
     momentum_app_scene_interface_lockscreen_lockscreen_transparent_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     momentum_settings.lockscreen_transparent = value;
     app->save_settings = true;
 }
@@ -114,7 +115,7 @@ static void
     momentum_app_scene_interface_lockscreen_lockscreen_skip_animation_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     momentum_settings.lockscreen_skip_animation = value;
     app->save_settings = true;
 }
@@ -124,120 +125,120 @@ void momentum_app_scene_interface_lockscreen_on_enter(void* context) {
     VariableItemList* var_item_list = app->var_item_list;
     VariableItem* item;
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Lock on Boot if PIN set",
+        L10N_REF(MomentumAppLockOnBootIfPINSet),
         2,
         momentum_app_scene_interface_lockscreen_lock_on_boot_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.lock_on_boot);
-    variable_item_set_current_value_text(item, momentum_settings.lock_on_boot ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, momentum_settings.lock_on_boot ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Format on 10 Bad PINs",
+        L10N_REF(MomentumAppFormatOn10BadPINs),
         2,
         momentum_app_scene_interface_lockscreen_bad_pins_format_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.bad_pins_format);
-    variable_item_set_current_value_text(item, momentum_settings.bad_pins_format ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, momentum_settings.bad_pins_format ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Allow USB RPC While Locked",
+        L10N_REF(MomentumAppAllowUSBRPCWhileLocked),
         2,
         momentum_app_scene_interface_lockscreen_allow_locked_rpc_usb_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.allow_locked_rpc_usb);
-    variable_item_set_current_value_text(
-        item, momentum_settings.allow_locked_rpc_usb ? "ON" : "OFF");
+    variable_item_set_current_value_ref(
+        item, momentum_settings.allow_locked_rpc_usb ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Allow BLE RPC While Locked",
+        L10N_REF(MomentumAppAllowBLERPCWhileLocked),
         2,
         momentum_app_scene_interface_lockscreen_allow_locked_rpc_ble_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.allow_locked_rpc_ble);
-    variable_item_set_current_value_text(
-        item, momentum_settings.allow_locked_rpc_ble ? "ON" : "OFF");
+    variable_item_set_current_value_ref(
+        item, momentum_settings.allow_locked_rpc_ble ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Allow Poweroff",
+        L10N_REF(MomentumAppAllowPoweroff),
         2,
         momentum_app_scene_interface_lockscreen_lockscreen_poweroff_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.lockscreen_poweroff);
-    variable_item_set_current_value_text(
-        item, momentum_settings.lockscreen_poweroff ? "ON" : "OFF");
+    variable_item_set_current_value_ref(
+        item, momentum_settings.lockscreen_poweroff ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Show Time",
+        L10N_REF(MomentumAppShowTime),
         2,
         momentum_app_scene_interface_lockscreen_lockscreen_time_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.lockscreen_time);
-    variable_item_set_current_value_text(item, momentum_settings.lockscreen_time ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, momentum_settings.lockscreen_time ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Show Seconds",
+        L10N_REF(MomentumAppShowSeconds),
         2,
         momentum_app_scene_interface_lockscreen_lockscreen_seconds_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.lockscreen_seconds);
-    variable_item_set_current_value_text(
-        item, momentum_settings.lockscreen_seconds ? "ON" : "OFF");
+    variable_item_set_current_value_ref(
+        item, momentum_settings.lockscreen_seconds ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Show Date",
+        L10N_REF(MomentumAppShowDate),
         2,
         momentum_app_scene_interface_lockscreen_lockscreen_date_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.lockscreen_date);
-    variable_item_set_current_value_text(item, momentum_settings.lockscreen_date ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, momentum_settings.lockscreen_date ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Show Statusbar",
+        L10N_REF(MomentumAppShowStatusbar),
         2,
         momentum_app_scene_interface_lockscreen_lockscreen_statusbar_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.lockscreen_statusbar);
-    variable_item_set_current_value_text(
-        item, momentum_settings.lockscreen_statusbar ? "ON" : "OFF");
+    variable_item_set_current_value_ref(
+        item, momentum_settings.lockscreen_statusbar ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Unlock Prompt",
+        L10N_REF(MomentumAppUnlockPrompt),
         2,
         momentum_app_scene_interface_lockscreen_lockscreen_prompt_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.lockscreen_prompt);
-    variable_item_set_current_value_text(item, momentum_settings.lockscreen_prompt ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, momentum_settings.lockscreen_prompt ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Transparent (see animation)",
+        L10N_REF(MomentumAppTransparentSeeAnimation),
         2,
         momentum_app_scene_interface_lockscreen_lockscreen_transparent_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.lockscreen_transparent);
-    variable_item_set_current_value_text(
-        item, momentum_settings.lockscreen_transparent ? "ON" : "OFF");
+    variable_item_set_current_value_ref(
+        item, momentum_settings.lockscreen_transparent ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Skip Sliding Animation",
+        L10N_REF(MomentumAppSkipSlidingAnimation),
         2,
         momentum_app_scene_interface_lockscreen_lockscreen_skip_animation_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.lockscreen_skip_animation);
-    variable_item_set_current_value_text(
-        item, momentum_settings.lockscreen_skip_animation ? "ON" : "OFF");
+    variable_item_set_current_value_ref(
+        item, momentum_settings.lockscreen_skip_animation ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
     variable_item_list_set_enter_callback(
         var_item_list, momentum_app_scene_interface_lockscreen_var_item_list_callback, app);

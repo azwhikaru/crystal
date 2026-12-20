@@ -1,14 +1,24 @@
+#include <locale/locale_strings.h>
 #include "../lfrfid_i.h"
 
 void lfrfid_scene_retry_confirm_on_enter(void* context) {
     LfRfid* app = context;
     Widget* widget = app->widget;
 
-    widget_add_button_element(widget, GuiButtonTypeLeft, "Retry", lfrfid_widget_callback, app);
-    widget_add_button_element(widget, GuiButtonTypeRight, "Stay", lfrfid_widget_callback, app);
-    widget_add_string_element(widget, 64, 0, AlignCenter, AlignTop, FontPrimary, "Retry Reading?");
-    widget_add_string_element(
-        widget, 64, 13, AlignCenter, AlignTop, FontSecondary, "All unsaved data will be lost");
+    widget_add_button_element_ref(
+        widget, GuiButtonTypeLeft, L10N_REF(CommonRetry), lfrfid_widget_callback, app);
+    widget_add_button_element_ref(
+        widget, GuiButtonTypeRight, L10N_REF(CommonStay), lfrfid_widget_callback, app);
+    widget_add_string_element_ref(
+        widget, 64, 0, AlignCenter, AlignTop, FontPrimary, L10N_REF(CommonRetryReading));
+    widget_add_string_element_ref(
+        widget,
+        64,
+        13,
+        AlignCenter,
+        AlignTop,
+        FontSecondary,
+        L10N_REF(CommonAllUnsavedDataWillBeLost));
 
     view_dispatcher_switch_to_view(app->view_dispatcher, LfRfidViewWidget);
 }

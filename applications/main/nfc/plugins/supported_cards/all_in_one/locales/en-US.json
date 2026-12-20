@@ -1,0 +1,7 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AllInOneAllInOneNumberRidesLeft": "\u001b#All-In-One\nNumber: %lu\nRides left: %u"
+  }
+}

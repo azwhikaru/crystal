@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "nfc_app_i.h"
 #include "api/nfc_app_api_interface.h"
 #include "helpers/protocol_support/nfc_protocol_support.h"
@@ -258,7 +259,8 @@ void nfc_make_app_folders(NfcApp* instance) {
     furi_assert(instance);
 
     if(!storage_simply_mkdir(instance->storage, NFC_APP_FOLDER)) {
-        dialog_message_show_storage_error(instance->dialogs, "Cannot create\napp folder");
+        dialog_message_show_storage_error_ref(
+            instance->dialogs, L10N_REF(InfraredCannotCreateAppFolder));
     }
 }
 
@@ -269,7 +271,8 @@ bool nfc_save_file(NfcApp* instance, FuriString* path) {
     bool result = nfc_device_save(instance->nfc_device, furi_string_get_cstr(instance->file_path));
 
     if(!result) {
-        dialog_message_show_storage_error(instance->dialogs, "Cannot save\nkey file");
+        dialog_message_show_storage_error_ref(
+            instance->dialogs, L10N_REF(DialogsCannotSaveKeyFile));
     }
 
     return result;
@@ -376,7 +379,8 @@ bool nfc_load_file(NfcApp* instance, FuriString* path, bool show_dialog) {
     }
 
     if((!result) && (show_dialog)) {
-        dialog_message_show_storage_error(instance->dialogs, "Cannot load\nkey file");
+        dialog_message_show_storage_error_ref(
+            instance->dialogs, L10N_REF(DialogsCannotLoadKeyFile));
     }
 
     furi_string_free(load_path);
@@ -454,7 +458,8 @@ void nfc_append_filename_string_when_present(NfcApp* instance, FuriString* strin
     furi_assert(string);
 
     if(!furi_string_empty(instance->file_name)) {
-        furi_string_cat_printf(string, "Name: %s\n", furi_string_get_cstr(instance->file_name));
+        furi_string_cat_printf(
+            string, L10N(LfrfidNameS), furi_string_get_cstr(instance->file_name));
     }
 }
 
@@ -463,9 +468,15 @@ static bool nfc_is_hal_ready(void) {
         // No connection to the chip, show an error screen
         DialogsApp* dialogs = furi_record_open(RECORD_DIALOGS);
         DialogMessage* message = dialog_message_alloc();
-        dialog_message_set_header(message, "Error: NFC Chip Failed", 64, 0, AlignCenter, AlignTop);
-        dialog_message_set_text(
-            message, "Send error photo via\nsupport.flipper.net", 0, 63, AlignLeft, AlignBottom);
+        dialog_message_set_header_ref(
+            message, L10N_REF(NfcErrorNFCChipFailed), 64, 0, AlignCenter, AlignTop);
+        dialog_message_set_text_ref(
+            message,
+            L10N_REF(NfcSendErrorPhotoViaSupportFlipperNet),
+            0,
+            63,
+            AlignLeft,
+            AlignBottom);
         dialog_message_set_icon(message, &I_err_09, 128 - 25, 64 - 25);
         dialog_message_show(dialogs, message);
         dialog_message_free(message);

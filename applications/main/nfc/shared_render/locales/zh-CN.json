@@ -1,0 +1,19 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "NfcATQA02X02X": "\nATQA: %02X %02X  ",
+    "NfcAllPagesAreUnlocked": "\u001b#所有页面已解锁！",
+    "NfcAlreadyUnlocked": "\u001b#已解锁！",
+    "NfcCounterULu": "\n计数器 %u：%lu",
+    "NfcPACK": "\nPACK: ",
+    "NfcPagesReadUU": "\n已读页面：%u/%u",
+    "NfcPassword": "\n密码：",
+    "NfcPasswordProtectedPages": "\n部分页面受密码保护！",
+    "NfcSAK02X": "\nSAK: %02X",
+    "NfcSomePagesAreLocked": "\u001b#部分页面已锁定！",
+    "NfcTechISO14443CNFCA": "技术：ISO 14443-%c (NFC-A)\n",
+    "NfcThisCardDoesNotSupportPasswordProtection": "\n此卡不支持\n密码保护！",
+    "NfcUID": "UID:"
+  }
+}

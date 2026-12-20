@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 enum VarItemListIndex {
@@ -26,7 +27,7 @@ static void momentum_app_scene_protocols_subghz_extend_changed(VariableItem* ite
 static void momentum_app_scene_protocols_file_naming_prefix_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "After" : "Before");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(MomentumAppAfter) : L10N_REF(MomentumAppBefore));
     momentum_settings.file_naming_prefix_after = value;
     app->save_settings = true;
 }
@@ -36,40 +37,40 @@ void momentum_app_scene_protocols_on_enter(void* context) {
     VariableItemList* var_item_list = app->var_item_list;
     VariableItem* item;
 
-    item = variable_item_list_add(var_item_list, "SubGHz Freqs", 0, NULL, app);
-    variable_item_set_current_value_text(item, ">");
+    item = variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppSubGHzFreqs), 0, NULL, app);
+    variable_item_set_current_value_ref(item, L10N_REF(GuiRightArrow));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "SubGHz Bypass Region Lock",
+        L10N_REF(MomentumAppSubGHzBypassRegionLock),
         2,
         momentum_app_scene_protocols_subghz_bypass_changed,
         app);
     variable_item_set_current_value_index(item, app->subghz_bypass);
-    variable_item_set_current_value_text(item, app->subghz_bypass ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, app->subghz_bypass ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "SubGHz Extend Freq Bands",
+        L10N_REF(MomentumAppSubGHzExtendFreqBands),
         2,
         momentum_app_scene_protocols_subghz_extend_changed,
         app);
     variable_item_set_current_value_index(item, app->subghz_extend);
-    variable_item_set_current_value_text(item, app->subghz_extend ? "ON" : "OFF");
-    variable_item_set_locked(item, !app->subghz_bypass, "Must bypass\nregion lock\nfirst!");
+    variable_item_set_current_value_ref(item, app->subghz_extend ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
+    variable_item_set_locked_ref(item, !app->subghz_bypass, L10N_REF(MomentumAppMustBypassRegionLockFirst));
 
-    item = variable_item_list_add(var_item_list, "GPIO Pins", 0, NULL, app);
-    variable_item_set_current_value_text(item, ">");
+    item = variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppGPIOPins), 0, NULL, app);
+    variable_item_set_current_value_ref(item, L10N_REF(GuiRightArrow));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "File Naming Prefix",
+        L10N_REF(MomentumAppFileNamingPrefix),
         2,
         momentum_app_scene_protocols_file_naming_prefix_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.file_naming_prefix_after);
-    variable_item_set_current_value_text(
-        item, momentum_settings.file_naming_prefix_after ? "After" : "Before");
+    variable_item_set_current_value_ref(
+        item, momentum_settings.file_naming_prefix_after ? L10N_REF(MomentumAppAfter) : L10N_REF(MomentumAppBefore));
 
     variable_item_list_set_enter_callback(
         var_item_list, momentum_app_scene_protocols_var_item_list_callback, app);
@@ -103,18 +104,12 @@ bool momentum_app_scene_protocols_on_event(void* context, SceneManagerEvent even
             bool change = !value; // Change without confirm if going from ON to OFF
             if(value) {
                 DialogMessage* msg = dialog_message_alloc();
-                dialog_message_set_header(msg, "Are you sure?", 64, 4, AlignCenter, AlignTop);
-                dialog_message_set_buttons(msg, "No", NULL, "Yes");
-                dialog_message_set_text(
+                dialog_message_set_header_ref(msg, L10N_REF(MomentumAppAreYouSure), 64, 4, AlignCenter, AlignTop);
+                dialog_message_set_buttons_ref(msg, L10N_REF(NfcNo), (LocaleResource){0}, L10N_REF(NfcYes));
+                dialog_message_set_text_ref(
                     msg,
-                    (event.event == VarItemListIndexSubghzBypass) ? "Unlocks TX to 300-350,\n"
-                                                                    "387-467, 779-928 MHz\n"
-                                                                    "Use responsibly, check\n"
-                                                                    "local laws" :
-                                                                    "Extends TX to 281-361,\n"
-                                                                    "378-481, 749-962 MHz\n"
-                                                                    "Use at own risk, may\n"
-                                                                    "damage Flipper",
+                    (event.event == VarItemListIndexSubghzBypass) ? L10N_REF(MomentumAppUnlocksTXTo300350387) :
+                                                                    L10N_REF(MomentumAppExtendsTXTo281361378),
                     64,
                     36,
                     AlignCenter,
@@ -138,7 +133,7 @@ bool momentum_app_scene_protocols_on_event(void* context, SceneManagerEvent even
                 value = !value;
             }
             variable_item_set_current_value_index(item, value);
-            variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+            variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
             break;
         }
         case VarItemListIndexGpioPins:

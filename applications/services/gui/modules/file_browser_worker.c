@@ -16,7 +16,7 @@
 
 #define ASSETS_DIR          "assets"
 #define BROWSER_ROOT        STORAGE_EXT_PATH_PREFIX
-#define FILE_NAME_LEN_MAX   254
+#define FILE_NAME_LEN_MAX   STORAGE_MAX_NAME_LENGTH
 #define LONG_LOAD_THRESHOLD 100
 
 typedef enum {
@@ -184,7 +184,7 @@ static bool browser_folder_init(
     Storage* storage = furi_record_open(RECORD_STORAGE);
     File* directory = storage_file_alloc(storage);
 
-    char name_temp[FILE_NAME_LEN_MAX];
+    char* name_temp = malloc(FILE_NAME_LEN_MAX);
     FuriString* name_str;
     name_str = furi_string_alloc();
 
@@ -218,6 +218,7 @@ static bool browser_folder_init(
         }
     }
 
+    free(name_temp);
     furi_string_free(name_str);
 
     storage_dir_close(directory);
@@ -239,7 +240,7 @@ static bool browser_folder_load_chunked(
     Storage* storage = furi_record_open(RECORD_STORAGE);
     File* directory = storage_file_alloc(storage);
 
-    char name_temp[FILE_NAME_LEN_MAX];
+    char* name_temp = malloc(FILE_NAME_LEN_MAX);
     FuriString* name_str;
     name_str = furi_string_alloc();
 
@@ -296,6 +297,7 @@ static bool browser_folder_load_chunked(
         }
     } while(0);
 
+    free(name_temp);
     furi_string_free(name_str);
 
     storage_dir_close(directory);

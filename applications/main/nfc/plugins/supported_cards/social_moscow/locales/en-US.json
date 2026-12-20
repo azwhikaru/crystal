@@ -1,0 +1,9 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "SocialMoscowGround": "Ground",
+    "SocialMoscowMetro": "Metro",
+    "SocialMoscowSocialArdNumberOMCValidFor": "\u001b#Social \u001bcard\nNumber: %lx %x %llx %x\nOMC: %llx\nValid for: %02x/%02x %02x%02x\n"
+  }
+}

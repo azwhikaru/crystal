@@ -1,0 +1,8 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "CscCSCServiceWorksUIDLuBalance": "\u001b#CSC Service Works\nUID: %lu\n余额：%lu.%02u USD\n上次充值：%lu.%02u USD\n充值次数：%lu\n剩余使用次数：%lu",
+    "CscCscServiceWorksUidLu": "\u001b#CSC Service Works\nUID: %lu\n新卡\n卡片金额：%lu.%02u USD\n剩余使用次数：%lu"
+  }
+}

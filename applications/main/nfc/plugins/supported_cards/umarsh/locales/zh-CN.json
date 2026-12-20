@@ -1,0 +1,13 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "UmarshExpires": "\n到期：%02u.%02u.%u",
+    "UmarshExpiresS": "\n有效期：%s",
+    "UmarshLastRefill": "\n最近充值：%02u.%02u.%u",
+    "UmarshLastRefillS": "\n上次充值：%s",
+    "UmarshUmarshCardNumberRegionTerminalNumberRefill": "\u001b#Umarsh\n卡号：%lu\n地区：%02u\n终端号：%lu\n充值次数：%u\n余额：%u.%02u 卢布",
+    "UmarshValidTo": "\n有效至：%02u.%02u.%u",
+    "UmarshValidToS": "\n有效至：%s"
+  }
+}

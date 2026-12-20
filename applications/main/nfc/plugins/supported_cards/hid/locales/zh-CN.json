@@ -1,0 +1,7 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "HidHIDCardBit": "\u001b#HID 卡\n%d 位\n%llx"
+  }
+}

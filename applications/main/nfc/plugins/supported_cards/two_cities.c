@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application/flipper_application.h>
 
@@ -157,7 +158,7 @@ static bool two_cities_parse(const NfcDevice* device, FuriString* parsed_data) {
 
         furi_string_printf(
             parsed_data,
-            "\e#Troika+Plantain\nPN: %lluX\nPB: %lu rur.\nTN: %lu\nTB: %u rur.\n",
+            L10N(TwoCitiesTroikaPlantainPNXPBRurTN),
             card_number,
             balance,
             troika_number,

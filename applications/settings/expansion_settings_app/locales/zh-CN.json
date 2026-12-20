@@ -1,0 +1,10 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "CommonLPUART": "LPUART",
+    "CommonNone": "无",
+    "CommonUSART": "USART",
+    "ExpansionSettingsAppListenUART": "UART 监听"
+  }
+}

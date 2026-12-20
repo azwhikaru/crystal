@@ -1,0 +1,10 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "ZolotayaKoronaLastRefillAmountLu02uRUR": "\nLast refill amount: %lu.%02u RUR\nRefill counter: %u\nLast refill: %s at %s\nRefill machine id: %u",
+    "ZolotayaKoronaLastTripSAtSTrack": "\nLast trip: %s at %s\nTrack number: %u\nValidator: %c%06lu",
+    "ZolotayaKoronaStatusUSequenceNumUDiscount": "\nStatus: %u\nSequence num: %u\nDiscount code: %u",
+    "ZolotayaKoronaZolotayaKoronaCardNumberU": "\u001b#Zolotaya korona\nCard number: %u%015llu\nRegion: %u\nBalance: %lu.%02u RUR\nPrev. balance: %lu.%02u RUR"
+  }
+}

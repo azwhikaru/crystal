@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "rpc_i.h"
 #include <gui/gui_i.h>
 #include <assets_icons.h>
@@ -308,8 +309,9 @@ static void rpc_system_gui_virtual_display_render_callback(Canvas* canvas, void*
 
     if(!rpc_gui->virtual_display_not_empty) {
         canvas_set_font(canvas, FontPrimary);
-        canvas_draw_str_aligned(canvas, 64, 20, AlignCenter, AlignCenter, "Virtual Display");
-        canvas_draw_str_aligned(canvas, 64, 36, AlignCenter, AlignCenter, "Waiting for frames...");
+        canvas_draw_str_aligned(canvas, 64, 20, AlignCenter, AlignCenter, L10N(RpcVirtualDisplay));
+        canvas_draw_str_aligned(
+            canvas, 64, 36, AlignCenter, AlignCenter, L10N(RpcWaitingForFrames));
         return;
     }
 

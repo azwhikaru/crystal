@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "desktop_i.h"
 
 #include <cli/cli_vcp.h>
@@ -85,7 +86,7 @@ static void desktop_clock_draw_callback(Canvas* canvas, void* context) {
 
     Desktop* desktop = context;
 
-    canvas_set_font(canvas, FontPrimary);
+    canvas_set_font(canvas, FontKeyboard);
 
     uint8_t hour = desktop->clock.hour;
     if(desktop->clock.format_12) {
@@ -463,11 +464,11 @@ int32_t desktop_shutdown(void* context) {
     if(result != LoaderStatusOk) {
         // Mimic applications/settings/power_settings_app/scenes/power_settings_scene_power_off.c
         DialogMessage* message = dialog_message_alloc();
-        dialog_message_set_header(message, "Turn Off Device?", 64, 0, AlignCenter, AlignTop);
-        dialog_message_set_text(
-            message, "   I will be\nwaiting for\n you here...", 78, 14, AlignLeft, AlignTop);
+        dialog_message_set_header_ref(message, L10N_REF(PowerSettingsAppTurnOffDevice), 64, 0, AlignCenter, AlignTop);
+        dialog_message_set_text_ref(
+            message, L10N_REF(PowerSettingsAppIWillBeWaitingForYouHere), 78, 14, AlignLeft, AlignTop);
         dialog_message_set_icon(message, &I_dolph_cry_49x54, 14, 10);
-        dialog_message_set_buttons(message, "Cancel", NULL, "Power Off");
+        dialog_message_set_buttons_ref(message, L10N_REF(CommonCancel), (LocaleResource){0}, L10N_REF(PowerSettingsAppPowerOff));
         DialogMessageButton res = dialog_message_show(furi_record_open(RECORD_DIALOGS), message);
         furi_record_close(RECORD_DIALOGS);
         dialog_message_free(message);

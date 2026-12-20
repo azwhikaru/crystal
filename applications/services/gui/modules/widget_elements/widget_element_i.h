@@ -43,6 +43,15 @@ WidgetElement* widget_element_string_multiline_create(
     Font font,
     const char* text);
 
+/** Store a localized resource reference. */
+WidgetElement* widget_element_string_multiline_create_ref(
+    uint8_t x,
+    uint8_t y,
+    Align horizontal,
+    Align vertical,
+    Font font,
+    LocaleResource text);
+
 /** Create string element */
 WidgetElement* widget_element_string_create(
     uint8_t x,
@@ -51,6 +60,15 @@ WidgetElement* widget_element_string_create(
     Align vertical,
     Font font,
     const char* text);
+
+/** Store a localized resource reference. */
+WidgetElement* widget_element_string_create_ref(
+    uint8_t x,
+    uint8_t y,
+    Align horizontal,
+    Align vertical,
+    Font font,
+    LocaleResource text);
 
 /** Create text box element */
 WidgetElement* widget_element_text_box_create(
@@ -65,11 +83,28 @@ WidgetElement* widget_element_text_box_create(
 
 /** Update text box element */
 void widget_element_text_box_set_text(WidgetElement* gui_string, const char* text);
+/** Store a localized resource reference. */
+WidgetElement* widget_element_text_box_create_ref(
+    uint8_t x,
+    uint8_t y,
+    uint8_t width,
+    uint8_t height,
+    Align horizontal,
+    Align vertical,
+    LocaleResource text,
+    bool strip_to_dots);
 
 /** Create button element */
 WidgetElement* widget_element_button_create(
     GuiButtonType button_type,
     const char* text,
+    ButtonCallback callback,
+    void* context);
+
+/** Store a localized resource reference. */
+WidgetElement* widget_element_button_create_ref(
+    GuiButtonType button_type,
+    LocaleResource text,
     ButtonCallback callback,
     void* context);
 
@@ -92,6 +127,14 @@ WidgetElement* widget_element_text_scroll_create(
     uint8_t width,
     uint8_t height,
     const char* text);
+
+/** Store a localized resource reference. */
+WidgetElement* widget_element_text_scroll_create_ref(
+    uint8_t x,
+    uint8_t y,
+    uint8_t width,
+    uint8_t height,
+    LocaleResource text);
 
 /** Create circle element */
 WidgetElement* widget_element_circle_create(uint8_t x, uint8_t y, uint8_t radius, bool fill);

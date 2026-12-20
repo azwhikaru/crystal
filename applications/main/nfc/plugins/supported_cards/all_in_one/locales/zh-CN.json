@@ -1,0 +1,7 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AllInOneAllInOneNumberRidesLeft": "\u001b#All-In-One\n卡号：%lu\n剩余次数：%u"
+  }
+}

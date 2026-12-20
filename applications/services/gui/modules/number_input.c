@@ -1,4 +1,5 @@
 #include "number_input.h"
+#include "keyboard_common.h"
 
 #include <gui/elements.h>
 #include <furi.h>
@@ -17,6 +18,7 @@ typedef struct {
 
 typedef struct {
     FuriString* header;
+    LocaleResource header_resource;
     FuriString* text_buffer;
 
     int32_t current_number;
@@ -242,9 +244,12 @@ static void number_input_view_draw_callback(Canvas* canvas, void* _model) {
 
     number_input_draw_input(canvas, model);
 
-    if(!furi_string_empty(model->header)) {
-        canvas_set_font(canvas, FontSecondary);
-        canvas_draw_str(canvas, 2, 9, furi_string_get_cstr(model->header));
+    const char* header = locale_resource_valid(model->header_resource) ?
+                             locale_resource_text(model->header_resource) :
+                             (model->header ? furi_string_get_cstr(model->header) : NULL);
+    if(header && *header) {
+        canvas_set_font(canvas, FontCompact);
+        canvas_draw_str(canvas, 2, 10, header);
     }
     canvas_set_font(canvas, FontKeyboard);
     // Draw keyboard
@@ -274,19 +279,11 @@ static void number_input_view_draw_callback(Canvas* canvas, void* _model) {
                             &I_KeySaveBlocked_22x11);
                     }
                 } else {
-                    if(model->selected_row == row && model->selected_column == column) {
-                        canvas_draw_icon(
-                            canvas,
-                            keyboard_origin_x + keys[column].x,
-                            keyboard_origin_y + keys[column].y,
-                            &I_KeySaveSelected_22x11);
-                    } else {
-                        canvas_draw_icon(
-                            canvas,
-                            keyboard_origin_x + keys[column].x,
-                            keyboard_origin_y + keys[column].y,
-                            &I_KeySave_22x11);
-                    }
+                    keyboard_draw_save(
+                        canvas,
+                        keyboard_origin_x + keys[column].x,
+                        keyboard_origin_y + keys[column].y,
+                        model->selected_row == row && model->selected_column == column);
                 }
             } else if(keys[column].text == backspace_symbol) {
                 if(model->selected_row == row && model->selected_column == column) {
@@ -390,7 +387,8 @@ NumberInput* number_input_alloc(void) {
         number_input->view,
         NumberInputModel * model,
         {
-            model->header = furi_string_alloc();
+            model->header = NULL;
+            model->header_resource = (LocaleResource){0};
             model->text_buffer = furi_string_alloc();
         },
         true);
@@ -404,7 +402,7 @@ void number_input_free(NumberInput* number_input) {
         number_input->view,
         NumberInputModel * model,
         {
-            furi_string_free(model->header);
+            if(model->header) furi_string_free(model->header);
             furi_string_free(model->text_buffer);
         },
         true);
@@ -453,6 +451,25 @@ void number_input_set_header_text(NumberInput* number_input, const char* text) {
     with_view_model(
         number_input->view,
         NumberInputModel * model,
-        { furi_string_set(model->header, text); },
+        {
+            model->header_resource = (LocaleResource){0};
+            if(!model->header) model->header = furi_string_alloc();
+            furi_string_set(model->header, text);
+        },
+        true);
+}
+
+void number_input_set_header_text_ref(NumberInput* number_input, LocaleResource text) {
+    furi_check(number_input);
+    with_view_model(
+        number_input->view,
+        NumberInputModel * model,
+        {
+            if(model->header) {
+                furi_string_free(model->header);
+                model->header = NULL;
+            }
+            model->header_resource = text;
+        },
         true);
 }

@@ -1,0 +1,7 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "GallagherGallagherNZFacilityCardIL": "\u001b#Gallagher NZ\nFacility %c%u\nCard %lu (IL %u)"
+  }
+}

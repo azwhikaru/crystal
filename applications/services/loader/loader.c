@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "loader.h"
 #include "loader_i.h"
 #include <applications.h>
@@ -57,29 +58,32 @@ static LoaderMessageLoaderStatusResult loader_start_internal(
 }
 
 typedef struct {
-    const char* error;
-    const char* description;
+    LocaleResource error;
+    LocaleResource description;
     const char* url;
     const Icon* icon;
 } LoaderError;
 
 static const LoaderError err_app_not_found =
-    {"App Not Found", "Update firmware or app", "err_01", &I_err_01};
-static const LoaderError err_invalid_flie = {"Invalid File", "Update the app", "err_02", &I_err_02};
+    {L10N_REF(LoaderAppNotFound), L10N_REF(LoaderUpdateFirmwareOrApp), "err_01", &I_err_01};
+static const LoaderError err_invalid_flie =
+    {L10N_REF(LoaderInvalidFile), L10N_REF(LoaderUpdateTheApp), "err_02", &I_err_02};
 static const LoaderError err_invalid_manifest =
-    {"Invalid Manifest", "Update firmware or app", "err_03", &I_err_03};
+    {L10N_REF(LoaderInvalidManifest), L10N_REF(LoaderUpdateFirmwareOrApp), "err_03", &I_err_03};
 static const LoaderError err_missing_imports =
-    {"Missing Imports", "Update app or firmware", "err_04", &I_err_04};
+    {L10N_REF(LoaderMissingImports), L10N_REF(LoaderUpdateFirmwareOrApp), "err_04", &I_err_04};
 static const LoaderError err_hw_target_mismatch =
-    {"HW Target\nMismatch", "App not supported", "err_05", &I_err_05};
-static const LoaderError err_outdated_app = {"Outdated App", "Update the app", "err_06", &I_err_06};
+    {L10N_REF(LoaderHWTargetMismatch), L10N_REF(LoaderAppNotSupported), "err_05", &I_err_05};
+static const LoaderError err_outdated_app =
+    {L10N_REF(LoaderOutdatedApp), L10N_REF(LoaderUpdateTheApp), "err_06", &I_err_06};
 static const LoaderError err_outdated_firmware =
-    {"Outdated\nFirmware", "Update firmware", "err_07", &I_err_07};
+    {L10N_REF(LoaderOutdatedFirmware), L10N_REF(LoaderUpdateFirmware), "err_07", &I_err_07};
 
 static void loader_dialog_prepare_and_show(DialogsApp* dialogs, const LoaderError* err) {
-    FuriString* header = furi_string_alloc_printf("Error: %s", err->error);
-    FuriString* text =
-        furi_string_alloc_printf("%s\nLearn more:\nr.flipper.net/%s", err->description, err->url);
+    FuriString* header =
+        furi_string_alloc_printf(L10N(LoaderErrorS), locale_resource_text(err->error));
+    FuriString* text = furi_string_alloc_printf(
+        L10N(LoaderSLearnMoreRFlipperNetS), locale_resource_text(err->description), err->url);
     DialogMessage* message = dialog_message_alloc();
 
     dialog_message_set_header(message, furi_string_get_cstr(header), 64, 0, AlignCenter, AlignTop);
@@ -103,20 +107,20 @@ static void loader_show_gui_error(
     if(status.value == LoaderStatusErrorUnknownApp &&
        loader_find_external_application_by_name(name) != NULL) {
         // Special case for external apps
-        const char* header = NULL;
-        const char* text = NULL;
+        LocaleResource header = {0};
+        LocaleResource text = {0};
         Storage* storage = furi_record_open(RECORD_STORAGE);
         if(storage_sd_status(storage) == FSE_OK) {
-            header = "Update needed";
-            text = "Reinstall firmware\nto run this app";
+            header = L10N_REF(LoaderUpdateNeeded);
+            text = L10N_REF(LoaderUpdateFirmwareToRunThisApp);
         } else {
-            header = "SD card needed";
-            text = "Install SD card\nto run this app";
+            header = L10N_REF(LoaderSDCardNeeded);
+            text = L10N_REF(LoaderInstallSDCardToRunThisApp);
         }
         furi_record_close(RECORD_STORAGE);
-        dialog_message_set_header(message, header, 64, 3, AlignCenter, AlignTop);
+        dialog_message_set_header_ref(message, header, 64, 3, AlignCenter, AlignTop);
         dialog_message_set_icon(message, &I_WarningDolphinFlip_45x42, 83, 22);
-        dialog_message_set_text(message, text, 3, 26, AlignLeft, AlignTop);
+        dialog_message_set_text_ref(message, text, 3, 26, AlignLeft, AlignTop);
         dialog_message_show(dialogs, message);
     } else if(status.value == LoaderStatusErrorUnknownApp) {
         loader_dialog_prepare_and_show(dialogs, &err_app_not_found);
@@ -143,23 +147,23 @@ static void loader_show_gui_error(
             loader_dialog_prepare_and_show(dialogs, &err_outdated_firmware);
             break;
         case LoaderStatusErrorOutOfMemory:
-            dialog_message_set_header(
-                message, "Error: Out of Memory", 64, 0, AlignCenter, AlignTop);
-            dialog_message_set_text(
+            dialog_message_set_header_ref(
+                message, L10N_REF(LoaderErrorOutOfMemory), 64, 0, AlignCenter, AlignTop);
+            dialog_message_set_text_ref(
+                message, L10N_REF(LoaderNotEnoughRAMToRunTheApp), 64, 13, AlignCenter, AlignTop);
+            dialog_message_set_buttons_ref(
                 message,
-                "Not enough RAM to run the\napp. Please reboot the device",
-                64,
-                13,
-                AlignCenter,
-                AlignTop);
-            dialog_message_set_buttons(message, NULL, NULL, "Reboot");
+                locale_resource_literal(NULL),
+                locale_resource_literal(NULL),
+                L10N_REF(CommonReboot));
             if(dialog_message_show(dialogs, message) == DialogMessageButtonRight) {
                 furi_hal_power_reset();
             }
             break;
         default:
             // Generic error
-            dialog_message_set_header(message, "Error", 64, 0, AlignCenter, AlignTop);
+            dialog_message_set_header_ref(
+                message, L10N_REF(CommonError), 64, 0, AlignCenter, AlignTop);
 
             furi_string_replace(error_message, "/ext/apps/", "");
             furi_string_replace(error_message, ", ", "\n");
@@ -593,7 +597,7 @@ static LoaderMessageLoaderStatusResult loader_start_external_app(
 
             DialogMessage* message = dialog_message_alloc();
             dialog_message_set_header(message, header, 64, 0, AlignCenter, AlignTop);
-            dialog_message_set_buttons(message, "Cancel", NULL, "Continue");
+            dialog_message_set_buttons_ref(message, L10N_REF(CommonCancel), (LocaleResource){0}, L10N_REF(NfcContinue));
             dialog_message_set_text(message, text, 64, 32, AlignCenter, AlignCenter);
             DialogMessageButton res =
                 dialog_message_show(furi_record_open(RECORD_DIALOGS), message);

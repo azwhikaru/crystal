@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../storage_settings.h"
 #include <furi_hal_version.h>
 #include <furi_hal_flash.h>
@@ -21,14 +22,14 @@ void storage_settings_scene_internal_info_on_enter(void* context) {
     dialog_ex_set_result_callback(dialog_ex, storage_settings_scene_internal_info_dialog_callback);
 
     if(error != FSE_OK) {
-        dialog_ex_set_header(
-            dialog_ex, "Internal Storage Error", 64, 10, AlignCenter, AlignCenter);
+        dialog_ex_set_header_ref(
+            dialog_ex, L10N_REF(StorageSettingsInternalStorageError), 64, 10, AlignCenter, AlignCenter);
         dialog_ex_set_text(
             dialog_ex, storage_error_get_desc(error), 64, 32, AlignCenter, AlignCenter);
     } else {
         furi_string_printf(
             app->text_string,
-            "Name: %s\nType: Virtual (/.int on SD)\nTotal: %lu KiB\nFree: %lu KiB\n",
+            L10N(StorageSettingsNameSTypeVirtualIntOn),
             furi_hal_version_get_name_ptr() ? furi_hal_version_get_name_ptr() : "Unknown",
             (uint32_t)(total_space / 1024),
             (uint32_t)(free_space / 1024));
@@ -36,10 +37,10 @@ void storage_settings_scene_internal_info_on_enter(void* context) {
         uint32_t free_flash =
             furi_hal_flash_get_free_end_address() - furi_hal_flash_get_free_start_address();
         if(free_flash < 1024) {
-            furi_string_cat_printf(app->text_string, "Flash: %lu B free", free_flash);
+            furi_string_cat_printf(app->text_string, L10N(StorageSettingsFlashLuBFree), free_flash);
         } else {
             furi_string_cat_printf(
-                app->text_string, "Flash: %.2f KiB free", (double)free_flash / 1024);
+                app->text_string, L10N(StorageSettingsFlash2fKiBFree), (double)free_flash / 1024);
         }
 
         dialog_ex_set_text(

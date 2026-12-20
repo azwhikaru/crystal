@@ -4,6 +4,7 @@
  */
 
 #pragma once
+#include <locale/locale_resource.h>
 
 #include <stdint.h>
 #include <gui/view.h>
@@ -63,6 +64,15 @@ ButtonMenuItem* button_menu_add_item(
     ButtonMenuItemType type,
     void* callback_context);
 
+/** Localized reference resolved at display time. */
+ButtonMenuItem* button_menu_add_item_ref(
+    ButtonMenu* button_menu,
+    LocaleResource label,
+    int32_t index,
+    ButtonMenuItemCallback callback,
+    ButtonMenuItemType type,
+    void* callback_context);
+
 /** Allocate and initialize new instance of ButtonMenu model
  *
  * @return     just-created ButtonMenu model
@@ -81,6 +91,9 @@ void button_menu_free(ButtonMenu* button_menu);
  * @param      header       header on the top of button menu
  */
 void button_menu_set_header(ButtonMenu* button_menu, const char* header);
+
+/** Localized reference resolved at display time. */
+void button_menu_set_header_ref(ButtonMenu* button_menu, LocaleResource header);
 
 /** Set selected item
  *

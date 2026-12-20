@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../subghz_i.h"
 #include "../helpers/subghz_custom_event.h"
 
@@ -15,21 +16,21 @@ void subghz_scene_need_saving_callback(GuiButtonType result, InputType type, voi
 void subghz_scene_need_saving_on_enter(void* context) {
     SubGhz* subghz = context;
 
-    widget_add_string_multiline_element(
-        subghz->widget, 64, 13, AlignCenter, AlignCenter, FontPrimary, "Discard Signals?");
-    widget_add_string_multiline_element(
+    widget_add_string_multiline_element_ref(
+        subghz->widget, 64, 13, AlignCenter, AlignCenter, FontPrimary, L10N_REF(SubghzDiscardSignals));
+    widget_add_string_multiline_element_ref(
         subghz->widget,
         64,
         32,
         AlignCenter,
         AlignCenter,
         FontSecondary,
-        "All unsaved data\nwill be lost!");
+        L10N_REF(InfraredAllUnsavedDataWillBeLost));
 
-    widget_add_button_element(
-        subghz->widget, GuiButtonTypeRight, "Stay", subghz_scene_need_saving_callback, subghz);
-    widget_add_button_element(
-        subghz->widget, GuiButtonTypeLeft, "Continue", subghz_scene_need_saving_callback, subghz);
+    widget_add_button_element_ref(
+        subghz->widget, GuiButtonTypeRight, L10N_REF(CommonStay), subghz_scene_need_saving_callback, subghz);
+    widget_add_button_element_ref(
+        subghz->widget, GuiButtonTypeLeft, L10N_REF(NfcContinue), subghz_scene_need_saving_callback, subghz);
 
     view_dispatcher_switch_to_view(subghz->view_dispatcher, SubGhzViewIdWidget);
 }

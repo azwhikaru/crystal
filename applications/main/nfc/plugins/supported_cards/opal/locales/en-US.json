@@ -1,0 +1,27 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "OpalAt": " at ",
+    "OpalAutoTopupEnabled": "Auto-topup enabled\n",
+    "OpalAutomatedTapOffFailedToTapOff": "Automated tap off: failed to tap off",
+    "OpalBus": "Bus",
+    "OpalCardBlocked": "Card blocked\n",
+    "OpalFerryLightRail": "Ferry / Light Rail",
+    "OpalManlyFerry": "Manly Ferry",
+    "OpalNewUnused": "New / Unused",
+    "OpalOpalNo308522": "\u001b#Opal: $%s%ld.%02hu\nNo.: 3085 22%02hhu %04hu %03hu%01hhu\n%s, %s\n",
+    "OpalRailMetro": "Rail / Metro",
+    "OpalTapOffDistanceFare": "Tap off: distance fare",
+    "OpalTapOffEndOfTripWithoutStart": "Tap off: end of trip without start",
+    "OpalTapOffFlatFare": "Tap off: flat fare",
+    "OpalTapOffReversal": "Tap off: reversal",
+    "OpalTapOnNewJourney": "Tap on: new journey",
+    "OpalTapOnRejected": "Tap on: rejected",
+    "OpalTapOnTransferFromOtherMode": "Tap on: transfer from other mode",
+    "OpalTapOnTransferFromSameMode": "Tap on: transfer from same mode",
+    "OpalUnknownMode": "Unknown mode",
+    "OpalUnknownUsage": "Unknown usage",
+    "OpalWeeklyJourneysTxn": "\nWeekly journeys: %hhu, Txn #%hu\n"
+  }
+}

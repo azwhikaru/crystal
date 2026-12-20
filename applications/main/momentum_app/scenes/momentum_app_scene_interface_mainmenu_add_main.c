@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 static void
@@ -19,17 +20,17 @@ void momentum_app_scene_interface_mainmenu_add_main_on_enter(void* context) {
     Submenu* submenu = app->submenu;
 
     for(size_t i = 0; i < FLIPPER_APPS_COUNT; i++) {
-        submenu_add_item(
+        submenu_add_item_ref(
             submenu,
-            FLIPPER_APPS[i].name,
+            locale_app_ref(FLIPPER_APPS[i].name),
             (uint32_t)FLIPPER_APPS[i].name,
             momentum_app_scene_interface_mainmenu_add_main_submenu_callback,
             app);
     }
     for(size_t i = 0; i < FLIPPER_EXTERNAL_APPS_COUNT - 1; i++) {
-        submenu_add_item(
+        submenu_add_item_ref(
             submenu,
-            FLIPPER_EXTERNAL_APPS[i].name,
+            locale_app_ref(FLIPPER_EXTERNAL_APPS[i].name),
             (uint32_t)FLIPPER_EXTERNAL_APPS[i].name,
             momentum_app_scene_interface_mainmenu_add_main_submenu_callback,
             app);

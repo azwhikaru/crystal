@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../bad_usb_app_i.h"
 
 enum TextInputResult {
@@ -19,13 +20,13 @@ void bad_usb_scene_config_usb_name_on_enter(void* context) {
             bad_usb->usb_name_buf,
             bad_usb->script_hid_cfg.usb.manuf,
             sizeof(bad_usb->usb_name_buf));
-        text_input_set_header_text(text_input, "Set USB manufacturer name");
+        text_input_set_header_text_ref(text_input, L10N_REF(BadUsbSetUSBManufacturerName));
     } else {
         strlcpy(
             bad_usb->usb_name_buf,
             bad_usb->script_hid_cfg.usb.product,
             sizeof(bad_usb->usb_name_buf));
-        text_input_set_header_text(text_input, "Set USB product name");
+        text_input_set_header_text_ref(text_input, L10N_REF(BadUsbSetUSBProductName));
     }
 
     text_input_set_result_callback(

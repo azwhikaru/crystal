@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "dict_attack.h"
 
 #include <gui/elements.h>
@@ -12,6 +13,7 @@ struct DictAttack {
 
 typedef struct {
     FuriString* header;
+    FuriString* render_text;
     bool card_detected;
     DictAttackType attack_type;
 
@@ -39,57 +41,55 @@ typedef struct {
 } DictAttackViewModel;
 
 static void dict_attack_draw_mf_classic(Canvas* canvas, DictAttackViewModel* m) {
-    char draw_str[32] = {};
-    canvas_set_font(canvas, FontSecondary);
+    FuriString* draw_str = m->render_text;
+    canvas_set_font(canvas, FontCompact);
+
+    furi_string_set(draw_str, m->header);
 
     switch(m->nested_phase) {
     case MfClassicNestedPhaseAnalyzePRNG:
-        furi_string_set(m->header, "PRNG Analysis");
+        furi_string_set(draw_str, L10N(NfcPRNGAnalysis));
         break;
     case MfClassicNestedPhaseDictAttack:
     case MfClassicNestedPhaseDictAttackVerify:
     case MfClassicNestedPhaseDictAttackResume:
-        furi_string_set(m->header, "Nested Dictionary");
+        furi_string_set(draw_str, L10N(NfcNestedDictionary));
         break;
     case MfClassicNestedPhaseCalibrate:
     case MfClassicNestedPhaseRecalibrate:
-        furi_string_set(m->header, "Calibration");
+        furi_string_set(draw_str, L10N(NfcCalibration));
         break;
     case MfClassicNestedPhaseCollectNtEnc:
-        furi_string_set(m->header, "Nonce Collection");
+        furi_string_set(draw_str, L10N(NfcNonceCollection));
         break;
     default:
         break;
     }
 
     if(m->prng_type == MfClassicPrngTypeHard) {
-        furi_string_cat(m->header, " (Hard)");
+        furi_string_cat(draw_str, L10N(NfcHard));
     }
 
     if(m->backdoor != MfClassicBackdoorNone && m->backdoor != MfClassicBackdoorUnknown) {
         if(m->nested_phase != MfClassicNestedPhaseNone) {
-            furi_string_cat(m->header, " (Backdoor)");
+            furi_string_cat(draw_str, L10N(NfcBackdoor));
         } else {
-            furi_string_set(m->header, "Backdoor Read");
+            furi_string_set(draw_str, L10N(NfcBackdoorRead));
         }
     }
 
-    canvas_draw_str_aligned(canvas, 0, 0, AlignLeft, AlignTop, furi_string_get_cstr(m->header));
+    canvas_draw_str_aligned(canvas, 0, 0, AlignLeft, AlignTop, furi_string_get_cstr(draw_str));
     if(m->nested_phase == MfClassicNestedPhaseCollectNtEnc) {
         uint8_t nonce_sector =
             m->nested_target_key / (m->prng_type == MfClassicPrngTypeWeak ? 4 : 2);
-        snprintf(draw_str, sizeof(draw_str), "Collecting from sector: %d", nonce_sector);
-        canvas_draw_str_aligned(canvas, 0, 10, AlignLeft, AlignTop, draw_str);
+        furi_string_printf(draw_str, L10N(NfcCollectingFromSectorD), nonce_sector);
     } else if(m->is_key_attack) {
-        snprintf(
-            draw_str,
-            sizeof(draw_str),
-            "Reuse key check for sector: %d",
-            m->key_attack_current_sector);
+        furi_string_printf(
+            draw_str, L10N(NfcReuseKeyCheckForSectorD), m->key_attack_current_sector);
     } else {
-        snprintf(draw_str, sizeof(draw_str), "Unlocking sector: %d", m->current_sector);
+        furi_string_printf(draw_str, L10N(NfcUnlockingSectorD), m->current_sector);
     }
-    canvas_draw_str_aligned(canvas, 0, 10, AlignLeft, AlignTop, draw_str);
+    canvas_draw_str_aligned(canvas, 0, 10, AlignLeft, AlignTop, furi_string_get_cstr(draw_str));
     float dict_progress = 0;
     if(m->nested_phase == MfClassicNestedPhaseAnalyzePRNG ||
        m->nested_phase == MfClassicNestedPhaseDictAttack ||
@@ -99,7 +99,7 @@ static void dict_attack_draw_mf_classic(Canvas* canvas, DictAttackViewModel* m) 
         uint8_t target_sector =
             m->nested_target_key / (m->prng_type == MfClassicPrngTypeWeak ? 2 : 16);
         dict_progress = (float)(target_sector) / (float)(m->sectors_total);
-        snprintf(draw_str, sizeof(draw_str), "%d/%d", target_sector, m->sectors_total);
+        furi_string_printf(draw_str, "%d/%d", target_sector, m->sectors_total);
     } else if(
         m->nested_phase == MfClassicNestedPhaseCalibrate ||
         m->nested_phase == MfClassicNestedPhaseRecalibrate ||
@@ -108,11 +108,11 @@ static void dict_attack_draw_mf_classic(Canvas* canvas, DictAttackViewModel* m) 
         if(m->prng_type == MfClassicPrngTypeWeak) {
             uint8_t target_sector = m->nested_target_key / 4;
             dict_progress = (float)(target_sector) / (float)(m->sectors_total);
-            snprintf(draw_str, sizeof(draw_str), "%d/%d", target_sector, m->sectors_total);
+            furi_string_printf(draw_str, "%d/%d", target_sector, m->sectors_total);
         } else {
             uint16_t max_msb = UINT8_MAX + 1;
             dict_progress = (float)(m->msb_count) / (float)(max_msb);
-            snprintf(draw_str, sizeof(draw_str), "%d/%d", m->msb_count, max_msb);
+            furi_string_printf(draw_str, "%d/%d", m->msb_count, max_msb);
         }
     } else {
         dict_progress = m->dict_keys_total == 0 ?
@@ -120,65 +120,65 @@ static void dict_attack_draw_mf_classic(Canvas* canvas, DictAttackViewModel* m) 
                             (float)(m->dict_keys_current) / (float)(m->dict_keys_total);
         if(m->dict_keys_current == 0) {
             // Cause when people see 0 they think it's broken
-            snprintf(draw_str, sizeof(draw_str), "%d/%zu", 1, m->dict_keys_total);
+            furi_string_printf(draw_str, "%d/%zu", 1, m->dict_keys_total);
         } else {
-            snprintf(
-                draw_str, sizeof(draw_str), "%zu/%zu", m->dict_keys_current, m->dict_keys_total);
+            furi_string_printf(draw_str, "%zu/%zu", m->dict_keys_current, m->dict_keys_total);
         }
     }
     if(dict_progress > 1.0f) {
         dict_progress = 1.0f;
     }
-    elements_progress_bar_with_text(canvas, 0, 20, 128, dict_progress, draw_str);
-    canvas_set_font(canvas, FontSecondary);
-    snprintf(
+    elements_progress_bar_with_text(
+        canvas, 0, 20, 128, dict_progress, furi_string_get_cstr(draw_str));
+    canvas_set_font(canvas, FontCompact);
+    furi_string_printf(
         draw_str,
-        sizeof(draw_str),
-        "Keys found: %d/%d",
+        L10N(NfcKeysFoundDD),
         m->keys_found,
         m->sectors_total * NFC_CLASSIC_KEYS_PER_SECTOR);
-    canvas_draw_str_aligned(canvas, 0, 33, AlignLeft, AlignTop, draw_str);
-    snprintf(draw_str, sizeof(draw_str), "Sectors Read: %d/%d", m->sectors_read, m->sectors_total);
-    canvas_draw_str_aligned(canvas, 0, 43, AlignLeft, AlignTop, draw_str);
+    canvas_draw_str_aligned(canvas, 0, 31, AlignLeft, AlignTop, furi_string_get_cstr(draw_str));
+    furi_string_printf(draw_str, L10N(NfcSectorsReadDD), m->sectors_read, m->sectors_total);
+    canvas_draw_str_aligned(canvas, 0, 41, AlignLeft, AlignTop, furi_string_get_cstr(draw_str));
 }
 
 static void dict_attack_draw_mf_ultralight_c(Canvas* canvas, DictAttackViewModel* m) {
-    char draw_str[32] = {};
-    canvas_set_font(canvas, FontSecondary);
+    FuriString* draw_str = m->render_text;
+    canvas_set_font(canvas, FontCompact);
 
     canvas_draw_str_aligned(canvas, 0, 0, AlignLeft, AlignTop, furi_string_get_cstr(m->header));
 
-    snprintf(draw_str, sizeof(draw_str), "Trying keys");
-    canvas_draw_str_aligned(canvas, 0, 10, AlignLeft, AlignTop, draw_str);
+    furi_string_printf(draw_str, "%s", L10N(NfcTryingKeys));
+    canvas_draw_str_aligned(canvas, 0, 10, AlignLeft, AlignTop, furi_string_get_cstr(draw_str));
 
     float dict_progress =
         m->dict_keys_total == 0 ? 0 : (float)(m->dict_keys_current) / (float)(m->dict_keys_total);
     if(m->dict_keys_current == 0) {
-        snprintf(draw_str, sizeof(draw_str), "%d/%zu", 1, m->dict_keys_total);
+        furi_string_printf(draw_str, "%d/%zu", 1, m->dict_keys_total);
     } else {
-        snprintf(draw_str, sizeof(draw_str), "%zu/%zu", m->dict_keys_current, m->dict_keys_total);
+        furi_string_printf(draw_str, "%zu/%zu", m->dict_keys_current, m->dict_keys_total);
     }
     if(dict_progress > 1.0f) {
         dict_progress = 1.0f;
     }
-    elements_progress_bar_with_text(canvas, 0, 20, 128, dict_progress, draw_str);
+    elements_progress_bar_with_text(
+        canvas, 0, 20, 128, dict_progress, furi_string_get_cstr(draw_str));
 
-    canvas_set_font(canvas, FontSecondary);
-    snprintf(draw_str, sizeof(draw_str), "Key found: %s", m->key_found ? "Yes" : "No");
-    canvas_draw_str_aligned(canvas, 0, 33, AlignLeft, AlignTop, draw_str);
+    canvas_set_font(canvas, FontCompact);
+    furi_string_printf(draw_str, L10N(NfcKeyFoundS), m->key_found ? L10N(NfcYes) : L10N(NfcNo));
+    canvas_draw_str_aligned(canvas, 0, 31, AlignLeft, AlignTop, furi_string_get_cstr(draw_str));
 
-    snprintf(draw_str, sizeof(draw_str), "Pages read: %d/%d", m->pages_read, m->pages_total);
-    canvas_draw_str_aligned(canvas, 0, 43, AlignLeft, AlignTop, draw_str);
+    furi_string_printf(draw_str, L10N(NfcPagesReadDD), m->pages_read, m->pages_total);
+    canvas_draw_str_aligned(canvas, 0, 41, AlignLeft, AlignTop, furi_string_get_cstr(draw_str));
 }
 
 static void dict_attack_draw_callback(Canvas* canvas, void* model) {
     DictAttackViewModel* m = model;
     if(!m->card_detected) {
         canvas_set_font(canvas, FontPrimary);
-        canvas_draw_str_aligned(canvas, 64, 4, AlignCenter, AlignTop, "Lost the tag!");
+        canvas_draw_str_aligned(canvas, 64, 4, AlignCenter, AlignTop, L10N(NfcLostTheTag));
         canvas_set_font(canvas, FontSecondary);
         elements_multiline_text_aligned(
-            canvas, 64, 23, AlignCenter, AlignTop, "Make sure the tag is\npositioned correctly.");
+            canvas, 64, 23, AlignCenter, AlignTop, L10N(NfcMakeSureTheTagIsPositionedCorrectly));
     } else {
         if(m->attack_type == DictAttackTypeMfClassic) {
             dict_attack_draw_mf_classic(canvas, m);
@@ -186,7 +186,8 @@ static void dict_attack_draw_callback(Canvas* canvas, void* model) {
             dict_attack_draw_mf_ultralight_c(canvas, m);
         }
     }
-    elements_button_center(canvas, "Skip");
+    canvas_set_font(canvas, FontSecondary);
+    elements_button_center(canvas, L10N(NfcSkip));
 }
 
 static bool dict_attack_input_callback(InputEvent* event, void* context) {
@@ -213,7 +214,10 @@ DictAttack* dict_attack_alloc(void) {
     with_view_model(
         instance->view,
         DictAttackViewModel * model,
-        { model->header = furi_string_alloc(); },
+        {
+            model->header = furi_string_alloc();
+            model->render_text = furi_string_alloc();
+        },
         false);
 
     return instance;
@@ -223,7 +227,13 @@ void dict_attack_free(DictAttack* instance) {
     furi_assert(instance);
 
     with_view_model(
-        instance->view, DictAttackViewModel * model, { furi_string_free(model->header); }, false);
+        instance->view,
+        DictAttackViewModel * model,
+        {
+            furi_string_free(model->render_text);
+            furi_string_free(model->header);
+        },
+        false);
 
     view_free(instance->view);
     free(instance);

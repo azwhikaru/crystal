@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "ntag4xx_render.h"
 
 #include "../iso14443_4a/iso14443_4a_render.h"
@@ -10,7 +11,7 @@ void nfc_render_ntag4xx_info(
 
     const Ntag4xxType type = ntag4xx_get_type_from_version(&data->version);
     if(type >= Ntag4xxTypeUnknown) {
-        furi_string_cat(str, "Memory Size: unknown");
+        furi_string_cat(str, L10N(NfcMemorySizeUnknown));
     } else {
         size_t size_cc = 32;
         size_t size_ndef = 0;
@@ -39,18 +40,18 @@ void nfc_render_ntag4xx_info(
             break;
         }
         furi_string_cat_printf(
-            str, "\nMemory Size: %zu bytes\n", size_cc + size_ndef + size_proprietary);
-        furi_string_cat_printf(str, "Usable NDEF Size: %zu bytes\n", size_ndef - sizeof(uint16_t));
-        furi_string_cat_printf(str, "Capability Cont.: %zu bytes\n", size_cc);
+            str, L10N(NfcMemorySizeZuBytes), size_cc + size_ndef + size_proprietary);
+        furi_string_cat_printf(str, L10N(NfcUsableNDEFSizeZuBytes), size_ndef - sizeof(uint16_t));
+        furi_string_cat_printf(str, L10N(NfcCapabilityContZuBytes), size_cc);
         if(size_proprietary) {
-            furi_string_cat_printf(str, "Proprietary File: %zu bytes\n", size_proprietary);
+            furi_string_cat_printf(str, L10N(NfcProprietaryFileZuBytes), size_proprietary);
         }
-        furi_string_cat_printf(str, "TagTamper: %ssupported", has_tagtamper ? "" : "not ");
+        furi_string_cat_str(str, has_tagtamper ? L10N(NfcTagTamperSupported) : L10N(NfcTagTamperUnsupported));
     }
 
     if(format_type != NfcProtocolFormatTypeFull) return;
 
-    furi_string_cat(str, "\n\e#ISO14443-4 data");
+    furi_string_cat(str, L10N(NfcISO144434Data));
     nfc_render_iso14443_4a_extra(ntag4xx_get_base_data(data), str);
 }
 
@@ -71,9 +72,7 @@ void nfc_render_ntag4xx_version(const Ntag4xxVersion* data, FuriString* str) {
         data->uid[6]);
     furi_string_cat_printf(
         str,
-        "hw %02x type %02x sub %02x\n"
-        " maj %02x min %02x\n"
-        " size %02x proto %02x\n",
+        L10N(NfcHw02xType02xSub02xMaj),
         data->hw_vendor,
         data->hw_type,
         data->hw_subtype,
@@ -83,9 +82,7 @@ void nfc_render_ntag4xx_version(const Ntag4xxVersion* data, FuriString* str) {
         data->hw_proto);
     furi_string_cat_printf(
         str,
-        "sw %02x type %02x sub %02x\n"
-        " maj %02x min %02x\n"
-        " size %02x proto %02x\n",
+        L10N(NfcSw02xType02xSub02xMaj),
         data->sw_vendor,
         data->sw_type,
         data->sw_subtype,
@@ -95,9 +92,7 @@ void nfc_render_ntag4xx_version(const Ntag4xxVersion* data, FuriString* str) {
         data->sw_proto);
     furi_string_cat_printf(
         str,
-        "batch %02x:%02x:%02x:%02x:%01x\n"
-        "week %d year %d\n"
-        "fab key %02x id %02x\n",
+        L10N(NfcBatch02x02x02x02x01x),
         data->batch[0],
         data->batch[1],
         data->batch[2],

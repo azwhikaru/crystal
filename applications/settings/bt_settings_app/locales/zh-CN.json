@@ -1,0 +1,16 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "BtSettingsAppAllPreviousPairingsWillBeLost": "所有旧配对\n将被删除！",
+    "BtSettingsAppBroken": "损坏",
+    "BtSettingsAppUnpairAllDevices": "取消所有配对？",
+    "BtSettingsAppUnpairAllDevices_4b68c5": "取消所有配对",
+    "CommonBluetooth": "蓝牙",
+    "CommonCancel": "取消",
+    "CommonDone": "完成",
+    "CommonOFF": "关",
+    "CommonON": "开",
+    "CommonUnpair": "取消配对"
+  }
+}

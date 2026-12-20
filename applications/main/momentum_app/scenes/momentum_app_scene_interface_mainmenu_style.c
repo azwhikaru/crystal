@@ -1,7 +1,8 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 // Reference the menu style names from mainmenu scene
-extern const char* const menu_style_names[MenuStyleCount];
+extern const LocaleResource menu_style_names[MenuStyleCount];
 
 void momentum_app_scene_interface_mainmenu_style_submenu_callback(void* context, uint32_t index) {
     MomentumApp* app = context;
@@ -13,7 +14,7 @@ void momentum_app_scene_interface_mainmenu_style_on_enter(void* context) {
     Submenu* submenu = app->submenu;
 
     for(size_t i = 0; i < MenuStyleCount; i++) {
-        submenu_add_item(
+        submenu_add_item_ref(
             submenu,
             menu_style_names[i],
             i,
@@ -21,7 +22,7 @@ void momentum_app_scene_interface_mainmenu_style_on_enter(void* context) {
             app);
     }
 
-    submenu_set_header(submenu, "Choose Menu Style:");
+    submenu_set_header_ref(submenu, L10N_REF(MomentumAppChooseMenuStyle));
     submenu_set_selected_item(submenu, momentum_settings.menu_style);
     view_dispatcher_switch_to_view(app->view_dispatcher, MomentumAppViewSubmenu);
 }

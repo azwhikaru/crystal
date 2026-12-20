@@ -2,6 +2,7 @@
 // Made by @Sil333033
 // Thanks to Cyrill Künzi for this research! https://kuenzi.dev/toothbrush/
 
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 
 #include <flipper_application/flipper_application.h>
@@ -63,20 +64,20 @@ static bool sonicare_parse(const NfcDevice* device, FuriString* parsed_data) {
 
         switch(head_type) {
         case SonicareHeadWhite:
-            furi_string_printf(head_type_str, "White");
+            furi_string_printf(head_type_str, "%s", L10N(SonicareWhite));
             break;
         case SonicareHeadBlack:
-            furi_string_printf(head_type_str, "Black");
+            furi_string_printf(head_type_str, "%s", L10N(MomentumAppBlack));
             break;
         case SonicareHeadUnkown:
         default:
-            furi_string_printf(head_type_str, "Unknown");
+            furi_string_printf(head_type_str, "%s", L10N(CommonUnknown));
             break;
         }
 
         furi_string_printf(
             parsed_data,
-            "\e#Philips Sonicare head\nColor: %s\nTime brushed: %02.0f:%02.0f:%02ld\n",
+            L10N(SonicarePhilipsSonicareHeadColorSTime),
             furi_string_get_cstr(head_type_str),
             floor(seconds_brushed / 3600),
             floor((seconds_brushed / 60) % 60),

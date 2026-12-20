@@ -1,0 +1,20 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "CommonEllipsis": "...",
+    "CommonGoBack": "Go back",
+    "JsAppAt": "at %s",
+    "JsAppDONE": "--- DONE ---",
+    "JsAppERROR": "--- ERROR ---",
+    "JsAppErr": "err %s ",
+    "JsAppFullTrace": "See logs for full trace",
+    "JsAppIncompatibleScript": "Incompatible script",
+    "JsAppOutdatedFirmware": "Outdated Firmware",
+    "JsAppOutdatedScript": "Outdated Script",
+    "JsAppRunAnyway": "Run anyway",
+    "JsAppRunning": "Running %s",
+    "JsAppThisScriptMayNotWorkAsExpected": "This script may not\nwork as expected",
+    "JsAppUnsupportedFeature": "Unsupported Feature"
+  }
+}

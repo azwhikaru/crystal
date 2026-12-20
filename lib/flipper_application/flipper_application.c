@@ -4,6 +4,9 @@
 #include "application_assets.h"
 #include <loader/firmware_api/firmware_api.h>
 #include <storage/storage_processing.h>
+#ifndef FURI_RAM_EXEC
+#include <locale/locale_resource_i.h>
+#endif
 
 #include <m-list.h>
 
@@ -17,6 +20,9 @@ struct FlipperApplication {
     void* ep_thread_args;
 
     bool preloaded_manifest;
+#ifndef FURI_RAM_EXEC
+    LocaleAppBinding* locale_binding;
+#endif
 };
 
 /********************** Debugger access to loader state **********************/
@@ -62,6 +68,10 @@ FlipperApplication*
     app->elf = elf_file_alloc(storage, api_interface);
     app->thread = NULL;
     app->ep_thread_args = NULL;
+    app->preloaded_manifest = false;
+#ifndef FURI_RAM_EXEC
+    app->locale_binding = NULL;
+#endif
 
     return app;
 }
@@ -89,6 +99,9 @@ void flipper_application_free(FlipperApplication* app) {
         elf_file_call_fini(app->elf);
     }
 
+#ifndef FURI_RAM_EXEC
+    locale_app_detach(app->locale_binding);
+#endif
     elf_file_free(app->elf);
 
     if(app->ep_thread_args) {
@@ -182,13 +195,17 @@ static FlipperApplicationPreloadStatus
 
         // load assets section
         FlipperApplicationPreloadAssetsContext preload_context = {.path = path};
-        if(elf_process_section(
-               app->elf,
-               ".fapassets",
-               flipper_application_process_assets_section,
-               &preload_context) == ElfProcessSectionResultCannotProcess) {
+        ElfProcessSectionResult assets = elf_process_section(
+            app->elf, ".fapassets", flipper_application_process_assets_section, &preload_context);
+        if(assets == ElfProcessSectionResultCannotProcess) {
             return FlipperApplicationPreloadStatusInvalidFile;
         }
+#ifndef FURI_RAM_EXEC
+        if(assets == ElfProcessSectionResultSuccess) {
+            locale_app_detach(app->locale_binding);
+            app->locale_binding = locale_app_attach(path);
+        }
+#endif
     }
 
     // load manifest section

@@ -7,6 +7,7 @@
 // Parsing also inspired by Lennert Wouters and Ian Carroll's DEFCON 32 talk
 // https://defcon.org/html/defcon-32/dc-32-speakers.html
 // FZ parser by @Torron, with help from @xtruan, @zacharyweiss, @evilmog and kara (@Arkwin)
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 
@@ -51,30 +52,30 @@ typedef struct {
 
 typedef struct {
     uint8_t level_num;
-    char* level_name;
+    LocaleResource level_name;
 } SaflokKeyLevel;
 
-static SaflokKeyLevel key_levels[] = {
-    {1, "Guest Key"},
-    {2, "Connectors"},
-    {3, "Suite"},
-    {4, "Limited Use"},
-    {5, "Failsafe"},
-    {6, "Inhibit"},
-    {7, "Pool/Meeting Master"},
-    {8, "Housekeeping"},
-    {9, "Floor Key"},
-    {10, "Section Key"},
-    {11, "Rooms Master"},
-    {12, "Grand Master"},
-    {13, "Emergency"},
-    {14, "Electronic Lockout"},
-    {15, "Secondary Programming Key (SPK)"},
-    {16, "Primary Programming Key (PPK)"},
+static const SaflokKeyLevel key_levels[] = {
+    {1, L10N_REF(SaflokGuestKey)},
+    {2, L10N_REF(SaflokConnectors)},
+    {3, L10N_REF(SaflokSuite)},
+    {4, L10N_REF(SaflokLimitedUse)},
+    {5, L10N_REF(SaflokFailsafe)},
+    {6, L10N_REF(SaflokInhibit)},
+    {7, L10N_REF(SaflokPoolMeetingMaster)},
+    {8, L10N_REF(SaflokHousekeeping)},
+    {9, L10N_REF(SaflokFloorKey)},
+    {10, L10N_REF(SaflokSectionKey)},
+    {11, L10N_REF(SaflokRoomsMaster)},
+    {12, L10N_REF(SaflokGrandMaster)},
+    {13, L10N_REF(SaflokEmergency)},
+    {14, L10N_REF(SaflokElectronicLockout)},
+    {15, L10N_REF(SaflokSecondaryProgrammingKeySPK)},
+    {16, L10N_REF(SaflokPrimaryProgrammingKeyPPK)},
 };
 
-const char* weekdays[] =
-    {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"};
+static const LocaleResource weekdays[] =
+    {L10N_REF(SaflokMonday), L10N_REF(SaflokTuesday), L10N_REF(SaflokWednesday), L10N_REF(SaflokThursday), L10N_REF(SaflokFriday), L10N_REF(SaflokSaturday), L10N_REF(SaflokSunday)};
 
 static MfClassicKeyPair saflok_1k_keys[] = {
     {.a = 0x000000000000, .b = 0xffffffffffff}, // 000
@@ -352,22 +353,22 @@ bool saflok_parse(const NfcDevice* device, FuriString* parsed_data) {
                 if(restricted_count > 0) {
                     furi_string_cat_printf(restricted_weekday_string, ", ");
                 }
-                furi_string_cat_printf(restricted_weekday_string, "%s", weekdays[i]);
+                furi_string_cat_printf(restricted_weekday_string, "%s", locale_resource_text(weekdays[i]));
                 restricted_count++;
             }
         }
 
         // Determine if all weekdays are restricted
         if(restricted_weekday == 0b01111100) {
-            furi_string_printf(restricted_weekday_string, "weekdays");
+            furi_string_printf(restricted_weekday_string, "%s", L10N(SaflokWeekdays));
         }
         // If there are specific restricted days
         else if(restricted_weekday == 0b00000011) {
-            furi_string_printf(restricted_weekday_string, "weekends");
+            furi_string_printf(restricted_weekday_string, "%s", L10N(SaflokWeekends));
         }
         // If no weekdays are restricted
         else if(restricted_weekday == 0) {
-            furi_string_printf(restricted_weekday_string, "none");
+            furi_string_printf(restricted_weekday_string, "%s", L10N(SaflokNone));
         }
 
         // Bytes 8-10: Expiry interval
@@ -427,32 +428,32 @@ bool saflok_parse(const NfcDevice* device, FuriString* parsed_data) {
         FURI_LOG_D(TAG, "CS decrypted: %02X", checksum);
         FURI_LOG_D(TAG, "CS calculated: %02X", checksum_calculated);
 #if SL_PROTO == SL_PROTO_MFC
-        furi_string_cat_printf(parsed_data, "\e#Saflok MFC 1K Card\n");
+        furi_string_cat_printf(parsed_data, "%s", L10N(SaflokSaflokMFC1KCard));
 #elif SL_PROTO == SL_PROTO_UL
-        furi_string_cat_printf(parsed_data, "\e#Saflok UL-C Card\n");
+        furi_string_cat_printf(parsed_data, "%s", L10N(SaflokSaflokULCCard));
 #endif
-        furi_string_cat_printf(parsed_data, "Property Number: %u\n", property_id);
+        furi_string_cat_printf(parsed_data, L10N(SaflokPropertyNumberU), property_id);
         furi_string_cat_printf(
             parsed_data,
-            "Key Level: %u, %s\n",
+            L10N(SaflokKeyLevelUS),
             key_levels[key_level].level_num,
-            key_levels[key_level].level_name);
-        furi_string_cat_printf(parsed_data, "Key ID: %02X\n", key_id);
-        furi_string_cat_printf(parsed_data, "Key Record: %04X\n", key_record);
+            locale_resource_text(key_levels[key_level].level_name));
+        furi_string_cat_printf(parsed_data, L10N(SaflokKeyID02X), key_id);
+        furi_string_cat_printf(parsed_data, L10N(SaflokKeyRecord04X), key_record);
         furi_string_cat_printf(
-            parsed_data, "Seq. & Combination: %04X\n", sequence_combination_number);
-        furi_string_cat_printf(parsed_data, "Pass Level: %04X\n", pass_level);
-        furi_string_cat_printf(parsed_data, "Opening Key: %s\n", opening_key ? "Yes" : "No");
+            parsed_data, L10N(SaflokSeqCombination04X), sequence_combination_number);
+        furi_string_cat_printf(parsed_data, L10N(SaflokPassLevel04X), pass_level);
+        furi_string_cat_printf(parsed_data, L10N(SaflokOpeningKeyS), opening_key ? L10N(SaflokYes) : L10N(SaflokNo));
         furi_string_cat_printf(
-            parsed_data, "Override Deadbolt: %s\n", override_deadbolt ? "Yes" : "No");
-        furi_string_cat_printf(parsed_data, "LED Exp. Warning: %s\n", led_warning ? "Yes" : "No");
+            parsed_data, L10N(SaflokOverrideDeadboltS), override_deadbolt ? L10N(SaflokYes) : L10N(SaflokNo));
+        furi_string_cat_printf(parsed_data, L10N(SaflokLEDExpWarningS), led_warning ? L10N(SaflokYes) : L10N(SaflokNo));
         furi_string_cat_printf(
             parsed_data,
-            "Restricted Weekday: %s\n",
+            L10N(SaflokRestrictedWeekdayS),
             furi_string_get_cstr(restricted_weekday_string));
         furi_string_cat_printf(
             parsed_data,
-            "Valid Start Date: \n%u-%02d-%02d\n%02d:%02d:00\n",
+            L10N(SaflokValidStartDateU02d02d),
             creation_year,
             creation_month,
             creation_day,
@@ -460,13 +461,13 @@ bool saflok_parse(const NfcDevice* device, FuriString* parsed_data) {
             creation_minute);
         furi_string_cat_printf(
             parsed_data,
-            "Expiration Date: \n%u-%02d-%02d\n%02d:%02d:00\n",
+            L10N(SaflokExpirationDateU02d02d02d),
             expire_year,
             expire_month,
             expire_day,
             expire_hour,
             expire_minute);
-        furi_string_cat_printf(parsed_data, "Checksum Valid: %s", checksum_valid ? "Yes" : "No");
+        furi_string_cat_printf(parsed_data, L10N(SaflokChecksumValidS), checksum_valid ? L10N(SaflokYes) : L10N(SaflokNo));
 #if SL_PROTO == SL_PROTO_MFC
         // MFC returns parsed = true since we have proper verify and read functions
         parsed = true;

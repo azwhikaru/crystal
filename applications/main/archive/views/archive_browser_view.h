@@ -91,6 +91,7 @@ struct ArchiveBrowserView {
     FuriString* path;
     FuriString* formatted_path;
     bool path_changed;
+    uint32_t formatted_path_generation;
     InputKey last_tab_switch_dir;
     bool is_root;
     FuriTimer* scroll_timer;

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 enum SubmenuIndex {
@@ -17,15 +18,15 @@ void nfc_scene_slix_unlock_menu_on_enter(void* context) {
 
     uint32_t state =
         scene_manager_get_scene_state(instance->scene_manager, NfcSceneSlixUnlockMenu);
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Enter Password Manually",
+        L10N_REF(NfcEnterPasswordManually),
         SubmenuIndexSlixUnlockMenuManual,
         nfc_scene_slix_unlock_menu_submenu_callback,
         instance);
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Auth As TommyBox",
+        L10N_REF(NfcAuthAsTommyBox),
         SubmenuIndexSlixUnlockMenuTonieBox,
         nfc_scene_slix_unlock_menu_submenu_callback,
         instance);

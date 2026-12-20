@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 void nfc_scene_des_auth_key_input_byte_input_callback(void* context) {
@@ -15,7 +16,7 @@ void nfc_scene_des_auth_key_input_on_enter(void* context) {
                                                      nfc->mf_ul_auth->tdes_key.data;
 
     ByteInput* byte_input = nfc->byte_input;
-    byte_input_set_header_text(byte_input, "Enter key in hex");
+    byte_input_set_header_text_ref(byte_input, L10N_REF(NfcEnterKeyInHex));
     byte_input_set_result_callback(
         byte_input,
         nfc_scene_des_auth_key_input_byte_input_callback,

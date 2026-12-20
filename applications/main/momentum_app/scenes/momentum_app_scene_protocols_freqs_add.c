@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 enum NumberInputResult {
@@ -29,7 +30,7 @@ void momentum_app_scene_protocols_freqs_add_on_enter(void* context) {
     MomentumApp* app = context;
     NumberInput* number_input = app->number_input;
 
-    number_input_set_header_text(number_input, "Use kHz values, like 433920");
+    number_input_set_header_text_ref(number_input, L10N_REF(MomentumAppUseKHzValuesLike433920));
 
     number_input_set_result_callback(
         number_input,
@@ -58,11 +59,10 @@ bool momentum_app_scene_protocols_freqs_add_on_event(void* context, SceneManager
             scene_manager_previous_scene(app->scene_manager);
             break;
         case NumberInputResultError:
-            popup_set_header(app->popup, "Invalid frequency!", 64, 18, AlignCenter, AlignCenter);
-            popup_set_text(
+            popup_set_header_ref(app->popup, L10N_REF(MomentumAppInvalidFrequency), 64, 18, AlignCenter, AlignCenter);
+            popup_set_text_ref(
                 app->popup,
-                "Must be 281-361,\n"
-                "378-481, 749-962 MHz",
+                L10N_REF(MomentumAppMustBe281361378481),
                 64,
                 40,
                 AlignCenter,

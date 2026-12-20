@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../ibutton_i.h"
 #include "ibutton/scenes/ibutton_scene.h"
 #include <dolphin/dolphin.h>
@@ -14,9 +15,12 @@ void ibutton_scene_start_on_enter(void* context) {
 
     ibutton_reset_key(ibutton);
 
-    submenu_add_item(submenu, "Read", SubmenuIndexRead, ibutton_submenu_callback, ibutton);
-    submenu_add_item(submenu, "Saved", SubmenuIndexSaved, ibutton_submenu_callback, ibutton);
-    submenu_add_item(submenu, "Add Manually", SubmenuIndexAdd, ibutton_submenu_callback, ibutton);
+    submenu_add_item_ref(
+        submenu, L10N_REF(CommonRead), SubmenuIndexRead, ibutton_submenu_callback, ibutton);
+    submenu_add_item_ref(
+        submenu, L10N_REF(CommonSaved), SubmenuIndexSaved, ibutton_submenu_callback, ibutton);
+    submenu_add_item_ref(
+        submenu, L10N_REF(CommonAddManually), SubmenuIndexAdd, ibutton_submenu_callback, ibutton);
 
     submenu_set_selected_item(
         submenu, scene_manager_get_scene_state(ibutton->scene_manager, iButtonSceneStart));

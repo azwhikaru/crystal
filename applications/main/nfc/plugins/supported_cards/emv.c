@@ -17,6 +17,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 
@@ -96,7 +97,7 @@ static bool emv_parse(const NfcDevice* device, FuriString* parsed_data) {
         }
 
         if(strlen(app.cardholder_name)) {
-            furi_string_cat_printf(parsed_data, "Cardholder name: %s\n", app.cardholder_name);
+            furi_string_cat_printf(parsed_data, L10N(EmvCardholderNameS), app.cardholder_name);
             parsed = true;
         }
 
@@ -130,7 +131,7 @@ static bool emv_parse(const NfcDevice* device, FuriString* parsed_data) {
         if(app.effective_month) {
             furi_string_cat_printf(
                 parsed_data,
-                "Effective: %s\n",
+                L10N(EmvEffectiveS),
                 app.effective_day ? furi_string_get_cstr(effective_date_str) :
                                     furi_string_get_cstr(effective_date_str) + 3);
 
@@ -140,7 +141,7 @@ static bool emv_parse(const NfcDevice* device, FuriString* parsed_data) {
         if(app.exp_month) {
             furi_string_cat_printf(
                 parsed_data,
-                "Expires: %s\n",
+                L10N(EmvExpiresS),
                 app.exp_day ? furi_string_get_cstr(expiration_date_str) :
                               furi_string_get_cstr(expiration_date_str) + 3);
 
@@ -151,27 +152,27 @@ static bool emv_parse(const NfcDevice* device, FuriString* parsed_data) {
         bool storage_readed = emv_get_country_name(app.country_code, str);
 
         if(storage_readed) {
-            furi_string_cat_printf(parsed_data, "Country: %s\n", furi_string_get_cstr(str));
+            furi_string_cat_printf(parsed_data, L10N(NfcCountryS), furi_string_get_cstr(str));
             parsed = true;
         }
 
         storage_readed = emv_get_currency_name(app.currency_code, str);
         if(storage_readed) {
-            furi_string_cat_printf(parsed_data, "Currency: %s\n", furi_string_get_cstr(str));
+            furi_string_cat_printf(parsed_data, L10N(EmvCurrencyS), furi_string_get_cstr(str));
             parsed = true;
         }
 
         if(app.pin_try_counter != 0xFF) {
-            furi_string_cat_printf(parsed_data, "PIN attempts left: %d\n", app.pin_try_counter);
+            furi_string_cat_printf(parsed_data, L10N(EmvPINAttemptsLeftD), app.pin_try_counter);
             parsed = true;
         }
 
         if((app.application_interchange_profile[1] >> 6) & 0b1) {
-            furi_string_cat_printf(parsed_data, "Mobile: yes\n");
+            furi_string_cat_printf(parsed_data, "%s", L10N(EmvMobileYes));
             parsed = true;
         }
 
-        if(!parsed) furi_string_cat_printf(parsed_data, "No data was parsed\n");
+        if(!parsed) furi_string_cat_printf(parsed_data, "%s", L10N(EmvNoDataWasParsed));
 
         furi_string_free(str);
         furi_string_free(effective_date_str);

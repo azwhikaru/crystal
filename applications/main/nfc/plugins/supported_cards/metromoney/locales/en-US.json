@@ -1,0 +1,7 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "MetromoneyMetromoneyCardNumberLuBalance": "\u001b#Metromoney\nCard number: %lu\nBalance: %lu.%02u GEL"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "CommonUnknown": "Unknown",
+    "KazanGroundElectricTransport1Month": "Ground electric transport. 1 month",
+    "KazanKazanTransportCardCardNumberLu": "\u001b#Kazan transport card\nCard number: %lu\n",
+    "KazanLastTripSAtS": "\nLast trip: %s at %s",
+    "KazanSocialAdult": "Social. Adult",
+    "KazanStandartPurse": "Standart purse",
+    "KazanToken": "Token",
+    "KazanTram60MinutesTransfer10Trips": "Tram. 60 minutes. Transfer. 10 trips",
+    "KazanTypeAbonnementTariffSTotalValid": "Type: abonnement\nTariff: %s\nTotal valid time: %lu days\nCard valid:\nfrom: %s\nto: %s",
+    "KazanTypeAbonnementTariffSTripsLeft": "Type: abonnement\nTariff: %s\nTrips left: %lu\nCard valid:\nfrom: %s\nto: %s",
+    "KazanTypePurseBalanceLuRURBalance": "Type: purse\nBalance: %lu RUR\nBalance valid:\nfrom: %s\nto: %s",
+    "KazanTypeUnknownTariffSCounterLu": "Type: unknown\nTariff: %s\nCounter: %lu\nValid from: %s\nValid to: %s",
+    "KazanUndergroundOnly": "Underground only"
+  }
+}

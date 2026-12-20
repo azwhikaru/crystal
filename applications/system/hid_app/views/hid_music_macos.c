@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "hid_music_macos.h"
 #include <furi.h>
 #include <furi_hal_usb_hid.h>
@@ -51,7 +52,7 @@ static void hid_music_macos_draw_callback(Canvas* canvas, void* context) {
 #endif
 
     canvas_set_font(canvas, FontPrimary);
-    elements_multiline_text_aligned(canvas, 17, 3, AlignLeft, AlignTop, "Music");
+    elements_multiline_text_aligned(canvas, 17, 3, AlignLeft, AlignTop, L10N(HidAppMusic));
     canvas_set_font(canvas, FontSecondary);
 
     // Keypad circles
@@ -125,7 +126,7 @@ static void hid_music_macos_draw_callback(Canvas* canvas, void* context) {
 
     canvas_draw_icon(canvas, 0, 54, &I_Pin_back_arrow_10x8);
     canvas_set_font(canvas, FontSecondary);
-    elements_multiline_text_aligned(canvas, 13, 62, AlignLeft, AlignBottom, "Hold to exit");
+    elements_multiline_text_aligned(canvas, 13, 62, AlignLeft, AlignBottom, L10N(HidAppHoldToExit));
 }
 
 static void hid_music_macos_process_press(HidMusicMacos* hid_music_macos, InputEvent* event) {

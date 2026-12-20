@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 enum VarItemListIndex {
@@ -21,14 +22,14 @@ void momentum_app_scene_misc_screen_var_item_list_callback(void* context, uint32
 static void momentum_app_scene_misc_screen_dark_mode_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     momentum_settings.dark_mode = value;
     app->save_settings = true;
 }
 
 static void momentum_app_scene_misc_screen_hand_orient_changed(VariableItem* item) {
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     if(value) {
         furi_hal_rtc_set_flag(FuriHalRtcFlagHandOrient);
     } else {
@@ -93,15 +94,15 @@ static const struct {
     {2, momentum_app_scene_misc_screen_lcd_color_2_changed},
 };
 
-const char* const rainbow_lcd_names[RGBBacklightRainbowModeCount] = {
-    "OFF",
-    "Wave",
-    "Static",
+const LocaleResource rainbow_lcd_names[RGBBacklightRainbowModeCount] = {
+    L10N_REF(CommonOFF),
+    L10N_REF(MomentumAppWave),
+    L10N_REF(MomentumAppStatic),
 };
 static void momentum_app_scene_misc_screen_rainbow_lcd_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, rainbow_lcd_names[index]);
+    variable_item_set_current_value_ref(item, rainbow_lcd_names[index]);
     rgb_backlight_set_rainbow_mode(index);
     app->save_backlight = true;
 }
@@ -116,21 +117,21 @@ static void momentum_app_scene_misc_screen_rainbow_speed_changed(VariableItem* i
     app->save_backlight = true;
 }
 
-const char* const rainbow_interval_names[] = {
-    "0.1 S",
-    "0.2 S",
-    "0.25 S",
-    "0.5 S",
-    "0.75 S",
-    "1 S",
-    "1.25 S",
-    "1.5 S",
-    "1.75 S",
-    "2 S",
-    "2.5 S",
-    "3 S",
-    "4 S",
-    "5 S",
+const LocaleResource rainbow_interval_names[] = {
+    L10N_REF(MomentumApp01S),
+    L10N_REF(MomentumApp02S),
+    L10N_REF(MomentumApp025S),
+    L10N_REF(MomentumApp05S),
+    L10N_REF(MomentumApp075S),
+    L10N_REF(MomentumApp1S),
+    L10N_REF(MomentumApp125S),
+    L10N_REF(MomentumApp15S2),
+    L10N_REF(MomentumApp175S),
+    L10N_REF(MomentumApp2S),
+    L10N_REF(MomentumApp25S),
+    L10N_REF(MomentumApp3S),
+    L10N_REF(MomentumApp4S),
+    L10N_REF(MomentumApp5S),
 };
 const uint32_t rainbow_interval_values[COUNT_OF(rainbow_interval_names)] = {
     100,
@@ -151,7 +152,7 @@ const uint32_t rainbow_interval_values[COUNT_OF(rainbow_interval_names)] = {
 static void momentum_app_scene_misc_screen_rainbow_interval_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, rainbow_interval_names[index]);
+    variable_item_set_current_value_ref(item, rainbow_interval_names[index]);
     rgb_backlight_set_rainbow_interval(rainbow_interval_values[index]);
     app->save_backlight = true;
 }
@@ -172,31 +173,31 @@ void momentum_app_scene_misc_screen_on_enter(void* context) {
     VariableItem* item;
     uint8_t value_index;
 
-    item = variable_item_list_add(
-        var_item_list, "Dark Mode", 2, momentum_app_scene_misc_screen_dark_mode_changed, app);
+    item = variable_item_list_add_ref(
+        var_item_list, L10N_REF(MomentumAppDarkMode), 2, momentum_app_scene_misc_screen_dark_mode_changed, app);
     variable_item_set_current_value_index(item, momentum_settings.dark_mode);
-    variable_item_set_current_value_text(item, momentum_settings.dark_mode ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, momentum_settings.dark_mode ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
-    item = variable_item_list_add(
-        var_item_list, "Left Handed", 2, momentum_app_scene_misc_screen_hand_orient_changed, app);
+    item = variable_item_list_add_ref(
+        var_item_list, L10N_REF(MomentumAppLeftHanded), 2, momentum_app_scene_misc_screen_hand_orient_changed, app);
     value_index = furi_hal_rtc_is_flag_set(FuriHalRtcFlagHandOrient);
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, value_index ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value_index ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "RGB Backlight",
+        L10N_REF(MomentumAppRGBBacklight),
         2,
         momentum_app_scene_misc_screen_rgb_backlight_changed,
         app);
     value_index = momentum_settings.rgb_backlight;
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, value_index ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value_index ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
     RgbColor color;
     for(size_t i = 0; i < COUNT_OF(lcd_cols); i++) {
         char name[12];
-        snprintf(name, sizeof(name), "LCD LED %u", lcd_cols[i].led + 1);
+        snprintf(name, sizeof(name), L10N(MomentumAppLCDLEDU), lcd_cols[i].led + 1);
         item = variable_item_list_add(var_item_list, name, lcd_sz, lcd_cols[i].cb, app);
         rgb_backlight_get_color(lcd_cols[i].led, &color);
         bool found = false;
@@ -214,23 +215,23 @@ void momentum_app_scene_misc_screen_on_enter(void* context) {
             snprintf(str, sizeof(str), "%02X%02X%02X", color.r, color.g, color.b);
             variable_item_set_current_value_text(item, str);
         }
-        variable_item_set_locked(item, !momentum_settings.rgb_backlight, "Needs RGB\nBacklight!");
+        variable_item_set_locked_ref(item, !momentum_settings.rgb_backlight, L10N_REF(MomentumAppNeedsRGBBacklight));
     }
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Rainbow LCD",
+        L10N_REF(MomentumAppRainbowLCD),
         RGBBacklightRainbowModeCount,
         momentum_app_scene_misc_screen_rainbow_lcd_changed,
         app);
     value_index = rgb_backlight_get_rainbow_mode();
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, rainbow_lcd_names[value_index]);
-    variable_item_set_locked(item, !momentum_settings.rgb_backlight, "Needs RGB\nBacklight!");
+    variable_item_set_current_value_ref(item, rainbow_lcd_names[value_index]);
+    variable_item_set_locked_ref(item, !momentum_settings.rgb_backlight, L10N_REF(MomentumAppNeedsRGBBacklight));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Rainbow Speed",
+        L10N_REF(MomentumAppRainbowSpeed),
         25,
         momentum_app_scene_misc_screen_rainbow_speed_changed,
         app);
@@ -239,11 +240,11 @@ void momentum_app_scene_misc_screen_on_enter(void* context) {
     char speed_str[4];
     snprintf(speed_str, sizeof(speed_str), "%d", value_index);
     variable_item_set_current_value_text(item, speed_str);
-    variable_item_set_locked(item, !momentum_settings.rgb_backlight, "Needs RGB\nBacklight!");
+    variable_item_set_locked_ref(item, !momentum_settings.rgb_backlight, L10N_REF(MomentumAppNeedsRGBBacklight));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Rainbow Interval",
+        L10N_REF(MomentumAppRainbowInterval),
         COUNT_OF(rainbow_interval_values),
         momentum_app_scene_misc_screen_rainbow_interval_changed,
         app);
@@ -252,12 +253,12 @@ void momentum_app_scene_misc_screen_on_enter(void* context) {
         rainbow_interval_values,
         COUNT_OF(rainbow_interval_values));
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, rainbow_interval_names[value_index]);
-    variable_item_set_locked(item, !momentum_settings.rgb_backlight, "Needs RGB\nBacklight!");
+    variable_item_set_current_value_ref(item, rainbow_interval_names[value_index]);
+    variable_item_set_locked_ref(item, !momentum_settings.rgb_backlight, L10N_REF(MomentumAppNeedsRGBBacklight));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Rainbow Saturation",
+        L10N_REF(MomentumAppRainbowSaturation),
         255,
         momentum_app_scene_misc_screen_rainbow_saturation_changed,
         app);
@@ -266,7 +267,7 @@ void momentum_app_scene_misc_screen_on_enter(void* context) {
     char saturation_str[4];
     snprintf(saturation_str, sizeof(saturation_str), "%d", value_index);
     variable_item_set_current_value_text(item, saturation_str);
-    variable_item_set_locked(item, !momentum_settings.rgb_backlight, "Needs RGB\nBacklight!");
+    variable_item_set_locked_ref(item, !momentum_settings.rgb_backlight, L10N_REF(MomentumAppNeedsRGBBacklight));
 
     variable_item_list_set_enter_callback(
         var_item_list, momentum_app_scene_misc_screen_var_item_list_callback, app);
@@ -294,11 +295,11 @@ bool momentum_app_scene_misc_screen_on_event(void* context, SceneManagerEvent ev
             bool change = !value; // Change without confirm if going from ON to OFF
             if(value) {
                 DialogMessage* msg = dialog_message_alloc();
-                dialog_message_set_header(msg, "RGB Backlight", 64, 0, AlignCenter, AlignTop);
-                dialog_message_set_buttons(msg, "No", NULL, "Yes");
-                dialog_message_set_text(
+                dialog_message_set_header_ref(msg, L10N_REF(MomentumAppRGBBacklight), 64, 0, AlignCenter, AlignTop);
+                dialog_message_set_buttons_ref(msg, L10N_REF(NfcNo), (LocaleResource){0}, L10N_REF(NfcYes));
+                dialog_message_set_text_ref(
                     msg,
-                    "This option requires installing\na hardware modification!\nIs it installed?",
+                    L10N_REF(MomentumAppThisOptionRequiresInstallingAHardware),
                     64,
                     32,
                     AlignCenter,
@@ -316,32 +317,32 @@ bool momentum_app_scene_misc_screen_on_event(void* context, SceneManagerEvent ev
                 rgb_backlight_reconfigure(value);
 
                 for(size_t i = 0; i < COUNT_OF(lcd_cols); i++) {
-                    variable_item_set_locked(
+                    variable_item_set_locked_ref(
                         variable_item_list_get(app->var_item_list, VarItemListIndexLcdColor0 + i),
                         !value,
-                        "Needs RGB\nBacklight!");
+                        L10N_REF(MomentumAppNeedsRGBBacklight));
                 }
-                variable_item_set_locked(
+                variable_item_set_locked_ref(
                     variable_item_list_get(app->var_item_list, VarItemListIndexRainbowLcd),
                     !value,
-                    "Needs RGB\nBacklight!");
-                variable_item_set_locked(
+                    L10N_REF(MomentumAppNeedsRGBBacklight));
+                variable_item_set_locked_ref(
                     variable_item_list_get(app->var_item_list, VarItemListIndexRainbowSpeed),
                     !value,
-                    "Needs RGB\nBacklight!");
-                variable_item_set_locked(
+                    L10N_REF(MomentumAppNeedsRGBBacklight));
+                variable_item_set_locked_ref(
                     variable_item_list_get(app->var_item_list, VarItemListIndexRainbowInterval),
                     !value,
-                    "Needs RGB\nBacklight!");
-                variable_item_set_locked(
+                    L10N_REF(MomentumAppNeedsRGBBacklight));
+                variable_item_set_locked_ref(
                     variable_item_list_get(app->var_item_list, VarItemListIndexRainbowSaturation),
                     !value,
-                    "Needs RGB\nBacklight!");
+                    L10N_REF(MomentumAppNeedsRGBBacklight));
             } else {
                 value = !value;
             }
             variable_item_set_current_value_index(item, value);
-            variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+            variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
             break;
         }
         case VarItemListIndexLcdColor0:

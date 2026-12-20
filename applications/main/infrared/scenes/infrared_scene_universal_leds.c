@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../infrared_app_i.h"
 
 #include "common/infrared_scene_universal_common.h"
@@ -119,7 +120,7 @@ void infrared_scene_universal_leds_on_enter(void* context) {
     button_panel_add_icon(button_panel, 19, 121, &I_color_text_24x5);
     infrared_brute_force_add_record(brute_force, i++, "White");
 
-    button_panel_add_label(button_panel, 20, 9, FontPrimary, "LEDs");
+    button_panel_add_label_ref(button_panel, 20, 9, FontPrimary, L10N_REF(InfraredLEDs));
 
     infrared_scene_universal_common_on_enter(context);
 }

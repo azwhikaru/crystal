@@ -1,4 +1,5 @@
 #include "nfc_supported_card_plugin.h"
+#include <locale/locale_strings.h>
 
 #include <flipper_application/flipper_application.h>
 
@@ -154,10 +155,10 @@ static bool banapass_parse(const NfcDevice* device, FuriString* parsed_data) {
         uint64_t key_b = bit_lib_bytes_to_num_be(sec_tr->key_b.data, 6);
         if(key_a != banapass_keys_if_value_block[0].a) break;
 
-        furi_string_set_str(parsed_data, "\e#Banapass\n");
+        furi_string_set_str(parsed_data, L10N(BanapassBanapass));
         furi_string_cat_str(
             parsed_data, "::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::");
-        furi_string_cat_str(parsed_data, "\nBandai Namco Passport\n");
+        furi_string_cat_str(parsed_data, L10N(BanapassBandaiNamcoPassport));
 
         // banapass Magic is stored at block 1, byte 2-7
         uint8_t magic_bytes[6];
@@ -187,9 +188,7 @@ static bool banapass_parse(const NfcDevice* device, FuriString* parsed_data) {
             }
         }
         if(is_block_2_null) {
-            furi_string_cat_str(
-                parsed_data,
-                "\nPlease scan the clone at the\nnearest CHUNITHM or\nmaimai Cabinet for the\nAccess Code.\n");
+            furi_string_cat_str(parsed_data, L10N(BanapassPleaseScanTheCloneAtTheNearest));
             furi_string_cat_str(
                 parsed_data, "::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::");
         } else {
@@ -200,13 +199,12 @@ static bool banapass_parse(const NfcDevice* device, FuriString* parsed_data) {
                 bool value_found = mf_classic_block_to_value(
                     &data->block[2], &value, &addr); // block 2 is value block
                 if(value_found) {
-                    furi_string_cat_printf(parsed_data, "\nValue: %08lX", value);
+                    furi_string_cat_printf(parsed_data, L10N(BanapassValue), value);
                 } else {
-                    furi_string_cat_str(parsed_data, "\nPotential clone:\nInvalid value block.");
+                    furi_string_cat_str(
+                        parsed_data, L10N(BanapassPotentialCloneInvalidValueBlock));
                 }
-                furi_string_cat_str(
-                    parsed_data,
-                    "\nPlease check the back of\nyour Bandai Namco Passport\nfor the Access Code.\n");
+                furi_string_cat_str(parsed_data, L10N(BanapassPleaseCheckTheBackOfYourBandai));
                 furi_string_cat_str(
                     parsed_data, "::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::");
                 break;
@@ -215,7 +213,7 @@ static bool banapass_parse(const NfcDevice* device, FuriString* parsed_data) {
                 // banapass access code is stored as decimal hex representation in block 2, starts from byte 6, len 10 bytes
                 uint8_t access_code[10];
 
-                furi_string_cat_printf(parsed_data, "\nAccess Code:\n");
+                furi_string_cat_printf(parsed_data, L10N(BanapassAccessCode));
                 bool access_code_is_bcd = true;
 
                 for(int i = 0; i < 10; i++) {
@@ -228,11 +226,13 @@ static bool banapass_parse(const NfcDevice* device, FuriString* parsed_data) {
                     if((access_code[i] & 0x0F) > 9) access_code_is_bcd = false;
                 }
                 furi_string_cat_printf(
-                    parsed_data, "\nBCD valid: %s\n", access_code_is_bcd ? "Yes" : "No");
+                    parsed_data,
+                    L10N(BanapassBCDValid),
+                    access_code_is_bcd ? L10N(BanapassYes) : L10N(BanapassNo));
                 if((access_code[0] >> 4) != 3) {
                     furi_string_cat_printf(
                         parsed_data,
-                        "Potential clone:\nAccess Code preamble\nexpected 3, got %d\n",
+                        L10N(BanapassPotentialCloneAccessCodePreambleExpected3),
                         (access_code[0] >> 4));
                 }
                 furi_string_cat_str(
@@ -243,11 +243,11 @@ static bool banapass_parse(const NfcDevice* device, FuriString* parsed_data) {
                 break;
             }
         }
-        furi_string_cat_str(parsed_data, "\nMagic:\n");
+        furi_string_cat_str(parsed_data, L10N(BanapassMagic));
         for(int i = 0; i < 6; i++) {
             furi_string_cat_printf(parsed_data, "%c", magic_bytes[i]);
         }
-        furi_string_cat_str(parsed_data, "\nChecksum:\n");
+        furi_string_cat_str(parsed_data, L10N(BanapassChecksum));
         for(int i = 0; i < 8; i++) {
             furi_string_cat_printf(parsed_data, "%02X ", check_sum[i]);
         }

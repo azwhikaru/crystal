@@ -1,0 +1,8 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "ItsoExpiry": "\n到期：",
+    "ItsoITSOCard": "\u001b#ITSO 卡\n"
+  }
+}

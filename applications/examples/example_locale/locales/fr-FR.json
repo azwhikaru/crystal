@@ -1,0 +1,9 @@
+{
+  "language": "fr-FR",
+  "name": "Français",
+  "messages": {
+    "ExampleActiveLanguage": "Langue : %s",
+    "ExampleGreeting": "Bonjour !",
+    "ExampleTitle": "Langues"
+  }
+}

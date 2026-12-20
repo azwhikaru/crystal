@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../subghz_i.h"
 #include <lib/toolbox/value_index.h>
 
@@ -72,25 +73,25 @@ const uint32_t bin_raw_value[COMBO_BOX_COUNT] = {
     SubGhzProtocolFlag_Decodable | SubGhzProtocolFlag_BinRAW,
 };
 
-const char* const combobox_text[COMBO_BOX_COUNT] = {
-    "OFF",
-    "ON",
+const LocaleResource combobox_text[COMBO_BOX_COUNT] = {
+    L10N_REF(CommonOFF),
+    L10N_REF(CommonON),
 };
 
 #define HOPPING_MODE_COUNT 12
-const char* const hopping_mode_text[HOPPING_MODE_COUNT] = {
-    "OFF",
-    "-90dBm",
-    "-85dBm",
-    "-80dBm",
-    "-75dBm",
-    "-70dBm",
-    "-65dBm",
-    "-60dBm",
-    "-55dBm",
-    "-50dBm",
-    "-45dBm",
-    "-40dBm",
+const LocaleResource hopping_mode_text[HOPPING_MODE_COUNT] = {
+    L10N_REF(CommonOFF),
+    L10N_REF(Subghz90dBm),
+    L10N_REF(Subghz85dBm),
+    L10N_REF(Subghz80dBm),
+    L10N_REF(Subghz75dBm),
+    L10N_REF(Subghz70dBm),
+    L10N_REF(Subghz65dBm),
+    L10N_REF(Subghz60dBm),
+    L10N_REF(Subghz55dBm),
+    L10N_REF(Subghz50dBm),
+    L10N_REF(Subghz45dBm),
+    L10N_REF(Subghz40dBm),
 
 };
 const float hopping_mode_value[HOPPING_MODE_COUNT] = {
@@ -109,11 +110,11 @@ const float hopping_mode_value[HOPPING_MODE_COUNT] = {
 };
 
 #define REPEATER_COUNT 4
-const char* const repeater_text[REPEATER_COUNT] = {
-    "OFF",
-    "Normal",
-    "Long",
-    "Short",
+const LocaleResource repeater_text[REPEATER_COUNT] = {
+    L10N_REF(CommonOFF),
+    L10N_REF(SubghzNormal),
+    L10N_REF(SubghzLong),
+    L10N_REF(SubghzShort),
 };
 const uint32_t repeater_value[REPEATER_COUNT] = {
     SubGhzRepeaterStateOff,
@@ -128,7 +129,7 @@ static void subghz_scene_receiver_config_set_ignore_filter(
     SubGhz* subghz = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, combobox_text[index]);
+    variable_item_set_current_value_ref(item, combobox_text[index]);
 
     if(index == 0) {
         CLEAR_BIT(subghz->ignore_filter, filter);
@@ -181,9 +182,9 @@ uint8_t subghz_scene_receiver_config_hopper_value_index(void* context) {
     if(subghz_txrx_hopper_get_state(subghz->txrx) == SubGhzHopperStateOFF) {
         return 0;
     } else {
-        variable_item_set_current_value_text(
+        variable_item_set_current_value_ref(
             variable_item_list_get(subghz->variable_item_list, SubGhzSettingIndexFrequency),
-            " -----");
+            L10N_REF(FrequencyUnavailable));
         return value_index_float(
             subghz->last_settings->hopping_threshold, hopping_mode_value, HOPPING_MODE_COUNT);
         ;
@@ -253,7 +254,7 @@ static void subghz_scene_receiver_config_set_hopping(VariableItem* item) {
     VariableItem* frequency_item =
         variable_item_list_get(subghz->variable_item_list, SubGhzSettingIndexFrequency);
 
-    variable_item_set_current_value_text(item, hopping_mode_text[index]);
+    variable_item_set_current_value_ref(item, hopping_mode_text[index]);
 
     if(index == 0) {
         char text_buf[10] = {0};
@@ -280,13 +281,13 @@ static void subghz_scene_receiver_config_set_hopping(VariableItem* item) {
         variable_item_set_current_value_index(
             frequency_item, subghz_setting_get_frequency_default_index(setting));
 
-        variable_item_set_item_label(item, "Hopping");
+        variable_item_set_item_label_ref(item, L10N_REF(SubghzHopping2));
     } else {
-        variable_item_set_current_value_text(frequency_item, " -----");
+        variable_item_set_current_value_ref(frequency_item, L10N_REF(FrequencyUnavailable));
         variable_item_set_current_value_index(
             frequency_item, subghz_setting_get_frequency_default_index(setting));
 
-        variable_item_set_item_label(item, "Hopping RSSI");
+        variable_item_set_item_label_ref(item, L10N_REF(SubghzHoppingRSSI));
     }
     subghz->last_settings->enable_hopping = index != 0;
     subghz->last_settings->hopping_threshold = hopping_mode_value[index];
@@ -298,7 +299,7 @@ static void subghz_scene_receiver_config_set_speaker(VariableItem* item) {
     SubGhz* subghz = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, combobox_text[index]);
+    variable_item_set_current_value_ref(item, combobox_text[index]);
     subghz_txrx_speaker_set_state(subghz->txrx, speaker_value[index]);
     subghz->last_settings->enable_sound = (speaker_value[index] == SubGhzSpeakerStateEnable);
 }
@@ -307,7 +308,7 @@ static void subghz_scene_receiver_config_set_bin_raw(VariableItem* item) {
     SubGhz* subghz = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, combobox_text[index]);
+    variable_item_set_current_value_ref(item, combobox_text[index]);
     subghz->filter = bin_raw_value[index];
     subghz_txrx_receiver_set_filter(subghz->txrx, subghz->filter);
 
@@ -332,7 +333,7 @@ static void subghz_scene_receiver_config_set_repeater(VariableItem* item) {
     }
 
     //Set menu Text.
-    variable_item_set_current_value_text(item, repeater_text[index]);
+    variable_item_set_current_value_ref(item, repeater_text[index]);
 
     //Save state and in last settings.
     subghz->repeater = repeater_value[index];
@@ -381,7 +382,7 @@ static void subghz_scene_receiver_config_set_duplicates(VariableItem* item) {
     SubGhz* subghz = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, combobox_text[index]);
+    variable_item_set_current_value_ref(item, combobox_text[index]);
 
     subghz->last_settings->remove_duplicates = subghz->remove_duplicates = index;
     if(index) subghz_history_remove_duplicates(subghz->history);
@@ -391,7 +392,7 @@ static void subghz_scene_receiver_config_set_delete_old_signals(VariableItem* it
     SubGhz* subghz = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, combobox_text[index]);
+    variable_item_set_current_value_ref(item, combobox_text[index]);
 
     subghz->last_settings->delete_old_signals = index == 1;
 }
@@ -400,7 +401,7 @@ static void subghz_scene_receiver_config_set_autosave(VariableItem* item) {
     SubGhz* subghz = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, combobox_text[index]);
+    variable_item_set_current_value_ref(item, combobox_text[index]);
 
     subghz->last_settings->autosave = index == 1;
 }
@@ -501,9 +502,9 @@ void subghz_scene_receiver_config_on_enter(void* context) {
     SubGhzSetting* setting = subghz_txrx_get_setting(subghz->txrx);
     SubGhzRadioPreset preset = subghz_txrx_get_preset(subghz->txrx);
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         subghz->variable_item_list,
-        "Frequency",
+        L10N_REF(SubghzFrequency2),
         subghz_setting_get_frequency_count(setting),
         subghz_scene_receiver_config_set_frequency,
         subghz);
@@ -519,9 +520,9 @@ void subghz_scene_receiver_config_on_enter(void* context) {
         (frequency % 1000000) / 10000);
     variable_item_set_current_value_text(item, text_buf);
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         subghz->variable_item_list,
-        "Modulation",
+        L10N_REF(SubghzModulation2),
         subghz_setting_get_preset_count(setting),
         subghz_scene_receiver_config_set_preset,
         subghz);
@@ -535,79 +536,79 @@ void subghz_scene_receiver_config_on_enter(void* context) {
        SubGhzCustomEventManagerSet) {
         // Hopping
         value_index = subghz_scene_receiver_config_hopper_value_index(subghz);
-        item = variable_item_list_add(
+        item = variable_item_list_add_ref(
             subghz->variable_item_list,
-            value_index ? "Hopping RSSI" : "Hopping",
+            value_index ? L10N_REF(SubghzHoppingRSSI) : L10N_REF(SubghzHopping2),
             HOPPING_MODE_COUNT,
             subghz_scene_receiver_config_set_hopping,
             subghz);
 
         variable_item_set_current_value_index(item, value_index);
-        variable_item_set_current_value_text(item, hopping_mode_text[value_index]);
+        variable_item_set_current_value_ref(item, hopping_mode_text[value_index]);
     }
 
     if(scene_manager_get_scene_state(subghz->scene_manager, SubGhzSceneReadRAW) !=
        SubGhzCustomEventManagerSet) {
-        item = variable_item_list_add(
+        item = variable_item_list_add_ref(
             subghz->variable_item_list,
-            "Bin RAW",
+            L10N_REF(SubghzBinRAW),
             COMBO_BOX_COUNT,
             subghz_scene_receiver_config_set_bin_raw,
             subghz);
 
         value_index = value_index_uint32(subghz->filter, bin_raw_value, COMBO_BOX_COUNT);
         variable_item_set_current_value_index(item, value_index);
-        variable_item_set_current_value_text(item, combobox_text[value_index]);
-        variable_item_set_locked(
-            item, subghz->repeater != SubGhzRepeaterStateOff, "Turn off\nRepeater\nto do that!");
+        variable_item_set_current_value_ref(item, combobox_text[value_index]);
+        variable_item_set_locked_ref(
+            item, subghz->repeater != SubGhzRepeaterStateOff, L10N_REF(SubghzTurnOffRepeaterToDoThat));
 
-        item = variable_item_list_add(
+        item = variable_item_list_add_ref(
             subghz->variable_item_list,
-            "Repeater",
+            L10N_REF(SubghzRepeater),
             REPEATER_COUNT,
             subghz_scene_receiver_config_set_repeater,
             subghz);
 
         value_index = value_index_uint32(subghz->repeater, repeater_value, REPEATER_COUNT);
         variable_item_set_current_value_index(item, value_index);
-        variable_item_set_current_value_text(item, repeater_text[value_index]);
+        variable_item_set_current_value_ref(item, repeater_text[value_index]);
 
-        item = variable_item_list_add(
+        item = variable_item_list_add_ref(
             subghz->variable_item_list,
-            "Remove Duplicates",
+            L10N_REF(SubghzRemoveDuplicates),
             COMBO_BOX_COUNT,
             subghz_scene_receiver_config_set_duplicates,
             subghz);
 
         value_index = subghz->remove_duplicates;
         variable_item_set_current_value_index(item, value_index);
-        variable_item_set_current_value_text(item, combobox_text[value_index]);
+        variable_item_set_current_value_ref(item, combobox_text[value_index]);
 
-        item = variable_item_list_add(
+        item = variable_item_list_add_ref(
             subghz->variable_item_list,
-            "Delete Old Signals on Full Memory",
+            L10N_REF(SubghzDeleteOldSignalsOnFullMemory),
             COMBO_BOX_COUNT,
             subghz_scene_receiver_config_set_delete_old_signals,
             subghz);
 
         value_index = subghz->last_settings->delete_old_signals;
         variable_item_set_current_value_index(item, value_index);
-        variable_item_set_current_value_text(item, combobox_text[value_index]);
+        variable_item_set_current_value_ref(item, combobox_text[value_index]);
 
-        item = variable_item_list_add(
+        item = variable_item_list_add_ref(
             subghz->variable_item_list,
-            "Autosave",
+            L10N_REF(SubghzAutosave),
             COMBO_BOX_COUNT,
             subghz_scene_receiver_config_set_autosave,
             subghz);
 
         value_index = subghz->last_settings->autosave;
         variable_item_set_current_value_index(item, value_index);
-        variable_item_set_current_value_text(item, combobox_text[value_index]);
+        variable_item_set_current_value_ref(item, combobox_text[value_index]);
 
-        item = variable_item_list_add(
+        item = variable_item_list_add_ref(
             subghz->variable_item_list,
-            "Ignore Cars",
+            L10N_REF(SubghzIgnoreCars),
             COMBO_BOX_COUNT,
             subghz_scene_receiver_config_set_cars,
             subghz);
@@ -615,11 +616,11 @@ void subghz_scene_receiver_config_on_enter(void* context) {
         value_index = subghz_scene_receiver_config_ignore_filter_get_index(
             subghz->ignore_filter, SubGhzProtocolFilter_Cars);
         variable_item_set_current_value_index(item, value_index);
-        variable_item_set_current_value_text(item, combobox_text[value_index]);
+        variable_item_set_current_value_ref(item, combobox_text[value_index]);
 
-        item = variable_item_list_add(
+        item = variable_item_list_add_ref(
             subghz->variable_item_list,
-            "Ignore Alarms",
+            L10N_REF(SubghzIgnoreAlarms),
             COMBO_BOX_COUNT,
             subghz_scene_receiver_config_set_alarms,
             subghz);
@@ -627,11 +628,11 @@ void subghz_scene_receiver_config_on_enter(void* context) {
         value_index = subghz_scene_receiver_config_ignore_filter_get_index(
             subghz->ignore_filter, SubGhzProtocolFilter_Alarms);
         variable_item_set_current_value_index(item, value_index);
-        variable_item_set_current_value_text(item, combobox_text[value_index]);
+        variable_item_set_current_value_ref(item, combobox_text[value_index]);
 
-        item = variable_item_list_add(
+        item = variable_item_list_add_ref(
             subghz->variable_item_list,
-            "Ignore Sensors",
+            L10N_REF(SubghzIgnoreSensors),
             COMBO_BOX_COUNT,
             subghz_scene_receiver_config_set_sensors,
             subghz);
@@ -639,11 +640,11 @@ void subghz_scene_receiver_config_on_enter(void* context) {
         value_index = subghz_scene_receiver_config_ignore_filter_get_index(
             subghz->ignore_filter, SubGhzProtocolFilter_Sensors);
         variable_item_set_current_value_index(item, value_index);
-        variable_item_set_current_value_text(item, combobox_text[value_index]);
+        variable_item_set_current_value_ref(item, combobox_text[value_index]);
 
-        item = variable_item_list_add(
+        item = variable_item_list_add_ref(
             subghz->variable_item_list,
-            "Ignore Princeton",
+            L10N_REF(SubghzIgnorePrinceton),
             COMBO_BOX_COUNT,
             subghz_scene_receiver_config_set_princeton,
             subghz);
@@ -651,11 +652,11 @@ void subghz_scene_receiver_config_on_enter(void* context) {
         value_index = subghz_scene_receiver_config_ignore_filter_get_index(
             subghz->ignore_filter, SubGhzProtocolFilter_Princeton);
         variable_item_set_current_value_index(item, value_index);
-        variable_item_set_current_value_text(item, combobox_text[value_index]);
+        variable_item_set_current_value_ref(item, combobox_text[value_index]);
 
-        item = variable_item_list_add(
+        item = variable_item_list_add_ref(
             subghz->variable_item_list,
-            "Ignore Nice Flor-S / Nice One",
+            L10N_REF(SubghzIgnoreNiceFlorSNiceOne),
             COMBO_BOX_COUNT,
             subghz_scene_receiver_config_set_niceflors,
             subghz);
@@ -663,7 +664,7 @@ void subghz_scene_receiver_config_on_enter(void* context) {
         value_index = subghz_scene_receiver_config_ignore_filter_get_index(
             subghz->ignore_filter, SubGhzProtocolFilter_NiceFlorS);
         variable_item_set_current_value_index(item, value_index);
-        variable_item_set_current_value_text(item, combobox_text[value_index]);
+        variable_item_set_current_value_ref(item, combobox_text[value_index]);
 
         // item = variable_item_list_add(
         //     subghz->variable_item_list,
@@ -675,7 +676,7 @@ void subghz_scene_receiver_config_on_enter(void* context) {
         // value_index = subghz_scene_receiver_config_ignore_filter_get_index(
         //     subghz->ignore_filter, SubGhzProtocolFilter_Weather);
         // variable_item_set_current_value_index(item, value_index);
-        // variable_item_set_current_value_text(item, combobox_text[value_index]);
+        // variable_item_set_current_value_ref(item, combobox_text[value_index]);
 
         // item = variable_item_list_add(
         //     subghz->variable_item_list,
@@ -687,25 +688,25 @@ void subghz_scene_receiver_config_on_enter(void* context) {
         // value_index = subghz_scene_receiver_config_ignore_filter_get_index(
         //     subghz->ignore_filter, SubGhzProtocolFilter_TPMS);
         // variable_item_set_current_value_index(item, value_index);
-        // variable_item_set_current_value_text(item, combobox_text[value_index]);
+        // variable_item_set_current_value_ref(item, combobox_text[value_index]);
     }
 
     // Enable speaker, will send all incoming noises and signals to speaker so you can listen how your remote sounds like :)
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         subghz->variable_item_list,
-        "Sound",
+        L10N_REF(SubghzSound2),
         COMBO_BOX_COUNT,
         subghz_scene_receiver_config_set_speaker,
         subghz);
     value_index = value_index_uint32(
         subghz_txrx_speaker_get_state(subghz->txrx), speaker_value, COMBO_BOX_COUNT);
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, combobox_text[value_index]);
+    variable_item_set_current_value_ref(item, combobox_text[value_index]);
 
     if(scene_manager_get_scene_state(subghz->scene_manager, SubGhzSceneReadRAW) !=
        SubGhzCustomEventManagerSet) {
         // Reset to default
-        variable_item_list_add(subghz->variable_item_list, "Reset to Default", 1, NULL, NULL);
+        variable_item_list_add_ref(subghz->variable_item_list, L10N_REF(SubghzResetToDefault), 1, NULL, NULL);
 
         variable_item_list_set_enter_callback(
             subghz->variable_item_list,
@@ -715,7 +716,7 @@ void subghz_scene_receiver_config_on_enter(void* context) {
     if(scene_manager_get_scene_state(subghz->scene_manager, SubGhzSceneReadRAW) !=
        SubGhzCustomEventManagerSet) {
         // Lock keyboard
-        variable_item_list_add(subghz->variable_item_list, "Lock Keyboard", 1, NULL, NULL);
+        variable_item_list_add_ref(subghz->variable_item_list, L10N_REF(SubghzLockKeyboard), 1, NULL, NULL);
         variable_item_list_set_enter_callback(
             subghz->variable_item_list,
             subghz_scene_receiver_config_var_list_enter_callback,
@@ -724,9 +725,9 @@ void subghz_scene_receiver_config_on_enter(void* context) {
 
     if(scene_manager_get_scene_state(subghz->scene_manager, SubGhzSceneReadRAW) ==
        SubGhzCustomEventManagerSet) {
-        item = variable_item_list_add(
+        item = variable_item_list_add_ref(
             subghz->variable_item_list,
-            "RSSI Threshold:",
+            L10N_REF(SubghzRSSIThreshold),
             RAW_THRESHOLD_RSSI_COUNT,
             subghz_scene_receiver_config_set_raw_threshold_rssi,
             subghz);

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../lfrfid_i.h"
 
 void lfrfid_scene_delete_success_on_enter(void* context) {
@@ -5,7 +6,7 @@ void lfrfid_scene_delete_success_on_enter(void* context) {
     Popup* popup = app->popup;
 
     popup_set_icon(popup, 0, 2, &I_DolphinMafia_119x62);
-    popup_set_header(popup, "Deleted", 80, 19, AlignLeft, AlignBottom);
+    popup_set_header_ref(popup, L10N_REF(CommonDeleted), 80, 19, AlignLeft, AlignBottom);
     popup_set_context(popup, app);
     popup_set_callback(popup, lfrfid_popup_timeout_callback);
     popup_set_timeout(popup, 1500);

@@ -1,0 +1,10 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "TroikaEdiny": "Ediny",
+    "TroikaMetro": "Metro",
+    "TroikaTAT": "TAT",
+    "TroikaTroykaCard": "\u001b#Troyka card\n"
+  }
+}

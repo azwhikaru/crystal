@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 #include "../helpers/protocol_support/nfc_protocol_support_gui_common.h"
@@ -23,9 +24,9 @@ void nfc_scene_mf_desfire_more_info_on_enter(void* context) {
 
     text_box_set_font(nfc->text_box, TextBoxFontHex);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Card info",
+        L10N_REF(NfcCardInfo),
         SubmenuIndexCardInfo,
         nfc_protocol_support_common_submenu_callback,
         nfc);
@@ -35,7 +36,7 @@ void nfc_scene_mf_desfire_more_info_on_enter(void* context) {
     for(uint32_t i = 0; i < simple_array_get_count(data->application_ids); ++i) {
         const MfDesfireApplicationId* app_id = simple_array_cget(data->application_ids, i);
         furi_string_printf(
-            label, "App %02x%02x%02x", app_id->data[2], app_id->data[1], app_id->data[0]);
+            label, L10N(NfcApp02x02x02x), app_id->data[2], app_id->data[1], app_id->data[0]);
         submenu_add_item(
             submenu,
             furi_string_get_cstr(label),

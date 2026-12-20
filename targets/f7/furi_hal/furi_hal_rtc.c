@@ -29,7 +29,7 @@ typedef struct {
 
 typedef struct {
     uint8_t log_level    : 4;
-    uint8_t log_reserved : 4;
+    uint8_t locale_language : 4;
     uint8_t flags;
     FuriHalRtcBootMode boot_mode                 : 4;
     FuriHalRtcHeapTrackMode heap_track_mode      : 2;
@@ -351,6 +351,19 @@ FuriHalRtcHeapTrackMode furi_hal_rtc_get_heap_track_mode(void) {
     uint32_t data_reg = furi_hal_rtc_get_register(FuriHalRtcRegisterSystem);
     SystemReg* data = (SystemReg*)&data_reg;
     return data->heap_track_mode;
+}
+
+void furi_hal_rtc_set_locale_language(uint8_t language) {
+    uint32_t data_reg = furi_hal_rtc_get_register(FuriHalRtcRegisterSystem);
+    SystemReg* data = (SystemReg*)&data_reg;
+    data->locale_language = language;
+    furi_hal_rtc_set_register(FuriHalRtcRegisterSystem, data_reg);
+}
+
+uint8_t furi_hal_rtc_get_locale_language(void) {
+    uint32_t data_reg = furi_hal_rtc_get_register(FuriHalRtcRegisterSystem);
+    SystemReg* data = (SystemReg*)&data_reg;
+    return data->locale_language;
 }
 
 void furi_hal_rtc_set_locale_units(FuriHalRtcLocaleUnits value) {

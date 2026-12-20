@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 #include "../helpers/protocol_support/mf_desfire/mf_desfire_render.h"
@@ -17,9 +18,9 @@ void nfc_scene_mf_desfire_app_on_enter(void* context) {
     NfcApp* nfc = context;
 
     text_box_set_font(nfc->text_box, TextBoxFontHex);
-    submenu_add_item(
+    submenu_add_item_ref(
         nfc->submenu,
-        "App info",
+        L10N_REF(NfcAppInfo),
         SubmenuIndexAppInfo,
         nfc_scene_mf_desfire_app_submenu_callback,
         nfc);
@@ -35,7 +36,7 @@ void nfc_scene_mf_desfire_app_on_enter(void* context) {
     for(uint32_t i = 0; i < simple_array_get_count(app->file_ids); ++i) {
         const MfDesfireFileId file_id =
             *(const MfDesfireFileId*)simple_array_cget(app->file_ids, i);
-        furi_string_printf(label, "File %d", file_id);
+        furi_string_printf(label, L10N(NfcFileD_a630e9), file_id);
         submenu_add_item(
             nfc->submenu,
             furi_string_get_cstr(label),

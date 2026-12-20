@@ -28,6 +28,8 @@ typedef enum {
     FontKeyboard,
     FontBigNumbers,
     FontBatteryPercent,
+    /** Zpix with an eight-pixel ascent for dense 10-pixel rows. */
+    FontCompact,
 
     // Keep last for fonts number calculation
     FontTotalNumber,
@@ -224,6 +226,9 @@ uint16_t canvas_string_width(Canvas* canvas, const char* str);
  * @return     width in pixels
  */
 size_t canvas_glyph_width(Canvas* canvas, uint16_t symbol);
+
+/** Measure a Unicode scalar, including characters outside the BMP. */
+size_t canvas_codepoint_width(Canvas* canvas, uint32_t codepoint);
 
 /** Draw bitmap picture at position defined by x,y.
  *
@@ -426,6 +431,9 @@ void canvas_draw_triangle(
  * @param      ch      character
  */
 void canvas_draw_glyph(Canvas* canvas, int32_t x, int32_t y, uint16_t ch);
+
+/** Draw one Unicode scalar at the given baseline. */
+void canvas_draw_codepoint(Canvas* canvas, int32_t x, int32_t y, uint32_t codepoint);
 
 /** Set transparency mode
  *

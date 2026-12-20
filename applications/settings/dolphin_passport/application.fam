@@ -2,6 +2,7 @@ App(
     appid="passport",
     name="Passport",
     apptype=FlipperAppType.SETTINGS,
+    fap_locales="locales",
     entry_point="passport_app",
     cdefines=["APP_PASSPORT"],
     requires=[

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../lfrfid_i.h"
 
 void lfrfid_scene_raw_info_on_enter(void* context) {
@@ -6,20 +7,19 @@ void lfrfid_scene_raw_info_on_enter(void* context) {
 
     if(storage_sd_status(app->storage) != FSE_OK) {
         widget_add_icon_element(widget, 83, 22, &I_WarningDolphinFlip_45x42);
-        widget_add_string_element(
-            widget, 64, 0, AlignCenter, AlignTop, FontPrimary, "No SD Card!");
-        widget_add_string_multiline_element(
+        widget_add_string_element_ref(
+            widget, 64, 0, AlignCenter, AlignTop, FontPrimary, L10N_REF(LfrfidNoSDCard));
+        widget_add_string_multiline_element_ref(
             widget,
             0,
             13,
             AlignLeft,
             AlignTop,
             FontSecondary,
-            "Insert an SD card\n"
-            "to use this function");
+            L10N_REF(LfrfidInsertAnSDCardToUseThis));
 
     } else {
-        widget_add_text_box_element(
+        widget_add_text_box_element_ref(
             widget,
             0,
             0,
@@ -27,13 +27,11 @@ void lfrfid_scene_raw_info_on_enter(void* context) {
             64,
             AlignLeft,
             AlignTop,
-            "\e#RAW RFID Data Reader\e#\n"
-            "1. Hold card next to Flipper\n"
-            "2. Press OK\n"
-            "3. Wait until data is read",
+            L10N_REF(LfrfidRAWRFIDDataReader1HoldCard),
             false);
 
-        widget_add_button_element(widget, GuiButtonTypeCenter, "OK", lfrfid_widget_callback, app);
+        widget_add_button_element_ref(
+            widget, GuiButtonTypeCenter, L10N_REF(CommonOK), lfrfid_widget_callback, app);
     }
 
     view_dispatcher_switch_to_view(app->view_dispatcher, LfRfidViewWidget);

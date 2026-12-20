@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../power_settings_app.h"
 
 enum PowerSettingsRebootSubmenuIndex {
@@ -15,16 +16,16 @@ void power_settings_scene_reboot_on_enter(void* context) {
     PowerSettingsApp* app = context;
     Submenu* submenu = app->submenu;
 
-    submenu_set_header(submenu, "Reboot Type");
-    submenu_add_item(
+    submenu_set_header_ref(submenu, L10N_REF(PowerSettingsAppRebootType));
+    submenu_add_item_ref(
         submenu,
-        "Firmware Upgrade",
+        L10N_REF(PowerSettingsAppFirmwareUpgrade),
         PowerSettingsRebootSubmenuIndexDfu,
         power_settings_scene_reboot_submenu_callback,
         app);
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Reboot Flipper",
+        L10N_REF(PowerSettingsAppRebootFlipper),
         PowerSettingsRebootSubmenuIndexOs,
         power_settings_scene_reboot_submenu_callback,
         app);

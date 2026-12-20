@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../archive_i.h"
 #include "../helpers/archive_favorites.h"
 #include "../helpers/archive_files.h"
@@ -21,7 +22,7 @@ void archive_scene_search_on_enter(void* context) {
 
     TextInput* text_input = archive->text_input;
     strlcpy(archive->text_store, "", MAX_NAME_LEN);
-    text_input_set_header_text(text_input, "Search for files:");
+    text_input_set_header_text_ref(text_input, L10N_REF(ArchiveSearchForFiles));
 
     text_input_set_result_callback(
         text_input,

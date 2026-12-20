@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "loader.h"
 #include "loader_applications.h"
 #include <dialogs/dialogs.h>
@@ -91,8 +92,14 @@ static bool loader_applications_item_callback(
     LoaderApplicationsApp* loader_applications_app = context;
     furi_assert(loader_applications_app);
     if(furi_string_end_with(path, ".fap")) {
-        return flipper_application_load_name_and_icon(
+        bool success = flipper_application_load_name_and_icon(
             path, loader_applications_app->storage, icon_ptr, item_name);
+        if(success) {
+            const char* name = furi_string_get_cstr(item_name);
+            const char* display_name = locale_resource_text(locale_app_ref(name));
+            if(display_name != name) furi_string_set_str(item_name, display_name);
+        }
+        return success;
     } else {
         path_extract_filename(path, item_name, false);
         memcpy(*icon_ptr, icon_get_frame_data(&I_js_script_10px, 0), FAP_MANIFEST_MAX_ICON_SIZE);

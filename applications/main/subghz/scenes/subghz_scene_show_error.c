@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../subghz_i.h" // IWYU pragma: keep
 #include "../helpers/subghz_custom_event.h"
 
@@ -36,14 +37,22 @@ void subghz_scene_show_error_on_enter(void* context) {
         furi_string_get_cstr(subghz->error_str));
     if(scene_manager_get_scene_state(subghz->scene_manager, SubGhzSceneShowError) ==
        SubGhzCustomEventManagerSet) {
-        widget_add_button_element(
-            subghz->widget, GuiButtonTypeRight, "OK", subghz_scene_show_error_callback, subghz);
+        widget_add_button_element_ref(
+            subghz->widget,
+            GuiButtonTypeRight,
+            L10N_REF(CommonOK),
+            subghz_scene_show_error_callback,
+            subghz);
     } else {
         notification_message(subghz->notifications, &subghz_sequence_sd_error);
     }
 
-    widget_add_button_element(
-        subghz->widget, GuiButtonTypeLeft, "Back", subghz_scene_show_error_callback, subghz);
+    widget_add_button_element_ref(
+        subghz->widget,
+        GuiButtonTypeLeft,
+        L10N_REF(CommonBack),
+        subghz_scene_show_error_callback,
+        subghz);
 
     view_dispatcher_switch_to_view(subghz->view_dispatcher, SubGhzViewIdWidget);
 }

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "transmitter.h"
 
 #include <assets_icons.h>
@@ -117,8 +118,8 @@ void subghz_view_transmitter_draw(Canvas* canvas, SubGhzViewTransmitterModel* mo
             canvas,
             58,
             62,
-            (model->device_type == SubGhzRadioDeviceTypeInternal) ? "R: Int" : "R: Ext");
-        subghz_view_transmitter_button_right(canvas, "Send");
+            (model->device_type == SubGhzRadioDeviceTypeInternal) ? L10N(SubghzRInt) : L10N(SubghzRExt));
+        subghz_view_transmitter_button_right(canvas, L10N(CommonSend));
     }
 }
 

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <applications.h>
 
 #include "../desktop_settings_app.h"
@@ -13,21 +14,21 @@ void desktop_settings_scene_keybinds_type_on_enter(void* context) {
     Submenu* submenu = app->submenu;
     submenu_reset(submenu);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Press",
+        L10N_REF(DesktopSettingsPress),
         DesktopKeybindTypePress,
         desktop_settings_scene_keybinds_type_submenu_callback,
         app);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Hold",
+        L10N_REF(DesktopSettingsHold),
         DesktopKeybindTypeHold,
         desktop_settings_scene_keybinds_type_submenu_callback,
         app);
 
-    submenu_set_header(submenu, "Keybind type:");
+    submenu_set_header_ref(submenu, L10N_REF(DesktopSettingsKeybindType));
 
     submenu_set_selected_item(
         submenu,

@@ -127,6 +127,13 @@ bool furi_log_level_to_string(FuriLogLevel level, const char** str);
  */
 bool furi_log_level_from_string(const char* str, FuriLogLevel* level);
 
+#ifdef FURI_LOG_MAX_LEVEL
+#define _FURI_LOG_CALL(level, print, ...) \
+    ((level) <= FURI_LOG_MAX_LEVEL ? print(level, __VA_ARGS__) : (void)0)
+#else
+#define _FURI_LOG_CALL(level, print, ...) print(level, __VA_ARGS__)
+#endif
+
 /** Log methods
  *
  * @param      tag     The application tag
@@ -134,15 +141,15 @@ bool furi_log_level_from_string(const char* str, FuriLogLevel* level);
  * @param      ...     VA Args
  */
 #define FURI_LOG_E(tag, format, ...) \
-    furi_log_print_format(FuriLogLevelError, tag, format, ##__VA_ARGS__)
+    _FURI_LOG_CALL(FuriLogLevelError, furi_log_print_format, tag, format, ##__VA_ARGS__)
 #define FURI_LOG_W(tag, format, ...) \
-    furi_log_print_format(FuriLogLevelWarn, tag, format, ##__VA_ARGS__)
+    _FURI_LOG_CALL(FuriLogLevelWarn, furi_log_print_format, tag, format, ##__VA_ARGS__)
 #define FURI_LOG_I(tag, format, ...) \
-    furi_log_print_format(FuriLogLevelInfo, tag, format, ##__VA_ARGS__)
+    _FURI_LOG_CALL(FuriLogLevelInfo, furi_log_print_format, tag, format, ##__VA_ARGS__)
 #define FURI_LOG_D(tag, format, ...) \
-    furi_log_print_format(FuriLogLevelDebug, tag, format, ##__VA_ARGS__)
+    _FURI_LOG_CALL(FuriLogLevelDebug, furi_log_print_format, tag, format, ##__VA_ARGS__)
 #define FURI_LOG_T(tag, format, ...) \
-    furi_log_print_format(FuriLogLevelTrace, tag, format, ##__VA_ARGS__)
+    _FURI_LOG_CALL(FuriLogLevelTrace, furi_log_print_format, tag, format, ##__VA_ARGS__)
 
 /** Log methods
  *
@@ -150,15 +157,15 @@ bool furi_log_level_from_string(const char* str, FuriLogLevel* level);
  * @param      ...     VA Args
  */
 #define FURI_LOG_RAW_E(format, ...) \
-    furi_log_print_raw_format(FuriLogLevelError, format, ##__VA_ARGS__)
+    _FURI_LOG_CALL(FuriLogLevelError, furi_log_print_raw_format, format, ##__VA_ARGS__)
 #define FURI_LOG_RAW_W(format, ...) \
-    furi_log_print_raw_format(FuriLogLevelWarn, format, ##__VA_ARGS__)
+    _FURI_LOG_CALL(FuriLogLevelWarn, furi_log_print_raw_format, format, ##__VA_ARGS__)
 #define FURI_LOG_RAW_I(format, ...) \
-    furi_log_print_raw_format(FuriLogLevelInfo, format, ##__VA_ARGS__)
+    _FURI_LOG_CALL(FuriLogLevelInfo, furi_log_print_raw_format, format, ##__VA_ARGS__)
 #define FURI_LOG_RAW_D(format, ...) \
-    furi_log_print_raw_format(FuriLogLevelDebug, format, ##__VA_ARGS__)
+    _FURI_LOG_CALL(FuriLogLevelDebug, furi_log_print_raw_format, format, ##__VA_ARGS__)
 #define FURI_LOG_RAW_T(format, ...) \
-    furi_log_print_raw_format(FuriLogLevelTrace, format, ##__VA_ARGS__)
+    _FURI_LOG_CALL(FuriLogLevelTrace, furi_log_print_raw_format, format, ##__VA_ARGS__)
 
 #ifdef __cplusplus
 }

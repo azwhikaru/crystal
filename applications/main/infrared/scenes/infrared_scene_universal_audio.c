@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../infrared_app_i.h"
 
 #include "common/infrared_scene_universal_common.h"
@@ -114,7 +115,7 @@ void infrared_scene_universal_audio_on_enter(void* context) {
         context);
     infrared_brute_force_add_record(brute_force, i++, "Vol_up");
 
-    button_panel_add_label(button_panel, 18, 10, FontPrimary, "Audio");
+    button_panel_add_label_ref(button_panel, 18, 10, FontPrimary, L10N_REF(InfraredAudio));
     button_panel_add_icon(button_panel, 34, 56, &I_vol_ac_text_30x30);
 
     infrared_scene_universal_common_on_enter(context);

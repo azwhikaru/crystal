@@ -1,17 +1,18 @@
+#include <locale/locale_strings.h>
 #include "mf_ultralight_render.h"
 
 #include "../iso14443_3a/iso14443_3a_render.h"
 
 static void nfc_render_mf_ultralight_pages_count(const MfUltralightData* data, FuriString* str) {
-    furi_string_cat_printf(str, "\nPages Read: %u/%u", data->pages_read, data->pages_total);
+    furi_string_cat_printf(str, L10N(NfcPagesReadUU), data->pages_read, data->pages_total);
     if(data->pages_read != data->pages_total) {
-        furi_string_cat_printf(str, "\nPassword-protected pages!");
+        furi_string_cat_printf(str, "%s", L10N(NfcPasswordProtectedPages));
     }
 }
 
 static void nfc_render_mf_ultralight_counters(const MfUltralightData* data, FuriString* str) {
     for(uint8_t i = 0; i < MF_ULTRALIGHT_COUNTER_NUM; i++)
-        furi_string_cat_printf(str, "\nCounter %u: %lu", i, data->counter[i].counter);
+        furi_string_cat_printf(str, L10N(NfcCounterULu), i, data->counter[i].counter);
 }
 
 void nfc_render_mf_ultralight_pwd_pack(const MfUltralightData* data, FuriString* str) {
@@ -21,22 +22,22 @@ void nfc_render_mf_ultralight_pwd_pack(const MfUltralightData* data, FuriString*
     bool has_config = mf_ultralight_get_config_page(data, &config);
 
     if(!has_config) {
-        furi_string_cat_printf(str, "\e#Already Unlocked!");
+        furi_string_cat_printf(str, "%s", L10N(NfcAlreadyUnlocked));
     } else if(all_pages) {
-        furi_string_cat_printf(str, "\e#All Pages Are Unlocked!");
+        furi_string_cat_printf(str, "%s", L10N(NfcAllPagesAreUnlocked));
     } else {
-        furi_string_cat_printf(str, "\e#Some Pages Are Locked!");
+        furi_string_cat_printf(str, "%s", L10N(NfcSomePagesAreLocked));
     }
 
     if(has_config) {
-        furi_string_cat_printf(str, "\nPassword: ");
+        furi_string_cat_printf(str, "%s", L10N(NfcPassword));
         nfc_render_iso14443_3a_format_bytes(
             str, config->password.data, MF_ULTRALIGHT_AUTH_PASSWORD_SIZE);
 
-        furi_string_cat_printf(str, "\nPACK: ");
+        furi_string_cat_printf(str, "%s", L10N(NfcPACK));
         nfc_render_iso14443_3a_format_bytes(str, config->pack.data, MF_ULTRALIGHT_AUTH_PACK_SIZE);
     } else {
-        furi_string_cat_printf(str, "\nThis card does not support\npassword protection!");
+        furi_string_cat_printf(str, "%s", L10N(NfcThisCardDoesNotSupportPasswordProtection));
     }
 
     nfc_render_mf_ultralight_pages_count(data, str);

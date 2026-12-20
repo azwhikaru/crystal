@@ -46,7 +46,7 @@ bool submenu_settings_helpers_app_start(SubmenuSettingsHelper* helper, void* arg
 
     const char* option = arg;
     for(size_t i = 0; i < helper->descriptor->options_cnt; i++) {
-        if(strcmp(helper->descriptor->options[i].name, option) == 0) {
+        if(strcmp(locale_resource_default(helper->descriptor->options[i].name), option) == 0) {
             scene_manager_next_scene(
                 helper->scene_manager, helper->descriptor->options[i].scene_id);
             return true;
@@ -63,14 +63,15 @@ static void
         view_dispatcher_send_custom_event(helper->view_dispatcher, index);
     } else if(input_type == InputTypeLong) {
         archive_favorites_handle_setting_pin_unpin(
-            helper->descriptor->app_name, helper->descriptor->options[index].name);
+            helper->descriptor->app_name,
+            locale_resource_default(helper->descriptor->options[index].name));
     }
 }
 
 void submenu_settings_helpers_scene_enter(SubmenuSettingsHelper* helper) {
     furi_check(helper);
     for(size_t i = 0; i < helper->descriptor->options_cnt; i++) {
-        submenu_add_item_ex(
+        submenu_add_item_ex_ref(
             helper->submenu,
             helper->descriptor->options[i].name,
             i,

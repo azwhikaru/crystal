@@ -1,0 +1,10 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "ExampleActiveLanguage": "语言：%s",
+    "ExampleFallback": "回退文字",
+    "ExampleGreeting": "你好！",
+    "ExampleTitle": "多语言示例"
+  }
+}

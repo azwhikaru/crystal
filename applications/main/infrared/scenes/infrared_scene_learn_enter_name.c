@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../infrared_app_i.h"
 #include <dolphin/dolphin.h>
 
@@ -37,7 +38,7 @@ void infrared_scene_learn_enter_name_on_enter(void* context) {
             message->command);
     }
 
-    text_input_set_header_text(text_input, "Name the button");
+    text_input_set_header_text_ref(text_input, L10N_REF(InfraredNameTheButton));
     text_input_set_result_callback(
         text_input,
         infrared_text_input_callback,
@@ -69,8 +70,9 @@ bool infrared_scene_learn_enter_name_on_event(void* context, SceneManagerEvent e
             } else {
                 infrared_show_error_message(
                     infrared,
-                    "Failed to\n%s",
-                    infrared->app_state.is_learning_new_remote ? "create file" : "add signal");
+                    L10N(InfraredFailedToS),
+                    infrared->app_state.is_learning_new_remote ? L10N(InfraredCreateFile) :
+                                                                 L10N(InfraredAddSignal));
                 const uint32_t possible_scenes[] = {InfraredSceneRemoteList, InfraredSceneStart};
                 scene_manager_search_and_switch_to_previous_scene_one_of(
                     scene_manager, possible_scenes, COUNT_OF(possible_scenes));

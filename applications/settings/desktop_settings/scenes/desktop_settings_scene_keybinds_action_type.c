@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../desktop_settings_app.h"
 #include "applications.h"
 #include "desktop_settings_scene.h"
@@ -15,6 +16,10 @@ static bool keybinds_fap_selector_item_callback(
     Storage* storage = furi_record_open(RECORD_STORAGE);
     bool success = flipper_application_load_name_and_icon(file_path, storage, icon_ptr, item_name);
     furi_record_close(RECORD_STORAGE);
+    if(success) {
+        LocaleResource label = locale_app_ref(furi_string_get_cstr(item_name));
+        if(label.id) furi_string_set_str(item_name, locale_resource_text(label));
+    }
     return success;
 }
 
@@ -83,37 +88,37 @@ void desktop_settings_scene_keybinds_action_type_on_enter(void* context) {
     Submenu* submenu = app->submenu;
     FuriString* keybind = desktop_settings_app_get_keybind(app);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Main App",
+        L10N_REF(MomentumAppMainApp),
         DesktopSettingsAppKeybindActionTypeMainApp,
         desktop_settings_scene_keybinds_action_type_submenu_callback,
         app);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "External App",
+        L10N_REF(MomentumAppExternalApp),
         DesktopSettingsAppKeybindActionTypeExternalApp,
         desktop_settings_scene_keybinds_action_type_submenu_callback,
         app);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "File / Directory (right btn)",
+        L10N_REF(MomentumAppFileDirectoryRightBtn),
         DesktopSettingsAppKeybindActionTypeOpenFileOrDirectory,
         desktop_settings_scene_keybinds_action_type_submenu_callback,
         app);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "More Actions",
+        L10N_REF(DesktopSettingsMoreActions),
         DesktopSettingsAppKeybindActionTypeMoreActions,
         desktop_settings_scene_keybinds_action_type_submenu_callback,
         app);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Remove Keybind",
+        L10N_REF(DesktopSettingsRemoveKeybind),
         DesktopSettingsAppKeybindActionTypeRemoveKeybind,
         desktop_settings_scene_keybinds_action_type_submenu_callback,
         app);
@@ -155,7 +160,7 @@ void desktop_settings_scene_keybinds_action_type_on_enter(void* context) {
         }
     }
 
-    submenu_set_header(submenu, "Keybind action:");
+    submenu_set_header_ref(submenu, L10N_REF(DesktopSettingsKeybindAction));
     submenu_set_selected_item(submenu, selected);
 
     view_dispatcher_switch_to_view(app->view_dispatcher, DesktopSettingsAppViewMenu);

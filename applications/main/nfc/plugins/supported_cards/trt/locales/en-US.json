@@ -1,0 +1,10 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "TrtBalanceRMB": "Balance: %u.%02u RMB\n",
+    "TrtSaleDate": "Sale Date: \n%04u-%02d-%02d %02d:%02d",
+    "TrtSingleUseTicket": "Single-Use Ticket\n",
+    "TrtTRTTianjinMetro": "\u001b#TRT Tianjin Metro\n"
+  }
+}

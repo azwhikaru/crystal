@@ -1,15 +1,16 @@
+#include <locale/locale_strings.h>
 #include "expansion_settings_app.h"
 
-static const char* const expansion_uart_text[] = {
-    "USART",
-    "LPUART",
-    "None",
+static const LocaleResource expansion_uart_text[] = {
+    L10N_REF(CommonUSART),
+    L10N_REF(CommonLPUART),
+    L10N_REF(CommonNone),
 };
 
 static void expansion_settings_app_uart_changed(VariableItem* item) {
     ExpansionSettingsApp* app = variable_item_get_context(item);
     const uint8_t index = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, expansion_uart_text[index]);
+    variable_item_set_current_value_ref(item, expansion_uart_text[index]);
     app->settings.uart_index = index;
 
     if(index < FuriHalSerialIdMax) {
@@ -42,15 +43,15 @@ static ExpansionSettingsApp* expansion_settings_app_alloc(void) {
     VariableItem* item;
     uint8_t value_index;
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         app->var_item_list,
-        "Listen UART",
+        L10N_REF(ExpansionSettingsAppListenUART),
         COUNT_OF(expansion_uart_text),
         expansion_settings_app_uart_changed,
         app);
     value_index = app->settings.uart_index;
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, expansion_uart_text[value_index]);
+    variable_item_set_current_value_ref(item, expansion_uart_text[value_index]);
 
     view_set_previous_callback(
         variable_item_list_get_view(app->var_item_list), expansion_settings_app_exit);

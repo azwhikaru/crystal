@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../js_app_i.h"
 #include "console_font.h"
 
@@ -25,7 +26,7 @@ static void console_view_draw_callback(Canvas* canvas, void* _model) {
         canvas_draw_str(canvas, 0, (i + 1) * line_h - 1, furi_string_get_cstr(model->text[i]));
         if(furi_string_size(model->text[i]) > LINE_LEN_MAX) {
             canvas_set_font(canvas, FontSecondary);
-            canvas_draw_str(canvas, 128 - 7, (i + 1) * line_h - 1, "...");
+            canvas_draw_str(canvas, 128 - 7, (i + 1) * line_h - 1, L10N(CommonEllipsis));
             canvas_set_custom_u8g2_font(canvas, u8g2_font_spleen5x8_mr);
         }
     }

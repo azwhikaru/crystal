@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../subghz_i.h"
 #include "subghz/types.h"
 #include "../helpers/subghz_custom_event.h"
@@ -17,14 +18,14 @@ static uint8_t hex_char_lenght = 0;
 static FuriString* byte_input_text;
 
 #define COUNTER_MODE_COUNT 7
-static const char* const counter_mode_text[COUNTER_MODE_COUNT] = {
-    "System",
-    "Mode 1",
-    "Mode 2",
-    "Mode 3",
-    "Mode 4",
-    "Mode 5",
-    "Mode 6",
+static const LocaleResource counter_mode_text[COUNTER_MODE_COUNT] = {
+    L10N_REF(AppNamesSystem),
+    L10N_REF(SubghzMode1),
+    L10N_REF(SubghzMode2),
+    L10N_REF(SubghzMode3),
+    L10N_REF(SubghzMode4),
+    L10N_REF(SubghzMode5),
+    L10N_REF(SubghzMode6),
 };
 
 static const int32_t counter_mode_value[COUNTER_MODE_COUNT] = {
@@ -103,7 +104,7 @@ StrintParseError strint_to_uint32_base16(const char* str, uint32_t* out, uint8_t
 
 void subghz_scene_signal_settings_counter_mode_changed(VariableItem* item) {
     uint8_t index = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, counter_mode_text[index]);
+    variable_item_set_current_value_ref(item, counter_mode_text[index]);
     counter_mode = counter_mode_value[index];
 }
 
@@ -281,22 +282,22 @@ void subghz_scene_signal_settings_on_enter(void* context) {
         subghz_scene_signal_settings_variable_item_list_enter_callback,
         subghz);
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         variable_item_list,
-        "Counter Mode",
+        L10N_REF(SubghzCounterMode),
         mode_count,
         subghz_scene_signal_settings_counter_mode_changed,
         subghz);
     value_index = value_index_int32(counter_mode, counter_mode_value, mode_count);
 
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, counter_mode_text[value_index]);
-    variable_item_set_locked(item, (counter_mode == 0xff), "Not available\nfor this\nprotocol !");
+    variable_item_set_current_value_ref(item, counter_mode_text[value_index]);
+    variable_item_set_locked_ref(item, (counter_mode == 0xff), L10N_REF(SubghzNotAvailableForThisProtocol));
 
-    item = variable_item_list_add(variable_item_list, "Edit Counter", 1, NULL, subghz);
+    item = variable_item_list_add_ref(variable_item_list, L10N_REF(SubghzEditCounter), 1, NULL, subghz);
     variable_item_set_current_value_index(item, 0);
     variable_item_set_current_value_text(item, furi_string_get_cstr(tmp_text));
-    variable_item_set_locked(item, (counter_not_available), "Not available\nfor this\nprotocol !");
+    variable_item_set_locked_ref(item, (counter_not_available), L10N_REF(SubghzNotAvailableForThisProtocol));
 
     furi_string_free(tmp_text);
     furi_string_free(textCnt);

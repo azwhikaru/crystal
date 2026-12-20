@@ -1,4 +1,5 @@
 #pragma once
+#include <locale/locale_resource.h>
 #include <furi.h>
 #include <gui/canvas.h>
 #include <gui/modules/file_browser.h>
@@ -115,6 +116,15 @@ void dialog_message_set_text(
     Align horizontal,
     Align vertical);
 
+/** Localized reference resolved at display time. */
+void dialog_message_set_text_ref(
+    DialogMessage* message,
+    LocaleResource text,
+    uint8_t x,
+    uint8_t y,
+    Align horizontal,
+    Align vertical);
+
 /**
  * Set message header
  * @param message message pointer
@@ -127,6 +137,15 @@ void dialog_message_set_text(
 void dialog_message_set_header(
     DialogMessage* message,
     const char* text,
+    uint8_t x,
+    uint8_t y,
+    Align horizontal,
+    Align vertical);
+
+/** Localized reference resolved at display time. */
+void dialog_message_set_header_ref(
+    DialogMessage* message,
+    LocaleResource text,
     uint8_t x,
     uint8_t y,
     Align horizontal,
@@ -154,6 +173,13 @@ void dialog_message_set_buttons(
     const char* center,
     const char* right);
 
+/** Set localized button references (zero reference hides the button). */
+void dialog_message_set_buttons_ref(
+    DialogMessage* message,
+    LocaleResource left,
+    LocaleResource center,
+    LocaleResource right);
+
 /**
  * Show message from filled struct
  * @param context api pointer
@@ -168,6 +194,9 @@ DialogMessageButton dialog_message_show(DialogsApp* context, const DialogMessage
  * @param error_text 
  */
 void dialog_message_show_storage_error(DialogsApp* context, const char* error_text);
+
+/** Show a storage error with a localized message. */
+void dialog_message_show_storage_error_ref(DialogsApp* context, LocaleResource error_text);
 
 #ifdef __cplusplus
 }

@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <furi.h>
 #include <furi_hal.h>
+#include "locale_resource.h"
 
 #ifdef __cplusplus
 extern "C" {

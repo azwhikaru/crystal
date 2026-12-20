@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../lfrfid_i.h"
 
 void lfrfid_scene_rpc_on_enter(void* context) {
@@ -8,9 +9,9 @@ void lfrfid_scene_rpc_on_enter(void* context) {
 static void lfrfid_rpc_start_emulation(LfRfid* app) {
     Popup* popup = app->popup;
 
-    lfrfid_text_store_set(app, "emulating\n%s", furi_string_get_cstr(app->file_name));
+    lfrfid_text_store_set(app, L10N(InfraredEmulatingS), furi_string_get_cstr(app->file_name));
 
-    popup_set_header(popup, "LF RFID", 89, 42, AlignCenter, AlignBottom);
+    popup_set_header_ref(popup, L10N_REF(LfrfidLFRFID), 89, 42, AlignCenter, AlignBottom);
     popup_set_text(popup, app->text_store, 89, 44, AlignCenter, AlignTop);
     popup_set_icon(popup, 0, 12, &I_RFIDDolphinSend_97x61);
 
@@ -45,7 +46,7 @@ bool lfrfid_scene_rpc_on_event(void* context, SceneManagerEvent event) {
                     result = true;
                 } else {
                     rpc_system_app_set_error_code(app->rpc_ctx, RpcAppSystemErrorCodeParseFile);
-                    rpc_system_app_set_error_text(app->rpc_ctx, "Cannot load key file");
+                    rpc_system_app_set_error_text(app->rpc_ctx, L10N(CommonCannotLoadKeyFile));
                 }
             }
             rpc_system_app_confirm(app->rpc_ctx, result);

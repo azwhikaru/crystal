@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../storage_settings.h"
 #include <furi_hal.h>
 
@@ -17,13 +18,13 @@ void storage_settings_scene_wipe_device_on_enter(void* context) {
     dialog_ex_set_context(dialog_ex, app);
     dialog_ex_set_result_callback(dialog_ex, storage_settings_scene_wipe_device_dialog_callback);
 
-    dialog_ex_set_left_button_text(dialog_ex, "Cancel");
-    dialog_ex_set_right_button_text(dialog_ex, "Erase");
+    dialog_ex_set_left_button_text_ref(dialog_ex, L10N_REF(CommonCancel));
+    dialog_ex_set_right_button_text_ref(dialog_ex, L10N_REF(CommonErase));
 
-    dialog_ex_set_header(dialog_ex, "Confirm full Wipe", 64, 10, AlignCenter, AlignCenter);
-    dialog_ex_set_text(
+    dialog_ex_set_header_ref(dialog_ex, L10N_REF(StorageSettingsConfirmFullWipe), 64, 10, AlignCenter, AlignCenter);
+    dialog_ex_set_text_ref(
         dialog_ex,
-        "Everything will be erased\r\nData and settings will be lost!",
+        L10N_REF(StorageSettingsEverythingWillBeErasedDataAnd),
         64,
         32,
         AlignCenter,

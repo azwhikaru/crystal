@@ -4,6 +4,7 @@
 #include <alt_boot.h>
 
 #include <fatfs.h>
+#include <fatfs_utf8.h>
 #include <flipper_format/flipper_format.h>
 
 #include <update_util/update_manifest.h>
@@ -30,7 +31,8 @@ static bool flipper_update_mount_sd(void) {
             continue;
         }
 
-        if(f_mount(pfs, "/", 1) == FR_OK) {
+        static const WCHAR root_path[] = {'/', 0};
+        if(f_mount(pfs, root_path, 1) == FR_OK) {
             return true;
         }
     }
@@ -68,9 +70,9 @@ static bool flipper_update_load_stage(const FuriString* work_dir, UpdateManifest
     loader_img_path = furi_string_alloc_set(work_dir);
     path_append(loader_img_path, furi_string_get_cstr(manifest->staged_loader_file));
 
-    if((f_stat(furi_string_get_cstr(loader_img_path), &stat) != FR_OK) ||
-       (f_open(&file, furi_string_get_cstr(loader_img_path), FA_OPEN_EXISTING | FA_READ) !=
-        FR_OK) ||
+    if((fatfs_utf8_stat(furi_string_get_cstr(loader_img_path), &stat) != FR_OK) ||
+       (fatfs_utf8_open(
+            &file, furi_string_get_cstr(loader_img_path), FA_OPEN_EXISTING | FA_READ) != FR_OK) ||
        (stat.fsize == 0)) {
         furi_string_free(loader_img_path);
         return false;
@@ -125,8 +127,8 @@ static bool flipper_update_get_manifest_path(FuriString* out_path) {
     char manifest_name_buf[UPDATE_OPERATION_MAX_MANIFEST_PATH_LEN] = {0};
 
     furi_string_reset(out_path);
-    CHECK_FRESULT(f_stat(UPDATE_POINTER_FILE_PATH, &stat));
-    CHECK_FRESULT(f_open(&file, UPDATE_POINTER_FILE_PATH, FA_OPEN_EXISTING | FA_READ));
+    CHECK_FRESULT(fatfs_utf8_stat(UPDATE_POINTER_FILE_PATH, &stat));
+    CHECK_FRESULT(fatfs_utf8_open(&file, UPDATE_POINTER_FILE_PATH, FA_OPEN_EXISTING | FA_READ));
     do {
         if(f_read(&file, manifest_name_buf, UPDATE_OPERATION_MAX_MANIFEST_PATH_LEN, &size_read) !=
            FR_OK) {
@@ -147,8 +149,9 @@ static UpdateManifest* flipper_update_process_manifest(const FuriString* manifes
     FIL file;
     FILINFO stat;
 
-    CHECK_FRESULT(f_stat(furi_string_get_cstr(manifest_path), &stat));
-    CHECK_FRESULT(f_open(&file, furi_string_get_cstr(manifest_path), FA_OPEN_EXISTING | FA_READ));
+    CHECK_FRESULT(fatfs_utf8_stat(furi_string_get_cstr(manifest_path), &stat));
+    CHECK_FRESULT(
+        fatfs_utf8_open(&file, furi_string_get_cstr(manifest_path), FA_OPEN_EXISTING | FA_READ));
 
     uint8_t* manifest_data = malloc(stat.fsize);
     uint32_t bytes_read = 0;

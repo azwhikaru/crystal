@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "nfc/nfc_app_i.h"
 
 #include "nfc/helpers/protocol_support/nfc_protocol_support_gui_common.h"
@@ -10,10 +11,10 @@ void nfc_scene_supported_card_on_enter(void* context) {
     if(nfc_supported_cards_parse(instance->nfc_supported_cards, instance->nfc_device, temp_str)) {
         widget_add_text_scroll_element(
             instance->widget, 0, 0, 128, 52, furi_string_get_cstr(temp_str));
-        widget_add_button_element(
+        widget_add_button_element_ref(
             instance->widget,
             GuiButtonTypeRight,
-            "More",
+            L10N_REF(CommonMore),
             nfc_protocol_support_common_widget_callback,
             instance);
 

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "validators.h"
 #include <storage/storage.h>
 #include <furi.h>
@@ -23,7 +24,7 @@ bool validator_is_file_callback(const char* text, FuriString* error, void* conte
     Storage* storage = furi_record_open(RECORD_STORAGE);
     const bool ret = storage_common_stat(storage, furi_string_get_cstr(path), NULL) != FSE_OK;
     if(!ret) {
-        furi_string_printf(error, "This name\nexists!\nChoose\nanother one.");
+        furi_string_printf(error, "%s", L10N(GuiThisNameExistsChooseAnotherOne));
     }
     furi_string_free(path);
     furi_record_close(RECORD_STORAGE);

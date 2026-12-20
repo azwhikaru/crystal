@@ -2,6 +2,7 @@ App(
     appid="power_settings",
     name="Power",
     apptype=FlipperAppType.SETTINGS,
+    fap_locales="locales",
     entry_point="power_settings_app",
     requires=[
         "gui",

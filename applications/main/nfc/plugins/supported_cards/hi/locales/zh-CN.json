@@ -1,0 +1,8 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "HiHICard": "\u001b#HI! 卡\n",
+    "HiUID": "UID："
+  }
+}

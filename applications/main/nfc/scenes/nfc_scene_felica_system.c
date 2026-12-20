@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 #include "../helpers/protocol_support/nfc_protocol_support_gui_common.h"
@@ -23,8 +24,12 @@ void nfc_scene_felica_system_on_enter(void* context) {
         scene_manager_get_scene_state(nfc->scene_manager, NfcSceneFelicaSystem) >> 4;
     const FelicaData* data = nfc_device_get_data(nfc->nfc_device, NfcProtocolFelica);
 
-    submenu_add_item(
-        submenu, "Directory", SubmenuIndexDirectory, nfc_scene_felica_system_submenu_callback, nfc);
+    submenu_add_item_ref(
+        submenu,
+        L10N_REF(NfcDirectory),
+        SubmenuIndexDirectory,
+        nfc_scene_felica_system_submenu_callback,
+        nfc);
 
     FuriString* label = furi_string_alloc();
 
@@ -35,7 +40,7 @@ void nfc_scene_felica_system_on_enter(void* context) {
         if(!is_public) {
             continue;
         }
-        furi_string_printf(label, "Readable serv %04X", service->code);
+        furi_string_printf(label, L10N(NfcReadableServ04X), service->code);
         submenu_add_item(
             submenu,
             furi_string_get_cstr(label),
@@ -80,7 +85,7 @@ bool nfc_scene_felica_system_on_event(void* context, SceneManagerEvent event) {
                 furi_string_reset(nfc->text_box_store);
 
                 const FelicaService* service = simple_array_cget(system->services, service_ind);
-                furi_string_cat_printf(nfc->text_box_store, "Service 0x%04X\n", service->code);
+                furi_string_cat_printf(nfc->text_box_store, L10N(NfcService0x04X), service->code);
                 nfc_more_info_render_felica_blocks(
                     data, system, nfc->text_box_store, service->code);
 

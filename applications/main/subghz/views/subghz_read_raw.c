@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "subghz_read_raw.h"
 
 #include <furi.h>
@@ -104,7 +105,7 @@ void subghz_read_raw_update_sample_write(SubGhzReadRAW* instance, size_t sample)
         SubGhzReadRAWModel * model,
         {
             model->not_showing_samples = false;
-            furi_string_printf(model->sample_write, "%zu spl.", sample);
+            furi_string_printf(model->sample_write, L10N(SubghzZuSpl), sample);
         },
         false);
 }
@@ -302,10 +303,10 @@ void subghz_read_raw_draw(Canvas* canvas, SubGhzReadRAWModel* model) {
             canvas,
             77,
             7,
-            (model->device_type == SubGhzRadioDeviceTypeInternal) ? "R: Int" : "R: Ext");
+            (model->device_type == SubGhzRadioDeviceTypeInternal) ? L10N(SubghzRInt) : L10N(SubghzRExt));
     } else {
         canvas_draw_str(
-            canvas, 70, 7, (model->device_type == SubGhzRadioDeviceTypeInternal) ? "I" : "E");
+            canvas, 70, 7, (model->device_type == SubGhzRadioDeviceTypeInternal) ? L10N(SubghzI) : L10N(SubghzE));
     }
 
     canvas_draw_str_aligned(
@@ -317,16 +318,16 @@ void subghz_read_raw_draw(Canvas* canvas, SubGhzReadRAWModel* model) {
 
     switch(model->status) {
     case SubGhzReadRAWStatusIDLE:
-        elements_button_left(canvas, "Erase");
-        elements_button_center(canvas, "Send");
-        elements_button_right(canvas, "Save");
+        elements_button_left(canvas, L10N(CommonErase));
+        elements_button_center(canvas, L10N(CommonSend));
+        elements_button_right(canvas, L10N(CommonSave));
         break;
     case SubGhzReadRAWStatusLoadKeyIDLE:
         if(!model->raw_send_only) {
-            elements_button_left(canvas, "New");
-            elements_button_right(canvas, "More");
+            elements_button_left(canvas, L10N(SubghzNew));
+            elements_button_right(canvas, L10N(CommonMore));
         }
-        elements_button_center(canvas, "Send");
+        elements_button_center(canvas, L10N(CommonSend));
         elements_text_box(
             canvas,
             4,
@@ -344,16 +345,16 @@ void subghz_read_raw_draw(Canvas* canvas, SubGhzReadRAWModel* model) {
     case SubGhzReadRAWStatusLoadKeyTX:
     case SubGhzReadRAWStatusLoadKeyTXRepeat:
         graphics_mode = 0;
-        elements_button_center(canvas, "Hold to repeat");
+        elements_button_center(canvas, L10N(SubghzHoldToRepeat));
         break;
 
     case SubGhzReadRAWStatusStart:
-        elements_button_left(canvas, "Config");
-        elements_button_center(canvas, "REC");
+        elements_button_left(canvas, L10N(CommonConfig));
+        elements_button_center(canvas, L10N(SubghzREC));
         break;
 
     default:
-        elements_button_center(canvas, "Stop");
+        elements_button_center(canvas, L10N(CommonStop));
         break;
     }
 
@@ -364,7 +365,7 @@ void subghz_read_raw_draw(Canvas* canvas, SubGhzReadRAWModel* model) {
         subghz_read_raw_draw_scale(canvas, model);
         subghz_read_raw_draw_threshold_rssi(canvas, model);
         canvas_set_font_direction(canvas, CanvasDirectionBottomToTop);
-        canvas_draw_str(canvas, 128, 40, "RSSI");
+        canvas_draw_str(canvas, 128, 40, L10N(SubghzRssi));
         canvas_set_font_direction(canvas, CanvasDirectionLeftToRight);
     }
 }
@@ -475,7 +476,7 @@ bool subghz_read_raw_input(InputEvent* event, void* context) {
                         model->rssi_history_end = false;
                         model->ind_write = 0;
                         model->not_showing_samples = true;
-                        furi_string_set(model->sample_write, "0 spl.");
+                        furi_string_set(model->sample_write, L10N(Subghz0Spl));
                         furi_string_reset(model->file_name);
                         instance->callback(SubGhzCustomEventViewReadRAWErase, instance->context);
                     }
@@ -538,7 +539,7 @@ void subghz_read_raw_set_status(
                 model->ind_write = 0;
                 model->not_showing_samples = true;
                 furi_string_reset(model->file_name);
-                furi_string_set(model->sample_write, "0 spl.");
+                furi_string_set(model->sample_write, L10N(Subghz0Spl));
                 model->raw_threshold_rssi = raw_threshold_rssi;
             },
             true);
@@ -560,7 +561,7 @@ void subghz_read_raw_set_status(
                 model->ind_write = 0;
                 model->not_showing_samples = true;
                 furi_string_set(model->file_name, file_name);
-                furi_string_set(model->sample_write, "RAW");
+                furi_string_set(model->sample_write, L10N(SubghzRAW));
             },
             true);
         break;
@@ -573,7 +574,7 @@ void subghz_read_raw_set_status(
                 if(!model->ind_write) {
                     model->not_showing_samples = true;
                     furi_string_set(model->file_name, file_name);
-                    furi_string_set(model->sample_write, "RAW");
+                    furi_string_set(model->sample_write, L10N(SubghzRAW));
                 } else {
                     furi_string_reset(model->file_name);
                 }

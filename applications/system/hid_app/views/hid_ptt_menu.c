@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "hid_ptt_menu.h"
 #include "hid_ptt.h"
 #include <gui/elements.h>
@@ -133,8 +134,8 @@ static void hid_ptt_menu_draw_callback(Canvas* canvas, void* context) {
 
     canvas_clear(canvas);
     canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 4, 11, "<");
-    canvas_draw_str(canvas, 121, 11, ">");
+    canvas_draw_str(canvas, 4, 11, L10N(GuiLeftArrow));
+    canvas_draw_str(canvas, 121, 11, L10N(GuiRightArrow));
 
     PushToTalkMenuList* list = &model->lists[model->list_position];
     FuriString* disp_str;

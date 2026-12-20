@@ -1,4 +1,6 @@
+#include <locale/locale_strings.h>
 #include "byte_input.h"
+#include "keyboard_common.h"
 
 #include <gui/elements.h>
 #include <furi.h>
@@ -16,7 +18,7 @@ typedef struct {
 } ByteInputKey;
 
 typedef struct {
-    const char* header;
+    LocaleResource header;
     uint8_t* bytes;
     uint8_t bytes_count;
 
@@ -252,7 +254,7 @@ static void byte_input_draw_input(Canvas* canvas, ByteInputModel* model) {
         char str[20];
 
         canvas_set_font(canvas, FontSecondary);
-        snprintf(str, 20, "Selected index");
+        snprintf(str, 20, "%s", L10N(GuiSelectedIndex));
         canvas_draw_str(canvas, text_x, text_y2, str);
 
         canvas_set_font(canvas, FontPrimary);
@@ -598,18 +600,18 @@ static void byte_input_view_draw_callback(Canvas* canvas, void* _model) {
     }
 
     if(model->selected_row == -2) {
-        canvas_set_font(canvas, FontSecondary);
+        canvas_set_font(canvas, FontCompact);
         canvas_draw_icon(canvas, 3, 1, &I_Pin_back_arrow_10x8);
-        canvas_draw_str_aligned(canvas, 16, 9, AlignLeft, AlignBottom, "back to keyboard");
-        elements_button_center(canvas, "Save");
+        canvas_draw_str_aligned(canvas, 16, 10, AlignLeft, AlignBottom, L10N(GuiBackToKeyboard));
+        elements_button_center(canvas, L10N(CommonSave));
     } else {
         // Draw the header
-        canvas_set_font(canvas, FontSecondary);
+        canvas_set_font(canvas, FontCompact);
         if(model->selected_row == -1) {
-            canvas_draw_str(canvas, 10, 9, "Move up for alternate input");
+            canvas_draw_str(canvas, 10, 10, L10N(GuiMoveUpForAlternateInput));
             canvas_draw_icon(canvas, 3, 4, &I_SmallArrowUp_3x5);
         } else {
-            canvas_draw_str(canvas, 2, 9, model->header);
+            canvas_draw_str(canvas, 2, 10, locale_resource_text(model->header));
         }
         canvas_set_font(canvas, FontKeyboard);
         // Draw keyboard
@@ -621,7 +623,12 @@ static void byte_input_view_draw_callback(Canvas* canvas, void* _model) {
                 bool selected = model->selected_row == row && model->selected_column == column;
                 const Icon* icon = NULL;
                 if(keys[column].value == enter_symbol) {
-                    icon = selected ? &I_KeySaveSelected_22x11 : &I_KeySave_22x11;
+                    keyboard_draw_save(
+                        canvas,
+                        keyboard_origin_x + keys[column].x,
+                        keyboard_origin_y + keys[column].y,
+                        model->selected_row == row && model->selected_column == column);
+                    continue;
                 } else if(keys[column].value == backspace_symbol) {
                     icon = selected ? &I_KeyBackspaceSelected_17x11 : &I_KeyBackspace_17x11;
                 }
@@ -798,7 +805,7 @@ ByteInput* byte_input_alloc(void) {
         byte_input->view,
         ByteInputModel * model,
         {
-            model->header = "";
+            model->header = (LocaleResource){0};
             model->input_callback = NULL;
             model->changed_callback = NULL;
             model->callback_context = NULL;
@@ -843,8 +850,12 @@ void byte_input_set_result_callback(
         true);
 }
 
-void byte_input_set_header_text(ByteInput* byte_input, const char* text) {
+void byte_input_set_header_text_ref(ByteInput* byte_input, LocaleResource text) {
     furi_check(byte_input);
 
     with_view_model(byte_input->view, ByteInputModel * model, { model->header = text; }, true);
+}
+
+void byte_input_set_header_text(ByteInput* byte_input, const char* text) {
+    byte_input_set_header_text_ref(byte_input, locale_resource_literal(text));
 }

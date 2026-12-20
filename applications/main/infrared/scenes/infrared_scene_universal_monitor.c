@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../infrared_app_i.h"
 
 #include "common/infrared_scene_universal_common.h"
@@ -68,7 +69,7 @@ void infrared_scene_universal_monitor_on_enter(void* context) {
     button_panel_add_icon(button_panel, 39, 80, &I_exit_text_18x5);
     infrared_brute_force_add_record(brute_force, i++, "EXIT");
 
-    button_panel_add_label(button_panel, 10, 11, FontPrimary, "Monitors");
+    button_panel_add_label_ref(button_panel, 10, 11, FontPrimary, L10N_REF(InfraredMonitors));
 
     infrared_scene_universal_common_on_enter(context);
 }

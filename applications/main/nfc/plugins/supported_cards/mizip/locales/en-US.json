@@ -1,0 +1,11 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "MicroelPreviousCreditD02dE": "Previous Credit: %d.%02d E \n",
+    "MizipCurrentCreditE": "\nCurrent Credit: %d.%02d E \n",
+    "MizipMiZIPCard": "\u001b#MiZIP Card\n",
+    "MizipPreviusCreditE": "Previus Credit: %d.%02d E \n",
+    "MizipUID": "UID:"
+  }
+}

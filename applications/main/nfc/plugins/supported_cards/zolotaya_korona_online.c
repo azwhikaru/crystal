@@ -17,6 +17,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 
@@ -34,36 +35,36 @@ bool parse_online_card_tariff(uint16_t tariff_num, FuriString* tariff_name) {
 
     switch(tariff_num) {
     case 0x0100:
-        furi_string_set_str(tariff_name, "Standart (online)");
+        furi_string_set_str(tariff_name, L10N(ZolotayaKoronaOnlineStandartOnline));
         tariff_parsed = true;
         break;
     case 0x0101:
     case 0x0121:
-        furi_string_set_str(tariff_name, "Standart (airtag)");
+        furi_string_set_str(tariff_name, L10N(ZolotayaKoronaOnlineStandartAirtag));
         tariff_parsed = true;
         break;
     case 0x0401:
-        furi_string_set_str(tariff_name, "Student (50%% discount)");
+        furi_string_set_str(tariff_name, L10N(ZolotayaKoronaOnlineStudent50Discount));
         tariff_parsed = true;
         break;
     case 0x0402:
-        furi_string_set_str(tariff_name, "Student (travel)");
+        furi_string_set_str(tariff_name, L10N(ZolotayaKoronaOnlineStudentTravel));
         tariff_parsed = true;
         break;
     case 0x0002:
-        furi_string_set_str(tariff_name, "School (50%% discount)");
+        furi_string_set_str(tariff_name, L10N(ZolotayaKoronaOnlineSchool50Discount));
         tariff_parsed = true;
         break;
     case 0x0505:
-        furi_string_set_str(tariff_name, "Social (large families)");
+        furi_string_set_str(tariff_name, L10N(ZolotayaKoronaOnlineSocialLargeFamilies));
         tariff_parsed = true;
         break;
     case 0x0528:
-        furi_string_set_str(tariff_name, "Social (handicapped)");
+        furi_string_set_str(tariff_name, L10N(ZolotayaKoronaOnlineSocialHandicapped));
         tariff_parsed = true;
         break;
     default:
-        furi_string_set_str(tariff_name, "Unknown");
+        furi_string_set_str(tariff_name, L10N(CommonUnknown));
         tariff_parsed = false;
         break;
     }
@@ -107,7 +108,7 @@ static bool zolotaya_korona_online_parse(const NfcDevice* device, FuriString* pa
 
         furi_string_cat_printf(
             parsed_data,
-            "\e#Zolotaya korona\nCard number: %u%015llu\nTariff: %02X.%02X: %s\nRegion: %u\n",
+            L10N(ZolotayaKoronaOnlineZolotayaKoronaCardNumberU015llu),
             card_number_prefix,
             card_number_postfix,
             tariff / 256,

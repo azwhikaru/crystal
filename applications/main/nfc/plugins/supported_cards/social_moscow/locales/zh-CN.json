@@ -1,0 +1,9 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "SocialMoscowGround": "地面交通",
+    "SocialMoscowMetro": "地铁",
+    "SocialMoscowSocialArdNumberOMCValidFor": "\u001b#莫斯科 \u001bc社会卡\n卡号：%lx %x %llx %x\nOMC：%llx\n有效期：%02x/%02x %02x%02x\n"
+  }
+}

@@ -4,6 +4,7 @@
  */
 
 #pragma once
+#include <locale/locale_resource.h>
 #include <gui/view.h>
 #include "widget_elements/widget_element.h"
 
@@ -60,6 +61,16 @@ void widget_add_string_multiline_element(
     Font font,
     const char* text);
 
+/** Store a localized resource reference. */
+void widget_add_string_multiline_element_ref(
+    Widget* widget,
+    uint8_t x,
+    uint8_t y,
+    Align horizontal,
+    Align vertical,
+    Font font,
+    LocaleResource text);
+
 /** Add String Element
  *
  * @param      widget      Widget instance
@@ -78,6 +89,16 @@ void widget_add_string_element(
     Align vertical,
     Font font,
     const char* text);
+
+/** Store a localized resource reference. */
+void widget_add_string_element_ref(
+    Widget* widget,
+    uint8_t x,
+    uint8_t y,
+    Align horizontal,
+    Align vertical,
+    Font font,
+    LocaleResource text);
 
 /** Add Text Box Element
  *
@@ -105,6 +126,18 @@ WidgetElement* widget_add_text_box_element(
     const char* text,
     bool strip_to_dots);
 
+/** Store a localized resource reference. */
+WidgetElement* widget_add_text_box_element_ref(
+    Widget* widget,
+    uint8_t x,
+    uint8_t y,
+    uint8_t width,
+    uint8_t height,
+    Align horizontal,
+    Align vertical,
+    LocaleResource text,
+    bool strip_to_dots);
+
 /** Add Text Scroll Element
  *
  * @param      widget           Widget instance
@@ -127,6 +160,15 @@ void widget_add_text_scroll_element(
     uint8_t height,
     const char* text);
 
+/** Store a localized resource reference. */
+void widget_add_text_scroll_element_ref(
+    Widget* widget,
+    uint8_t x,
+    uint8_t y,
+    uint8_t width,
+    uint8_t height,
+    LocaleResource text);
+
 /** Add Button Element
  *
  * @param      widget       Widget instance
@@ -139,6 +181,14 @@ void widget_add_button_element(
     Widget* widget,
     GuiButtonType button_type,
     const char* text,
+    ButtonCallback callback,
+    void* context);
+
+/** Store a localized resource reference. */
+void widget_add_button_element_ref(
+    Widget* widget,
+    GuiButtonType button_type,
+    LocaleResource text,
     ButtonCallback callback,
     void* context);
 

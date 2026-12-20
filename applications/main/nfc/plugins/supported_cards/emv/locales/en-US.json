@@ -1,0 +1,14 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "EmvCardholderNameS": "Cardholder name: %s\n",
+    "EmvCurrencyS": "Currency: %s\n",
+    "EmvEffectiveS": "Effective: %s\n",
+    "EmvExpiresS": "Expires: %s\n",
+    "EmvMobileYes": "Mobile: yes\n",
+    "EmvNoDataWasParsed": "No data was parsed\n",
+    "EmvPINAttemptsLeftD": "PIN attempts left: %d\n",
+    "NfcCountryS": "Country: %s\n"
+  }
+}

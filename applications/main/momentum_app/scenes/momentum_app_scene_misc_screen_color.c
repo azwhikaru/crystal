@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 enum ByteInputResult {
@@ -14,7 +15,7 @@ void momentum_app_scene_misc_screen_color_on_enter(void* context) {
     MomentumApp* app = context;
     ByteInput* byte_input = app->byte_input;
 
-    byte_input_set_header_text(byte_input, "Set LCD Color (#RRGGBB)");
+    byte_input_set_header_text_ref(byte_input, L10N_REF(MomentumAppSetLCDColorRRGGBB));
 
     rgb_backlight_get_color(
         scene_manager_get_scene_state(app->scene_manager, MomentumAppSceneMiscScreenColor),

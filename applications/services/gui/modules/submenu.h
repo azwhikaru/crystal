@@ -4,6 +4,7 @@
  */
 
 #pragma once
+#include <locale/locale_resource.h>
 
 #include <gui/view.h>
 
@@ -74,6 +75,24 @@ void submenu_add_lockable_item(
     bool locked,
     const char* locked_message);
 
+/** Lockable menu item with an owned language reference for each label. */
+void submenu_add_lockable_item_ref(
+    Submenu* submenu,
+    LocaleResource label,
+    uint32_t index,
+    SubmenuItemCallback callback,
+    void* callback_context,
+    bool locked,
+    LocaleResource locked_message);
+
+/** Localized reference resolved at display time. */
+void submenu_add_item_ref(
+    Submenu* submenu,
+    LocaleResource label,
+    uint32_t index,
+    SubmenuItemCallback callback,
+    void* callback_context);
+
 /** Add item to submenu with extended press events
  *
  * @param      submenu           Submenu instance
@@ -86,6 +105,22 @@ void submenu_add_lockable_item(
 void submenu_add_item_ex(
     Submenu* submenu,
     const char* label,
+    uint32_t index,
+    SubmenuItemCallbackEx callback,
+    void* callback_context);
+
+/** Add an immutable localized label with extended input events. */
+void submenu_add_item_ex_resource(
+    Submenu* submenu,
+    LocaleText label,
+    uint32_t index,
+    SubmenuItemCallbackEx callback,
+    void* callback_context);
+
+/** Localized reference resolved at display time. */
+void submenu_add_item_ex_ref(
+    Submenu* submenu,
+    LocaleResource label,
     uint32_t index,
     SubmenuItemCallbackEx callback,
     void* callback_context);
@@ -141,6 +176,8 @@ void submenu_set_header(Submenu* submenu, const char* header);
  * @param      orientation  either vertical or horizontal
  */
 void submenu_set_orientation(Submenu* submenu, ViewOrientation orientation);
+/** Localized reference resolved at display time. */
+void submenu_set_header_ref(Submenu* submenu, LocaleResource header);
 
 #ifdef __cplusplus
 }

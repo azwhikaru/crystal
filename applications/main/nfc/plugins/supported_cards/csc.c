@@ -6,6 +6,7 @@
 * Github   @zinongli
 */
 
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 #include <nfc/protocols/mf_classic/mf_classic_poller_sync.h>
@@ -91,11 +92,7 @@ bool csc_parse(const NfcDevice* device, FuriString* parsed_data) {
             // New cards don't comply to checksum but refill time should be once
             furi_string_printf(
                 parsed_data,
-                "\e#CSC Service Works\n"
-                "UID: %lu\n"
-                "New Card\n"
-                "Card Value: %lu.%02u USD\n"
-                "Card Usages Left: %lu",
+                L10N(CscCscServiceWorksUidLu),
                 card_uid,
                 refilled_balance_dollar,
                 refilled_balance_cent,
@@ -107,12 +104,7 @@ bool csc_parse(const NfcDevice* device, FuriString* parsed_data) {
             }
             furi_string_printf(
                 parsed_data,
-                "\e#CSC Service Works\n"
-                "UID: %lu\n"
-                "Balance: %lu.%02u USD\n"
-                "Last Top-up: %lu.%02u USD\n"
-                "Top-up Count: %lu\n"
-                "Card Usages Left: %lu",
+                L10N(CscCSCServiceWorksUIDLuBalance),
                 card_uid,
                 current_balance_dollar,
                 current_balance_cent,

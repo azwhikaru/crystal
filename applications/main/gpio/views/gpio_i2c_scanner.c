@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <gui/elements.h>
 #include "gpio_i2c_scanner.h"
 #include "../gpio_items.h"
@@ -21,21 +22,21 @@ static void gpio_i2c_scanner_draw_callback(Canvas* canvas, void* _model) {
     GpioI2CScannerModel* model = _model;
 
     char temp_str[25];
-    elements_button_center(canvas, "Start scan");
+    elements_button_center(canvas, L10N(GpioStartScan));
     canvas_draw_line(canvas, 2, 10, 125, 10);
     canvas_draw_line(canvas, 2, 52, 125, 52);
 
     canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 2, 9, "I2C-Scanner");
-    canvas_draw_str(canvas, 3, 25, "SDA:");
-    canvas_draw_str(canvas, 3, 42, "SCL:");
+    canvas_draw_str(canvas, 2, 9, L10N(GpioI2CScanner));
+    canvas_draw_str(canvas, 3, 25, L10N(GpioSDA));
+    canvas_draw_str(canvas, 3, 42, L10N(GpioSCL));
 
     canvas_set_font(canvas, FontSecondary);
     snprintf(temp_str, 25, "Slaves: %u", model->items);
     canvas_draw_str_aligned(canvas, 126, 8, AlignRight, AlignBottom, temp_str);
 
-    canvas_draw_str(canvas, 29, 25, "Pin 15");
-    canvas_draw_str(canvas, 29, 42, "Pin 16");
+    canvas_draw_str(canvas, 29, 25, L10N(GpioPin15));
+    canvas_draw_str(canvas, 29, 42, L10N(GpioPin16));
 
     canvas_set_font(canvas, FontSecondary);
 

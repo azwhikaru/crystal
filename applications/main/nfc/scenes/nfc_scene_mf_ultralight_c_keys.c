@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 void nfc_scene_mf_ultralight_c_keys_widget_callback(
@@ -32,9 +33,15 @@ void nfc_scene_mf_ultralight_c_keys_on_enter(void* context) {
     keys_dict_free(dict);
 
     FuriString* temp_str = furi_string_alloc();
-    widget_add_string_element(
-        instance->widget, 0, 0, AlignLeft, AlignTop, FontPrimary, "MIFARE Ultralight C Keys");
-    furi_string_printf(temp_str, "System dict: %lu", flipper_dict_keys_total);
+    widget_add_string_element_ref(
+        instance->widget,
+        0,
+        0,
+        AlignLeft,
+        AlignTop,
+        FontPrimary,
+        L10N_REF(NfcMIFAREUltralightCKeys));
+    furi_string_printf(temp_str, L10N(NfcSystemDictLu), flipper_dict_keys_total);
     widget_add_string_element(
         instance->widget,
         0,
@@ -43,7 +50,7 @@ void nfc_scene_mf_ultralight_c_keys_on_enter(void* context) {
         AlignTop,
         FontSecondary,
         furi_string_get_cstr(temp_str));
-    furi_string_printf(temp_str, "User dict: %lu", user_dict_keys_total);
+    furi_string_printf(temp_str, L10N(NfcUserDictLu), user_dict_keys_total);
     widget_add_string_element(
         instance->widget,
         0,
@@ -53,17 +60,17 @@ void nfc_scene_mf_ultralight_c_keys_on_enter(void* context) {
         FontSecondary,
         furi_string_get_cstr(temp_str));
     widget_add_icon_element(instance->widget, 87, 13, &I_Keychain_39x36);
-    widget_add_button_element(
+    widget_add_button_element_ref(
         instance->widget,
         GuiButtonTypeCenter,
-        "Add",
+        L10N_REF(NfcAdd),
         nfc_scene_mf_ultralight_c_keys_widget_callback,
         instance);
     if(user_dict_keys_total > 0) {
-        widget_add_button_element(
+        widget_add_button_element_ref(
             instance->widget,
             GuiButtonTypeRight,
-            "List",
+            L10N_REF(NfcList),
             nfc_scene_mf_ultralight_c_keys_widget_callback,
             instance);
     }

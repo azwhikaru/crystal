@@ -1,0 +1,10 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "CommonUnknown": "Unknown",
+    "MomentumAppBlack": "Black",
+    "SonicarePhilipsSonicareHeadColorSTime": "\u001b#Philips Sonicare head\nColor: %s\nTime brushed: %02.0f:%02.0f:%02ld\n",
+    "SonicareWhite": "White"
+  }
+}

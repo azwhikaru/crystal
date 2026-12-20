@@ -1,5 +1,6 @@
 App(
     appid="findmy",
+    fap_locales="locales",
     name="FindMy Flipper",
     apptype=FlipperAppType.EXTERNAL,
     entry_point="findmy_main",

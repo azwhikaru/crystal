@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "file_browser.h"
 #include "file_browser_worker.h"
 
@@ -466,6 +467,16 @@ static void
                 (browser->hide_ext) && (item.type == BrowserItemTypeFile));
         }
 
+        if(is_folder && browser->base_path && strcmp(browser->base_path, "/ext/apps") == 0) {
+            const char* path = furi_string_get_cstr(item_path);
+            const char* prefix = "/ext/apps/";
+            if(strncmp(path, prefix, strlen(prefix)) == 0 && !strchr(path + strlen(prefix), '/')) {
+                const char* name = furi_string_get_cstr(item.display_name);
+                const char* translated = locale_resource_text(locale_app_ref(name));
+                if(translated != name) furi_string_set_str(item.display_name, translated);
+            }
+        }
+
         // We shouldn't update screen on each item if custom callback is not set
         // Otherwise it will cause screen flickering
         bool instant_update = (browser->item_callback != NULL);
@@ -617,7 +628,7 @@ static void browser_draw_list(Canvas* canvas, FileBrowserModel* model) {
         elements_scrollable_text_line(
             canvas,
             15,
-            Y_OFFSET + 9 + i * FRAME_HEIGHT,
+            Y_OFFSET + 10 + i * FRAME_HEIGHT,
             (show_scrollbar ? MAX_LEN_PX - 6 : MAX_LEN_PX),
             filename,
             scroll_counter,
@@ -643,7 +654,7 @@ static void browser_draw_list(Canvas* canvas, FileBrowserModel* model) {
             canvas_height(canvas) / 2,
             AlignCenter,
             AlignCenter,
-            "<Empty>");
+            L10N(GuiEmpty));
     }
 
     furi_string_free(filename);

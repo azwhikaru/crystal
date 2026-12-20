@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "lfrfid_view_read.h"
 #include <gui/elements.h>
 #include <assets_icons.h>
@@ -22,36 +23,36 @@ static void lfrfid_view_read_draw_callback(Canvas* canvas, void* _model) {
     canvas_set_font(canvas, FontPrimary);
 
     if(model->read_mode == LfRfidReadAsk) {
-        canvas_draw_str(canvas, 70, 16, "Reading 1/2");
+        canvas_draw_str(canvas, 70, 16, L10N(LfrfidReading12));
 
-        canvas_draw_str(canvas, 77, 29, "ASK");
+        canvas_draw_str(canvas, 77, 29, L10N(LfrfidASK));
         canvas_draw_icon(canvas, 70, 22, &I_ButtonRight_4x7);
         canvas_draw_icon_animation(canvas, 102, 21, model->icon);
 
         canvas_set_font(canvas, FontSecondary);
-        canvas_draw_str(canvas, 77, 43, "PSK");
+        canvas_draw_str(canvas, 77, 43, L10N(LfrfidPSK));
     } else if(model->read_mode == LfRfidReadPsk) {
-        canvas_draw_str(canvas, 70, 16, "Reading 2/2");
+        canvas_draw_str(canvas, 70, 16, L10N(LfrfidReading22));
 
-        canvas_draw_str(canvas, 77, 43, "PSK");
+        canvas_draw_str(canvas, 77, 43, L10N(LfrfidPSK));
         canvas_draw_icon(canvas, 70, 36, &I_ButtonRight_4x7);
         canvas_draw_icon_animation(canvas, 102, 35, model->icon);
 
         canvas_set_font(canvas, FontSecondary);
-        canvas_draw_str(canvas, 77, 29, "ASK");
+        canvas_draw_str(canvas, 77, 29, L10N(LfrfidASK));
     } else {
-        canvas_draw_str(canvas, 72, 16, "Reading");
+        canvas_draw_str(canvas, 72, 16, L10N(CommonReading));
 
         if(model->read_mode == LfRfidReadAskOnly) {
-            canvas_draw_str(canvas, 77, 35, "ASK");
+            canvas_draw_str(canvas, 77, 35, L10N(LfrfidASK));
         } else {
-            canvas_draw_str(canvas, 77, 35, "PSK");
+            canvas_draw_str(canvas, 77, 35, L10N(LfrfidPSK));
         }
         canvas_draw_icon_animation(canvas, 102, 27, model->icon);
     }
 
     canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 61, 56, "Don't move card");
+    canvas_draw_str(canvas, 61, 56, L10N(LfrfidDonTMoveCard));
 }
 
 void lfrfid_view_read_enter(void* context) {

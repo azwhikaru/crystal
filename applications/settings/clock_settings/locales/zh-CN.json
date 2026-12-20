@@ -1,0 +1,12 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "ClockSettingsAlarm": "闹钟",
+    "ClockSettingsDate": "日期",
+    "ClockSettingsOff": "关",
+    "ClockSettingsOn": "开",
+    "ClockSettingsSnooze": "稍后提醒",
+    "ClockSettingsTime": "时间"
+  }
+}

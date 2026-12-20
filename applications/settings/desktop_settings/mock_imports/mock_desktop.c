@@ -4,4 +4,6 @@
 // Then, we still use the Header from original code as if nothing happened
 
 // desktop_api_get_settings(), desktop_api_set_settings()
+// This imported service uses firmware resource IDs.
+#undef LOCALE_APP_CATALOG
 #include <applications/services/desktop/desktop.c>

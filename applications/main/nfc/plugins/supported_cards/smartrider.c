@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <bit_lib.h>
 #include <flipper_application.h>
@@ -38,27 +39,30 @@ typedef struct {
     uint8_t trip_count;
 } __attribute__((packed)) SmartRiderData;
 
-static const char* const CONCESSION_TYPES[] = {
-    "Pre-issue",
-    "Standard Fare",
-    "Student",
-    NULL,
-    "Tertiary",
-    NULL,
-    "Seniors",
-    "Health Care",
-    NULL,
-    NULL,
-    NULL,
-    NULL,
-    NULL,
-    NULL,
-    "PTA Staff",
-    "Pensioner",
-    "Free Travel"};
+static const LocaleResource CONCESSION_TYPES[] = {
+    L10N_REF(SmartriderPreIssue),
+    L10N_REF(SmartriderStandardFare),
+    L10N_REF(SmartriderStudent),
+    {0},
+    L10N_REF(SmartriderTertiary),
+    {0},
+    L10N_REF(SmartriderSeniors),
+    L10N_REF(SmartriderHealthCare),
+    {0},
+    {0},
+    {0},
+    {0},
+    {0},
+    {0},
+    L10N_REF(SmartriderPTAStaff),
+    L10N_REF(SmartriderPensioner),
+    L10N_REF(SmartriderFreeTravel)};
 
 static inline const char* get_concession_type(uint8_t token) {
-    return (token <= 0x10) ? CONCESSION_TYPES[token] : "Unknown";
+    if(token < COUNT_OF(CONCESSION_TYPES) && locale_resource_valid(CONCESSION_TYPES[token])) {
+        return locale_resource_text(CONCESSION_TYPES[token]);
+    }
+    return L10N(SmartRiderUnknown);
 }
 
 static bool authenticate_and_read(
@@ -274,8 +278,7 @@ static bool smartrider_parse(const NfcDevice* device, FuriString* parsed_data) {
 
     furi_string_printf(
         parsed_data,
-        "\e#SmartRider\nBalance: $%lu.%02lu\nConcession: %s\nSerial: %s%s\n"
-        "Total Cost: $%u.%02u\nAuto-Load: $%u.%02u/$%u.%02u\n\e#Tag On/Off History\n",
+        L10N(SmartriderSmartriderBalanceLu02luConcession),
         sr_data.balance / 100,
         sr_data.balance % 100,
         get_concession_type(sr_data.token),

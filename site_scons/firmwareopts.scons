@@ -18,7 +18,7 @@ elif ENV["COMPACT"]:
             "NDEBUG",
         ],
         CCFLAGS=[
-            "-Os",
+            "-Oz" if ENV["IS_BASE_FIRMWARE"] else "-Os",
         ],
     )
 else:

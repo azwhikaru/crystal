@@ -7,6 +7,7 @@ import SCons.Warnings
 from ansi.color import fg
 from fbt.appmanifest import FlipperApplication, FlipperAppType, FlipperManifestException
 from fbt.elfmanifest import assemble_manifest_data
+from locale_resources import catalog_sources
 from fbt.fapassets import FileBundler
 from fbt.sdk.cache import SdkCache
 from fbt.util import resolve_real_dir_node
@@ -41,6 +42,8 @@ class AppBuilder:
         self.app_work_dir = self.get_app_work_dir(env, app)
         self.app_alias = f"fap_{self.app.appid}"
         self.icons_src = None
+        self.locale_assets_dir = None
+        self.locale_outputs = []
         self.externally_built_files = []
         self.private_libs = []
 
@@ -48,6 +51,7 @@ class AppBuilder:
         self._setup_app_env()
         self._build_external_files()
         self._compile_assets()
+        self._compile_locales()
         self._build_private_libs()
         return self._build_app()
 
@@ -96,6 +100,68 @@ class AppBuilder:
         self.fw_env.Append(_APP_ICONS=[fap_icons])
         self.icons_src = next(filter(lambda n: n.path.endswith(".c"), fap_icons))
 
+    def _compile_locales(self):
+        if not self.app.fap_locales:
+            if self.app.fal_locale_parent:
+                raise UserError(f"{self.app.appid}: fal_locale_parent requires fap_locales")
+            return
+
+        source_dir = resolve_real_dir_node(self.app._appdir.Dir(self.app.fap_locales))
+        source_files = [
+            self.app_env.File(str(path)) for path in catalog_sources(source_dir.abspath)
+        ]
+        if not source_dir.File("en-US.json").exists():
+            raise UserError(f"{self.app.appid}: fap_locales requires en-US.json")
+
+        header = self.app_work_dir.File("locale_app_ids.h")
+        targets = [header]
+        command = ["${PYTHON3}", "${SOURCES[0]}"]
+        domain = self.app.appid
+        parent_id = self.app.fal_locale_parent
+        if parent_id:
+            if not self.app.fal_embedded or parent_id not in self.app.requires:
+                raise UserError(f"{domain}: fal_locale_parent requires an embedded host dependency")
+            parent = self.app._appmanager.get(parent_id)
+            if not parent.fap_locales:
+                raise UserError(f"{domain}: locale host {parent_id} needs fap_locales")
+            parent_dir = resolve_real_dir_node(parent._appdir.Dir(parent.fap_locales))
+            if parent_dir.abspath != source_dir.abspath:
+                raise UserError(f"{domain}: embedded plugin must use its host's locale catalog")
+            domain = parent_id
+            command += ["ids"]
+        else:
+            self.locale_assets_dir = self.app_work_dir.Dir("locale-assets")
+            pack_dir = self.locale_assets_dir.Dir("locales")
+            language_files = sorted({
+                pathlib.Path(node.name).stem for node in source_files
+                if node.name != "catalog.json"
+            })
+            targets.extend(pack_dir.File(tag + ".l10n") for tag in language_files)
+            command += ["app", "--output", self.locale_assets_dir.abspath]
+
+        command += [
+            "--source", source_dir.abspath,
+            "--domain", domain,
+            "--header", header.abspath,
+        ]
+        scripts_dir = self.app_env["FBT_SCRIPT_DIR"]
+        self.locale_outputs = self.app_env.Command(
+            targets,
+            [
+                scripts_dir.File("locale_pack.py"),
+                scripts_dir.File("locale_resources.py"),
+                *source_files,
+            ],
+            Action(
+                [command],
+                "" if self.app_env["VERBOSE"] else "\tLOCALE\t${TARGETS[0]}",
+            ),
+        )
+        self.app_env.AppendUnique(
+            CPPDEFINES=["LOCALE_APP_CATALOG"],
+            CPPPATH=[self.app_work_dir],
+        )
+
     def _build_private_libs(self):
         for lib_def in self.app.fap_private_libs:
             self.private_libs.append(self._build_private_lib(lib_def))
@@ -143,6 +209,8 @@ class AppBuilder:
     def _build_app(self):
         if self.app.fap_file_assets:
             self.app._assets_dirs = [self.app._appdir.Dir(self.app.fap_file_assets)]
+        if self.locale_assets_dir:
+            self.app._assets_dirs.append(self.locale_assets_dir)
 
         self.app_env.Append(
             LIBS=[*self.app.fap_libs, *self.private_libs, *self.app.fap_libs],
@@ -175,6 +243,10 @@ class AppBuilder:
             app_artifacts.debug,
             APP=self.app,
         )[0]
+
+        if self.locale_outputs:
+            self.app_env.Depends(app_artifacts.debug, self.locale_outputs[0])
+            self.app_env.Depends(app_artifacts.compact, self.locale_outputs)
 
         if self.app.embeds_plugins:
             self.app._assets_dirs.append(self.app_work_dir.Dir("assets"))

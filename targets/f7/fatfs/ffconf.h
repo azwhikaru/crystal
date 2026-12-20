@@ -135,7 +135,7 @@
 /  memory for the working buffer, memory management functions, ff_memalloc() and
 /  ff_memfree(), must be added to the project. */
 
-#define _LFN_UNICODE 0 /* 0:ANSI/OEM or 1:Unicode */
+#define _LFN_UNICODE 1 /* UTF-16; Storage converts public UTF-8 paths at the boundary */
 /* This option switches character encoding on the API. (0:ANSI/OEM or 1:UTF-16)
 /  To use Unicode string for the path name, enable LFN and set _LFN_UNICODE = 1.
 /  This option also affects behavior of string I/O functions. */

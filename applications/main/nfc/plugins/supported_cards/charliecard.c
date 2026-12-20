@@ -74,6 +74,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 
@@ -175,108 +176,113 @@ typedef struct {
 } IdMapping;
 
 // this should be a complete accounting of types, (1 and 7 day pass types maybe missing?)
-static const IdMapping charliecard_types[] = {
+typedef struct {
+    uint16_t id;
+    LocaleResource name;
+} LocalizedIdMapping;
+
+static const LocalizedIdMapping charliecard_types[] = {
     // Regular card types
-    {.id = 367, .name = "Adult"},
-    {.id = 366, .name = "SV Adult"},
-    {.id = 418, .name = "Student"},
-    {.id = 419, .name = "Senior"},
-    {.id = 420, .name = "TAP"},
-    {.id = 417, .name = "Blind"},
-    {.id = 426, .name = "Child"},
-    {.id = 410, .name = "Employee ID Without Passback"},
-    {.id = 414, .name = "Employee ID With Passback"},
-    {.id = 415, .name = "Retiree"},
-    {.id = 416, .name = "Police/Fire"},
+    {.id = 367, .name = L10N_REF(CharliecardFareType367)},
+    {.id = 366, .name = L10N_REF(CharliecardFareType366)},
+    {.id = 418, .name = L10N_REF(CharliecardFareType418)},
+    {.id = 419, .name = L10N_REF(CharliecardFareType419)},
+    {.id = 420, .name = L10N_REF(CharliecardFareType420)},
+    {.id = 417, .name = L10N_REF(CharliecardFareType417)},
+    {.id = 426, .name = L10N_REF(CharliecardFareType426)},
+    {.id = 410, .name = L10N_REF(CharliecardFareType410)},
+    {.id = 414, .name = L10N_REF(CharliecardFareType414)},
+    {.id = 415, .name = L10N_REF(CharliecardFareType415)},
+    {.id = 416, .name = L10N_REF(CharliecardFareType416)},
 
     // Passes
-    {.id = 135, .name = "30 Day Local Bus Pass"},
-    {.id = 136, .name = "30 Day Inner Express Bus Pass"},
-    {.id = 137, .name = "30 Day Outer Express Bus Pass"},
-    {.id = 138, .name = "30 Day LinkPass"},
-    {.id = 139, .name = "30 Day Senior LinkPass"},
-    {.id = 148, .name = "30 Day TAP LinkPass"},
-    {.id = 150, .name = "Monthly Student LinkPass"},
-    {.id = 424, .name = "Monthly TAP LinkPass"},
-    {.id = 425, .name = "Monthly Senior LinkPass"},
-    {.id = 421, .name = "Senior TAP/Permit"},
-    {.id = 422, .name = "Senior TAP/Permit 30 Days"},
+    {.id = 135, .name = L10N_REF(CharliecardFareType135)},
+    {.id = 136, .name = L10N_REF(CharliecardFareType136)},
+    {.id = 137, .name = L10N_REF(CharliecardFareType137)},
+    {.id = 138, .name = L10N_REF(CharliecardFareType138)},
+    {.id = 139, .name = L10N_REF(CharliecardFareType139)},
+    {.id = 148, .name = L10N_REF(CharliecardFareType148)},
+    {.id = 150, .name = L10N_REF(CharliecardFareType150)},
+    {.id = 424, .name = L10N_REF(CharliecardFareType424)},
+    {.id = 425, .name = L10N_REF(CharliecardFareType425)},
+    {.id = 421, .name = L10N_REF(CharliecardFareType421)},
+    {.id = 422, .name = L10N_REF(CharliecardFareType422)},
 
     // Commuter rail passes
-    {.id = 166, .name = "30 Day Commuter Rail Zone 1A Pass"},
-    {.id = 167, .name = "30 Day Commuter Rail Zone 1 Pass"},
-    {.id = 168, .name = "30 Day Commuter Rail Zone 2 Pass"},
-    {.id = 169, .name = "30 Day Commuter Rail Zone 3 Pass"},
-    {.id = 170, .name = "30 Day Commuter Rail Zone 4 Pass"},
-    {.id = 171, .name = "30 Day Commuter Rail Zone 5 Pass"},
-    {.id = 172, .name = "30 Day Commuter Rail Zone 6 Pass"},
-    {.id = 173, .name = "30 Day Commuter Rail Zone 7 Pass"},
-    {.id = 174, .name = "30 Day Commuter Rail Zone 8 Pass"},
-    {.id = 175, .name = "30 Day Interzone 1 Pass"},
-    {.id = 176, .name = "30 Day Interzone 2 Pass"},
-    {.id = 177, .name = "30 Day Interzone 3 Pass"},
-    {.id = 178, .name = "30 Day Interzone 4 Pass"},
-    {.id = 179, .name = "30 Day Interzone 5 Pass"},
-    {.id = 180, .name = "30 Day Interzone 6 Pass"},
-    {.id = 181, .name = "30 Day Interzone 7 Pass"},
-    {.id = 182, .name = "30 Day Interzone 8 Pass"},
+    {.id = 166, .name = L10N_REF(CharliecardFareType166)},
+    {.id = 167, .name = L10N_REF(CharliecardFareType167)},
+    {.id = 168, .name = L10N_REF(CharliecardFareType168)},
+    {.id = 169, .name = L10N_REF(CharliecardFareType169)},
+    {.id = 170, .name = L10N_REF(CharliecardFareType170)},
+    {.id = 171, .name = L10N_REF(CharliecardFareType171)},
+    {.id = 172, .name = L10N_REF(CharliecardFareType172)},
+    {.id = 173, .name = L10N_REF(CharliecardFareType173)},
+    {.id = 174, .name = L10N_REF(CharliecardFareType174)},
+    {.id = 175, .name = L10N_REF(CharliecardFareType175)},
+    {.id = 176, .name = L10N_REF(CharliecardFareType176)},
+    {.id = 177, .name = L10N_REF(CharliecardFareType177)},
+    {.id = 178, .name = L10N_REF(CharliecardFareType178)},
+    {.id = 179, .name = L10N_REF(CharliecardFareType179)},
+    {.id = 180, .name = L10N_REF(CharliecardFareType180)},
+    {.id = 181, .name = L10N_REF(CharliecardFareType181)},
+    {.id = 182, .name = L10N_REF(CharliecardFareType182)},
 
-    {.id = 140, .name = "One Way Interzone Adult 1 Zone"},
-    {.id = 141, .name = "One Way Interzone Adult 2 Zones"},
-    {.id = 142, .name = "One Way Interzone Adult 3 Zones"},
-    {.id = 143, .name = "One Way Interzone Adult 4 Zones"},
-    {.id = 144, .name = "One Way Interzone Adult 5 Zones"},
-    {.id = 145, .name = "One Way Interzone Adult 6 Zones"},
-    {.id = 146, .name = "One Way Interzone Adult 7 Zones"},
-    {.id = 147, .name = "One Way Interzone Adult 8 Zones"},
+    {.id = 140, .name = L10N_REF(CharliecardFareType140)},
+    {.id = 141, .name = L10N_REF(CharliecardFareType141)},
+    {.id = 142, .name = L10N_REF(CharliecardFareType142)},
+    {.id = 143, .name = L10N_REF(CharliecardFareType143)},
+    {.id = 144, .name = L10N_REF(CharliecardFareType144)},
+    {.id = 145, .name = L10N_REF(CharliecardFareType145)},
+    {.id = 146, .name = L10N_REF(CharliecardFareType146)},
+    {.id = 147, .name = L10N_REF(CharliecardFareType147)},
 
-    {.id = 428, .name = "One Way Half Fare Zone 1"},
-    {.id = 429, .name = "One Way Half Fare Zone 2"},
-    {.id = 430, .name = "One Way Half Fare Zone 3"},
-    {.id = 431, .name = "One Way Half Fare Zone 4"},
-    {.id = 432, .name = "One Way Half Fare Zone 5"},
-    {.id = 433, .name = "One Way Half Fare Zone 6"},
-    {.id = 434, .name = "One Way Half Fare Zone 7"},
-    {.id = 435, .name = "One Way Half Fare Zone 8"},
-    {.id = 436, .name = "One Way Interzone Half Fare 1 Zone"},
-    {.id = 437, .name = "One Way Interzone Half Fare 2 Zones"},
-    {.id = 438, .name = "One Way Interzone Half Fare 3 Zones"},
-    {.id = 439, .name = "One Way Interzone Half Fare 4 Zones"},
-    {.id = 440, .name = "One Way Interzone Half Fare 5 Zones"},
-    {.id = 441, .name = "One Way Interzone Half Fare 6 Zones"},
-    {.id = 442, .name = "One Way Interzone Half Fare 7 Zones"},
-    {.id = 443, .name = "One Way Interzone Half Fare 8 Zones"},
+    {.id = 428, .name = L10N_REF(CharliecardFareType428)},
+    {.id = 429, .name = L10N_REF(CharliecardFareType429)},
+    {.id = 430, .name = L10N_REF(CharliecardFareType430)},
+    {.id = 431, .name = L10N_REF(CharliecardFareType431)},
+    {.id = 432, .name = L10N_REF(CharliecardFareType432)},
+    {.id = 433, .name = L10N_REF(CharliecardFareType433)},
+    {.id = 434, .name = L10N_REF(CharliecardFareType434)},
+    {.id = 435, .name = L10N_REF(CharliecardFareType435)},
+    {.id = 436, .name = L10N_REF(CharliecardFareType436)},
+    {.id = 437, .name = L10N_REF(CharliecardFareType437)},
+    {.id = 438, .name = L10N_REF(CharliecardFareType438)},
+    {.id = 439, .name = L10N_REF(CharliecardFareType439)},
+    {.id = 440, .name = L10N_REF(CharliecardFareType440)},
+    {.id = 441, .name = L10N_REF(CharliecardFareType441)},
+    {.id = 442, .name = L10N_REF(CharliecardFareType442)},
+    {.id = 443, .name = L10N_REF(CharliecardFareType443)},
 
-    {.id = 509, .name = "Group Interzone 1 Zones"},
-    {.id = 510, .name = "Group Interzone 2 Zones"},
-    {.id = 511, .name = "Group Interzone 3 Zones"},
-    {.id = 512, .name = "Group Interzone 4 Zones"},
-    {.id = 513, .name = "Group Interzone 5 Zones"},
-    {.id = 514, .name = "Group Interzone 6 Zones"},
-    {.id = 515, .name = "Group Interzone 7 Zones"},
-    {.id = 516, .name = "Group Interzone 8 Zones"},
+    {.id = 509, .name = L10N_REF(CharliecardFareType509)},
+    {.id = 510, .name = L10N_REF(CharliecardFareType510)},
+    {.id = 511, .name = L10N_REF(CharliecardFareType511)},
+    {.id = 512, .name = L10N_REF(CharliecardFareType512)},
+    {.id = 513, .name = L10N_REF(CharliecardFareType513)},
+    {.id = 514, .name = L10N_REF(CharliecardFareType514)},
+    {.id = 515, .name = L10N_REF(CharliecardFareType515)},
+    {.id = 516, .name = L10N_REF(CharliecardFareType516)},
 
-    {.id = 952, .name = "Zone 1 Student Monthly Pass"},
-    {.id = 953, .name = "Zone 2 Student Monthly Pass"},
-    {.id = 954, .name = "Zone 3 Student Monthly Pass"},
-    {.id = 955, .name = "Zone 4 Student Monthly Pass"},
-    {.id = 956, .name = "Zone 5 Student Monthly Pass"},
-    {.id = 957, .name = "Zone 6 Student Monthly Pass"},
-    {.id = 958, .name = "Zone 7 Student Monthly Pass"},
-    {.id = 959, .name = "Zone 8 Student Monthly Pass"},
-    {.id = 960, .name = "Zone 9 Student Monthly Pass"},
-    {.id = 961, .name = "Zone 10 Student Monthly Pass"},
+    {.id = 952, .name = L10N_REF(CharliecardFareType952)},
+    {.id = 953, .name = L10N_REF(CharliecardFareType953)},
+    {.id = 954, .name = L10N_REF(CharliecardFareType954)},
+    {.id = 955, .name = L10N_REF(CharliecardFareType955)},
+    {.id = 956, .name = L10N_REF(CharliecardFareType956)},
+    {.id = 957, .name = L10N_REF(CharliecardFareType957)},
+    {.id = 958, .name = L10N_REF(CharliecardFareType958)},
+    {.id = 959, .name = L10N_REF(CharliecardFareType959)},
+    {.id = 960, .name = L10N_REF(CharliecardFareType960)},
+    {.id = 961, .name = L10N_REF(CharliecardFareType961)},
 
-    {.id = 963, .name = "Interzone 1 Zone Student Monthly Pass"},
-    {.id = 964, .name = "Interzone 2 Zone Student Monthly Pass"},
-    {.id = 965, .name = "Interzone 3 Zone Student Monthly Pass"},
-    {.id = 966, .name = "Interzone 4 Zone Student Monthly Pass"},
-    {.id = 967, .name = "Interzone 5 Zone Student Monthly Pass"},
-    {.id = 968, .name = "Interzone 6 Zone Student Monthly Pass"},
-    {.id = 969, .name = "Interzone 7 Zone Student Monthly Pass"},
-    {.id = 970, .name = "Interzone 8 Zone Student Monthly Pass"},
-    {.id = 971, .name = "Interzone 9 Zone Student Monthly Pass"},
-    {.id = 972, .name = "Interzone 10 Zone Student Monthly Pass"},
+    {.id = 963, .name = L10N_REF(CharliecardFareType963)},
+    {.id = 964, .name = L10N_REF(CharliecardFareType964)},
+    {.id = 965, .name = L10N_REF(CharliecardFareType965)},
+    {.id = 966, .name = L10N_REF(CharliecardFareType966)},
+    {.id = 967, .name = L10N_REF(CharliecardFareType967)},
+    {.id = 968, .name = L10N_REF(CharliecardFareType968)},
+    {.id = 969, .name = L10N_REF(CharliecardFareType969)},
+    {.id = 970, .name = L10N_REF(CharliecardFareType970)},
+    {.id = 971, .name = L10N_REF(CharliecardFareType971)},
+    {.id = 972, .name = L10N_REF(CharliecardFareType972)},
 };
 static const size_t kNumTypes = COUNT_OF(charliecard_types);
 
@@ -1021,22 +1027,22 @@ void locale_format_dt_cat(FuriString* out, const DateTime* dt) {
 }
 
 void type_format_cat(FuriString* out, uint16_t type) {
-    const char* s;
-    if(!get_map_item(type, charliecard_types, kNumTypes, &s)) {
-        s = "";
-        furi_string_cat_printf(out, "Unknown-%u", type);
+    for(size_t i = 0; i < kNumTypes; i++) {
+        if(charliecard_types[i].id == type) {
+            furi_string_cat_str(out, locale_resource_text(charliecard_types[i].name));
+            return;
+        }
     }
-
-    furi_string_cat_str(out, s);
+    furi_string_cat_printf(out, L10N(CharliecardUnknownU), type);
 }
 
 void pass_format_cat(FuriString* out, Pass pass) {
-    furi_string_cat_printf(out, "\n-Pre: %b", pass.pre);
+    furi_string_cat_printf(out, L10N(CharliecardPreB), pass.pre);
     // type_format_cat(out, pass.type);
-    furi_string_cat_printf(out, "\n-Post: ");
+    furi_string_cat_printf(out, "%s", L10N(CharliecardPost));
     type_format_cat(out, pass.post);
     // locale_format_dt_cat(out, &pass.start);
-    furi_string_cat_printf(out, "\n-Date: ");
+    furi_string_cat_printf(out, "%s", L10N(CharliecardDate));
     locale_format_dt_cat(out, &pass.date);
 }
 
@@ -1055,10 +1061,10 @@ void passes_format_cat(FuriString* out, Pass* passes) {
         return;
     }
 
-    furi_string_cat_printf(out, "\nPasses (DEBUG / WIP):");
+    furi_string_cat_printf(out, "%s", L10N(CharliecardPassesDEBUGWIP));
     for(size_t i = 0; i < CHARLIE_N_PASSES; i++) {
         if(passes[i].valid) {
-            furi_string_cat_printf(out, "\nPass %u", i + 1);
+            furi_string_cat_printf(out, L10N(CharliecardPassU), i + 1);
             pass_format_cat(out, passes[i]);
             furi_string_cat_printf(out, "\n");
         }
@@ -1096,7 +1102,7 @@ void transaction_format_cat(FuriString* out, Transaction transaction) {
 }
 
 void transactions_format_cat(FuriString* out, Transaction* transactions) {
-    furi_string_cat_printf(out, "\nTransactions:");
+    furi_string_cat_printf(out, "%s", L10N(CharliecardTransactions));
     for(size_t i = 0; i < CHARLIE_N_TRANSACTION_HISTORY; i++) {
         furi_string_cat_printf(out, "\n");
         transaction_format_cat(out, transactions[i]);
@@ -1141,22 +1147,22 @@ static bool charliecard_parse(const NfcDevice* device, FuriString* parsed_data) 
         Transaction* transactions = transactions_parse(data);
 
         // print/append card data
-        furi_string_cat_printf(parsed_data, "\e#CharlieCard");
-        furi_string_cat_printf(parsed_data, "\nSerial: 5-%lu", card_number);
+        furi_string_cat_printf(parsed_data, "%s", L10N(CharliecardCharlieCard));
+        furi_string_cat_printf(parsed_data, L10N(CharliecardSerial5Lu), card_number);
 
         // Type and balance 0 on some (Perq) cards
         // (ie no "main" type / balance / end validity,
         //  essentially only pass & trip info)
         // skip/change formatting for that case?
-        furi_string_cat_printf(parsed_data, "\nBal: ");
+        furi_string_cat_printf(parsed_data, "%s", L10N(CharliecardBal));
         money_format_cat(parsed_data, balance_sector.balance);
 
-        furi_string_cat_printf(parsed_data, "\nType: ");
+        furi_string_cat_printf(parsed_data, "%s", L10N(CharliecardType));
         type_format_cat(parsed_data, balance_sector.type);
 
-        furi_string_cat_printf(parsed_data, "\nTrip Count: %u", counter_sector.n_uses);
+        furi_string_cat_printf(parsed_data, L10N(CharliecardTripCountU), counter_sector.n_uses);
 
-        furi_string_cat_printf(parsed_data, "\nIssued: ");
+        furi_string_cat_printf(parsed_data, "%s", L10N(CharliecardIssued));
         locale_format_dt_cat(parsed_data, &balance_sector.issued);
 
         if(!dt_eq(balance_sector.end_validity, CHARLIE_EPOCH) &
@@ -1164,7 +1170,7 @@ static bool charliecard_parse(const NfcDevice* device, FuriString* parsed_data) 
             // sometimes (seen on Perq cards) end validity field is all 0
             // When this is the case, calc'd end validity is equal to CHARLIE_EPOCH).
             // Only print if not 0, & end validity after issuance date
-            furi_string_cat_printf(parsed_data, "\nExpiry: ");
+            furi_string_cat_printf(parsed_data, "%s", L10N(ItsoExpiry));
             locale_format_dt_cat(parsed_data, &balance_sector.end_validity);
         }
 

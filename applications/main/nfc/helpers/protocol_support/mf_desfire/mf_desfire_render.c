@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "mf_desfire_render.h"
 
 #include "../iso14443_4a/iso14443_4a_render.h"
@@ -24,10 +25,12 @@ void nfc_render_mf_desfire_info(
             }
         }
 
-        furi_string_cat_printf(str, "\n%lu Application%s", app_count, app_count != 1 ? "s" : "");
-        furi_string_cat_printf(str, ", %lu File%s", file_count, file_count != 1 ? "s" : "");
+        furi_string_cat_printf(
+            str, L10N(NfcLuApplicationS), app_count, app_count != 1 ? L10N(NfcS) : "");
+        furi_string_cat_printf(
+            str, L10N(NfcLuFileS), file_count, file_count != 1 ? L10N(NfcS) : "");
     } else {
-        furi_string_cat_printf(str, "\nAuth required to read apps!");
+        furi_string_cat_printf(str, "%s", L10N(NfcAuthRequiredToReadApps));
     }
 
     furi_string_cat_printf(str, "\n%lu", bytes_total);
@@ -35,11 +38,11 @@ void nfc_render_mf_desfire_info(
     if(data->version.sw_storage & 1) {
         furi_string_push_back(str, '+');
     }
-    furi_string_cat_printf(str, " bytes, %lu bytes free", bytes_free);
+    furi_string_cat_printf(str, L10N(NfcBytesLuBytesFree), bytes_free);
 
     if(format_type != NfcProtocolFormatTypeFull) return;
 
-    furi_string_cat(str, "\n\e#ISO14443-4 data");
+    furi_string_cat(str, L10N(NfcISO144434Data));
     nfc_render_iso14443_4a_extra(mf_desfire_get_base_data(data), str);
 }
 
@@ -66,9 +69,7 @@ void nfc_render_mf_desfire_version(const MfDesfireVersion* data, FuriString* str
         data->uid[6]);
     furi_string_cat_printf(
         str,
-        "hw %02x type %02x sub %02x\n"
-        " maj %02x min %02x\n"
-        " size %02x proto %02x\n",
+        L10N(NfcHw02xType02xSub02xMaj),
         data->hw_vendor,
         data->hw_type,
         data->hw_subtype,
@@ -78,9 +79,7 @@ void nfc_render_mf_desfire_version(const MfDesfireVersion* data, FuriString* str
         data->hw_proto);
     furi_string_cat_printf(
         str,
-        "sw %02x type %02x sub %02x\n"
-        " maj %02x min %02x\n"
-        " size %02x proto %02x\n",
+        L10N(NfcSw02xType02xSub02xMaj),
         data->sw_vendor,
         data->sw_type,
         data->sw_subtype,
@@ -90,8 +89,7 @@ void nfc_render_mf_desfire_version(const MfDesfireVersion* data, FuriString* str
         data->sw_proto);
     furi_string_cat_printf(
         str,
-        "batch %02x:%02x:%02x:%02x:%02x\n"
-        "week %02x year 20%02x\n",
+        L10N(NfcBatch02x02x02x02x02xWeek),
         data->batch[0],
         data->batch[1],
         data->batch[2],
@@ -103,33 +101,33 @@ void nfc_render_mf_desfire_version(const MfDesfireVersion* data, FuriString* str
 
 void nfc_render_mf_desfire_free_memory(const MfDesfireFreeMemory* data, FuriString* str) {
     if(data->is_present) {
-        furi_string_cat_printf(str, "freeMem %lu\n", data->bytes_free);
+        furi_string_cat_printf(str, L10N(NfcFreeMemLu), data->bytes_free);
     }
 }
 
 void nfc_render_mf_desfire_key_settings(const MfDesfireKeySettings* data, FuriString* str) {
     if(data->is_free_directory_list) {
-        furi_string_cat_printf(str, "changeKeyID %d\n", data->change_key_id);
-        furi_string_cat_printf(str, "configChangeable %d\n", data->is_config_changeable);
-        furi_string_cat_printf(str, "freeCreateDelete %d\n", data->is_free_create_delete);
-        furi_string_cat_printf(str, "freeDirectoryList %d\n", data->is_free_directory_list);
-        furi_string_cat_printf(str, "masterChangeable %d\n", data->is_master_key_changeable);
+        furi_string_cat_printf(str, L10N(NfcChangeKeyIDD), data->change_key_id);
+        furi_string_cat_printf(str, L10N(NfcConfigChangeableD), data->is_config_changeable);
+        furi_string_cat_printf(str, L10N(NfcFreeCreateDeleteD), data->is_free_create_delete);
+        furi_string_cat_printf(str, L10N(NfcFreeDirectoryListD), data->is_free_directory_list);
+        furi_string_cat_printf(str, L10N(NfcMasterChangeableD), data->is_master_key_changeable);
     } else {
-        furi_string_cat_printf(str, "changeKeyID ??\n");
-        furi_string_cat_printf(str, "configChangeable ??\n");
-        furi_string_cat_printf(str, "freeCreateDelete ??\n");
-        furi_string_cat_printf(str, "freeDirectoryList 0\n");
-        furi_string_cat_printf(str, "masterChangeable ??\n");
+        furi_string_cat_printf(str, "%s", L10N(NfcChangeKeyID));
+        furi_string_cat_printf(str, "%s", L10N(NfcConfigChangeable));
+        furi_string_cat_printf(str, "%s", L10N(NfcFreeCreateDelete));
+        furi_string_cat_printf(str, "%s", L10N(NfcFreeDirectoryList0));
+        furi_string_cat_printf(str, "%s", L10N(NfcMasterChangeable));
     }
 
     if(data->flags) {
-        furi_string_cat_printf(str, "flags %d\n", data->flags);
+        furi_string_cat_printf(str, L10N(NfcFlagsD), data->flags);
     }
 
     if(data->is_free_directory_list) {
-        furi_string_cat_printf(str, "maxKeys %d\n", data->max_keys);
+        furi_string_cat_printf(str, L10N(NfcMaxKeysD), data->max_keys);
     } else {
-        furi_string_cat_printf(str, "maxKeys ??\n");
+        furi_string_cat_printf(str, "%s", L10N(NfcMaxKeys));
     }
 }
 
@@ -137,12 +135,12 @@ void nfc_render_mf_desfire_key_version(
     const MfDesfireKeyVersion* data,
     uint32_t index,
     FuriString* str) {
-    furi_string_cat_printf(str, "key %lu version %u\n", index, *data);
+    furi_string_cat_printf(str, L10N(NfcKeyLuVersionU), index, *data);
 }
 
 void nfc_render_mf_desfire_application_id(const MfDesfireApplicationId* data, FuriString* str) {
     const uint8_t* app_id = data->data;
-    furi_string_cat_printf(str, "Application %02x%02x%02x\n", app_id[2], app_id[1], app_id[0]);
+    furi_string_cat_printf(str, L10N(NfcApplication02x02x02x), app_id[2], app_id[1], app_id[0]);
 }
 
 void nfc_render_mf_desfire_application(const MfDesfireApplication* data, FuriString* str) {
@@ -156,7 +154,7 @@ void nfc_render_mf_desfire_application(const MfDesfireApplication* data, FuriStr
 }
 
 void nfc_render_mf_desfire_file_id(const MfDesfireFileId* data, FuriString* str) {
-    furi_string_cat_printf(str, "File %d\n", *data);
+    furi_string_cat_printf(str, L10N(NfcFileD), *data);
 }
 
 void nfc_render_mf_desfire_file_settings_data(
@@ -166,40 +164,40 @@ void nfc_render_mf_desfire_file_settings_data(
     const char* type;
     switch(settings->type) {
     case MfDesfireFileTypeStandard:
-        type = "standard";
+        type = L10N(NfcStandard);
         break;
     case MfDesfireFileTypeBackup:
-        type = "backup";
+        type = L10N(NfcBackup);
         break;
     case MfDesfireFileTypeValue:
-        type = "value";
+        type = L10N(NfcValue);
         break;
     case MfDesfireFileTypeLinearRecord:
-        type = "linear";
+        type = L10N(NfcLinear);
         break;
     case MfDesfireFileTypeCyclicRecord:
-        type = "cyclic";
+        type = L10N(NfcCyclic);
         break;
     case MfDesfireFileTypeTransactionMac:
-        type = "txn-mac";
+        type = L10N(NfcTxnMac);
         break;
     default:
-        type = "unknown";
+        type = L10N(NfcUnknown);
     }
 
     const char* comm;
     switch(settings->comm) {
     case MfDesfireFileCommunicationSettingsPlaintext:
-        comm = "plain";
+        comm = L10N(NfcPlain);
         break;
     case MfDesfireFileCommunicationSettingsAuthenticated:
-        comm = "auth";
+        comm = L10N(NfcAuth);
         break;
     case MfDesfireFileCommunicationSettingsEnciphered:
-        comm = "enciphered";
+        comm = L10N(NfcEnciphered);
         break;
     default:
-        comm = "unknown";
+        comm = L10N(NfcUnknown);
     }
 
     furi_string_cat_printf(str, "%s %s\n", type, comm);
@@ -207,7 +205,7 @@ void nfc_render_mf_desfire_file_settings_data(
     for(size_t i = 0; i < settings->access_rights_len; i++) {
         furi_string_cat_printf(
             str,
-            "r %d w %d rw %d c %d\n",
+            L10N(NfcRDWDRwDC),
             settings->access_rights[i] >> 12 & 0xF,
             settings->access_rights[i] >> 8 & 0xF,
             settings->access_rights[i] >> 4 & 0xF,
@@ -221,15 +219,15 @@ void nfc_render_mf_desfire_file_settings_data(
     case MfDesfireFileTypeStandard:
     case MfDesfireFileTypeBackup:
         record_size = settings->data.size;
-        furi_string_cat_printf(str, "size %lu\n", record_size);
+        furi_string_cat_printf(str, L10N(NfcSizeLu), record_size);
         break;
     case MfDesfireFileTypeValue:
         record_size = MF_DESFIRE_VALUE_SIZE;
         furi_string_cat_printf(
-            str, "lo %lu hi %lu\n", settings->value.lo_limit, settings->value.hi_limit);
+            str, L10N(NfcLoLuHiLu), settings->value.lo_limit, settings->value.hi_limit);
         furi_string_cat_printf(
             str,
-            "limit %lu enabled %d\n",
+            L10N(NfcLimitLuEnabledD),
             settings->value.limited_credit_value,
             settings->value.limited_credit_enabled);
         break;
@@ -237,17 +235,17 @@ void nfc_render_mf_desfire_file_settings_data(
     case MfDesfireFileTypeCyclicRecord:
         record_count = settings->record.cur;
         record_size = settings->record.size;
-        furi_string_cat_printf(str, "size %lu\n", record_size);
-        furi_string_cat_printf(str, "num %lu max %lu\n", record_count, settings->record.max);
+        furi_string_cat_printf(str, L10N(NfcSizeLu), record_size);
+        furi_string_cat_printf(str, L10N(NfcNumLuMaxLu), record_count, settings->record.max);
         break;
     case MfDesfireFileTypeTransactionMac:
         record_count = 0;
         furi_string_cat_printf(
             str,
-            "key opt %02X ver %02X\n",
+            L10N(NfcKeyOpt02XVer02X),
             settings->transaction_mac.key_option,
             settings->transaction_mac.key_version);
-        furi_string_cat_printf(str, "cnt limit %lu\n", settings->transaction_mac.counter_limit);
+        furi_string_cat_printf(str, L10N(NfcCntLimitLu), settings->transaction_mac.counter_limit);
         break;
     }
 
@@ -261,7 +259,7 @@ void nfc_render_mf_desfire_file_settings_data(
         }
     }
     if(is_auth_required) {
-        furi_string_cat_printf(str, "Auth required to read file data\n");
+        furi_string_cat_printf(str, "%s", L10N(NfcAuthRequiredToReadFileData));
         return;
     }
 
@@ -276,7 +274,7 @@ void nfc_render_mf_desfire_file_settings_data(
     }
 
     for(uint32_t rec = 0; rec < record_count; rec++) {
-        furi_string_cat_printf(str, "record %lu\n", rec);
+        furi_string_cat_printf(str, L10N(NfcRecordLu), rec);
 
         for(uint32_t ch = 0; ch < record_size; ch += 4) {
             furi_string_cat_printf(str, "%03lx|", ch);

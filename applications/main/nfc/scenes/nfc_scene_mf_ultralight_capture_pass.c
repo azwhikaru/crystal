@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 NfcCommand
@@ -19,14 +20,14 @@ void nfc_scene_mf_ultralight_capture_pass_on_enter(void* context) {
     NfcApp* instance = context;
 
     // Setup view
-    widget_add_string_multiline_element(
+    widget_add_string_multiline_element_ref(
         instance->widget,
         54,
         30,
         AlignLeft,
         AlignCenter,
         FontPrimary,
-        "Touch the\nreader to get\npassword...");
+        L10N_REF(NfcTouchTheReaderToGetPassword));
     widget_add_icon_element(instance->widget, 0, 15, &I_Modern_reader_18x34);
     widget_add_icon_element(instance->widget, 20, 12, &I_Move_flipper_26x39);
     view_dispatcher_switch_to_view(instance->view_dispatcher, NfcViewWidget);

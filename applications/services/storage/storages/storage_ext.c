@@ -1,7 +1,9 @@
 #include <fatfs.h>
+#include <fatfs_utf8.h>
 #include <furi_hal.h>
 #include <furi_hal_sd.h>
 #include <toolbox/path.h>
+#include <storage/storage.h>
 
 #include "sd_notify.h"
 #include "storage_ext.h"
@@ -52,14 +54,14 @@ static bool sd_mount_card_internal(StorageData* storage, bool notify) {
             // bsp error
             storage->status = StorageStatusErrorInternal;
         } else {
-            SDError status = f_mount(sd_data->fs, sd_data->path, 1);
+            SDError status = fatfs_utf8_mount(sd_data->fs, sd_data->path, 1);
 
             if(status == FR_OK || status == FR_NO_FILESYSTEM) {
 #ifndef FURI_RAM_EXEC
                 FATFS* fs;
                 uint32_t free_clusters;
 
-                status = f_getfree(sd_data->path, &free_clusters, &fs);
+                status = fatfs_utf8_getfree(sd_data->path, &free_clusters, &fs);
 #endif
 
                 if(status == FR_OK || status == FR_NO_FILESYSTEM) {
@@ -100,28 +102,30 @@ static bool sd_mount_card_internal(StorageData* storage, bool notify) {
 static bool sd_remove_recursive(const char* path) {
     SDDir* current_dir = malloc(sizeof(DIR));
     SDFileInfo* file_info = malloc(sizeof(FILINFO));
+    char* name = malloc(STORAGE_MAX_NAME_LENGTH);
     FuriString* current_path = furi_string_alloc_set(path);
 
     bool go_deeper = false;
     SDError status;
 
     while(true) {
-        status = f_opendir(current_dir, furi_string_get_cstr(current_path));
+        status = fatfs_utf8_opendir(current_dir, furi_string_get_cstr(current_path));
         if(status != FR_OK) break;
 
         while(true) {
             status = f_readdir(current_dir, file_info);
-            if(status != FR_OK || !strlen(file_info->fname)) break;
+            if(status != FR_OK || !file_info->fname[0]) break;
+            fatfs_utf8_name(file_info->fname, name, STORAGE_MAX_NAME_LENGTH);
 
             if(file_info->fattrib & AM_DIR) {
-                furi_string_cat_printf(current_path, "/%s", file_info->fname);
+                furi_string_cat_printf(current_path, "/%s", name);
                 go_deeper = true;
                 break;
 
             } else {
                 FuriString* file_path = furi_string_alloc_printf(
-                    "%s/%s", furi_string_get_cstr(current_path), file_info->fname);
-                status = f_unlink(furi_string_get_cstr(file_path));
+                    "%s/%s", furi_string_get_cstr(current_path), name);
+                status = fatfs_utf8_unlink(furi_string_get_cstr(file_path));
                 furi_string_free(file_path);
 
                 if(status != FR_OK) break;
@@ -136,7 +140,7 @@ static bool sd_remove_recursive(const char* path) {
             continue;
         }
 
-        status = f_unlink(furi_string_get_cstr(current_path));
+        status = fatfs_utf8_unlink(furi_string_get_cstr(current_path));
         if(status != FR_OK) break;
 
         if(!furi_string_equal(current_path, path)) {
@@ -149,6 +153,7 @@ static bool sd_remove_recursive(const char* path) {
     }
 
     free(current_dir);
+    free(name);
     free(file_info);
     furi_string_free(current_path);
 
@@ -163,7 +168,7 @@ FS_Error sd_unmount_card(StorageData* storage) {
     error = FR_DISK_ERR;
 
     // TODO FL-3522: do i need to close the files?
-    f_mount(0, sd_data->path, 0);
+    fatfs_utf8_mount(0, sd_data->path, 0);
 
     return storage_ext_parse_error(error);
 }
@@ -215,7 +220,7 @@ FS_Error sd_format_card(StorageData* storage) {
     SDError error;
 
     work_area = malloc(_MAX_SS);
-    error = f_mkfs(sd_data->path, FM_ANY, 0, work_area, _MAX_SS);
+    error = fatfs_utf8_mkfs(sd_data->path, FM_ANY, 0, work_area, _MAX_SS);
     free(work_area);
 
     do {
@@ -224,10 +229,10 @@ FS_Error sd_format_card(StorageData* storage) {
         storage->status = StorageStatusNoFS;
         char label[] = "X:Flipper SD";
         label[0] = sd_data->path[0]; // Drive number
-        error = f_setlabel(label);
+        error = fatfs_utf8_setlabel(label);
         if(error != FR_OK) break;
         storage->status = StorageStatusNotMounted;
-        error = f_mount(sd_data->fs, sd_data->path, 1);
+        error = fatfs_utf8_mount(sd_data->fs, sd_data->path, 1);
         if(error != FR_OK) break;
         storage->status = StorageStatusOK;
     } while(false);
@@ -248,10 +253,10 @@ FS_Error sd_card_info(StorageData* storage, SDInfo* sd_info) {
     memset(sd_info, 0, sizeof(SDInfo));
 
     // get fs info
-    error = f_getlabel(sd_data->path, sd_info->label, NULL);
+    error = fatfs_utf8_getlabel(sd_data->path, sd_info->label, sizeof(sd_info->label), NULL);
     if(error == FR_OK) {
 #ifndef FURI_RAM_EXEC
-        error = f_getfree(sd_data->path, &free_clusters, &fs);
+        error = fatfs_utf8_getfree(sd_data->path, &free_clusters, &fs);
 #endif
     }
 
@@ -421,7 +426,7 @@ static bool storage_ext_file_open(
     storage_set_storage_file_data(file, file_data, storage);
 
     char* drive_path = storage_ext_drive_path(storage, path);
-    file->internal_error_id = f_open(file_data, drive_path, _mode);
+    file->internal_error_id = fatfs_utf8_open(file_data, drive_path, _mode);
     free(drive_path);
     file->error_id = storage_ext_parse_error(file->internal_error_id);
     return file->error_id == FSE_OK;
@@ -566,7 +571,7 @@ static bool storage_ext_dir_open(void* ctx, File* file, const char* path) {
     SDDir* file_data = malloc(sizeof(SDDir));
     storage_set_storage_file_data(file, file_data, storage);
     char* drive_path = storage_ext_drive_path(storage, path);
-    file->internal_error_id = f_opendir(file_data, drive_path);
+    file->internal_error_id = fatfs_utf8_opendir(file_data, drive_path);
     free(drive_path);
     file->error_id = storage_ext_parse_error(file->internal_error_id);
     return file->error_id == FSE_OK;
@@ -591,7 +596,7 @@ static bool storage_ext_dir_read(
     StorageData* storage = ctx;
     SDDir* file_data = storage_get_storage_file_data(file, storage);
 
-    SDFileInfo _fileinfo;
+    SDFileInfo _fileinfo = {0};
     file->internal_error_id = f_readdir(file_data, &_fileinfo);
     file->error_id = storage_ext_parse_error(file->internal_error_id);
 
@@ -603,10 +608,10 @@ static bool storage_ext_dir_read(
     }
 
     if(name != NULL) {
-        snprintf(name, name_length, "%s", _fileinfo.fname);
+        fatfs_utf8_name(_fileinfo.fname, name, name_length);
     }
 
-    if(_fileinfo.fname[0] == 0) {
+    if(file->error_id == FSE_OK && _fileinfo.fname[0] == 0) {
         file->error_id = FSE_NOT_EXIST;
     }
 
@@ -627,7 +632,7 @@ static FS_Error storage_ext_common_stat(void* ctx, const char* path, FileInfo* f
     StorageData* storage = ctx;
     SDFileInfo _fileinfo;
     char* drive_path = storage_ext_drive_path(storage, path);
-    SDError result = f_stat(drive_path, &_fileinfo);
+    SDError result = fatfs_utf8_stat(drive_path, &_fileinfo);
     free(drive_path);
 
     if(fileinfo != NULL) {
@@ -648,7 +653,7 @@ static FS_Error storage_ext_common_remove(void* ctx, const char* path) {
     return FSE_NOT_READY;
 #else
     char* drive_path = storage_ext_drive_path(storage, path);
-    SDError result = f_unlink(drive_path);
+    SDError result = fatfs_utf8_unlink(drive_path);
     free(drive_path);
     return storage_ext_parse_error(result);
 #endif
@@ -664,7 +669,7 @@ static FS_Error storage_ext_common_rename(void* ctx, const char* old, const char
 #else
     char* drive_old = storage_ext_drive_path(storage, old);
     char* drive_new = storage_ext_drive_path(storage, new);
-    SDError result = f_rename(drive_old, drive_new);
+    SDError result = fatfs_utf8_rename(drive_old, drive_new);
     free(drive_old);
     free(drive_new);
     return storage_ext_parse_error(result);
@@ -679,7 +684,7 @@ static FS_Error storage_ext_common_mkdir(void* ctx, const char* path) {
     return FSE_NOT_READY;
 #else
     char* drive_path = storage_ext_drive_path(storage, path);
-    SDError result = f_mkdir(drive_path);
+    SDError result = fatfs_utf8_mkdir(drive_path);
     free(drive_path);
     return storage_ext_parse_error(result);
 #endif
@@ -703,7 +708,7 @@ static FS_Error storage_ext_common_fs_info(
     DWORD free_clusters;
     FATFS* fs;
 
-    SDError fresult = f_getfree(sd_data->path, &free_clusters, &fs);
+    SDError fresult = fatfs_utf8_getfree(sd_data->path, &free_clusters, &fs);
     if((FRESULT)fresult == FR_OK) {
         uint32_t total_sectors = (fs->n_fatent - 2) * fs->csize;
         uint32_t free_sectors = free_clusters * fs->csize;
@@ -824,7 +829,7 @@ FS_Error storage_process_virtual_format(StorageData* storage) {
     if(storage->status != StorageStatusNotMounted) return FSE_NOT_READY;
     SDData* sd_data = storage->data;
     uint8_t* work = malloc(_MAX_SS);
-    SDError error = f_mkfs(sd_data->path, FM_ANY, 0, work, _MAX_SS);
+    SDError error = fatfs_utf8_mkfs(sd_data->path, FM_ANY, 0, work, _MAX_SS);
     free(work);
     if(error != FR_OK) return FSE_INTERNAL;
 
@@ -837,7 +842,7 @@ FS_Error storage_process_virtual_format(StorageData* storage) {
         // Label with drive id prefix
         char* label = storage_ext_drive_path(storage, furi_string_get_cstr(img_name));
         furi_string_free(img_name);
-        f_setlabel(label);
+        fatfs_utf8_setlabel(label);
         free(label);
         storage_process_virtual_unmount(storage);
     }
@@ -849,7 +854,7 @@ FS_Error storage_process_virtual_mount(StorageData* storage) {
     if(storage->status == StorageStatusOK) return FSE_ALREADY_OPEN;
     if(storage->status != StorageStatusNotMounted) return FSE_NOT_READY;
     SDData* sd_data = storage->data;
-    SDError error = f_mount(sd_data->fs, sd_data->path, 1);
+    SDError error = fatfs_utf8_mount(sd_data->fs, sd_data->path, 1);
     if(error == FR_NO_FILESYSTEM) return FSE_INVALID_PARAMETER;
     if(error != FR_OK) return FSE_INTERNAL;
     storage->status = StorageStatusOK;
@@ -859,7 +864,7 @@ FS_Error storage_process_virtual_mount(StorageData* storage) {
 FS_Error storage_process_virtual_unmount(StorageData* storage) {
     if(storage->status != StorageStatusOK) return FSE_NOT_READY;
     SDData* sd_data = storage->data;
-    SDError error = f_mount(0, sd_data->path, 0);
+    SDError error = fatfs_utf8_mount(0, sd_data->path, 0);
     if(error != FR_OK) return FSE_INTERNAL;
     storage->status = StorageStatusNotMounted;
     return FSE_OK;

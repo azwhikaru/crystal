@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 enum VarItemListIndex {
@@ -14,21 +15,21 @@ void momentum_app_scene_interface_mainmenu_var_item_list_callback(void* context,
     view_dispatcher_send_custom_event(app->view_dispatcher, index);
 }
 
-const char* const menu_style_names[MenuStyleCount] = {
-    "List",
-    "Wii",
-    "DSi",
-    "PS4",
-    "Vertical",
-    "C64",
-    "Compact",
-    "MNTM",
-    "CoverFlow",
+const LocaleResource menu_style_names[MenuStyleCount] = {
+    L10N_REF(NfcList),
+    L10N_REF(MomentumAppWii),
+    L10N_REF(MomentumAppDSi),
+    L10N_REF(MomentumAppPS4),
+    L10N_REF(MomentumAppVertical),
+    L10N_REF(MomentumAppC64),
+    L10N_REF(MomentumAppCompact),
+    L10N_REF(MomentumAppMNTM),
+    L10N_REF(MomentumAppCoverFlow),
 };
 static void momentum_app_scene_interface_mainmenu_menu_style_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, menu_style_names[index]);
+    variable_item_set_current_value_ref(item, menu_style_names[index]);
     momentum_settings.menu_style = index;
     app->save_settings = true;
 }
@@ -40,7 +41,7 @@ static void momentum_app_scene_interface_mainmenu_app_changed(VariableItem* item
         item, *CharList_get(app->mainmenu_app_labels, app->mainmenu_app_index));
     size_t count = CharList_size(app->mainmenu_app_labels);
     char label[20];
-    snprintf(label, sizeof(label), "Item  %u/%u", 1 + app->mainmenu_app_index, count);
+    snprintf(label, sizeof(label), L10N(MomentumAppItemUU), 1 + app->mainmenu_app_index, count);
     variable_item_set_item_label(item, label);
 }
 
@@ -71,42 +72,42 @@ void momentum_app_scene_interface_mainmenu_on_enter(void* context) {
     VariableItemList* var_item_list = app->var_item_list;
     VariableItem* item;
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Menu Style",
+        L10N_REF(MomentumAppMenuStyle),
         MenuStyleCount,
         momentum_app_scene_interface_mainmenu_menu_style_changed,
         app);
-    variable_item_set_current_value_text(item, menu_style_names[momentum_settings.menu_style]);
+    variable_item_set_current_value_ref(item, menu_style_names[momentum_settings.menu_style]);
     variable_item_set_current_value_index(item, momentum_settings.menu_style);
 
-    variable_item_list_add(var_item_list, "Reset Menu", 0, NULL, app);
+    variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppResetMenu), 0, NULL, app);
 
     size_t count = CharList_size(app->mainmenu_app_labels);
-    item = variable_item_list_add(
-        var_item_list, "Item", count, momentum_app_scene_interface_mainmenu_app_changed, app);
+    item = variable_item_list_add_ref(
+        var_item_list, L10N_REF(MomentumAppItem), count, momentum_app_scene_interface_mainmenu_app_changed, app);
     if(count) {
         app->mainmenu_app_index = CLAMP(app->mainmenu_app_index, count - 1, 0U);
         char label[21];
-        snprintf(label, sizeof(label), "Item  %u/%u", 1 + app->mainmenu_app_index, count);
+        snprintf(label, sizeof(label), L10N(MomentumAppItemUU), 1 + app->mainmenu_app_index, count);
         variable_item_set_item_label(item, label);
         variable_item_set_current_value_text(
             item, *CharList_get(app->mainmenu_app_labels, app->mainmenu_app_index));
     } else {
         app->mainmenu_app_index = 0;
-        variable_item_set_current_value_text(item, "None");
+        variable_item_set_current_value_ref(item, L10N_REF(CommonNone));
     }
     variable_item_set_current_value_index(item, app->mainmenu_app_index);
 
-    variable_item_list_add(var_item_list, "Add Item", 0, NULL, app);
+    variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppAddItem), 0, NULL, app);
 
-    item = variable_item_list_add(
-        var_item_list, "Move Item", 3, momentum_app_scene_interface_mainmenu_move_app_changed, app);
+    item = variable_item_list_add_ref(
+        var_item_list, L10N_REF(MomentumAppMoveItem), 3, momentum_app_scene_interface_mainmenu_move_app_changed, app);
     variable_item_set_current_value_text(item, "");
     variable_item_set_current_value_index(item, 1);
-    variable_item_set_locked(item, count < 2, "Can't move\nwith less\nthan 2 apps!");
+    variable_item_set_locked_ref(item, count < 2, L10N_REF(MomentumAppCanTMoveWithLessThan));
 
-    variable_item_list_add(var_item_list, "Remove Item", 0, NULL, app);
+    variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppRemoveItem), 0, NULL, app);
 
     variable_item_list_set_enter_callback(
         var_item_list, momentum_app_scene_interface_mainmenu_var_item_list_callback, app);
@@ -150,14 +151,14 @@ bool momentum_app_scene_interface_mainmenu_on_event(void* context, SceneManagerE
             if(count) {
                 app->mainmenu_app_index = CLAMP(app->mainmenu_app_index, count - 1, 0U);
                 char label[21];
-                snprintf(label, sizeof(label), "Item  %u/%u", 1 + app->mainmenu_app_index, count);
+                snprintf(label, sizeof(label), L10N(MomentumAppItemUU), 1 + app->mainmenu_app_index, count);
                 variable_item_set_item_label(item, label);
                 variable_item_set_current_value_text(
                     item, *CharList_get(app->mainmenu_app_labels, app->mainmenu_app_index));
             } else {
                 app->mainmenu_app_index = 0;
-                variable_item_set_item_label(item, "Item");
-                variable_item_set_current_value_text(item, "None");
+                variable_item_set_item_label_ref(item, L10N_REF(MomentumAppItem));
+                variable_item_set_current_value_ref(item, L10N_REF(CommonNone));
             }
             variable_item_set_current_value_index(item, app->mainmenu_app_index);
             variable_item_set_values_count(item, count);

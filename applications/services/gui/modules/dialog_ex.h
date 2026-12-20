@@ -4,6 +4,7 @@
  */
 
 #pragma once
+#include <locale/locale_resource.h>
 
 #include <gui/view.h>
 
@@ -87,6 +88,15 @@ void dialog_ex_set_header(
     Align horizontal,
     Align vertical);
 
+/** Store a localized resource reference. */
+void dialog_ex_set_header_ref(
+    DialogEx* dialog_ex,
+    LocaleResource text,
+    uint8_t x,
+    uint8_t y,
+    Align horizontal,
+    Align vertical);
+
 /** Set dialog text
  *
  * If text is null, dialog text will not be rendered
@@ -101,6 +111,15 @@ void dialog_ex_set_header(
 void dialog_ex_set_text(
     DialogEx* dialog_ex,
     const char* text,
+    uint8_t x,
+    uint8_t y,
+    Align horizontal,
+    Align vertical);
+
+/** Store a localized resource reference. */
+void dialog_ex_set_text_ref(
+    DialogEx* dialog_ex,
+    LocaleResource text,
     uint8_t x,
     uint8_t y,
     Align horizontal,
@@ -126,6 +145,9 @@ void dialog_ex_set_icon(DialogEx* dialog_ex, uint8_t x, uint8_t y, const Icon* i
  */
 void dialog_ex_set_left_button_text(DialogEx* dialog_ex, const char* text);
 
+/** Store a localized resource reference. */
+void dialog_ex_set_left_button_text_ref(DialogEx* dialog_ex, LocaleResource text);
+
 /** Set center button text
  *
  * If text is null, center button will not be rendered and processed
@@ -135,6 +157,9 @@ void dialog_ex_set_left_button_text(DialogEx* dialog_ex, const char* text);
  */
 void dialog_ex_set_center_button_text(DialogEx* dialog_ex, const char* text);
 
+/** Store a localized resource reference. */
+void dialog_ex_set_center_button_text_ref(DialogEx* dialog_ex, LocaleResource text);
+
 /** Set right button text
  *
  * If text is null, right button will not be rendered and processed
@@ -143,6 +168,9 @@ void dialog_ex_set_center_button_text(DialogEx* dialog_ex, const char* text);
  * @param      text       text to be shown
  */
 void dialog_ex_set_right_button_text(DialogEx* dialog_ex, const char* text);
+
+/** Store a localized resource reference. */
+void dialog_ex_set_right_button_text_ref(DialogEx* dialog_ex, LocaleResource text);
 
 /** Clean dialog
  *

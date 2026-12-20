@@ -1,0 +1,7 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AimeAimeCardAccessCodeChecksum": "\u001b#Aime 卡\n访问码：\n%s\n校验和：%02X%02X%02X\n"
+  }
+}

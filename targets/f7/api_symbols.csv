@@ -1,5 +1,5 @@
 entry,status,name,type,params
-Version,+,87.1,,
+Version,+,87.2,,
 Header,+,applications/drivers/subghz/cc1101_ext/cc1101_ext_interconnect.h,,
 Header,+,applications/main/archive/helpers/archive_helpers_ext.h,,
 Header,+,applications/main/subghz/subghz_fap.h,,
@@ -40,6 +40,9 @@ Header,+,applications/services/input/input.h,,
 Header,+,applications/services/loader/firmware_api/firmware_api.h,,
 Header,+,applications/services/loader/loader.h,,
 Header,+,applications/services/locale/locale.h,,
+Header,+,applications/services/locale/locale_resource.h,,
+Header,+,applications/services/locale/locale_strings.h,,
+Header,+,applications/services/locale/locale_text.h,,
 Header,+,applications/services/notification/notification.h,,
 Header,+,applications/services/notification/notification_messages.h,,
 Header,+,applications/services/power/power_service/power.h,,
@@ -832,15 +835,18 @@ Function,+,buffered_file_stream_get_error,FS_Error,Stream*
 Function,+,buffered_file_stream_open,_Bool,"Stream*, const char*, FS_AccessMode, FS_OpenMode"
 Function,+,buffered_file_stream_sync,_Bool,Stream*
 Function,+,button_menu_add_item,ButtonMenuItem*,"ButtonMenu*, const char*, int32_t, ButtonMenuItemCallback, ButtonMenuItemType, void*"
+Function,+,button_menu_add_item_ref,ButtonMenuItem*,"ButtonMenu*, LocaleResource, int32_t, ButtonMenuItemCallback, ButtonMenuItemType, void*"
 Function,+,button_menu_alloc,ButtonMenu*,
 Function,+,button_menu_free,void,ButtonMenu*
 Function,+,button_menu_get_view,View*,ButtonMenu*
 Function,+,button_menu_reset,void,ButtonMenu*
 Function,+,button_menu_set_header,void,"ButtonMenu*, const char*"
+Function,+,button_menu_set_header_ref,void,"ButtonMenu*, LocaleResource"
 Function,+,button_menu_set_selected_item,void,"ButtonMenu*, uint32_t"
 Function,+,button_panel_add_icon,void,"ButtonPanel*, uint16_t, uint16_t, const Icon*"
 Function,+,button_panel_add_item,void,"ButtonPanel*, uint32_t, uint16_t, uint16_t, uint16_t, uint16_t, const Icon*, const Icon*, ButtonItemCallback, void*"
 Function,+,button_panel_add_label,void,"ButtonPanel*, uint16_t, uint16_t, Font, const char*"
+Function,+,button_panel_add_label_ref,void,"ButtonPanel*, uint16_t, uint16_t, Font, LocaleResource"
 Function,+,button_panel_alloc,ButtonPanel*,
 Function,+,button_panel_free,void,ButtonPanel*
 Function,+,button_panel_get_view,View*,ButtonPanel*
@@ -850,16 +856,19 @@ Function,+,byte_input_alloc,ByteInput*,
 Function,+,byte_input_free,void,ByteInput*
 Function,+,byte_input_get_view,View*,ByteInput*
 Function,+,byte_input_set_header_text,void,"ByteInput*, const char*"
+Function,+,byte_input_set_header_text_ref,void,"ByteInput*, LocaleResource"
 Function,+,byte_input_set_result_callback,void,"ByteInput*, ByteInputCallback, ByteChangedCallback, void*, uint8_t*, uint8_t"
 Function,-,bzero,void,"void*, size_t"
 Function,+,calloc,void*,"size_t, size_t"
 Function,+,canvas_clear,void,Canvas*
+Function,+,canvas_codepoint_width,size_t,"Canvas*, uint32_t"
 Function,+,canvas_commit,void,Canvas*
 Function,+,canvas_current_font_height,size_t,const Canvas*
 Function,+,canvas_current_font_width,size_t,const Canvas*
 Function,+,canvas_draw_bitmap,void,"Canvas*, int32_t, int32_t, size_t, size_t, const uint8_t*"
 Function,+,canvas_draw_box,void,"Canvas*, int32_t, int32_t, size_t, size_t"
 Function,+,canvas_draw_circle,void,"Canvas*, int32_t, int32_t, size_t"
+Function,+,canvas_draw_codepoint,void,"Canvas*, int32_t, int32_t, uint32_t"
 Function,+,canvas_draw_disc,void,"Canvas*, int32_t, int32_t, size_t"
 Function,+,canvas_draw_dot,void,"Canvas*, int32_t, int32_t"
 Function,+,canvas_draw_frame,void,"Canvas*, int32_t, int32_t, size_t, size_t"
@@ -983,23 +992,32 @@ Function,+,dialog_ex_free,void,DialogEx*
 Function,+,dialog_ex_get_view,View*,DialogEx*
 Function,+,dialog_ex_reset,void,DialogEx*
 Function,+,dialog_ex_set_center_button_text,void,"DialogEx*, const char*"
+Function,+,dialog_ex_set_center_button_text_ref,void,"DialogEx*, LocaleResource"
 Function,+,dialog_ex_set_context,void,"DialogEx*, void*"
 Function,+,dialog_ex_set_header,void,"DialogEx*, const char*, uint8_t, uint8_t, Align, Align"
+Function,+,dialog_ex_set_header_ref,void,"DialogEx*, LocaleResource, uint8_t, uint8_t, Align, Align"
 Function,+,dialog_ex_set_icon,void,"DialogEx*, uint8_t, uint8_t, const Icon*"
 Function,+,dialog_ex_set_left_button_text,void,"DialogEx*, const char*"
+Function,+,dialog_ex_set_left_button_text_ref,void,"DialogEx*, LocaleResource"
 Function,+,dialog_ex_set_result_callback,void,"DialogEx*, DialogExResultCallback"
 Function,+,dialog_ex_set_right_button_text,void,"DialogEx*, const char*"
+Function,+,dialog_ex_set_right_button_text_ref,void,"DialogEx*, LocaleResource"
 Function,+,dialog_ex_set_text,void,"DialogEx*, const char*, uint8_t, uint8_t, Align, Align"
+Function,+,dialog_ex_set_text_ref,void,"DialogEx*, LocaleResource, uint8_t, uint8_t, Align, Align"
 Function,+,dialog_file_browser_set_basic_options,void,"DialogsFileBrowserOptions*, const char*, const Icon*"
 Function,+,dialog_file_browser_show,_Bool,"DialogsApp*, FuriString*, FuriString*, const DialogsFileBrowserOptions*"
 Function,+,dialog_message_alloc,DialogMessage*,
 Function,+,dialog_message_free,void,DialogMessage*
 Function,+,dialog_message_set_buttons,void,"DialogMessage*, const char*, const char*, const char*"
+Function,+,dialog_message_set_buttons_ref,void,"DialogMessage*, LocaleResource, LocaleResource, LocaleResource"
 Function,+,dialog_message_set_header,void,"DialogMessage*, const char*, uint8_t, uint8_t, Align, Align"
+Function,+,dialog_message_set_header_ref,void,"DialogMessage*, LocaleResource, uint8_t, uint8_t, Align, Align"
 Function,+,dialog_message_set_icon,void,"DialogMessage*, const Icon*, uint8_t, uint8_t"
 Function,+,dialog_message_set_text,void,"DialogMessage*, const char*, uint8_t, uint8_t, Align, Align"
+Function,+,dialog_message_set_text_ref,void,"DialogMessage*, LocaleResource, uint8_t, uint8_t, Align, Align"
 Function,+,dialog_message_show,DialogMessageButton,"DialogsApp*, const DialogMessage*"
 Function,+,dialog_message_show_storage_error,void,"DialogsApp*, const char*"
+Function,+,dialog_message_show_storage_error_ref,void,"DialogsApp*, LocaleResource"
 Function,+,digital_sequence_add_signal,void,"DigitalSequence*, uint8_t"
 Function,-,digital_sequence_alloc,DigitalSequence*,"uint32_t, const GpioPin*"
 Function,-,digital_sequence_clear,void,DigitalSequence*
@@ -1686,6 +1704,7 @@ Function,+,furi_hal_rtc_get_datetime,void,DateTime*
 Function,+,furi_hal_rtc_get_fault_data,uint32_t,
 Function,+,furi_hal_rtc_get_heap_track_mode,FuriHalRtcHeapTrackMode,
 Function,+,furi_hal_rtc_get_locale_dateformat,FuriHalRtcLocaleDateFormat,
+Function,+,furi_hal_rtc_get_locale_language,uint8_t,
 Function,+,furi_hal_rtc_get_locale_timeformat,FuriHalRtcLocaleTimeFormat,
 Function,+,furi_hal_rtc_get_locale_units,FuriHalRtcLocaleUnits,
 Function,+,furi_hal_rtc_get_log_baud_rate,FuriHalRtcLogBaudRate,
@@ -1709,6 +1728,7 @@ Function,+,furi_hal_rtc_set_fault_data,void,uint32_t
 Function,+,furi_hal_rtc_set_flag,void,FuriHalRtcFlag
 Function,+,furi_hal_rtc_set_heap_track_mode,void,FuriHalRtcHeapTrackMode
 Function,+,furi_hal_rtc_set_locale_dateformat,void,FuriHalRtcLocaleDateFormat
+Function,+,furi_hal_rtc_set_locale_language,void,uint8_t
 Function,+,furi_hal_rtc_set_locale_timeformat,void,FuriHalRtcLocaleTimeFormat
 Function,+,furi_hal_rtc_set_locale_units,void,FuriHalRtcLocaleUnits
 Function,+,furi_hal_rtc_set_log_baud_rate,void,FuriHalRtcLogBaudRate
@@ -2449,16 +2469,31 @@ Function,+,loader_unlock,void,Loader*
 Function,+,loading_alloc,Loading*,
 Function,+,loading_free,void,Loading*
 Function,+,loading_get_view,View*,Loading*
+Function,+,locale_app_ref,LocaleResource,const char*
+Function,+,locale_app_text,LocaleText,const char*
 Function,+,locale_celsius_to_fahrenheit,float,float
 Function,+,locale_fahrenheit_to_celsius,float,float
 Function,+,locale_format_date,void,"FuriString*, const DateTime*, const LocaleDateFormat, const char*"
 Function,+,locale_format_time,void,"FuriString*, const DateTime*, const LocaleTimeFormat, const _Bool"
 Function,+,locale_get_date_format,LocaleDateFormat,
+Function,+,locale_get_generation,uint32_t,
+Function,+,locale_get_language,LocaleLanguage,
+Function,+,locale_get_language_pubsub,FuriPubSub*,
 Function,+,locale_get_measurement_unit,LocaleMeasurementUnits,
+Function,+,locale_get_tag,void,char[32]
 Function,+,locale_get_time_format,LocaleTimeFormat,
+Function,+,locale_message,const char*,uint32_t
+Function,+,locale_resource_default,const char*,LocaleResource
+Function,+,locale_resource_lookup,const char*,"uint32_t, uint32_t, uint32_t"
+Function,+,locale_resource_read,_Bool,"LocaleResource, char*, size_t"
+Function,+,locale_resource_text,const char*,LocaleResource
 Function,+,locale_set_date_format,void,LocaleDateFormat
+Function,+,locale_set_language,void,LocaleLanguage
 Function,+,locale_set_measurement_unit,void,LocaleMeasurementUnits
+Function,+,locale_set_tag,_Bool,const char*
 Function,+,locale_set_time_format,void,LocaleTimeFormat
+Function,+,locale_text,const char*,LocaleText
+Function,+,locale_visit_languages,void,"LocaleLanguageVisitor, void*"
 Function,-,log,double,double
 Function,-,log10,double,double
 Function,-,log10f,float,float
@@ -2709,6 +2744,8 @@ Function,-,mempcpy,void*,"void*, const void*, size_t"
 Function,-,memrchr,void*,"const void*, int, size_t"
 Function,+,memset,void*,"void*, int, size_t"
 Function,+,menu_add_item,void,"Menu*, const char*, const Icon*, uint32_t, MenuItemCallback, void*"
+Function,+,menu_add_item_ref,void,"Menu*, LocaleResource, const Icon*, uint32_t, MenuItemCallback, void*"
+Function,+,menu_add_item_resource,void,"Menu*, LocaleText, const Icon*, uint32_t, MenuItemCallback, void*"
 Function,+,menu_alloc,Menu*,
 Function,+,menu_free,void,Menu*
 Function,+,menu_get_selected_item,uint32_t,Menu*
@@ -3077,6 +3114,7 @@ Function,+,number_input_alloc,NumberInput*,
 Function,+,number_input_free,void,NumberInput*
 Function,+,number_input_get_view,View*,NumberInput*
 Function,+,number_input_set_header_text,void,"NumberInput*, const char*"
+Function,+,number_input_set_header_text_ref,void,"NumberInput*, LocaleResource"
 Function,+,number_input_set_result_callback,void,"NumberInput*, NumberInputCallback, void*, int32_t, int32_t, int32_t"
 Function,-,on_exit,int,"void (*)(int, void*), void*"
 Function,+,onewire_host_alloc,OneWireHost*,const GpioPin*
@@ -3183,8 +3221,10 @@ Function,+,popup_reset,void,Popup*
 Function,+,popup_set_callback,void,"Popup*, PopupCallback"
 Function,+,popup_set_context,void,"Popup*, void*"
 Function,+,popup_set_header,void,"Popup*, const char*, uint8_t, uint8_t, Align, Align"
+Function,+,popup_set_header_ref,void,"Popup*, LocaleResource, uint8_t, uint8_t, Align, Align"
 Function,+,popup_set_icon,void,"Popup*, uint8_t, uint8_t, const Icon*"
 Function,+,popup_set_text,void,"Popup*, const char*, uint8_t, uint8_t, Align, Align"
+Function,+,popup_set_text_ref,void,"Popup*, LocaleResource, uint8_t, uint8_t, Align, Align"
 Function,+,popup_set_timeout,void,"Popup*, uint32_t"
 Function,-,posix_memalign,int,"void**, size_t, size_t"
 Function,-,pow,double,"double, double"
@@ -3801,7 +3841,11 @@ Function,+,subghz_worker_start,void,SubGhzWorker*
 Function,+,subghz_worker_stop,void,SubGhzWorker*
 Function,+,submenu_add_item,void,"Submenu*, const char*, uint32_t, SubmenuItemCallback, void*"
 Function,+,submenu_add_item_ex,void,"Submenu*, const char*, uint32_t, SubmenuItemCallbackEx, void*"
+Function,+,submenu_add_item_ex_ref,void,"Submenu*, LocaleResource, uint32_t, SubmenuItemCallbackEx, void*"
+Function,+,submenu_add_item_ex_resource,void,"Submenu*, LocaleText, uint32_t, SubmenuItemCallbackEx, void*"
+Function,+,submenu_add_item_ref,void,"Submenu*, LocaleResource, uint32_t, SubmenuItemCallback, void*"
 Function,+,submenu_add_lockable_item,void,"Submenu*, const char*, uint32_t, SubmenuItemCallback, void*, _Bool, const char*"
+Function,+,submenu_add_lockable_item_ref,void,"Submenu*, LocaleResource, uint32_t, SubmenuItemCallback, void*, _Bool, LocaleResource"
 Function,+,submenu_alloc,Submenu*,
 Function,+,submenu_change_item_label,void,"Submenu*, uint32_t, const char*"
 Function,+,submenu_free,void,Submenu*
@@ -3810,6 +3854,7 @@ Function,+,submenu_get_view,View*,Submenu*
 Function,+,submenu_remove_item,void,"Submenu*, uint32_t"
 Function,+,submenu_reset,void,Submenu*
 Function,+,submenu_set_header,void,"Submenu*, const char*"
+Function,+,submenu_set_header_ref,void,"Submenu*, LocaleResource"
 Function,+,submenu_set_orientation,void,"Submenu*, ViewOrientation"
 Function,+,submenu_set_selected_item,void,"Submenu*, uint32_t"
 Function,-,system,int,const char*
@@ -3855,6 +3900,7 @@ Function,+,text_input_get_validator_callback_context,void*,TextInput*
 Function,+,text_input_get_view,View*,TextInput*
 Function,+,text_input_reset,void,TextInput*
 Function,+,text_input_set_header_text,void,"TextInput*, const char*"
+Function,+,text_input_set_header_text_ref,void,"TextInput*, LocaleResource"
 Function,+,text_input_set_minimum_length,void,"TextInput*, size_t"
 Function,+,text_input_set_result_callback,void,"TextInput*, TextInputCallback, void*, char*, size_t, _Bool"
 Function,+,text_input_set_validator,void,"TextInput*, TextInputValidatorCallback, void*"
@@ -3902,6 +3948,8 @@ Function,+,value_index_uint32,size_t,"const uint32_t, const uint32_t[], size_t"
 Function,+,variable_item_get_context,void*,VariableItem*
 Function,+,variable_item_get_current_value_index,uint8_t,VariableItem*
 Function,+,variable_item_list_add,VariableItem*,"VariableItemList*, const char*, uint8_t, VariableItemChangeCallback, void*"
+Function,+,variable_item_list_add_ref,VariableItem*,"VariableItemList*, LocaleResource, uint8_t, VariableItemChangeCallback, void*"
+Function,+,variable_item_list_add_resource,VariableItem*,"VariableItemList*, LocaleText, uint8_t, VariableItemChangeCallback, void*"
 Function,+,variable_item_list_alloc,VariableItemList*,
 Function,+,variable_item_list_free,void,VariableItemList*
 Function,+,variable_item_list_get,VariableItem*,"VariableItemList*, uint8_t"
@@ -3910,11 +3958,17 @@ Function,+,variable_item_list_get_view,View*,VariableItemList*
 Function,+,variable_item_list_reset,void,VariableItemList*
 Function,+,variable_item_list_set_enter_callback,void,"VariableItemList*, VariableItemListEnterCallback, void*"
 Function,+,variable_item_list_set_header,void,"VariableItemList*, const char*"
+Function,+,variable_item_list_set_header_ref,void,"VariableItemList*, LocaleResource"
 Function,+,variable_item_list_set_selected_item,void,"VariableItemList*, uint8_t"
+Function,+,variable_item_list_set_value_at,void,"VariableItemList*, uint8_t, uint8_t, const char*"
 Function,+,variable_item_set_current_value_index,void,"VariableItem*, uint8_t"
+Function,+,variable_item_set_current_value_ref,void,"VariableItem*, LocaleResource"
+Function,+,variable_item_set_current_value_resource,void,"VariableItem*, LocaleText"
 Function,+,variable_item_set_current_value_text,void,"VariableItem*, const char*"
 Function,+,variable_item_set_item_label,void,"VariableItem*, const char*"
+Function,+,variable_item_set_item_label_ref,void,"VariableItem*, LocaleResource"
 Function,+,variable_item_set_locked,void,"VariableItem*, _Bool, const char*"
+Function,+,variable_item_set_locked_ref,void,"VariableItem*, _Bool, LocaleResource"
 Function,+,variable_item_set_values_count,void,"VariableItem*, uint8_t"
 Function,+,varint_int32_length,size_t,int32_t
 Function,+,varint_int32_pack,size_t,"int32_t, uint8_t*"
@@ -4022,14 +4076,19 @@ Function,-,vsscanf,int,"const char*, const char*, __gnuc_va_list"
 Function,-,wcstombs,size_t,"char*, const wchar_t*, size_t"
 Function,-,wctomb,int,"char*, wchar_t"
 Function,+,widget_add_button_element,void,"Widget*, GuiButtonType, const char*, ButtonCallback, void*"
+Function,+,widget_add_button_element_ref,void,"Widget*, GuiButtonType, LocaleResource, ButtonCallback, void*"
 Function,+,widget_add_circle_element,void,"Widget*, uint8_t, uint8_t, uint8_t, _Bool"
 Function,+,widget_add_icon_element,void,"Widget*, uint8_t, uint8_t, const Icon*"
 Function,+,widget_add_line_element,void,"Widget*, uint8_t, uint8_t, uint8_t, uint8_t"
 Function,+,widget_add_rect_element,void,"Widget*, uint8_t, uint8_t, uint8_t, uint8_t, uint8_t, _Bool"
 Function,+,widget_add_string_element,void,"Widget*, uint8_t, uint8_t, Align, Align, Font, const char*"
+Function,+,widget_add_string_element_ref,void,"Widget*, uint8_t, uint8_t, Align, Align, Font, LocaleResource"
 Function,+,widget_add_string_multiline_element,void,"Widget*, uint8_t, uint8_t, Align, Align, Font, const char*"
+Function,+,widget_add_string_multiline_element_ref,void,"Widget*, uint8_t, uint8_t, Align, Align, Font, LocaleResource"
 Function,+,widget_add_text_box_element,WidgetElement*,"Widget*, uint8_t, uint8_t, uint8_t, uint8_t, Align, Align, const char*, _Bool"
+Function,+,widget_add_text_box_element_ref,WidgetElement*,"Widget*, uint8_t, uint8_t, uint8_t, uint8_t, Align, Align, LocaleResource, _Bool"
 Function,+,widget_add_text_scroll_element,void,"Widget*, uint8_t, uint8_t, uint8_t, uint8_t, const char*"
+Function,+,widget_add_text_scroll_element_ref,void,"Widget*, uint8_t, uint8_t, uint8_t, uint8_t, LocaleResource"
 Function,+,widget_alloc,Widget*,
 Function,+,widget_free,void,Widget*
 Function,+,widget_get_view,View*,Widget*

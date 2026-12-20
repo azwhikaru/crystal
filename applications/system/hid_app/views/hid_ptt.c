@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "hid_ptt.h"
 #include "hid_ptt_menu.h"
 #include <gui/elements.h>
@@ -794,7 +795,7 @@ static void hid_ptt_draw_callback(Canvas* canvas, void* context) {
     }
     canvas_set_font(canvas, FontPrimary);
     elements_multiline_text_aligned(
-        canvas, x_ptt + 2 + x_ptt_margin / 2, y_2 + 13, AlignLeft, AlignBottom, "PTT");
+        canvas, x_ptt + 2 + x_ptt_margin / 2, y_2 + 13, AlignLeft, AlignBottom, L10N(HidAppPTT));
     canvas_set_font(canvas, FontSecondary);
     canvas_set_color(canvas, ColorBlack);
 }

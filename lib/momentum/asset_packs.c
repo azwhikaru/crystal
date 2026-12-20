@@ -207,7 +207,7 @@ void asset_packs_init(void) {
         furi_string_printf(p, ASSET_PACKS_PATH "/%s/Fonts", pack);
         if(storage_common_stat(storage, furi_string_get_cstr(p), &info) == FSE_OK &&
            info.flags & FSF_DIRECTORY) {
-            for(Font font = 0; font < FontTotalNumber; font++) {
+            for(Font font = 0; font < COUNT_OF(font_names); font++) {
                 load_font(font, font_names[font], p, f);
             }
         }

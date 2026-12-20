@@ -14,7 +14,7 @@
 #include <power/power_service/power.h>
 #include <toolbox/pipe.h>
 
-#define MAX_NAME_LENGTH 254
+#define MAX_NAME_LENGTH STORAGE_MAX_NAME_LENGTH
 
 static void storage_cli_print_usage(void);
 
@@ -113,7 +113,7 @@ static void storage_cli_list(PipeSide* pipe, FuriString* path, FuriString* args)
 
         if(storage_dir_open(file, furi_string_get_cstr(path))) {
             FileInfo fileinfo;
-            char name[MAX_NAME_LENGTH];
+            char* name = malloc(MAX_NAME_LENGTH);
             bool read_done = false;
 
             while(storage_dir_read(file, &fileinfo, name, MAX_NAME_LENGTH)) {
@@ -125,6 +125,7 @@ static void storage_cli_list(PipeSide* pipe, FuriString* path, FuriString* args)
                 }
             }
 
+            free(name);
             if(!read_done) {
                 printf("\tEmpty\r\n");
             }

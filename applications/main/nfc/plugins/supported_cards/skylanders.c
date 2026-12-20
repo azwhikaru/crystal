@@ -1,4 +1,5 @@
 #include "nfc_supported_card_plugin.h"
+#include <locale/locale_strings.h>
 
 #include <flipper_application/flipper_application.h>
 
@@ -181,7 +182,7 @@ static bool skylanders_parse(const NfcDevice* device, FuriString* parsed_data) {
         furi_record_close(RECORD_STORAGE);
         if(!success) break;
 
-        furi_string_printf(parsed_data, "\e#Skylanders\n%s", furi_string_get_cstr(name));
+        furi_string_printf(parsed_data, L10N(SkylandersSkylanders), furi_string_get_cstr(name));
 
         parsed = true;
 

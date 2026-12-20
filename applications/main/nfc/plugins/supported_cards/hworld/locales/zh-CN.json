@@ -1,0 +1,12 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "HworldCheckInDate00": "入住日期：\n%04u-%02d-%02d\n%02d:%02d:00\n",
+    "HworldExpirationDate00": "到期日期：\n%04u-%02d-%02d\n%02d:%02d:00",
+    "HworldHWorldCard": "\u001b#华住卡\n",
+    "HworldRoomNum": "房号：%u%02u\n",
+    "HworldStandardRoomKey": "普通房卡",
+    "HworldVIPCard": "VIP 卡"
+  }
+}

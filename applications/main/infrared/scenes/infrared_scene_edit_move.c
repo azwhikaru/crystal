@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../infrared_app_i.h"
 
 static int32_t infrared_scene_edit_move_task_callback(void* context) {
@@ -54,13 +55,13 @@ bool infrared_scene_edit_move_on_event(void* context, SceneManagerEvent event) {
             const InfraredErrorCode task_error = infrared_blocking_task_finalize(infrared);
 
             if(INFRARED_ERROR_PRESENT(task_error)) {
-                const char* format = "Failed to move\n\"%s\"";
+                const char* format = L10N(InfraredFailedToMoveS);
                 uint8_t signal_index = infrared->app_state.prev_button_index;
 
                 if(INFRARED_ERROR_CHECK(
                        task_error, InfraredErrorCodeSignalRawUnableToReadTooLongData)) {
                     signal_index = INFRARED_ERROR_GET_INDEX(task_error);
-                    format = "Failed to move\n\"%s\" is too long.\nTry to edit file from pc";
+                    format = L10N(InfraredFailedToMoveSIsTooLong);
                 }
                 furi_assert(format);
 

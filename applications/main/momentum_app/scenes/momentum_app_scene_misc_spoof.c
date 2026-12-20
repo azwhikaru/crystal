@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 enum VarItemListIndex {
@@ -5,16 +6,16 @@ enum VarItemListIndex {
     VarItemListIndexShellColor,
 };
 
-const char* const shell_color_names[FuriHalVersionColorCount] = {
-    "Real",
-    "Black",
-    "White",
-    "Transparent",
+const LocaleResource shell_color_names[FuriHalVersionColorCount] = {
+    L10N_REF(MomentumAppReal),
+    L10N_REF(MomentumAppBlack),
+    L10N_REF(MomentumAppWhite),
+    L10N_REF(MomentumAppTransparent),
 };
 static void momentum_app_scene_misc_spoof_shell_color_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, shell_color_names[index]);
+    variable_item_set_current_value_ref(item, shell_color_names[index]);
     momentum_settings.spoof_color = index;
     app->save_settings = true;
     app->require_reboot = true;
@@ -30,17 +31,17 @@ void momentum_app_scene_misc_spoof_on_enter(void* context) {
     VariableItemList* var_item_list = app->var_item_list;
     VariableItem* item;
 
-    item = variable_item_list_add(var_item_list, "Flipper Name", 0, NULL, app);
+    item = variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppFlipperName), 0, NULL, app);
     variable_item_set_current_value_text(item, app->device_name);
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Shell Color",
+        L10N_REF(MomentumAppShellColor),
         FuriHalVersionColorCount,
         momentum_app_scene_misc_spoof_shell_color_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.spoof_color);
-    variable_item_set_current_value_text(item, shell_color_names[momentum_settings.spoof_color]);
+    variable_item_set_current_value_ref(item, shell_color_names[momentum_settings.spoof_color]);
 
     variable_item_list_set_enter_callback(
         var_item_list, momentum_app_scene_misc_spoof_var_item_list_callback, app);

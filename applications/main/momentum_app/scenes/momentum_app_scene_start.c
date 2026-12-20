@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 enum VarItemListIndex {
@@ -16,14 +17,14 @@ void momentum_app_scene_start_on_enter(void* context) {
     VariableItemList* var_item_list = app->var_item_list;
     VariableItem* item;
 
-    item = variable_item_list_add(var_item_list, "Interface", 0, NULL, app);
-    variable_item_set_current_value_text(item, ">");
+    item = variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppInterface), 0, NULL, app);
+    variable_item_set_current_value_ref(item, L10N_REF(GuiRightArrow));
 
-    item = variable_item_list_add(var_item_list, "Protocols", 0, NULL, app);
-    variable_item_set_current_value_text(item, ">");
+    item = variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppProtocols), 0, NULL, app);
+    variable_item_set_current_value_ref(item, L10N_REF(GuiRightArrow));
 
-    item = variable_item_list_add(var_item_list, "Misc", 0, NULL, app);
-    variable_item_set_current_value_text(item, ">");
+    item = variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppMisc), 0, NULL, app);
+    variable_item_set_current_value_ref(item, L10N_REF(GuiRightArrow));
 
     variable_item_list_set_header(var_item_list, furi_string_get_cstr(app->version_tag));
 

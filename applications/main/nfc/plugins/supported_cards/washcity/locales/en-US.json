@@ -1,0 +1,7 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "WashcityWashCityCardNumberBalanceEUR": "\u001b#WashCity\nCard number: %0*llX\nBalance: %lu.%02u EUR"
+  }
+}

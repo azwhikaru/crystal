@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "update_task.h"
 #include "update_task_i.h"
 
@@ -10,185 +11,185 @@
 
 #define TAG "UpdWorker"
 
-static const char* update_task_stage_descr[] = {
-    [UpdateTaskStageProgress] = "...",
-    [UpdateTaskStageReadManifest] = "Loading update manifest",
-    [UpdateTaskStageValidateDFUImage] = "Checking DFU file",
-    [UpdateTaskStageFlashWrite] = "Writing flash",
-    [UpdateTaskStageFlashValidate] = "Validating flash",
-    [UpdateTaskStageRadioImageValidate] = "Checking radio FW",
-    [UpdateTaskStageRadioErase] = "Uninstalling radio FW",
-    [UpdateTaskStageRadioWrite] = "Writing radio FW",
-    [UpdateTaskStageRadioInstall] = "Installing radio FW",
-    [UpdateTaskStageRadioBusy] = "Core 2 busy",
-    [UpdateTaskStageOBValidation] = "Validating opt. bytes",
-    [UpdateTaskStageIntBackup] = "Backing up configuration",
-    [UpdateTaskStageIntRestore] = "Restoring configuration",
-    [UpdateTaskStageResourcesFileCleanup] = "Cleaning up files",
-    [UpdateTaskStageResourcesDirCleanup] = "Cleaning up directories",
-    [UpdateTaskStageResourcesFileUnpack] = "Extracting resources",
-    [UpdateTaskStageSplashscreenInstall] = "Installing splashscreen",
-    [UpdateTaskStageCompleted] = "Restarting...",
-    [UpdateTaskStageError] = "Error",
-    [UpdateTaskStageOBError] = "OB, report",
+static const LocaleResource update_task_stage_descr[] = {
+    [UpdateTaskStageProgress] = L10N_REF(CommonEllipsis),
+    [UpdateTaskStageReadManifest] = L10N_REF(UpdaterLoadingUpdateManifest),
+    [UpdateTaskStageValidateDFUImage] = L10N_REF(UpdaterCheckingDFUFile),
+    [UpdateTaskStageFlashWrite] = L10N_REF(UpdaterWritingFlash),
+    [UpdateTaskStageFlashValidate] = L10N_REF(UpdaterValidatingFlash),
+    [UpdateTaskStageRadioImageValidate] = L10N_REF(UpdaterCheckingRadioFW),
+    [UpdateTaskStageRadioErase] = L10N_REF(UpdaterUninstallingRadioFW),
+    [UpdateTaskStageRadioWrite] = L10N_REF(UpdaterWritingRadioFW),
+    [UpdateTaskStageRadioInstall] = L10N_REF(UpdaterInstallingRadioFW),
+    [UpdateTaskStageRadioBusy] = L10N_REF(UpdaterCore2Busy),
+    [UpdateTaskStageOBValidation] = L10N_REF(UpdaterValidatingOptBytes),
+    [UpdateTaskStageIntBackup] = L10N_REF(UpdaterBackingUpConfiguration),
+    [UpdateTaskStageIntRestore] = L10N_REF(UpdaterRestoringConfiguration),
+    [UpdateTaskStageResourcesFileCleanup] = L10N_REF(UpdaterCleaningUpFiles),
+    [UpdateTaskStageResourcesDirCleanup] = L10N_REF(UpdaterCleaningUpDirectories),
+    [UpdateTaskStageResourcesFileUnpack] = L10N_REF(UpdaterExtractingResources),
+    [UpdateTaskStageSplashscreenInstall] = L10N_REF(UpdaterInstallingSplashscreen),
+    [UpdateTaskStageCompleted] = L10N_REF(UpdaterRestarting),
+    [UpdateTaskStageError] = L10N_REF(CommonError),
+    [UpdateTaskStageOBError] = L10N_REF(UpdaterOBReport),
 };
 
 static const struct {
     UpdateTaskStage stage;
     uint8_t percent_min, percent_max;
-    const char* descr;
+    LocaleResource descr;
 } update_task_error_detail[] = {
     {
         .stage = UpdateTaskStageReadManifest,
         .percent_min = 0,
         .percent_max = 13,
-        .descr = "Wrong Updater HW",
+        .descr = L10N_REF(UpdaterWrongUpdaterHW),
     },
     {
         .stage = UpdateTaskStageReadManifest,
         .percent_min = 14,
         .percent_max = 20,
-        .descr = "Manifest pointer error",
+        .descr = L10N_REF(UpdaterManifestPointerError),
     },
     {
         .stage = UpdateTaskStageReadManifest,
         .percent_min = 21,
         .percent_max = 30,
-        .descr = "Manifest load error",
+        .descr = L10N_REF(UpdaterManifestLoadError),
     },
     {
         .stage = UpdateTaskStageReadManifest,
         .percent_min = 31,
         .percent_max = 40,
-        .descr = "Wrong package version",
+        .descr = L10N_REF(UpdaterWrongPackageVersion),
     },
     {
         .stage = UpdateTaskStageReadManifest,
         .percent_min = 41,
         .percent_max = 50,
-        .descr = "HW Target mismatch",
+        .descr = L10N_REF(UpdaterHWTargetMismatch),
     },
     {
         .stage = UpdateTaskStageReadManifest,
         .percent_min = 51,
         .percent_max = 60,
-        .descr = "No DFU file",
+        .descr = L10N_REF(UpdaterNoDFUFile),
     },
     {
         .stage = UpdateTaskStageReadManifest,
         .percent_min = 61,
         .percent_max = 80,
-        .descr = "No Radio file",
+        .descr = L10N_REF(UpdaterNoRadioFile),
     },
 #ifndef FURI_RAM_EXEC
     {
         .stage = UpdateTaskStageIntBackup,
         .percent_min = 0,
         .percent_max = 100,
-        .descr = "FS R/W error",
+        .descr = L10N_REF(UpdaterFSRWError),
     },
 #else
     {
         .stage = UpdateTaskStageRadioImageValidate,
         .percent_min = 0,
         .percent_max = 98,
-        .descr = "FS Read error",
+        .descr = L10N_REF(UpdaterFSReadError),
     },
     {
         .stage = UpdateTaskStageRadioImageValidate,
         .percent_min = 99,
         .percent_max = 100,
-        .descr = "CRC mismatch",
+        .descr = L10N_REF(UpdaterCRCMismatch),
     },
     {
         .stage = UpdateTaskStageRadioErase,
         .percent_min = 0,
         .percent_max = 30,
-        .descr = "Stack remove: cmd error",
+        .descr = L10N_REF(UpdaterStackRemoveCmdError),
     },
     {
         .stage = UpdateTaskStageRadioErase,
         .percent_min = 31,
         .percent_max = 100,
-        .descr = "Stack remove: wait failed",
+        .descr = L10N_REF(UpdaterStackRemoveWaitFailed),
     },
     {
         .stage = UpdateTaskStageRadioWrite,
         .percent_min = 0,
         .percent_max = 100,
-        .descr = "Stack write: error",
+        .descr = L10N_REF(UpdaterStackWriteError),
     },
     {
         .stage = UpdateTaskStageRadioInstall,
         .percent_min = 0,
         .percent_max = 10,
-        .descr = "Stack install: cmd error",
+        .descr = L10N_REF(UpdaterStackInstallCmdError),
     },
     {
         .stage = UpdateTaskStageRadioInstall,
         .percent_min = 11,
         .percent_max = 100,
-        .descr = "Stack install: wait failed",
+        .descr = L10N_REF(UpdaterStackInstallWaitFailed),
     },
     {
         .stage = UpdateTaskStageRadioBusy,
         .percent_min = 0,
         .percent_max = 10,
-        .descr = "Failed to start C2",
+        .descr = L10N_REF(UpdaterFailedToStartC2),
     },
     {
         .stage = UpdateTaskStageRadioBusy,
         .percent_min = 11,
         .percent_max = 20,
-        .descr = "C2 FUS switch failed",
+        .descr = L10N_REF(UpdaterC2FUSSwitchFailed),
     },
     {
         .stage = UpdateTaskStageRadioBusy,
         .percent_min = 21,
         .percent_max = 30,
-        .descr = "FUS operation failed",
+        .descr = L10N_REF(UpdaterFUSOperationFailed),
     },
     {
         .stage = UpdateTaskStageRadioBusy,
         .percent_min = 31,
         .percent_max = 100,
-        .descr = "C2 Stach switch failed",
+        .descr = L10N_REF(UpdaterC2StachSwitchFailed),
     },
     {
         .stage = UpdateTaskStageOBValidation,
         .percent_min = 0,
         .percent_max = 100,
-        .descr = "Uncorr. value mismatch",
+        .descr = L10N_REF(UpdaterUncorrValueMismatch),
     },
     {
         .stage = UpdateTaskStageValidateDFUImage,
         .percent_min = 0,
         .percent_max = 1,
-        .descr = "Failed to open DFU file",
+        .descr = L10N_REF(UpdaterFailedToOpenDFUFile),
     },
     {
         .stage = UpdateTaskStageValidateDFUImage,
         .percent_min = 1,
         .percent_max = 97,
-        .descr = "DFU file read error",
+        .descr = L10N_REF(UpdaterDFUFileReadError),
     },
     {
         .stage = UpdateTaskStageValidateDFUImage,
         .percent_min = 98,
         .percent_max = 100,
-        .descr = "DFU file CRC mismatch",
+        .descr = L10N_REF(UpdaterDFUFileCRCMismatch),
     },
     {
         .stage = UpdateTaskStageFlashWrite,
         .percent_min = 0,
         .percent_max = 100,
-        .descr = "Flash write error",
+        .descr = L10N_REF(UpdaterFlashWriteError),
     },
     {
         .stage = UpdateTaskStageFlashValidate,
         .percent_min = 0,
         .percent_max = 100,
-        .descr = "Flash compare error",
+        .descr = L10N_REF(UpdaterFlashCompareError),
     },
 #endif
 #ifndef FURI_RAM_EXEC
@@ -196,25 +197,25 @@ static const struct {
         .stage = UpdateTaskStageIntRestore,
         .percent_min = 0,
         .percent_max = 100,
-        .descr = "SD card I/O error",
+        .descr = L10N_REF(UpdaterSDCardIOError),
     },
     {
         .stage = UpdateTaskStageResourcesFileCleanup,
         .percent_min = 0,
         .percent_max = 100,
-        .descr = "SD card I/O error",
+        .descr = L10N_REF(UpdaterSDCardIOError),
     },
     {
         .stage = UpdateTaskStageResourcesDirCleanup,
         .percent_min = 0,
         .percent_max = 100,
-        .descr = "SD card I/O error",
+        .descr = L10N_REF(UpdaterSDCardIOError),
     },
     {
         .stage = UpdateTaskStageResourcesFileUnpack,
         .percent_min = 0,
         .percent_max = 100,
-        .descr = "SD card I/O error",
+        .descr = L10N_REF(UpdaterSDCardIOError),
     },
 #endif
 };
@@ -224,10 +225,10 @@ static const char* update_task_get_error_message(UpdateTaskStage stage, uint8_t 
         if(update_task_error_detail[i].stage == stage &&
            percent >= update_task_error_detail[i].percent_min &&
            percent <= update_task_error_detail[i].percent_max) {
-            return update_task_error_detail[i].descr;
+            return locale_resource_text(update_task_error_detail[i].descr);
         }
     }
-    return "Unknown error";
+    return L10N(UpdaterUnknownError);
 }
 
 typedef struct {
@@ -323,7 +324,8 @@ void update_task_set_progress(UpdateTask* update_task, UpdateTaskStage stage, ui
                 update_task->state.stage,
                 update_task->state.stage_progress);
         } else {
-            furi_string_set(update_task->state.status, update_task_stage_descr[stage]);
+            furi_string_set(
+                update_task->state.status, locale_resource_text(update_task_stage_descr[stage]));
         }
         /* Store stage update */
         update_task->state.stage = stage;

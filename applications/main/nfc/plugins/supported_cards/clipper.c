@@ -18,6 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 
@@ -284,12 +285,10 @@ static bool clipper_parse(const NfcDevice* device, FuriString* parsed_data) {
             furi_string_cat_timestamp(
                 parsed_data, "Date: ", "\nTime: ", info.last_updated_tm_1900);
         else
-            furi_string_cat_str(parsed_data, "Never");
+            furi_string_cat_str(parsed_data, L10N(ClipperNever));
         furi_string_cat_printf(
             parsed_data,
-            "\nTerminal: 0x%04x\n"
-            "Transaction Id: %u\n"
-            "Counter: %u\n",
+            L10N(ClipperTerminal0xTransactionIdCounter),
             info.last_terminal_id,
             info.last_txn_id,
             info.counter);
@@ -476,14 +475,11 @@ static bool dump_ride_event(const uint8_t* record, FuriString* parsed_data) {
         zone_off = "Unknown";
     }
 
-    furi_string_cat_str(parsed_data, "\e#Ride Record\n");
+    furi_string_cat_str(parsed_data, L10N(ClipperRideRecord));
     furi_string_cat_timestamp(parsed_data, "Date: ", "\nTime: ", time_on_raw);
     furi_string_cat_printf(
         parsed_data,
-        "\n"
-        "Fare: $%d.%02u\n"
-        "Agency: %s (%04x)\n"
-        "On: %s (%04x)\n",
+        L10N(ClipperFareAgencyOn),
         fare_usd,
         fare_cents,
         agency_name,
@@ -491,10 +487,10 @@ static bool dump_ride_event(const uint8_t* record, FuriString* parsed_data) {
         zone_on,
         zone_id_on);
     if(vehicle_id != 0) {
-        furi_string_cat_printf(parsed_data, "Vehicle id: %d\n", vehicle_id);
+        furi_string_cat_printf(parsed_data, L10N(ClipperVehicleId), vehicle_id);
     }
     if(time_off_raw != 0) {
-        furi_string_cat_printf(parsed_data, "Off: %s (%04x)\n", zone_off, zone_id_off);
+        furi_string_cat_printf(parsed_data, L10N(ClipperOff), zone_off, zone_id_off);
         furi_string_cat_timestamp(parsed_data, "Date Off: ", "\nTime Off: ", time_off_raw);
         furi_string_cat_str(parsed_data, "\n");
     }
@@ -559,7 +555,7 @@ static void furi_string_cat_timestamp(
 
     furi_string_cat_printf(
         str,
-        "%s%s%s%s (UTC)",
+        L10N(ClipperUTC),
         date_hdr,
         furi_string_get_cstr(date_str),
         time_hdr,

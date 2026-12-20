@@ -1,0 +1,11 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "MicroelPreviousCreditD02dE": "上次余额：%d.%02d E \n",
+    "MizipCurrentCreditE": "\n当前余额：%d.%02d 欧元\n",
+    "MizipMiZIPCard": "\u001b#MiZIP 卡\n",
+    "MizipPreviusCreditE": "上次余额：%d.%02d 欧元\n",
+    "MizipUID": "UID："
+  }
+}

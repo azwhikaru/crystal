@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../infrared_app_i.h"
 
 #include "common/infrared_scene_universal_common.h"
@@ -91,7 +92,7 @@ void infrared_scene_universal_tv_on_enter(void* context) {
         context);
     infrared_brute_force_add_record(brute_force, i++, "Ch_prev");
 
-    button_panel_add_label(button_panel, 22, 10, FontPrimary, "TVs");
+    button_panel_add_label_ref(button_panel, 22, 10, FontPrimary, L10N_REF(InfraredTVs));
 
     infrared_scene_universal_common_on_enter(context);
 }

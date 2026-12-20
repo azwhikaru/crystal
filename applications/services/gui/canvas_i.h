@@ -6,6 +6,7 @@
 #pragma once
 
 #include "canvas.h"
+#include "zpix.h"
 #include <u8g2.h>
 #include <toolbox/compress.h>
 #include <m-array.h>
@@ -39,6 +40,10 @@ ALGO_DEF(CanvasCallbackPairArray, CanvasCallbackPairArray_t);
  */
 struct Canvas {
     u8g2_t fb;
+    ZpixFont zpix;
+    bool use_zpix;
+    bool compact_zpix;
+    CanvasDirection font_direction;
     CanvasOrientation orientation;
     size_t offset_x;
     size_t offset_y;
@@ -48,6 +53,9 @@ struct Canvas {
     CanvasCallbackPairArray_t canvas_callback_pair;
     FuriMutex* mutex;
 };
+
+size_t canvas_current_font_ascent(const Canvas* canvas);
+size_t canvas_current_font_descender(const Canvas* canvas);
 
 /** Allocate memory and initialize canvas
  *

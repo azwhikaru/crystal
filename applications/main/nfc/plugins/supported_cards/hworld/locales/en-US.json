@@ -1,0 +1,12 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "HworldCheckInDate00": "Check-in Date: \n%04u-%02d-%02d\n%02d:%02d:00\n",
+    "HworldExpirationDate00": "Expiration Date: \n%04u-%02d-%02d\n%02d:%02d:00",
+    "HworldHWorldCard": "\u001b#H World Card\n",
+    "HworldRoomNum": "Room Num: %u%02u\n",
+    "HworldStandardRoomKey": "Standard room key",
+    "HworldVIPCard": "VIP card"
+  }
+}

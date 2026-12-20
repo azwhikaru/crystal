@@ -2,6 +2,7 @@ App(
     appid="lfrfid",
     name="125 kHz RFID",
     apptype=FlipperAppType.MENUEXTERNAL,
+    fap_locales="locales",
     targets=["f7"],
     entry_point="lfrfid_app",
     icon="A_125khz_14",

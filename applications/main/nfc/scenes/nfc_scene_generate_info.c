@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 void nfc_scene_generate_info_widget_callback(GuiButtonType result, InputType type, void* context) {
@@ -21,17 +22,22 @@ void nfc_scene_generate_info_on_enter(void* context) {
 
     // Setup dialog view
     Widget* widget = instance->widget;
-    widget_add_button_element(
-        widget, GuiButtonTypeRight, "More", nfc_scene_generate_info_widget_callback, instance);
+    widget_add_button_element_ref(
+        widget,
+        GuiButtonTypeRight,
+        L10N_REF(CommonMore),
+        nfc_scene_generate_info_widget_callback,
+        instance);
 
     // Create info text
     NfcDataGeneratorType type =
         scene_manager_get_scene_state(instance->scene_manager, NfcSceneGenerateInfo);
     const char* name = nfc_data_generator_get_name(type);
     widget_add_string_element(widget, 0, 0, AlignLeft, AlignTop, FontPrimary, name);
-    widget_add_string_element(widget, 0, 13, AlignLeft, AlignTop, FontSecondary, "NFC-A");
+    widget_add_string_element_ref(
+        widget, 0, 13, AlignLeft, AlignTop, FontSecondary, L10N_REF(NfcNFCA));
 
-    FuriString* temp_str = furi_string_alloc_printf("UID:");
+    FuriString* temp_str = furi_string_alloc_printf("%s", L10N(NfcUID));
     // Append UID
     for(int i = 0; i < iso14443_3a_data->uid_len; i++) {
         furi_string_cat_printf(temp_str, " %02X", iso14443_3a_data->uid[i]);

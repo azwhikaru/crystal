@@ -3,6 +3,7 @@
 // Reverse engineering and parser development by @Torron (Github: @zinongli)
 
 #include "nfc_supported_card_plugin.h"
+#include <locale/locale_strings.h>
 #include <flipper_application.h>
 #include <nfc/protocols/mf_ultralight/mf_ultralight.h>
 #include <bit_lib.h>
@@ -59,12 +60,12 @@ static bool trt_parse(const NfcDevice* device, FuriString* parsed_data) {
         uint8_t balance_cent = balance % 100;
 
         // Format string for rendering
-        furi_string_cat_printf(parsed_data, "\e#TRT Tianjin Metro\n");
-        furi_string_cat_printf(parsed_data, "Single-Use Ticket\n");
-        furi_string_cat_printf(parsed_data, "Balance: %u.%02u RMB\n", balance_yuan, balance_cent);
+        furi_string_cat_printf(parsed_data, L10N(TrtTRTTianjinMetro));
+        furi_string_cat_printf(parsed_data, L10N(TrtSingleUseTicket));
+        furi_string_cat_printf(parsed_data, L10N(TrtBalanceRMB), balance_yuan, balance_cent);
         furi_string_cat_printf(
             parsed_data,
-            "Sale Date: \n%04u-%02d-%02d %02d:%02d",
+            L10N(TrtSaleDate),
             sale_year,
             sale_month,
             sale_day,

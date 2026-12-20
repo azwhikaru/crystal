@@ -1,0 +1,10 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "CommonUnknown": "未知",
+    "MomentumAppBlack": "黑色",
+    "SonicarePhilipsSonicareHeadColorSTime": "\u001b#飞利浦 Sonicare 刷头\n颜色：%s\n刷牙用时：%02.0f:%02.0f:%02ld\n",
+    "SonicareWhite": "白色"
+  }
+}

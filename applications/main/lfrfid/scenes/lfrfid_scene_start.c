@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../lfrfid_i.h"
 #include <dolphin/dolphin.h>
 
@@ -11,19 +12,27 @@ void lfrfid_scene_start_on_enter(void* context) {
     LfRfid* app = context;
     Submenu* submenu = app->submenu;
 
-    submenu_add_item(
-        submenu, "Read", LfRfidMenuIndexRead, lfrfid_scene_start_submenu_callback, app);
-    submenu_add_item(
-        submenu, "Saved", LfRfidMenuIndexSaved, lfrfid_scene_start_submenu_callback, app);
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Add Manually",
+        L10N_REF(CommonRead),
+        LfRfidMenuIndexRead,
+        lfrfid_scene_start_submenu_callback,
+        app);
+    submenu_add_item_ref(
+        submenu,
+        L10N_REF(CommonSaved),
+        LfRfidMenuIndexSaved,
+        lfrfid_scene_start_submenu_callback,
+        app);
+    submenu_add_item_ref(
+        submenu,
+        L10N_REF(CommonAddManually),
         LfRfidMenuIndexAddManually,
         lfrfid_scene_start_submenu_callback,
         app);
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Extra Actions",
+        L10N_REF(CommonExtraActions),
         LfRfidMenuIndexExtraActions,
         lfrfid_scene_start_submenu_callback,
         app);

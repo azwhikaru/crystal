@@ -18,6 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 
@@ -144,7 +145,7 @@ static bool zolotaya_korona_parse(const NfcDevice* device, FuriString* parsed_da
 
         furi_string_cat_printf(
             parsed_data,
-            "\e#Zolotaya korona\nCard number: %u%015llu\nRegion: %u\nBalance: %lu.%02u RUR\nPrev. balance: %lu.%02u RUR",
+            L10N(ZolotayaKoronaZolotayaKoronaCardNumberU),
             card_number_prefix,
             card_number_postfix,
             region_number,
@@ -155,7 +156,7 @@ static bool zolotaya_korona_parse(const NfcDevice* device, FuriString* parsed_da
 
         furi_string_cat_printf(
             parsed_data,
-            "\nLast refill amount: %lu.%02u RUR\nRefill counter: %u\nLast refill: %s at %s\nRefill machine id: %u",
+            L10N(ZolotayaKoronaLastRefillAmountLu02uRUR),
             last_refill_amount_rub,
             last_refill_amount_kop,
             refill_counter,
@@ -165,7 +166,7 @@ static bool zolotaya_korona_parse(const NfcDevice* device, FuriString* parsed_da
 
         furi_string_cat_printf(
             parsed_data,
-            "\nLast trip: %s at %s\nTrack number: %u\nValidator: %c%06lu",
+            L10N(ZolotayaKoronaLastTripSAtSTrack),
             furi_string_get_cstr(last_trip_date_str),
             furi_string_get_cstr(last_trip_time_str),
             track_number,
@@ -175,7 +176,7 @@ static bool zolotaya_korona_parse(const NfcDevice* device, FuriString* parsed_da
         if(furi_hal_rtc_is_flag_set(FuriHalRtcFlagDebug)) {
             furi_string_cat_printf(
                 parsed_data,
-                "\nStatus: %u\nSequence num: %u\nDiscount code: %u",
+                L10N(ZolotayaKoronaStatusUSequenceNumUDiscount),
                 status,
                 sequence_number,
                 discount_code);

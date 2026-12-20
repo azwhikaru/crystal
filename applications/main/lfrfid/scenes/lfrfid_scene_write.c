@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../lfrfid_i.h"
 
 static void lfrfid_write_callback(LFRFIDWorkerWriteResult result, void* context) {
@@ -22,7 +23,7 @@ void lfrfid_scene_write_on_enter(void* context) {
     Popup* popup = app->popup;
 
     popup_set_icon(popup, 0, 8, &I_NFC_manual_60x50);
-    popup_set_header(popup, "Writing", 94, 16, AlignCenter, AlignTop);
+    popup_set_header_ref(popup, L10N_REF(CommonWriting), 94, 16, AlignCenter, AlignTop);
 
     if(!furi_string_empty(app->file_name)) {
         snprintf(
@@ -36,7 +37,7 @@ void lfrfid_scene_write_on_enter(void* context) {
         snprintf(
             app->text_store,
             LFRFID_TEXT_STORE_SIZE,
-            "[%s]\nUnsaved Tag",
+            L10N(LfrfidSUnsavedTag),
             protocol_dict_get_name(app->dict, app->protocol_id));
         popup_set_text(popup, app->text_store, 94, 29, AlignCenter, AlignTop);
     }
@@ -64,20 +65,18 @@ bool lfrfid_scene_write_on_event(void* context, SceneManagerEvent event) {
             consumed = true;
         } else if(event.event == LfRfidEventWriteProtocolCannotBeWritten) {
             popup_set_icon(popup, 83, 22, &I_WarningDolphinFlip_45x42);
-            popup_set_header(popup, "Error", 64, 3, AlignCenter, AlignTop);
-            popup_set_text(popup, "This protocol\ncannot be written", 3, 17, AlignLeft, AlignTop);
+            popup_set_header_ref(popup, L10N_REF(CommonError), 64, 3, AlignCenter, AlignTop);
+            popup_set_text_ref(popup, L10N_REF(LfrfidThisProtocolCannotBeWritten), 3, 17, AlignLeft, AlignTop);
             notification_message(app->notifications, &sequence_blink_start_red);
             consumed = true;
         } else if(
             (event.event == LfRfidEventWriteFobCannotBeWritten) ||
             (event.event == LfRfidEventWriteTooLongToWrite)) {
             popup_set_icon(popup, 83, 22, &I_WarningDolphinFlip_45x42);
-            popup_set_header(popup, "Still Trying to Write...", 64, 0, AlignCenter, AlignTop);
-            popup_set_text(
+            popup_set_header_ref(popup, L10N_REF(LfrfidStillTryingToWrite), 64, 0, AlignCenter, AlignTop);
+            popup_set_text_ref(
                 popup,
-                "Make sure this\n"
-                "card is writable\n"
-                "and not protected",
+                L10N_REF(LfrfidMakeSureThisCardIsWritableAnd),
                 0,
                 13,
                 AlignLeft,

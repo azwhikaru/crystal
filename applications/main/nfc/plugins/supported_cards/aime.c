@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 
@@ -134,7 +135,7 @@ static bool aime_parse(const NfcDevice* device, FuriString* parsed_data) {
 
         furi_string_printf(
             parsed_data,
-            "\e#Aime Card\nAccess Code: \n%s\nChecksum: %02X%02X%02X\n",
+            L10N(AimeAimeCardAccessCodeChecksum),
             aime_accesscode_str,
             aime_checksum[0],
             aime_checksum[1],

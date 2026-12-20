@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <gui/scene_manager.h>
 #include <furi_hal.h>
 
@@ -15,12 +16,16 @@ void desktop_scene_secure_enclave_on_enter(void* context) {
 
     Popup* popup = desktop->popup;
     popup_set_context(popup, desktop);
-    popup_set_header(
-        popup, "No Factory Keys Found", 64, 12 + STATUS_BAR_Y_SHIFT, AlignCenter, AlignBottom);
-    popup_set_text(
+    popup_set_header_ref(
         popup,
-        "Secure Enclave is damaged.\n"
-        "Some apps will not work.",
+        L10N_REF(DesktopNoFactoryKeysFound),
+        64,
+        12 + STATUS_BAR_Y_SHIFT,
+        AlignCenter,
+        AlignBottom);
+    popup_set_text_ref(
+        popup,
+        L10N_REF(DesktopSecureEnclaveIsDamagedSomeAppsWill),
         64,
         33 + STATUS_BAR_Y_SHIFT,
         AlignCenter,

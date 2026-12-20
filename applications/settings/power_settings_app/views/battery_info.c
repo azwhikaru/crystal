@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "battery_info.h"
 #include <furi.h>
 #include <gui/elements.h>
@@ -45,7 +46,7 @@ static void draw_battery(Canvas* canvas, BatteryInfoModel* data, int x, int y) {
         snprintf(
             value,
             sizeof(value),
-            "%lu.%luV   %lumA",
+            L10N(PowerSettingsAppLuLuVLumA),
             (uint32_t)(data->vbus_voltage),
             (uint32_t)(data->vbus_voltage * 10) % 10,
             current);
@@ -66,8 +67,8 @@ static void draw_battery(Canvas* canvas, BatteryInfoModel* data, int x, int y) {
     } else if(data->vbus_voltage > 0) {
         if(data->charge_voltage_limit < 4.2f) {
             // Non-default battery charging limit, mention it
-            snprintf(emote, sizeof(emote), "Charged!");
-            snprintf(header, sizeof(header), "Limited to");
+            snprintf(emote, sizeof(emote), "%s", L10N(PowerSettingsAppCharged));
+            snprintf(header, sizeof(header), "%s", L10N(PowerSettingsAppLimitedTo));
             snprintf(
                 value,
                 sizeof(value),
@@ -75,11 +76,11 @@ static void draw_battery(Canvas* canvas, BatteryInfoModel* data, int x, int y) {
                 (uint32_t)(data->charge_voltage_limit),
                 (uint32_t)(data->charge_voltage_limit * 10) % 10);
         } else {
-            snprintf(header, sizeof(header), "Charged!");
+            snprintf(header, sizeof(header), "%s", L10N(PowerSettingsAppCharged));
         }
     } else {
-        snprintf(header, sizeof(header), "Napping...");
-        snprintf(value, sizeof(value), "(~%ld mA)", ABS(current));
+        snprintf(header, sizeof(header), "%s", L10N(PowerSettingsAppNapping));
+        snprintf(value, sizeof(value), L10N(PowerSettingsAppLdMA), ABS(current));
     }
 
     if(data->alt) {
@@ -141,12 +142,12 @@ static void battery_info_draw_callback(Canvas* canvas, void* context) {
     draw_stat(canvas, 104, h, &I_Health_16x16, health);
 
     if(model->alt) {
-        elements_button_left(canvas, "Back");
-        elements_button_right(canvas, "Next");
+        elements_button_left(canvas, L10N(CommonBack));
+        elements_button_right(canvas, L10N(CommonNext));
         char uptime[15];
         uint32_t sec = furi_get_tick() / furi_kernel_get_tick_frequency();
         snprintf(
-            uptime, sizeof(uptime), "%02luh%02lum%02lus", sec / 3600, sec / 60 % 60, sec % 60);
+            uptime, sizeof(uptime), L10N(PowerSettingsApp02luh02lum02lus), sec / 3600, sec / 60 % 60, sec % 60);
         canvas_draw_str_aligned(canvas, 64, 61, AlignCenter, AlignBottom, uptime);
     }
 }

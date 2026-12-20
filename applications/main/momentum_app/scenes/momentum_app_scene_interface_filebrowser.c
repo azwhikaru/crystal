@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 enum VarItemListIndex {
@@ -7,11 +8,11 @@ enum VarItemListIndex {
     VarItemListIndexFavoriteTimeout,
 };
 
-const char* const browser_path_names[BrowserPathModeCount] = {
-    "OFF",
-    "Current",
-    "Brief",
-    "Full",
+const LocaleResource browser_path_names[BrowserPathModeCount] = {
+    L10N_REF(CommonOFF),
+    L10N_REF(MomentumAppCurrent),
+    L10N_REF(MomentumAppBrief),
+    L10N_REF(MomentumAppFull),
 };
 
 void momentum_app_scene_interface_filebrowser_var_item_list_callback(void* context, uint32_t index) {
@@ -22,7 +23,7 @@ void momentum_app_scene_interface_filebrowser_var_item_list_callback(void* conte
 static void momentum_app_scene_interface_filebrowser_sort_dirs_first_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     momentum_settings.sort_dirs_first = value;
     app->save_settings = true;
 }
@@ -31,7 +32,7 @@ static void
     momentum_app_scene_interface_filebrowser_show_hidden_files_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     momentum_settings.show_hidden_files = value;
     app->save_settings = true;
 }
@@ -40,7 +41,7 @@ static void
     momentum_app_scene_interface_filebrowser_show_internal_tab_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     bool value = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, value ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, value ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
     momentum_settings.show_internal_tab = value;
     app->save_settings = true;
 }
@@ -49,7 +50,7 @@ static void
     momentum_app_scene_interface_filebrowser_browser_path_mode_changed(VariableItem* item) {
     MomentumApp* app = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
-    variable_item_set_current_value_text(item, browser_path_names[index]);
+    variable_item_set_current_value_ref(item, browser_path_names[index]);
     momentum_settings.browser_path_mode = index;
     app->save_settings = true;
 }
@@ -59,7 +60,7 @@ static void momentum_app_scene_interface_filebrowser_favorite_timeout_changed(Va
     uint32_t value = variable_item_get_current_value_index(item);
     char text[6];
     snprintf(text, sizeof(text), "%lu S", value);
-    variable_item_set_current_value_text(item, value ? text : "OFF");
+    variable_item_set_current_value_text(item, value ? text : L10N(CommonOFF));
     momentum_settings.favorite_timeout = value;
     app->save_settings = true;
 }
@@ -69,53 +70,53 @@ void momentum_app_scene_interface_filebrowser_on_enter(void* context) {
     VariableItemList* var_item_list = app->var_item_list;
     VariableItem* item;
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Folders Above Files",
+        L10N_REF(MomentumAppFoldersAboveFiles),
         2,
         momentum_app_scene_interface_filebrowser_sort_dirs_first_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.sort_dirs_first);
-    variable_item_set_current_value_text(item, momentum_settings.sort_dirs_first ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, momentum_settings.sort_dirs_first ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Show Hidden Files",
+        L10N_REF(MomentumAppShowHiddenFiles),
         2,
         momentum_app_scene_interface_filebrowser_show_hidden_files_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.show_hidden_files);
-    variable_item_set_current_value_text(item, momentum_settings.show_hidden_files ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, momentum_settings.show_hidden_files ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Show Internal Tab",
+        L10N_REF(MomentumAppShowInternalTab),
         2,
         momentum_app_scene_interface_filebrowser_show_internal_tab_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.show_internal_tab);
-    variable_item_set_current_value_text(item, momentum_settings.show_internal_tab ? "ON" : "OFF");
+    variable_item_set_current_value_ref(item, momentum_settings.show_internal_tab ? L10N_REF(CommonON) : L10N_REF(CommonOFF));
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Show Path",
+        L10N_REF(MomentumAppShowPath),
         BrowserPathModeCount,
         momentum_app_scene_interface_filebrowser_browser_path_mode_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.browser_path_mode);
-    variable_item_set_current_value_text(
+    variable_item_set_current_value_ref(
         item, browser_path_names[momentum_settings.browser_path_mode]);
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Favorite Timeout",
+        L10N_REF(MomentumAppFavoriteTimeout),
         61,
         momentum_app_scene_interface_filebrowser_favorite_timeout_changed,
         app);
     variable_item_set_current_value_index(item, momentum_settings.favorite_timeout);
     char text[4];
     snprintf(text, sizeof(text), "%lu S", momentum_settings.favorite_timeout);
-    variable_item_set_current_value_text(item, momentum_settings.favorite_timeout ? text : "OFF");
+    variable_item_set_current_value_text(item, momentum_settings.favorite_timeout ? text : L10N(CommonOFF));
 
     variable_item_list_set_enter_callback(
         var_item_list, momentum_app_scene_interface_filebrowser_var_item_list_callback, app);

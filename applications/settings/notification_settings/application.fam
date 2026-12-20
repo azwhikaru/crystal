@@ -2,6 +2,7 @@ App(
     appid="notification_settings",
     name="LCD and Notifications",
     apptype=FlipperAppType.SETTINGS,
+    fap_locales="locales",
     entry_point="notification_settings_app",
     requires=["notification"],
     flags=["InsomniaSafe"],

@@ -1,0 +1,17 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "SmartRiderUnknown": "未知",
+    "SmartriderFreeTravel": "免费乘车",
+    "SmartriderHealthCare": "医疗优惠",
+    "SmartriderPTAStaff": "PTA 工作人员",
+    "SmartriderPensioner": "养老金领取者",
+    "SmartriderPreIssue": "未发行",
+    "SmartriderSeniors": "老年人",
+    "SmartriderSmartriderBalanceLu02luConcession": "\u001b#SmartRider\n余额：$%lu.%02lu\n优惠类别：%s\n序列号：%s%s\n总花费：$%u.%02u\n自动充值：$%u.%02u/$%u.%02u\n\u001b#上下车记录\n",
+    "SmartriderStandardFare": "标准票价",
+    "SmartriderStudent": "学生",
+    "SmartriderTertiary": "高等教育学生"
+  }
+}

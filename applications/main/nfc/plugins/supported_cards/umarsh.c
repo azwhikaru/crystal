@@ -23,6 +23,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 
@@ -107,7 +108,7 @@ static bool umarsh_parse(const NfcDevice* device, FuriString* parsed_data) {
 
         furi_string_cat_printf(
             parsed_data,
-            "\e#Umarsh\nCard number: %lu\nRegion: %02u\nTerminal number: %lu\nRefill counter: %u\nBalance: %u.%02u RUR",
+            L10N(UmarshUmarshCardNumberRegionTerminalNumberRefill),
             card_number,
             region_number,
             terminal_number,
@@ -117,13 +118,13 @@ static bool umarsh_parse(const NfcDevice* device, FuriString* parsed_data) {
 
         if(is_expiry_datetime_valid)
             furi_string_cat_printf(
-                parsed_data, "\nExpires: %s", furi_string_get_cstr(expiry_datetime_str));
+                parsed_data, L10N(UmarshExpiresS), furi_string_get_cstr(expiry_datetime_str));
         if(is_valid_to_datetime_valid)
             furi_string_cat_printf(
-                parsed_data, "\nValid to: %s", furi_string_get_cstr(valid_to_datetime_str));
+                parsed_data, L10N(UmarshValidToS), furi_string_get_cstr(valid_to_datetime_str));
         if(is_last_refill_datetime_valid)
             furi_string_cat_printf(
-                parsed_data, "\nLast refill: %s", furi_string_get_cstr(last_refill_datetime_str));
+                parsed_data, L10N(UmarshLastRefillS), furi_string_get_cstr(last_refill_datetime_str));
 
         furi_string_free(expiry_datetime_str);
         furi_string_free(valid_to_datetime_str);

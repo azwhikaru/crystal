@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../subghz_i.h"
 
 #include <lib/subghz/blocks/custom_btn.h>
@@ -80,10 +81,10 @@ void subghz_scene_receiver_info_draw_widget(SubGhz* subghz) {
             subghz->widget, 0, 0, AlignLeft, AlignTop, FontSecondary, furi_string_get_cstr(text));
 
         if(subghz->gps) {
-            widget_add_button_element(
+            widget_add_button_element_ref(
                 subghz->widget,
                 GuiButtonTypeLeft,
-                "Geo",
+                L10N_REF(SubghzGeo),
                 subghz_scene_receiver_info_callback,
                 subghz);
         }
@@ -93,26 +94,26 @@ void subghz_scene_receiver_info_draw_widget(SubGhz* subghz) {
         furi_string_free(text);
 
         if(subghz_txrx_protocol_is_serializable(subghz->txrx)) {
-            widget_add_button_element(
+            widget_add_button_element_ref(
                 subghz->widget,
                 GuiButtonTypeRight,
-                "Save",
+                L10N_REF(CommonSave),
                 subghz_scene_receiver_info_callback,
                 subghz);
         }
         // Removed static check
         if(subghz_txrx_protocol_is_transmittable(subghz->txrx, false)) {
-            widget_add_button_element(
+            widget_add_button_element_ref(
                 subghz->widget,
                 GuiButtonTypeCenter,
-                "Send",
+                L10N_REF(CommonSend),
                 subghz_scene_receiver_info_callback,
                 subghz);
         }
     } else {
         widget_add_icon_element(subghz->widget, 83, 22, &I_WarningDolphinFlip_45x42);
-        widget_add_string_element(
-            subghz->widget, 13, 8, AlignLeft, AlignBottom, FontSecondary, "Error history parse.");
+        widget_add_string_element_ref(
+            subghz->widget, 13, 8, AlignLeft, AlignBottom, FontSecondary, L10N_REF(SubghzErrorHistoryParse));
     }
 
     view_dispatcher_switch_to_view(subghz->view_dispatcher, SubGhzViewIdWidget);

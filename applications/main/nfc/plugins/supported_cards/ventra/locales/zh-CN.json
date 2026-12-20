@@ -1,0 +1,16 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "NfcMoscowSingle": "单程",
+    "Ventra1Day": "1 日",
+    "Ventra3Day": "3 日",
+    "VentraEmpty": "-- 空 --",
+    "VentraExp04d02d02d02d02d": "有效至：%04d-%02d-%02d %02d:%02d\n",
+    "VentraHardExpiry04d02d02d": "最终有效期：%04d-%02d-%02d",
+    "VentraRidesLeftD": "剩余次数：%d\n",
+    "VentraTVMID02X02X": "TVM ID: %02X%02X\n",
+    "VentraTxCountD": "交易次数：%d\n",
+    "VentraVentraSS": "\u001b#Ventra %s（%s）\n"
+  }
+}

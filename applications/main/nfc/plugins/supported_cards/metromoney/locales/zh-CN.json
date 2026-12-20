@@ -1,0 +1,7 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "MetromoneyMetromoneyCardNumberLuBalance": "\u001b#Metromoney\n卡号：%lu\n余额：%lu.%02u GEL"
+  }
+}

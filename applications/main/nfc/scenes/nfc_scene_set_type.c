@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 #include "../helpers/protocol_support/nfc_protocol_support_gui_common.h"
@@ -19,15 +20,15 @@ void nfc_scene_set_type_on_enter(void* context) {
     NfcApp* instance = context;
 
     Submenu* submenu = instance->submenu;
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "NFC-A 7-bytes UID",
+        L10N_REF(NfcNFCA7BytesUID),
         SubmenuIndexNFCA7,
         nfc_protocol_support_common_submenu_callback,
         instance);
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "NFC-A 4-bytes UID",
+        L10N_REF(NfcNFCA4BytesUID),
         SubmenuIndexNFCA4,
         nfc_protocol_support_common_submenu_callback,
         instance);

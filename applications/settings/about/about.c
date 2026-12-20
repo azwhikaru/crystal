@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <furi.h>
 
 #include <gui/gui.h>
@@ -18,14 +19,12 @@ static DialogMessageButton about_screen_product(DialogsApp* dialogs, DialogMessa
     DialogMessageButton result;
 
     FuriString* screen_header = furi_string_alloc_printf(
-        "Product: %s\n"
-        "Model: %s",
+        L10N(AboutProductSModelS),
         furi_hal_version_get_model_name(),
         furi_hal_version_get_model_code());
 
     FuriString* screen_text = furi_string_alloc_printf(
-        "FCC ID: %s\n"
-        "IC: %s",
+        L10N(AboutFCCIDSICS),
         furi_hal_version_get_fcc_id(),
         furi_hal_version_get_ic_id());
 
@@ -136,7 +135,7 @@ static DialogMessageButton about_screen_hw_version(DialogsApp* dialogs, DialogMe
 
     furi_string_cat_printf(
         buffer,
-        "%d.F%dB%dC%d %s:%s %s\n",
+        L10N(AboutDFDBDCDSS),
         furi_hal_version_get_hw_version(),
         furi_hal_version_get_hw_target(),
         furi_hal_version_get_hw_body(),
@@ -145,13 +144,13 @@ static DialogMessageButton about_screen_hw_version(DialogsApp* dialogs, DialogMe
         furi_hal_region_get_name(),
         my_name ? my_name : "Unknown");
 
-    furi_string_cat_printf(buffer, "Serial Number:\n");
+    furi_string_cat_printf(buffer, "%s", L10N(AboutSerialNumber));
     const uint8_t* uid = furi_hal_version_uid();
     for(size_t i = 0; i < furi_hal_version_uid_size(); i++) {
         furi_string_cat_printf(buffer, "%02X", uid[i]);
     }
 
-    dialog_message_set_header(message, "Hardware Info:", 0, 0, AlignLeft, AlignTop);
+    dialog_message_set_header_ref(message, L10N_REF(AboutHardwareInfo), 0, 0, AlignLeft, AlignTop);
     dialog_message_set_text(message, furi_string_get_cstr(buffer), 0, 13, AlignLeft, AlignTop);
     result = dialog_message_show(dialogs, message);
     furi_string_free(buffer);
@@ -170,7 +169,7 @@ static DialogMessageButton about_screen_fw_version(DialogsApp* dialogs, DialogMe
 #endif
 
     if(!ver) { //-V1051
-        furi_string_cat_printf(buffer, "No info\n");
+        furi_string_cat_printf(buffer, "%s", L10N(AboutNoInfo));
     } else {
         uint16_t api_major, api_minor;
         furi_hal_info_get_api_version(&api_major, &api_minor);
@@ -190,11 +189,11 @@ static DialogMessageButton about_screen_fw_version(DialogsApp* dialogs, DialogMe
             // Not a tag but not dev branch, show custom branch
             furi_string_cat(buffer, version_get_gitbranch(ver));
         } else {
-            furi_string_cat(buffer, "momentum-fw.dev");
+            furi_string_cat(buffer, L10N(AboutMomentumFwDev));
         }
     }
 
-    dialog_message_set_header(message, "Firmware Info:", 0, 0, AlignLeft, AlignTop);
+    dialog_message_set_header_ref(message, L10N_REF(AboutFirmwareInfo), 0, 0, AlignLeft, AlignTop);
     dialog_message_set_text(message, furi_string_get_cstr(buffer), 0, 13, AlignLeft, AlignTop);
     result = dialog_message_show(dialogs, message);
     furi_string_free(buffer);
@@ -235,11 +234,11 @@ int32_t about_settings_app(void* p) {
     int32_t ret = 0;
     while(1) {
         if(screen_index >= COUNT_OF(about_screens) - 1) {
-            dialog_message_set_buttons(message, "Prev.", NULL, NULL);
+            dialog_message_set_buttons_ref(message, L10N_REF(AboutPrev), (LocaleResource){0}, (LocaleResource){0});
         } else if(screen_index == 0 && !about_battery) {
-            dialog_message_set_buttons(message, NULL, NULL, "Next");
+            dialog_message_set_buttons_ref(message, (LocaleResource){0}, (LocaleResource){0}, L10N_REF(CommonNext));
         } else {
-            dialog_message_set_buttons(message, "Prev.", NULL, "Next");
+            dialog_message_set_buttons_ref(message, L10N_REF(AboutPrev), (LocaleResource){0}, L10N_REF(CommonNext));
         }
 
         screen_result = about_screens[screen_index](dialogs, message);

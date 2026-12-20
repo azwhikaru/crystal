@@ -4,6 +4,7 @@
  */
 
 #pragma once
+#include <locale/locale_resource.h>
 
 #include <gui/view.h>
 
@@ -49,6 +50,24 @@ View* menu_get_view(Menu* menu);
 void menu_add_item(
     Menu* menu,
     const char* label,
+    const Icon* icon,
+    uint32_t index,
+    MenuItemCallback callback,
+    void* context);
+
+/** Add an immutable localized label, resolved each time the menu is drawn. */
+void menu_add_item_resource(
+    Menu* menu,
+    LocaleText label,
+    const Icon* icon,
+    uint32_t index,
+    MenuItemCallback callback,
+    void* context);
+
+/** Localized reference resolved at display time. */
+void menu_add_item_ref(
+    Menu* menu,
+    LocaleResource label,
     const Icon* icon,
     uint32_t index,
     MenuItemCallback callback,

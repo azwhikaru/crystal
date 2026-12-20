@@ -1,0 +1,10 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "ZolotayaKoronaLastRefillAmountLu02uRUR": "\n上次充值金额：%lu.%02u RUR\n充值次数：%u\n上次充值：%s %s\n充值机编号：%u",
+    "ZolotayaKoronaLastTripSAtSTrack": "\n上次乘车：%s %s\n线路编号：%u\n验证器：%c%06lu",
+    "ZolotayaKoronaStatusUSequenceNumUDiscount": "\n状态：%u\n序列号：%u\n折扣代码：%u",
+    "ZolotayaKoronaZolotayaKoronaCardNumberU": "\u001b#金冠卡\n卡号：%u%015llu\n地区：%u\n余额：%lu.%02u RUR\n上次余额：%lu.%02u RUR"
+  }
+}

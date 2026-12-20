@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 #include <nfc/protocols/mf_classic/mf_classic_poller.h>
@@ -60,11 +61,11 @@ static void nfc_scene_mf_classic_update_initial_setup_view(NfcApp* instance) {
         scene_manager_get_scene_state(instance->scene_manager, NfcSceneMfClassicUpdateInitial);
 
     if(state == NfcSceneMfClassicUpdateInitialStateCardSearch) {
-        popup_set_text(
-            instance->popup, "Use the source\ncard only", 128, 32, AlignRight, AlignCenter);
+        popup_set_text_ref(
+            instance->popup, L10N_REF(NfcUseTheSourceCardOnly), 128, 32, AlignRight, AlignCenter);
         popup_set_icon(instance->popup, 0, 8, &I_NFC_manual_60x50);
     } else {
-        popup_set_header(popup, "Updating\nDon't move...", 52, 32, AlignLeft, AlignCenter);
+        popup_set_header_ref(popup, L10N_REF(NfcUpdatingDonTMove), 52, 32, AlignLeft, AlignCenter);
         popup_set_icon(popup, 12, 23, &A_Loading_24);
     }
 

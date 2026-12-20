@@ -28,6 +28,9 @@ extern "C" {
 
 #define RECORD_STORAGE "storage"
 
+/** Maximum UTF-8 filename buffer, including NUL (255 UTF-16 code units on FAT). */
+#define STORAGE_MAX_NAME_LENGTH (255 * 3 + 1)
+
 typedef struct Storage Storage;
 
 /**

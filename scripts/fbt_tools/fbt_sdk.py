@@ -4,6 +4,8 @@ import pathlib
 import posixpath
 import shutil
 
+from locale_pack import export_system_default
+
 from fbt.sdk.cache import SdkCache
 from fbt.sdk.collector import SdkCollector
 from fbt.util import PosixPathWrapper
@@ -177,9 +179,24 @@ class SdkTreeBuilder:
         for header in self.header_depends:
             shutil.copy2(header, self.sdk_deploy_dir.File(header).path)
 
+    def _deploy_localization_sdk(self):
+        localization = pathlib.Path(self.sdk_root_dir.Dir("localization").abspath)
+        localization.mkdir(parents=True, exist_ok=True)
+        root = pathlib.Path(self.env.Dir("#").abspath)
+        example = root / "applications/examples/example_locale"
+        shutil.copytree(example, localization / "example_locale")
+        documentation = (root / "documentation/Localization.md").read_text(encoding="utf-8")
+        documentation = documentation.replace(
+            "../applications/examples/example_locale/", "example_locale/"
+        ).replace("../assets/fonts/Zpix-upstream-README.md", "Zpix-upstream-README.md")
+        (localization / "Localization.md").write_text(documentation, encoding="utf-8")
+        shutil.copy2(root / "assets/fonts/Zpix-upstream-README.md", localization)
+        export_system_default(root / "applications", localization / "system-en-US.json")
+
     def deploy_action(self):
         self._parse_sdk_depends()
         self._run_deploy_commands()
+        self._deploy_localization_sdk()
         self._generate_sdk_meta()
 
 

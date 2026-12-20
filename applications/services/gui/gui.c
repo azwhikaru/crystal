@@ -1,4 +1,7 @@
 #include "gui_i.h"
+#ifndef FURI_RAM_EXEC
+#include <locale/locale_resource_i.h>
+#endif
 #include <assets_icons.h>
 
 #include <storage/storage.h>
@@ -657,6 +660,9 @@ Gui* gui_alloc(void) {
 
 int32_t gui_srv(void* p) {
     UNUSED(p);
+#ifndef FURI_RAM_EXEC
+    locale_prepare_gui_cache();
+#endif
     Gui* gui = gui_alloc();
 
     furi_record_create(RECORD_GUI, gui);

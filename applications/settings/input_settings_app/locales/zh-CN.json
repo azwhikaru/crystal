@@ -1,0 +1,21 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "CommonOFF": "关",
+    "DesktopSettingsPress": "短按",
+    "Gpio1": "1",
+    "Gpio4": "4",
+    "Locale2": "2",
+    "Locale3": "3",
+    "Locale5": "5",
+    "Locale6": "6",
+    "Locale7": "7",
+    "Locale8": "8",
+    "Locale9": "9",
+    "LocaleBoth": "两者",
+    "LocaleButtonsVibro": "按键振动",
+    "LocaleRelease": "释放",
+    "LocaleVibroTrigger": "振动触发"
+  }
+}

@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "emv.h"
 #include "emv_render.h"
 
@@ -53,9 +54,9 @@ static void nfc_scene_read_menu_on_enter_emv(NfcApp* instance) {
     const EmvData* data = nfc_device_get_data(instance->nfc_device, NfcProtocolEmv);
 
     if(data->emv_application.active_tr > 0) {
-        submenu_add_item(
+        submenu_add_item_ref(
             submenu,
-            "Transactions",
+            L10N_REF(NfcTransactions),
             SubmenuIndexTransactions,
             nfc_protocol_support_common_submenu_callback,
             instance);

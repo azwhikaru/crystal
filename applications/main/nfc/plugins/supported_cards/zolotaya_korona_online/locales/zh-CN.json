@@ -1,0 +1,15 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "CommonUnknown": "未知",
+    "ZolotayaKoronaOnlineSchool50Discount": "学生（折扣：50%）",
+    "ZolotayaKoronaOnlineSocialHandicapped": "社会优惠（残障人士）",
+    "ZolotayaKoronaOnlineSocialLargeFamilies": "社会优惠（多子女家庭）",
+    "ZolotayaKoronaOnlineStandartAirtag": "普通（AirTag）",
+    "ZolotayaKoronaOnlineStandartOnline": "普通（在线）",
+    "ZolotayaKoronaOnlineStudent50Discount": "学生（折扣：50%）",
+    "ZolotayaKoronaOnlineStudentTravel": "学生（乘车）",
+    "ZolotayaKoronaOnlineZolotayaKoronaCardNumberU015llu": "\u001b#金冠卡\n卡号：%u%015llu\n票价：%02X.%02X：%s\n地区：%u\n"
+  }
+}

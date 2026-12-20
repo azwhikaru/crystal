@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../hid.h"
 #include "../views.h"
 
@@ -27,70 +28,70 @@ static void hid_scene_start_submenu_callback(void* context, uint32_t index) {
 
 void hid_scene_start_on_enter(void* context) {
     Hid* app = context;
-    submenu_add_item(
-        app->submenu, "Keynote", HidSubmenuIndexKeynote, hid_scene_start_submenu_callback, app);
-    submenu_add_item(
+    submenu_add_item_ref(
+        app->submenu, L10N_REF(HidAppKeynote), HidSubmenuIndexKeynote, hid_scene_start_submenu_callback, app);
+    submenu_add_item_ref(
         app->submenu,
-        "Keynote Vertical",
+        L10N_REF(HidAppKeynoteVertical),
         HidSubmenuIndexKeynoteVertical,
         hid_scene_start_submenu_callback,
         app);
-    submenu_add_item(
-        app->submenu, "Keyboard", HidSubmenuIndexKeyboard, hid_scene_start_submenu_callback, app);
-    submenu_add_item(
-        app->submenu, "Numpad", HidSubmenuIndexNumpad, hid_scene_start_submenu_callback, app);
-    submenu_add_item(
-        app->submenu, "Media", HidSubmenuIndexMedia, hid_scene_start_submenu_callback, app);
-    submenu_add_item(
+    submenu_add_item_ref(
+        app->submenu, L10N_REF(HidAppKeyboard), HidSubmenuIndexKeyboard, hid_scene_start_submenu_callback, app);
+    submenu_add_item_ref(
+        app->submenu, L10N_REF(HidAppNumpad), HidSubmenuIndexNumpad, hid_scene_start_submenu_callback, app);
+    submenu_add_item_ref(
+        app->submenu, L10N_REF(HidAppMedia), HidSubmenuIndexMedia, hid_scene_start_submenu_callback, app);
+    submenu_add_item_ref(
         app->submenu,
-        "Apple Music macOS",
+        L10N_REF(HidAppAppleMusicMacOS),
         HidSubmenuIndexMusicMacOs,
         hid_scene_start_submenu_callback,
         app);
-    submenu_add_item(
-        app->submenu, "Movie", HidSubmenuIndexMovie, hid_scene_start_submenu_callback, app);
-    submenu_add_item(
-        app->submenu, "Mouse", HidSubmenuIndexMouse, hid_scene_start_submenu_callback, app);
-    submenu_add_item(
+    submenu_add_item_ref(
+        app->submenu, L10N_REF(HidAppMovie), HidSubmenuIndexMovie, hid_scene_start_submenu_callback, app);
+    submenu_add_item_ref(
+        app->submenu, L10N_REF(HidAppMouse), HidSubmenuIndexMouse, hid_scene_start_submenu_callback, app);
+    submenu_add_item_ref(
         app->submenu,
-        "TikTok / YT Shorts",
+        L10N_REF(HidAppTikTokYTShorts),
         HidSubmenuIndexTikTok,
         hid_scene_start_submenu_callback,
         app);
-    submenu_add_item(
+    submenu_add_item_ref(
         app->submenu,
-        "Mouse Clicker",
+        L10N_REF(HidAppMouseClicker),
         HidSubmenuIndexMouseClicker,
         hid_scene_start_submenu_callback,
         app);
-    submenu_add_item(
+    submenu_add_item_ref(
         app->submenu,
-        "Mouse Jiggler",
+        L10N_REF(HidAppMouseJiggler),
         HidSubmenuIndexMouseJiggler,
         hid_scene_start_submenu_callback,
         app);
-    submenu_add_item(
+    submenu_add_item_ref(
         app->submenu,
-        "Mouse Jiggler Stealth",
+        L10N_REF(HidAppMouseJigglerStealth),
         HidSubmenuIndexMouseJigglerStealth,
         hid_scene_start_submenu_callback,
         app);
-    submenu_add_item(
+    submenu_add_item_ref(
         app->submenu,
-        "PushToTalk",
+        L10N_REF(HidAppPushToTalk),
         HidSubmenuIndexPushToTalk,
         hid_scene_start_submenu_callback,
         app);
 #ifdef HID_TRANSPORT_BLE
-    submenu_add_item(
+    submenu_add_item_ref(
         app->submenu,
-        "Bluetooth Remote Name",
+        L10N_REF(HidAppBluetoothRemoteName),
         HidSubmenuIndexRename,
         hid_scene_start_submenu_callback,
         app);
-    submenu_add_item(
+    submenu_add_item_ref(
         app->submenu,
-        "Bluetooth Unpairing",
+        L10N_REF(HidAppBluetoothUnpairing),
         HidSubmenuIndexRemovePairing,
         hid_scene_start_submenu_callback,
         app);

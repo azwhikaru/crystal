@@ -4,6 +4,7 @@
  * Reference: https://github.com/megabug/gallagher-research
 */
 
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 
@@ -60,7 +61,7 @@ static bool gallagher_parse(const NfcDevice* device, FuriString* parsed_data) {
 
     furi_string_cat_printf(
         parsed_data,
-        "\e#Gallagher NZ\nFacility %c%u\nCard %lu (IL %u)",
+        L10N(GallagherGallagherNZFacilityCardIL),
         display_region,
         credential.facility,
         credential.card,

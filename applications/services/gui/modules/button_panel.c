@@ -17,7 +17,7 @@ typedef struct {
     uint16_t x;
     uint16_t y;
     Font font;
-    const char* str;
+    LocaleResource str;
 } LabelElement;
 
 LIST_DEF(LabelList, LabelElement, M_POD_OPLIST)
@@ -237,7 +237,7 @@ static void button_panel_view_draw_callback(Canvas* canvas, void* _model) {
     for
         M_EACH(label, model->labels, LabelList_t) {
             canvas_set_font(canvas, label->font);
-            canvas_draw_str(canvas, label->x, label->y, label->str);
+            canvas_draw_str(canvas, label->x, label->y, locale_resource_text(label->str));
         }
 }
 
@@ -404,12 +404,12 @@ static bool button_panel_view_input_callback(InputEvent* event, void* context) {
     return consumed;
 }
 
-void button_panel_add_label(
+void button_panel_add_label_ref(
     ButtonPanel* button_panel,
     uint16_t x,
     uint16_t y,
     Font font,
-    const char* label_str) {
+    LocaleResource label_str) {
     furi_check(button_panel);
 
     with_view_model(
@@ -423,6 +423,15 @@ void button_panel_add_label(
             label->str = label_str;
         },
         true);
+}
+
+void button_panel_add_label(
+    ButtonPanel* button_panel,
+    uint16_t x,
+    uint16_t y,
+    Font font,
+    const char* label_str) {
+    button_panel_add_label_ref(button_panel, x, y, font, locale_resource_literal(label_str));
 }
 
 // Draw an icon but don't make it a button.

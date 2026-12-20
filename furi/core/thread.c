@@ -40,6 +40,13 @@ typedef struct {
     void* context;
 } FuriThreadStdin;
 
+typedef struct FuriThreadLocalEntry {
+    const void* key;
+    void* value;
+    void (*destroy)(void*);
+    struct FuriThreadLocalEntry* next;
+} FuriThreadLocalEntry;
+
 struct FuriThread {
     StaticTask_t container;
     StackType_t* stack_buffer;
@@ -66,6 +73,7 @@ struct FuriThread {
 
     FuriThreadStdout output;
     FuriThreadStdin input;
+    FuriThreadLocalEntry* local_storage;
 
     // Keep all non-alignable byte types in one place,
     // this ensures that the size of this structure is minimal
@@ -118,6 +126,13 @@ static void furi_thread_body(void* context) {
 
     thread->ret = thread->callback(thread->context);
 
+    while(thread->local_storage) {
+        FuriThreadLocalEntry* entry = thread->local_storage;
+        thread->local_storage = entry->next;
+        if(entry->destroy) entry->destroy(entry->value);
+        free(entry);
+    }
+
     furi_check(!thread->is_service, "Service threads MUST NOT return");
 
     size_t stack_watermark = furi_thread_get_stack_space(thread);
@@ -158,6 +173,7 @@ static void furi_thread_body(void* context) {
 }
 
 static void furi_thread_init_common(FuriThread* thread) {
+    thread->local_storage = NULL;
     thread->output.buffer = furi_string_alloc();
     thread->input.unread_buffer = furi_string_alloc();
 
@@ -467,6 +483,45 @@ FuriThreadId furi_thread_get_current_id(void) {
 FuriThread* furi_thread_get_current(void) {
     FuriThread* thread = pvTaskGetThreadLocalStoragePointer(NULL, 0);
     return thread;
+}
+
+void* furi_thread_local_get(const void* key) {
+    FuriThread* thread = furi_thread_get_current();
+    furi_assert(thread);
+    for(FuriThreadLocalEntry* entry = thread->local_storage; entry; entry = entry->next) {
+        if(entry->key == key) return entry->value;
+    }
+    return NULL;
+}
+
+void furi_thread_local_set(const void* key, void* value, void (*destroy)(void*)) {
+    furi_assert(key);
+    furi_assert(value);
+    FuriThread* thread = furi_thread_get_current();
+    furi_assert(thread);
+    furi_check(!furi_thread_local_get(key));
+    FuriThreadLocalEntry* entry = malloc(sizeof(FuriThreadLocalEntry));
+    entry->key = key;
+    entry->value = value;
+    entry->destroy = destroy;
+    entry->next = thread->local_storage;
+    thread->local_storage = entry;
+}
+
+void furi_thread_local_remove(const void* key) {
+    FuriThread* thread = furi_thread_get_current();
+    furi_assert(thread);
+    FuriThreadLocalEntry** link = &thread->local_storage;
+    while(*link) {
+        FuriThreadLocalEntry* entry = *link;
+        if(entry->key == key) {
+            *link = entry->next;
+            if(entry->destroy) entry->destroy(entry->value);
+            free(entry);
+            return;
+        }
+        link = &entry->next;
+    }
 }
 
 void furi_thread_yield(void) {

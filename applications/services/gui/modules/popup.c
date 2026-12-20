@@ -13,7 +13,7 @@ struct Popup {
 };
 
 typedef struct {
-    const char* text;
+    LocaleResource text;
     uint8_t x;
     uint8_t y;
     Align horizontal;
@@ -44,7 +44,7 @@ static void popup_view_draw_callback(Canvas* canvas, void* _model) {
     }
 
     // Draw header
-    if(model->header.text != NULL) {
+    if(locale_resource_valid(model->header.text)) {
         canvas_set_font(canvas, FontPrimary);
         elements_multiline_text_aligned(
             canvas,
@@ -52,11 +52,11 @@ static void popup_view_draw_callback(Canvas* canvas, void* _model) {
             model->header.y,
             model->header.horizontal,
             model->header.vertical,
-            model->header.text);
+            locale_resource_text(model->header.text));
     }
 
     // Draw text
-    if(model->text.text != NULL) {
+    if(locale_resource_valid(model->text.text)) {
         canvas_set_font(canvas, FontSecondary);
         elements_multiline_text_aligned(
             canvas,
@@ -64,7 +64,7 @@ static void popup_view_draw_callback(Canvas* canvas, void* _model) {
             model->text.y,
             model->text.horizontal,
             model->text.vertical,
-            model->text.text);
+            locale_resource_text(model->text.text));
     }
 }
 
@@ -125,13 +125,13 @@ Popup* popup_alloc(void) {
         popup->view,
         PopupModel * model,
         {
-            model->header.text = NULL;
+            model->header.text = (LocaleResource){0};
             model->header.x = 0;
             model->header.y = 0;
             model->header.horizontal = AlignLeft;
             model->header.vertical = AlignBottom;
 
-            model->text.text = NULL;
+            model->text.text = (LocaleResource){0};
             model->text.x = 0;
             model->text.y = 0;
             model->text.horizontal = AlignLeft;
@@ -168,9 +168,9 @@ void popup_set_context(Popup* popup, void* context) {
     popup->context = context;
 }
 
-void popup_set_header(
+void popup_set_header_ref(
     Popup* popup,
-    const char* text,
+    LocaleResource text,
     uint8_t x,
     uint8_t y,
     Align horizontal,
@@ -190,9 +190,19 @@ void popup_set_header(
         true);
 }
 
-void popup_set_text(
+void popup_set_header(
     Popup* popup,
     const char* text,
+    uint8_t x,
+    uint8_t y,
+    Align horizontal,
+    Align vertical) {
+    popup_set_header_ref(popup, locale_resource_literal(text), x, y, horizontal, vertical);
+}
+
+void popup_set_text_ref(
+    Popup* popup,
+    LocaleResource text,
     uint8_t x,
     uint8_t y,
     Align horizontal,
@@ -210,6 +220,16 @@ void popup_set_text(
             model->text.vertical = vertical;
         },
         true);
+}
+
+void popup_set_text(
+    Popup* popup,
+    const char* text,
+    uint8_t x,
+    uint8_t y,
+    Align horizontal,
+    Align vertical) {
+    popup_set_text_ref(popup, locale_resource_literal(text), x, y, horizontal, vertical);
 }
 
 void popup_set_icon(Popup* popup, uint8_t x, uint8_t y, const Icon* icon) {

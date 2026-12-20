@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../infrared_app_i.h"
 
 #include "common/infrared_scene_universal_common.h"
@@ -67,7 +68,7 @@ void infrared_scene_universal_digital_sign_on_enter(void* context) {
     button_panel_add_icon(button_panel, 38, 80, &I_stop_text_19x5);
     infrared_brute_force_add_record(brute_force, i++, "STOP");
 
-    button_panel_add_label(button_panel, 1, 11, FontPrimary, "Digital Signs");
+    button_panel_add_label_ref(button_panel, 1, 11, FontPrimary, L10N_REF(InfraredDigitalSigns));
 
     infrared_scene_universal_common_on_enter(context);
 }

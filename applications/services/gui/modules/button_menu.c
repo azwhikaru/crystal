@@ -18,7 +18,7 @@
 #define BUTTONS_PER_SCREEN 6
 
 struct ButtonMenuItem {
-    const char* label;
+    LocaleResource label;
     int32_t index;
     ButtonMenuItemCallback callback;
     ButtonMenuItemType type;
@@ -35,7 +35,7 @@ struct ButtonMenu {
 typedef struct {
     ButtonMenuItemArray_t items;
     size_t position;
-    const char* header;
+    LocaleResource header;
     size_t scroll_counter;
     FuriTimer* scroll_timer;
 } ButtonMenuModel;
@@ -145,9 +145,9 @@ static void button_menu_view_draw_callback(Canvas* canvas, void* _model) {
         canvas_draw_icon(canvas, 28, 123, &I_InfraredArrowDown_4x8);
     }
 
-    if(model->header) {
+    if(locale_resource_valid(model->header)) {
         FuriString* disp_str;
-        disp_str = furi_string_alloc_set(model->header);
+        disp_str = furi_string_alloc_set(locale_resource_text(model->header));
         size_t header_width = canvas_string_width(canvas, furi_string_get_cstr(disp_str));
 
         if(header_width >= ITEM_WIDTH - 8) {
@@ -172,14 +172,14 @@ static void button_menu_view_draw_callback(Canvas* canvas, void* _model) {
                 button_menu_draw_control_button(
                     canvas,
                     item_position % BUTTONS_PER_SCREEN,
-                    ButtonMenuItemArray_cref(it)->label,
+                    locale_resource_text(ButtonMenuItemArray_cref(it)->label),
                     (item_position == model->position),
                     model);
             } else if(ButtonMenuItemArray_cref(it)->type == ButtonMenuItemTypeCommon) {
                 button_menu_draw_common_button(
                     canvas,
                     item_position % BUTTONS_PER_SCREEN,
-                    ButtonMenuItemArray_cref(it)->label,
+                    locale_resource_text(ButtonMenuItemArray_cref(it)->label),
                     (item_position == model->position),
                     model);
             }
@@ -358,27 +358,31 @@ void button_menu_reset(ButtonMenu* button_menu) {
         {
             ButtonMenuItemArray_reset(model->items);
             model->position = 0;
-            model->header = NULL;
+            model->header = (LocaleResource){0};
             model->scroll_counter = 0;
         },
         true);
 }
 
-void button_menu_set_header(ButtonMenu* button_menu, const char* header) {
+void button_menu_set_header_ref(ButtonMenu* button_menu, LocaleResource header) {
     furi_check(button_menu);
 
     with_view_model(button_menu->view, ButtonMenuModel * model, { model->header = header; }, true);
 }
 
-ButtonMenuItem* button_menu_add_item(
+void button_menu_set_header(ButtonMenu* button_menu, const char* header) {
+    button_menu_set_header_ref(button_menu, locale_resource_literal(header));
+}
+
+ButtonMenuItem* button_menu_add_item_ref(
     ButtonMenu* button_menu,
-    const char* label,
+    LocaleResource label,
     int32_t index,
     ButtonMenuItemCallback callback,
     ButtonMenuItemType type,
     void* callback_context) {
     ButtonMenuItem* item = NULL;
-    furi_check(label);
+    furi_check(locale_resource_valid(label));
     furi_check(button_menu);
 
     with_view_model(
@@ -395,6 +399,17 @@ ButtonMenuItem* button_menu_add_item(
         true);
 
     return item;
+}
+
+ButtonMenuItem* button_menu_add_item(
+    ButtonMenu* button_menu,
+    const char* label,
+    int32_t index,
+    ButtonMenuItemCallback callback,
+    ButtonMenuItemType type,
+    void* callback_context) {
+    return button_menu_add_item_ref(
+        button_menu, locale_resource_literal(label), index, callback, type, callback_context);
 }
 
 static void button_menu_process_timer_callback(void* context) {
@@ -418,7 +433,7 @@ ButtonMenu* button_menu_alloc(void) {
         {
             ButtonMenuItemArray_init(model->items);
             model->position = 0;
-            model->header = NULL;
+            model->header = (LocaleResource){0};
             model->scroll_counter = 0;
             model->scroll_timer = furi_timer_alloc(
                 button_menu_process_timer_callback, FuriTimerTypePeriodic, button_menu);

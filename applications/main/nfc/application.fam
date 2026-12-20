@@ -1,5 +1,6 @@
 App(
     appid="nfc",
+    fap_locales="locales",
     name="NFC",
     apptype=FlipperAppType.MENUEXTERNAL,
     targets=["f7"],
@@ -27,6 +28,8 @@ App(
         "helpers/protocol_support/iso14443_3a/*.c",
     ],
     fal_embedded=True,
+    fap_locales="locales",
+    fal_locale_parent="nfc",
 )
 
 App(
@@ -39,6 +42,8 @@ App(
         "helpers/protocol_support/iso14443_3b/*.c",
     ],
     fal_embedded=True,
+    fap_locales="locales",
+    fal_locale_parent="nfc",
 )
 
 App(
@@ -52,6 +57,8 @@ App(
         "helpers/protocol_support/iso14443_3a/*.c",
     ],
     fal_embedded=True,
+    fap_locales="locales",
+    fal_locale_parent="nfc",
 )
 
 App(
@@ -65,6 +72,8 @@ App(
         "helpers/protocol_support/iso14443_3b/*.c",
     ],
     fal_embedded=True,
+    fap_locales="locales",
+    fal_locale_parent="nfc",
 )
 
 App(
@@ -77,6 +86,8 @@ App(
         "helpers/protocol_support/iso15693_3/*.c",
     ],
     fal_embedded=True,
+    fap_locales="locales",
+    fal_locale_parent="nfc",
 )
 
 App(
@@ -90,6 +101,8 @@ App(
         "helpers/felica_*.c",
     ],
     fal_embedded=True,
+    fap_locales="locales",
+    fal_locale_parent="nfc",
 )
 
 App(
@@ -105,6 +118,8 @@ App(
     ],
     fap_libs=["mbedtls"],
     fal_embedded=True,
+    fap_locales="locales",
+    fal_locale_parent="nfc",
 )
 
 App(
@@ -119,6 +134,8 @@ App(
         "helpers/mf_classic_*.c",
     ],
     fal_embedded=True,
+    fap_locales="locales",
+    fal_locale_parent="nfc",
 )
 
 App(
@@ -133,6 +150,8 @@ App(
         "helpers/protocol_support/iso14443_3a/*.c",
     ],
     fal_embedded=True,
+    fap_locales="locales",
+    fal_locale_parent="nfc",
 )
 
 App(
@@ -147,6 +166,8 @@ App(
         "helpers/protocol_support/iso14443_3a/*.c",
     ],
     fal_embedded=True,
+    fap_locales="locales",
+    fal_locale_parent="nfc",
 )
 
 App(
@@ -160,6 +181,8 @@ App(
         "helpers/protocol_support/iso15693_3/*.c",
     ],
     fal_embedded=True,
+    fap_locales="locales",
+    fal_locale_parent="nfc",
 )
 
 App(
@@ -172,6 +195,8 @@ App(
         "helpers/protocol_support/st25tb/*.c",
     ],
     fal_embedded=True,
+    fap_locales="locales",
+    fal_locale_parent="nfc",
 )
 
 
@@ -187,6 +212,8 @@ App(
         "helpers/protocol_support/iso14443_3a/*.c",
     ],
     fal_embedded=True,
+    fap_locales="locales",
+    fal_locale_parent="nfc",
 )
 App(
     appid="nfc_type_4_tag",
@@ -200,6 +227,8 @@ App(
         "helpers/protocol_support/iso14443_3a/*.c",
     ],
     fal_embedded=True,
+    fap_locales="locales",
+    fal_locale_parent="nfc",
 )
 
 App(
@@ -212,12 +241,15 @@ App(
         "helpers/protocol_support/emv/*.c",
     ],
     fal_embedded=True,
+    fap_locales="locales",
+    fal_locale_parent="nfc",
 )
 
 # Parser plugins
 
 App(
     appid="all_in_one_parser",
+    fap_locales="plugins/supported_cards/all_in_one/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="all_in_one_plugin_ep",
     targets=["f7"],
@@ -227,6 +259,7 @@ App(
 
 App(
     appid="smartrider_parser",
+    fap_locales="plugins/supported_cards/smartrider/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="smartrider_plugin_ep",
     targets=["f7"],
@@ -236,6 +269,7 @@ App(
 
 App(
     appid="microel_parser",
+    fap_locales="plugins/supported_cards/microel/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="microel_plugin_ep",
     targets=["f7"],
@@ -245,6 +279,7 @@ App(
 
 App(
     appid="mizip_parser",
+    fap_locales="plugins/supported_cards/mizip/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="mizip_plugin_ep",
     targets=["f7"],
@@ -254,6 +289,7 @@ App(
 
 App(
     appid="hi_parser",
+    fap_locales="plugins/supported_cards/hi/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="hi_plugin_ep",
     targets=["f7"],
@@ -263,6 +299,7 @@ App(
 
 App(
     appid="opal_parser",
+    fap_locales="plugins/supported_cards/opal/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="opal_plugin_ep",
     targets=["f7"],
@@ -272,6 +309,7 @@ App(
 
 App(
     appid="myki_parser",
+    fap_locales="plugins/supported_cards/myki/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="myki_plugin_ep",
     targets=["f7"],
@@ -281,6 +319,7 @@ App(
 
 App(
     appid="troika_parser",
+    fap_locales="plugins/supported_cards/troika/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="troika_plugin_ep",
     targets=["f7"],
@@ -290,6 +329,7 @@ App(
 
 App(
     appid="social_moscow_parser",
+    fap_locales="plugins/supported_cards/social_moscow/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="social_moscow_plugin_ep",
     targets=["f7"],
@@ -299,6 +339,7 @@ App(
 
 App(
     appid="plantain_parser",
+    fap_locales="plugins/supported_cards/plantain/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="plantain_plugin_ep",
     targets=["f7"],
@@ -308,6 +349,7 @@ App(
 
 App(
     appid="two_cities_parser",
+    fap_locales="plugins/supported_cards/two_cities/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="two_cities_plugin_ep",
     targets=["f7"],
@@ -317,6 +359,7 @@ App(
 
 App(
     appid="umarsh_parser",
+    fap_locales="plugins/supported_cards/umarsh/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="umarsh_plugin_ep",
     targets=["f7"],
@@ -326,6 +369,7 @@ App(
 
 App(
     appid="metromoney_parser",
+    fap_locales="plugins/supported_cards/metromoney/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="metromoney_plugin_ep",
     targets=["f7"],
@@ -335,6 +379,7 @@ App(
 
 App(
     appid="charliecard_parser",
+    fap_locales="plugins/supported_cards/charliecard/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="charliecard_plugin_ep",
     targets=["f7"],
@@ -344,6 +389,7 @@ App(
 
 App(
     appid="kazan_parser",
+    fap_locales="plugins/supported_cards/kazan/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="kazan_plugin_ep",
     targets=["f7"],
@@ -353,6 +399,7 @@ App(
 
 App(
     appid="aime_parser",
+    fap_locales="plugins/supported_cards/aime/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="aime_plugin_ep",
     targets=["f7"],
@@ -362,6 +409,7 @@ App(
 
 App(
     appid="bip_parser",
+    fap_locales="plugins/supported_cards/bip/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="bip_plugin_ep",
     targets=["f7"],
@@ -371,6 +419,7 @@ App(
 
 App(
     appid="saflok_mfc_parser",
+    fap_locales="plugins/supported_cards/saflok/locales",
     apptype=FlipperAppType.PLUGIN,
     cdefines=[("SL_PROTO", "SL_PROTO_MFC")],
     entry_point="saflok_plugin_ep",
@@ -381,6 +430,7 @@ App(
 
 App(
     appid="saflok_ul_parser",
+    fap_locales="plugins/supported_cards/saflok/locales",
     apptype=FlipperAppType.PLUGIN,
     cdefines=[("SL_PROTO", "SL_PROTO_UL")],
     entry_point="saflok_plugin_ep",
@@ -391,6 +441,7 @@ App(
 
 App(
     appid="mykey_parser",
+    fap_locales="plugins/supported_cards/mykey/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="mykey_plugin_ep",
     targets=["f7"],
@@ -400,6 +451,7 @@ App(
 
 App(
     appid="zolotaya_korona_parser",
+    fap_locales="plugins/supported_cards/zolotaya_korona/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="zolotaya_korona_plugin_ep",
     targets=["f7"],
@@ -409,6 +461,7 @@ App(
 
 App(
     appid="zolotaya_korona_online_parser",
+    fap_locales="plugins/supported_cards/zolotaya_korona_online/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="zolotaya_korona_online_plugin_ep",
     targets=["f7"],
@@ -418,6 +471,7 @@ App(
 
 App(
     appid="gallagher_parser",
+    fap_locales="plugins/supported_cards/gallagher/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="gallagher_plugin_ep",
     targets=["f7"],
@@ -427,6 +481,7 @@ App(
 
 App(
     appid="clipper_parser",
+    fap_locales="plugins/supported_cards/clipper/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="clipper_plugin_ep",
     targets=["f7"],
@@ -436,6 +491,7 @@ App(
 
 App(
     appid="hid_parser",
+    fap_locales="plugins/supported_cards/hid/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="hid_plugin_ep",
     targets=["f7"],
@@ -445,6 +501,7 @@ App(
 
 App(
     appid="washcity_parser",
+    fap_locales="plugins/supported_cards/washcity/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="washcity_plugin_ep",
     targets=["f7"],
@@ -454,6 +511,7 @@ App(
 
 App(
     appid="emv_parser",
+    fap_locales="plugins/supported_cards/emv/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="emv_plugin_ep",
     targets=["f7"],
@@ -463,6 +521,7 @@ App(
 
 App(
     appid="ndef_ul_parser",
+    fap_locales="plugins/supported_cards/ndef/locales",
     apptype=FlipperAppType.PLUGIN,
     cdefines=[("NDEF_PROTO", "NDEF_PROTO_UL")],
     entry_point="ndef_plugin_ep",
@@ -473,6 +532,7 @@ App(
 
 App(
     appid="ndef_mfc_parser",
+    fap_locales="plugins/supported_cards/ndef/locales",
     apptype=FlipperAppType.PLUGIN,
     cdefines=[("NDEF_PROTO", "NDEF_PROTO_MFC")],
     entry_point="ndef_plugin_ep",
@@ -483,6 +543,7 @@ App(
 
 App(
     appid="ndef_slix_parser",
+    fap_locales="plugins/supported_cards/ndef/locales",
     apptype=FlipperAppType.PLUGIN,
     cdefines=[("NDEF_PROTO", "NDEF_PROTO_SLIX")],
     entry_point="ndef_plugin_ep",
@@ -493,6 +554,7 @@ App(
 
 App(
     appid="ndef_t4t_parser",
+    fap_locales="plugins/supported_cards/ndef/locales",
     apptype=FlipperAppType.PLUGIN,
     cdefines=[("NDEF_PROTO", "NDEF_PROTO_T4T")],
     entry_point="ndef_plugin_ep",
@@ -503,6 +565,7 @@ App(
 
 App(
     appid="itso_parser",
+    fap_locales="plugins/supported_cards/itso/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="itso_plugin_ep",
     targets=["f7"],
@@ -512,6 +575,7 @@ App(
 
 App(
     appid="skylanders_parser",
+    fap_locales="plugins/supported_cards/skylanders/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="skylanders_plugin_ep",
     targets=["f7"],
@@ -521,6 +585,7 @@ App(
 
 App(
     appid="hworld_parser",
+    fap_locales="plugins/supported_cards/hworld/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="hworld_plugin_ep",
     targets=["f7"],
@@ -530,6 +595,7 @@ App(
 
 App(
     appid="trt_parser",
+    fap_locales="plugins/supported_cards/trt/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="trt_plugin_ep",
     targets=["f7"],
@@ -539,6 +605,7 @@ App(
 
 App(
     appid="disney_infinity_parser",
+    fap_locales="plugins/supported_cards/disney_infinity/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="disney_infinity_plugin_ep",
     targets=["f7"],
@@ -549,6 +616,7 @@ App(
 
 App(
     appid="sonicare_parser",
+    fap_locales="plugins/supported_cards/sonicare/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="sonicare_plugin_ep",
     targets=["f7"],
@@ -558,6 +626,7 @@ App(
 
 App(
     appid="csc_parser",
+    fap_locales="plugins/supported_cards/csc/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="csc_plugin_ep",
     targets=["f7"],
@@ -567,6 +636,7 @@ App(
 
 App(
     appid="ventra_parser",
+    fap_locales="plugins/supported_cards/ventra/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="ventra_plugin_ep",
     targets=["f7"],
@@ -576,6 +646,7 @@ App(
 
 App(
     appid="cli_nfc",
+    fap_locales="shared_render/locales",
     targets=["f7"],
     apptype=FlipperAppType.PLUGIN,
     entry_point="cli_nfc_ep",
@@ -624,6 +695,7 @@ App(
 
 App(
     appid="banapass_parser",
+    fap_locales="plugins/supported_cards/banapass/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="banapass_plugin_ep",
     targets=["f7"],
@@ -633,6 +705,7 @@ App(
 
 App(
     appid="aic_parser",
+    fap_locales="plugins/supported_cards/aic/locales",
     apptype=FlipperAppType.PLUGIN,
     entry_point="aic_plugin_ep",
     targets=["f7"],

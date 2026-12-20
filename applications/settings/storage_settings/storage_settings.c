@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "storage_settings.h"
 
 const SubmenuSettingsHelperDescriptor descriptor_template = {
@@ -5,13 +6,13 @@ const SubmenuSettingsHelperDescriptor descriptor_template = {
     .options_cnt = 7,
     .options =
         {
-            {.name = "About Internal Storage", .scene_id = StorageSettingsInternalInfo},
-            {.name = "About SD Card", .scene_id = StorageSettingsSDInfo},
-            {.name = "Unmount SD Card", .scene_id = StorageSettingsUnmountConfirm},
-            {.name = "Format SD Card", .scene_id = StorageSettingsFormatConfirm},
-            {.name = "Benchmark SD Card", .scene_id = StorageSettingsBenchmarkConfirm},
-            {.name = "Factory Reset", .scene_id = StorageSettingsFactoryReset},
-            {.name = "Wipe Device", .scene_id = StorageSettingsWipeDevice},
+            {.name = L10N_REF(StorageSettingsAboutInternalStorage), .scene_id = StorageSettingsInternalInfo},
+            {.name = L10N_REF(StorageSettingsAboutSDCard), .scene_id = StorageSettingsSDInfo},
+            {.name = L10N_REF(StorageSettingsUnmountSDCard_b26979), .scene_id = StorageSettingsUnmountConfirm},
+            {.name = L10N_REF(StorageSettingsFormatSDCard_e158a1), .scene_id = StorageSettingsFormatConfirm},
+            {.name = L10N_REF(StorageSettingsBenchmarkSDCard_3404e6), .scene_id = StorageSettingsBenchmarkConfirm},
+            {.name = L10N_REF(StorageSettingsFactoryReset), .scene_id = StorageSettingsFactoryReset},
+            {.name = L10N_REF(DesktopKeybindWipeDevice), .scene_id = StorageSettingsWipeDevice},
         },
 };
 

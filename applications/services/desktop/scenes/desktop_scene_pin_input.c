@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <furi.h>
 #include <furi_hal.h>
 #include <gui/scene_manager.h>
@@ -83,7 +84,7 @@ static void
     desktop_scene_pin_input_update_wrong_count(DesktopScenePinInputState* state, Desktop* desktop) {
     uint32_t attempts = furi_hal_rtc_get_pin_fails();
     if(attempts > 0) {
-        furi_string_printf(state->enter_pin_string, "Wrong Attempts: %lu", attempts);
+        furi_string_printf(state->enter_pin_string, L10N(DesktopWrongAttemptsLu), attempts);
         desktop_view_pin_input_set_label_tertiary(
             desktop->pin_input_view, 64, 60, furi_string_get_cstr(state->enter_pin_string));
     } else {
@@ -109,8 +110,9 @@ void desktop_scene_pin_input_on_enter(void* context) {
     scene_manager_set_scene_state(desktop->scene_manager, DesktopScenePinInput, (uint32_t)state);
 
     desktop_view_pin_input_hide_pin(desktop->pin_input_view, true);
-    desktop_view_pin_input_set_label_button(desktop->pin_input_view, "OK");
-    desktop_view_pin_input_set_label_secondary(desktop->pin_input_view, 44, 25, "Enter PIN:");
+    desktop_view_pin_input_set_label_button_ref(desktop->pin_input_view, L10N_REF(CommonOK));
+    desktop_view_pin_input_set_label_secondary_ref(
+        desktop->pin_input_view, 44, 25, L10N_REF(DesktopEnterPIN));
     desktop_scene_pin_input_update_wrong_count(state, desktop);
     desktop_view_pin_input_set_pin_position(desktop->pin_input_view, 64, 37);
     desktop_view_pin_input_reset_pin(desktop->pin_input_view);
@@ -136,8 +138,8 @@ bool desktop_scene_pin_input_on_event(void* context, SceneManagerEvent event) {
             } else {
                 desktop_scene_locked_light_red(true);
                 desktop_view_pin_input_set_label_primary(desktop->pin_input_view, 0, 0, NULL);
-                desktop_view_pin_input_set_label_secondary(
-                    desktop->pin_input_view, 25, 25, "Wrong PIN try again:");
+                desktop_view_pin_input_set_label_secondary_ref(
+                    desktop->pin_input_view, 25, 25, L10N_REF(DesktopWrongPINTryAgain));
                 desktop_scene_pin_input_set_timer(desktop, true, WRONG_PIN_HEADER_TIMEOUT);
                 desktop_scene_pin_input_update_wrong_count(state, desktop);
                 desktop_view_pin_input_reset_pin(desktop->pin_input_view);
@@ -147,8 +149,8 @@ bool desktop_scene_pin_input_on_event(void* context, SceneManagerEvent event) {
         case DesktopPinInputEventResetWrongPinLabel:
             desktop_scene_locked_light_red(false);
             desktop_view_pin_input_set_label_primary(desktop->pin_input_view, 0, 0, NULL);
-            desktop_view_pin_input_set_label_secondary(
-                desktop->pin_input_view, 44, 25, "Enter PIN:");
+            desktop_view_pin_input_set_label_secondary_ref(
+                desktop->pin_input_view, 44, 25, L10N_REF(DesktopEnterPIN));
             desktop_scene_pin_input_update_wrong_count(state, desktop);
             consumed = true;
             break;

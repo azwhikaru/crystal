@@ -1,21 +1,22 @@
+#include <locale/locale_strings.h>
 #include "../infrared_app_i.h"
 
-static const char* infrared_scene_gpio_settings_pin_text[] = {
-    "Flipper",
-    "2 (A7)",
-    "Detect",
+static const LocaleResource infrared_scene_gpio_settings_pin_text[] = {
+    L10N_REF(InfraredFlipper),
+    L10N_REF(Infrared2A7),
+    L10N_REF(InfraredDetect),
 };
 
-static const char* infrared_scene_gpio_settings_otg_text[] = {
-    "OFF",
-    "ON",
+static const LocaleResource infrared_scene_gpio_settings_otg_text[] = {
+    L10N_REF(CommonOFF),
+    L10N_REF(CommonON),
 };
 
 static void infrared_scene_gpio_settings_pin_change_callback(VariableItem* item) {
     InfraredApp* infrared = variable_item_get_context(item);
     const uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, infrared_scene_gpio_settings_pin_text[index]);
+    variable_item_set_current_value_ref(item, infrared_scene_gpio_settings_pin_text[index]);
     view_dispatcher_send_custom_event(
         infrared->view_dispatcher,
         infrared_custom_event_pack(InfraredCustomEventTypeGpioTxPinChanged, index));
@@ -25,7 +26,7 @@ static void infrared_scene_gpio_settings_otg_change_callback(VariableItem* item)
     InfraredApp* infrared = variable_item_get_context(item);
     const uint8_t index = variable_item_get_current_value_index(item);
 
-    variable_item_set_current_value_text(item, infrared_scene_gpio_settings_otg_text[index]);
+    variable_item_set_current_value_ref(item, infrared_scene_gpio_settings_otg_text[index]);
     view_dispatcher_send_custom_event(
         infrared->view_dispatcher,
         infrared_custom_event_pack(InfraredCustomEventTypeGpioOtgChanged, index));
@@ -36,20 +37,20 @@ static void infrared_scene_gpio_settings_init(InfraredApp* infrared) {
     VariableItem* item;
     uint8_t value_index;
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "Signal Output",
+        L10N_REF(InfraredSignalOutput),
         COUNT_OF(infrared_scene_gpio_settings_pin_text),
         infrared_scene_gpio_settings_pin_change_callback,
         infrared);
 
     value_index = infrared->app_state.tx_pin;
     variable_item_set_current_value_index(item, value_index);
-    variable_item_set_current_value_text(item, infrared_scene_gpio_settings_pin_text[value_index]);
+    variable_item_set_current_value_ref(item, infrared_scene_gpio_settings_pin_text[value_index]);
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "5V on GPIO",
+        L10N_REF(Common5VOnGPIO),
         COUNT_OF(infrared_scene_gpio_settings_otg_text),
         infrared_scene_gpio_settings_otg_change_callback,
         infrared);
@@ -57,12 +58,12 @@ static void infrared_scene_gpio_settings_init(InfraredApp* infrared) {
     if(infrared->app_state.tx_pin < FuriHalInfraredTxPinMax) {
         value_index = infrared->app_state.is_otg_enabled;
         variable_item_set_current_value_index(item, value_index);
-        variable_item_set_current_value_text(
+        variable_item_set_current_value_ref(
             item, infrared_scene_gpio_settings_otg_text[value_index]);
     } else {
         variable_item_set_values_count(item, 1);
         variable_item_set_current_value_index(item, 0);
-        variable_item_set_current_value_text(item, "Auto");
+        variable_item_set_current_value_ref(item, L10N_REF(InfraredAuto));
     }
 }
 

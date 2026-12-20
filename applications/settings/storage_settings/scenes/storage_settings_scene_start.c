@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../storage_settings.h"
 
 void storage_settings_scene_start_on_enter(void* context) {
@@ -5,7 +6,8 @@ void storage_settings_scene_start_on_enter(void* context) {
 
     FS_Error sd_status = storage_sd_status(app->fs_api);
     app->helper_descriptor->options[STORAGE_SETTINGS_MOUNT_INDEX].name =
-        (sd_status != FSE_OK) ? "Mount SD Card" : "Unmount SD Card";
+        (sd_status != FSE_OK) ? L10N_REF(StorageSettingsMountSDCard_67dabf) :
+                                L10N_REF(StorageSettingsUnmountSDCard_b26979);
     submenu_settings_helpers_scene_enter(app->settings_helper);
 }
 

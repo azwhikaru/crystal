@@ -2,6 +2,7 @@ App(
     appid="input_settings",
     name="Input",
     apptype=FlipperAppType.SETTINGS,
+    fap_locales="locales",
     entry_point="input_settings_app",
     requires=["input"],
     stack_size=1 * 1024,

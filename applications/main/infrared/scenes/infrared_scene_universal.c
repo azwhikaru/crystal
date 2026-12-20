@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../infrared_app_i.h"
 
 typedef enum {
@@ -22,72 +23,72 @@ void infrared_scene_universal_on_enter(void* context) {
     InfraredApp* infrared = context;
     Submenu* submenu = infrared->submenu;
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "TVs",
+        L10N_REF(InfraredTVs),
         SubmenuIndexUniversalTV,
         infrared_scene_universal_submenu_callback,
         context);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Projectors",
+        L10N_REF(InfraredProjectors),
         SubmenuIndexUniversalProjector,
         infrared_scene_universal_submenu_callback,
         context);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Audio",
+        L10N_REF(InfraredAudio),
         SubmenuIndexUniversalAudio,
         infrared_scene_universal_submenu_callback,
         context);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "ACs",
+        L10N_REF(InfraredACs),
         SubmenuIndexUniversalAirConditioner,
         infrared_scene_universal_submenu_callback,
         context);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "LEDs",
+        L10N_REF(InfraredLEDs),
         SubmenuIndexUniversalLEDs,
         infrared_scene_universal_submenu_callback,
         context);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Fans",
+        L10N_REF(InfraredFans),
         SubmenuIndexUniversalFan,
         infrared_scene_universal_submenu_callback,
         context);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Blu-ray/DVDs",
+        L10N_REF(InfraredBluRayDVDs),
         SubmenuIndexUniversalBluray,
         infrared_scene_universal_submenu_callback,
         context);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Monitors",
+        L10N_REF(InfraredMonitors),
         SubmenuIndexUniversalMonitor,
         infrared_scene_universal_submenu_callback,
         context);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Digital Signs",
+        L10N_REF(InfraredDigitalSigns),
         SubmenuIndexUniversalDigitalSign,
         infrared_scene_universal_submenu_callback,
         context);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         submenu,
-        "Load from Library File",
+        L10N_REF(InfraredLoadFromLibraryFile),
         SubmenuIndexUniversalFromFile,
         infrared_scene_universal_submenu_callback,
         context);

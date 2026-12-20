@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../subghz_i.h"
 
 enum SubmenuIndex {
@@ -14,23 +15,23 @@ void subghz_scene_more_raw_submenu_callback(void* context, uint32_t index) {
 void subghz_scene_more_raw_on_enter(void* context) {
     SubGhz* subghz = context;
 
-    submenu_add_item(
+    submenu_add_item_ref(
         subghz->submenu,
-        "Decode",
+        L10N_REF(InfraredDecode),
         SubmenuIndexDecode,
         subghz_scene_more_raw_submenu_callback,
         subghz);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         subghz->submenu,
-        "Rename",
+        L10N_REF(CommonRename),
         SubmenuIndexEdit,
         subghz_scene_more_raw_submenu_callback,
         subghz);
 
-    submenu_add_item(
+    submenu_add_item_ref(
         subghz->submenu,
-        "Delete",
+        L10N_REF(CommonDelete),
         SubmenuIndexDelete,
         subghz_scene_more_raw_submenu_callback,
         subghz);

@@ -1,5 +1,6 @@
 #include <mbedtls/sha1.h>
 #include "nfc_supported_card_plugin.h"
+#include <locale/locale_strings.h>
 
 #include <flipper_application/flipper_application.h>
 
@@ -89,7 +90,7 @@ static bool disney_infinity_parse(const NfcDevice* device, FuriString* parsed_da
         if(memcmp(key.data, sec_tr->key_a.data, 6) != 0) break;
 
         // At some point I'd like to add name lookup like Skylanders
-        furi_string_printf(parsed_data, "\e#Disney Infinity\n");
+        furi_string_printf(parsed_data, L10N(DisneyInfinityDisneyInfinity));
 
         parsed = true;
 

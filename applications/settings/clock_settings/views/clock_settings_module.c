@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "clock_settings_module.h"
 
 #include <gui/elements.h>
@@ -85,7 +86,7 @@ static void
     char buffer[64];
 
     canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 0, ROW_0_Y + 15, "Time");
+    canvas_draw_str(canvas, 0, ROW_0_Y + 15, L10N(ClockSettingsTime));
 
     snprintf(buffer, sizeof(buffer), "%02u", model->current.hour);
     clock_settings_module_draw_block(
@@ -109,7 +110,7 @@ static void
     char buffer[64];
 
     canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 0, ROW_1_Y + 9, "Date");
+    canvas_draw_str(canvas, 0, ROW_1_Y + 9, L10N(ClockSettingsDate));
     // Day
     snprintf(buffer, sizeof(buffer), "%02u", model->current.day);
     clock_settings_module_draw_block(
@@ -131,7 +132,7 @@ static void
     char buffer[64];
 
     canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 0, ROW_2_Y + 9, "Alarm");
+    canvas_draw_str(canvas, 0, ROW_2_Y + 9, L10N(ClockSettingsAlarm));
 
     snprintf(buffer, sizeof(buffer), "%02u", model->alarm.hour);
     clock_settings_module_draw_block(
@@ -151,7 +152,7 @@ static void
         ROW_2_H,
         FontPrimary,
         get_state(model, 2, 2),
-        model->alarm_enabled ? "On" : "Off");
+        model->alarm_enabled ? L10N(ClockSettingsOn) : L10N(ClockSettingsOff));
 }
 
 static void clock_settings_module_draw_callback(Canvas* canvas, void* _model) {

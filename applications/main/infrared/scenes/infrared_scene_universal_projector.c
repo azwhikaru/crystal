@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../infrared_app_i.h"
 
 #include "common/infrared_scene_universal_common.h"
@@ -89,7 +90,7 @@ void infrared_scene_universal_projector_on_enter(void* context) {
     infrared_brute_force_add_record(brute_force, i++, "Pause");
     button_panel_add_icon(button_panel, 4, 109, &I_pause_text_23x5);
 
-    button_panel_add_label(button_panel, 7, 11, FontPrimary, "Projectors");
+    button_panel_add_label_ref(button_panel, 7, 11, FontPrimary, L10N_REF(InfraredProjectors));
     button_panel_add_icon(button_panel, 34, 68, &I_vol_ac_text_30x30);
 
     infrared_scene_universal_common_on_enter(context);

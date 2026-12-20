@@ -1,4 +1,5 @@
 /* itso.c - Parser for ITSO cards (United Kingdom). */
+#include <locale/locale_strings.h>
 #include "nfc_supported_card_plugin.h"
 #include <flipper_application.h>
 
@@ -79,7 +80,7 @@ static bool itso_parse(const NfcDevice* device, FuriString* parsed_data) {
         }
         uint32_t unixTimestamp = dateStamp * 24 * 60 * 60 + 852076800U;
 
-        furi_string_set(parsed_data, "\e#ITSO Card\n");
+        furi_string_set(parsed_data, L10N(ItsoITSOCard));
 
         // Digit count in each space-separated group
         static const uint8_t digit_count[] = {6, 4, 4, 4};
@@ -97,7 +98,7 @@ static bool itso_parse(const NfcDevice* device, FuriString* parsed_data) {
         FuriString* timestamp_str = furi_string_alloc();
         locale_format_date(timestamp_str, &timestamp, locale_get_date_format(), "-");
 
-        furi_string_cat(parsed_data, "\nExpiry: ");
+        furi_string_cat(parsed_data, L10N(ItsoExpiry));
         furi_string_cat(parsed_data, timestamp_str);
 
         furi_string_free(timestamp_str);

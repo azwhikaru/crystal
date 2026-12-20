@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../nfc_app_i.h"
 
 void nfc_scene_mf_classic_update_initial_wrong_card_widget_callback(
@@ -17,19 +18,20 @@ void nfc_scene_mf_classic_update_initial_wrong_card_on_enter(void* context) {
     notification_message(instance->notifications, &sequence_error);
 
     widget_add_icon_element(widget, 83, 22, &I_WarningDolphinFlip_45x42);
-    widget_add_string_element(widget, 3, 4, AlignLeft, AlignTop, FontPrimary, "Wrong Card!");
-    widget_add_string_multiline_element(
+    widget_add_string_element_ref(
+        widget, 3, 4, AlignLeft, AlignTop, FontPrimary, L10N_REF(NfcWrongCard));
+    widget_add_string_multiline_element_ref(
         widget,
         4,
         17,
         AlignLeft,
         AlignTop,
         FontSecondary,
-        "Data management\nis only possible\nwith source card");
-    widget_add_button_element(
+        L10N_REF(NfcDataManagementIsOnlyPossibleWithSource));
+    widget_add_button_element_ref(
         widget,
         GuiButtonTypeLeft,
-        "Retry",
+        L10N_REF(CommonRetry),
         nfc_scene_mf_classic_update_initial_wrong_card_widget_callback,
         instance);
 

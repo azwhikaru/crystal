@@ -1,0 +1,19 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "MykeyBlank": "Blank: %s\n",
+    "MykeyBrickedBlock6Is0": "\u001b#Bricked!\nBlock 6 is 0!",
+    "MykeyCurrentCreditEuros": "Current credit: %d.%02d euros\n",
+    "MykeyLockID": "LockID: %s",
+    "MykeyMaybe": "maybe",
+    "MykeyMyKey": "\u001b#MyKey\n",
+    "MykeyNo": "no",
+    "MykeyNoHistoryAvailable": "No history available!",
+    "MykeyOpCount": "\nOp. count: %zu\n",
+    "MykeyOpHistoryNewestFirst": "Op. history (newest first):",
+    "MykeyProdDate": "Prod. date: %02X/%02X/%04X\n",
+    "MykeySerial": "Serial#: %08lX\n",
+    "MykeyYes": "yes"
+  }
+}

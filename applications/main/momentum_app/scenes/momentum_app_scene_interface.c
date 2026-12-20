@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 enum VarItemListIndex {
@@ -19,23 +20,23 @@ void momentum_app_scene_interface_on_enter(void* context) {
     VariableItemList* var_item_list = app->var_item_list;
     VariableItem* item;
 
-    item = variable_item_list_add(var_item_list, "Graphics", 0, NULL, app);
-    variable_item_set_current_value_text(item, ">");
+    item = variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppGraphics), 0, NULL, app);
+    variable_item_set_current_value_ref(item, L10N_REF(GuiRightArrow));
 
-    item = variable_item_list_add(var_item_list, "Mainmenu", 0, NULL, app);
-    variable_item_set_current_value_text(item, ">");
+    item = variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppMainmenu), 0, NULL, app);
+    variable_item_set_current_value_ref(item, L10N_REF(GuiRightArrow));
 
-    item = variable_item_list_add(var_item_list, "Lockscreen", 0, NULL, app);
-    variable_item_set_current_value_text(item, ">");
+    item = variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppLockscreen), 0, NULL, app);
+    variable_item_set_current_value_ref(item, L10N_REF(GuiRightArrow));
 
-    item = variable_item_list_add(var_item_list, "Statusbar", 0, NULL, app);
-    variable_item_set_current_value_text(item, ">");
+    item = variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppStatusbar), 0, NULL, app);
+    variable_item_set_current_value_ref(item, L10N_REF(GuiRightArrow));
 
-    item = variable_item_list_add(var_item_list, "File Browser", 0, NULL, app);
-    variable_item_set_current_value_text(item, ">");
+    item = variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppFileBrowser), 0, NULL, app);
+    variable_item_set_current_value_ref(item, L10N_REF(GuiRightArrow));
 
-    item = variable_item_list_add(var_item_list, "General", 0, NULL, app);
-    variable_item_set_current_value_text(item, ">");
+    item = variable_item_list_add_ref(var_item_list, L10N_REF(MomentumAppGeneral), 0, NULL, app);
+    variable_item_set_current_value_ref(item, L10N_REF(GuiRightArrow));
 
     variable_item_list_set_enter_callback(
         var_item_list, momentum_app_scene_interface_var_item_list_callback, app);

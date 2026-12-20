@@ -74,12 +74,12 @@ static bool dir_walk_filter(DirWalk* dir_walk, const char* name, FileInfo* filei
 static DirWalkResult
     dir_walk_iter(DirWalk* dir_walk, FuriString* return_path, FileInfo* fileinfo) {
     DirWalkResult result = DirWalkError;
-    char* name = malloc(MAX_NAME_LEN);
+    char* name = malloc(STORAGE_MAX_NAME_LENGTH);
     FileInfo info;
     bool end = false;
 
     while(!end) {
-        storage_dir_read(dir_walk->file, &info, name, MAX_NAME_LEN);
+        storage_dir_read(dir_walk->file, &info, name, STORAGE_MAX_NAME_LENGTH);
 
         if(storage_file_get_error(dir_walk->file) == FSE_OK) {
             result = DirWalkOK;
@@ -154,7 +154,7 @@ static DirWalkResult
                         break;
                     }
 
-                    if(!storage_dir_read(dir_walk->file, &info, name, MAX_NAME_LEN)) {
+                    if(!storage_dir_read(dir_walk->file, &info, name, STORAGE_MAX_NAME_LENGTH)) {
                         result = DirWalkError;
                         end = true;
                         break;

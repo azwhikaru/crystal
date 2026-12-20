@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../momentum_app.h"
 
 enum VarItemListIndex {
@@ -63,9 +64,9 @@ void momentum_app_scene_protocols_gpio_on_enter(void* context) {
     VariableItemList* var_item_list = app->var_item_list;
     VariableItem* item;
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "CC1101 SPI",
+        L10N_REF(MomentumAppCC1101SPI),
         2,
         momentum_app_scene_protocols_gpio_cc1101_handle_changed,
         app);
@@ -73,15 +74,15 @@ void momentum_app_scene_protocols_gpio_on_enter(void* context) {
     variable_item_set_current_value_text(
         item, momentum_settings.spi_cc1101_handle == SpiDefault ? SPI_DEFAULT : SPI_EXTRA);
 
-    item = variable_item_list_add(
-        var_item_list, "NRF24 SPI", 2, momentum_app_scene_protocols_gpio_nrf24_handle_changed, app);
+    item = variable_item_list_add_ref(
+        var_item_list, L10N_REF(MomentumAppNRF24SPI), 2, momentum_app_scene_protocols_gpio_nrf24_handle_changed, app);
     variable_item_set_current_value_index(item, momentum_settings.spi_nrf24_handle);
     variable_item_set_current_value_text(
         item, momentum_settings.spi_nrf24_handle == SpiDefault ? SPI_DEFAULT : SPI_EXTRA);
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "ESP32/8266 UART",
+        L10N_REF(MomentumAppESP328266UART),
         2,
         momentum_app_scene_protocols_gpio_esp32_channel_changed,
         app);
@@ -90,9 +91,9 @@ void momentum_app_scene_protocols_gpio_on_enter(void* context) {
         item,
         momentum_settings.uart_esp_channel == FuriHalSerialIdUsart ? UART_DEFAULT : UART_EXTRA);
 
-    item = variable_item_list_add(
+    item = variable_item_list_add_ref(
         var_item_list,
-        "NMEA GPS UART",
+        L10N_REF(MomentumAppNMEAGPSUART),
         2,
         momentum_app_scene_protocols_gpio_nmea_channel_changed,
         app);

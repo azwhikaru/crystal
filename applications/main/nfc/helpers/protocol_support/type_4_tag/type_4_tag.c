@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "type_4_tag.h"
 #include "type_4_tag_render.h"
 
@@ -41,7 +42,7 @@ static void nfc_scene_more_info_on_enter_type_4_tag(NfcApp* instance) {
 
     if(scene_state == NfcSceneMoreInfoStateASCII) {
         if(simple_array_get_count(data->ndef_data) == 0) {
-            furi_string_cat_str(instance->text_box_store, "No NDEF data to show");
+            furi_string_cat_str(instance->text_box_store, L10N(NfcNoNDEFDataToShow));
         } else {
             pretty_format_bytes_hex_canonical(
                 instance->text_box_store,
@@ -53,17 +54,17 @@ static void nfc_scene_more_info_on_enter_type_4_tag(NfcApp* instance) {
 
         widget_add_text_scroll_element(
             instance->widget, 0, 0, 128, 48, furi_string_get_cstr(instance->text_box_store));
-        widget_add_button_element(
+        widget_add_button_element_ref(
             instance->widget,
             GuiButtonTypeRight,
-            "Raw Data",
+            L10N_REF(NfcRawData),
             nfc_protocol_support_common_widget_callback,
             instance);
 
-        widget_add_button_element(
+        widget_add_button_element_ref(
             instance->widget,
             GuiButtonTypeLeft,
-            "Info",
+            L10N_REF(CommonInfo),
             nfc_protocol_support_common_widget_callback,
             instance);
     } else if(scene_state == NfcSceneMoreInfoStateRawData) {
@@ -71,10 +72,10 @@ static void nfc_scene_more_info_on_enter_type_4_tag(NfcApp* instance) {
         widget_add_text_scroll_element(
             instance->widget, 0, 0, 128, 48, furi_string_get_cstr(instance->text_box_store));
 
-        widget_add_button_element(
+        widget_add_button_element_ref(
             instance->widget,
             GuiButtonTypeLeft,
-            "ASCII",
+            L10N_REF(NfcASCII),
             nfc_protocol_support_common_widget_callback,
             instance);
     }
@@ -203,7 +204,7 @@ static NfcCommand
 static void nfc_scene_write_on_enter_type_4_tag(NfcApp* instance) {
     instance->poller = nfc_poller_alloc(instance->nfc, NfcProtocolType4Tag);
     nfc_poller_start(instance->poller, nfc_scene_write_poller_callback_type_4_tag, instance);
-    furi_string_set(instance->text_box_store, "Apply card\nto the back");
+    furi_string_set(instance->text_box_store, L10N(NfcApplyCardToTheBack));
 }
 
 const NfcProtocolSupportBase nfc_protocol_support_type_4_tag = {

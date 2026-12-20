@@ -376,6 +376,8 @@ static void cli_shell_data_available(PipeSide* pipe, void* context) {
     // process ANSI escape sequences
     int c = getchar();
     furi_assert(c >= 0);
+    cli_shell_line_feed_utf8(cli_shell->components[CliShellComponentLine], (uint8_t)c);
+    if(c >= 0x80) return;
     cli_shell_process_parser_result(cli_shell, cli_ansi_parser_feed(cli_shell->ansi_parser, c));
 }
 

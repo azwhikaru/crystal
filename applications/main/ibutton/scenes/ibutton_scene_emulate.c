@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../ibutton_i.h"
 #include <core/log.h>
 #include <toolbox/path.h>
@@ -30,8 +31,8 @@ void ibutton_scene_emulate_on_enter(void* context) {
     widget_add_text_box_element(
         widget, 52, 24, 75, 40, AlignCenter, AlignTop, furi_string_get_cstr(tmp), true);
 
-    widget_add_string_multiline_element(
-        widget, 88, 10, AlignCenter, AlignTop, FontPrimary, "Emulating");
+    widget_add_string_multiline_element_ref(
+        widget, 88, 10, AlignCenter, AlignTop, FontPrimary, L10N_REF(CommonEmulating));
 
     ibutton_worker_emulate_set_callback(ibutton->worker, ibutton_scene_emulate_callback, ibutton);
     ibutton_worker_emulate_start(ibutton->worker, key);

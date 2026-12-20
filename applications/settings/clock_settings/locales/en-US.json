@@ -1,0 +1,12 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "ClockSettingsAlarm": "Alarm",
+    "ClockSettingsDate": "Date",
+    "ClockSettingsOff": "Off",
+    "ClockSettingsOn": "On",
+    "ClockSettingsSnooze": "Snooze",
+    "ClockSettingsTime": "Time"
+  }
+}

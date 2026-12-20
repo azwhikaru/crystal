@@ -4,6 +4,7 @@ App(
     # Code was renamed back to Bad USB for easier update merging
     name="Bad KB",
     apptype=FlipperAppType.MENUEXTERNAL,
+    fap_locales="locales",
     entry_point="bad_usb_app",
     stack_size=2 * 1024,
     icon="A_BadUsb_14",

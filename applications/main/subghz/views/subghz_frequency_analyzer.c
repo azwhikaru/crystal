@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "subghz_frequency_analyzer.h"
 
 #include <furi.h>
@@ -138,13 +139,13 @@ static void subghz_frequency_analyzer_history_frequency_draw(
                 model->history_frequency[i] / 1000 % 1000);
             canvas_draw_str(canvas, current_x, current_y, buffer);
         } else {
-            canvas_draw_str(canvas, current_x, current_y, "---.---");
+            canvas_draw_str(canvas, current_x, current_y, L10N(SubghzFrequencyPlaceholder));
         }
         if(model->history_frequency_rx_count[i] > 0) {
             snprintf(buffer, sizeof(buffer), "x%d", model->history_frequency_rx_count[i]);
             canvas_draw_str(canvas, current_x + 41, current_y, buffer);
         } else {
-            canvas_draw_str(canvas, current_x + 41, current_y, "MHz");
+            canvas_draw_str(canvas, current_x + 41, current_y, L10N(SubghzMHz));
         }
 
         if(show_frame && i == model->selected_index) {
@@ -161,10 +162,10 @@ void subghz_frequency_analyzer_draw(Canvas* canvas, SubGhzFrequencyAnalyzerModel
     canvas_set_font(canvas, FontSecondary);
 
     //canvas_draw_str(canvas, 0, 7, model->is_ext_radio ? "Ext" : "Int");
-    canvas_draw_str(canvas, 20, 7, "Frequency Analyzer");
+    canvas_draw_str(canvas, 20, 7, L10N(SubghzFrequencyAnalyzer));
 
     // RSSI
-    canvas_draw_str(canvas, 33, 62, "RSSI");
+    canvas_draw_str(canvas, 33, 62, L10N(SubghzRssi));
     subghz_frequency_analyzer_draw_rssi(
         canvas, model->rssi, model->rssi_last, model->trigger, 56, 57);
 
@@ -209,8 +210,8 @@ void subghz_frequency_analyzer_draw(Canvas* canvas, SubGhzFrequencyAnalyzerModel
 
     // Buttons hint
     canvas_set_font(canvas, FontSecondary);
-    elements_button_left(canvas, "T-");
-    elements_button_right(canvas, "+T");
+    elements_button_left(canvas, L10N(SubghzT));
+    elements_button_right(canvas, L10N(SubghzT2));
 }
 
 bool subghz_frequency_analyzer_input(InputEvent* event, void* context) {

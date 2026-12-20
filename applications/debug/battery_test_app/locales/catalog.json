@@ -1,0 +1,6 @@
+{
+  "scope": "app",
+  "includes": [
+    "../../../settings/power_settings_app/locales"
+  ]
+}

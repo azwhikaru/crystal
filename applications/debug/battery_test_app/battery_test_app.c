@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "battery_test_app.h"
 
 #include <notification/notification_messages.h>
@@ -25,6 +26,7 @@ static void battery_test_battery_info_update_model(void* context) {
         .gauge_voltage = app->info.voltage_gauge,
         .gauge_current = app->info.current_gauge,
         .gauge_temperature = app->info.temperature_gauge,
+        .charge_voltage_limit = app->info.voltage_battery_charge_limit,
         .charge = app->info.charge,
         .health = app->info.health,
     };
@@ -57,9 +59,9 @@ BatteryTestApp* battery_test_alloc(void) {
         battery_info_get_view(app->battery_info));
 
     app->dialog = dialog_ex_alloc();
-    dialog_ex_set_header(app->dialog, "Close Battery Test?", 64, 12, AlignCenter, AlignTop);
-    dialog_ex_set_left_button_text(app->dialog, "Exit");
-    dialog_ex_set_right_button_text(app->dialog, "Stay");
+    dialog_ex_set_header(app->dialog, L10N(BatteryTestClose), 64, 12, AlignCenter, AlignTop);
+    dialog_ex_set_left_button_text(app->dialog, L10N(BatteryTestExit));
+    dialog_ex_set_right_button_text(app->dialog, L10N(BatteryTestStay));
     dialog_ex_set_result_callback(app->dialog, battery_test_dialog_callback);
     dialog_ex_set_context(app->dialog, app);
 

@@ -8,147 +8,156 @@
 #define LOW_CHARGE_THRESHOLD         (10)
 #define HIGH_DRAIN_CURRENT_THRESHOLD (-100)
 
-static void draw_stat(Canvas* canvas, int x, int y, const Icon* icon, char* val) {
-    canvas_draw_frame(canvas, x - 7, y + 7, 30, 13);
-    canvas_draw_icon(canvas, x, y, icon);
-    canvas_set_color(canvas, ColorWhite);
-    canvas_draw_box(canvas, x - 4, y + 16, 24, 6);
-    canvas_set_color(canvas, ColorBlack);
-    canvas_draw_str_aligned(canvas, x + 8, y + 22, AlignCenter, AlignBottom, val);
+static void draw_stat(
+    Canvas* canvas,
+    int32_t x,
+    int32_t y,
+    size_t height,
+    const Icon* icon,
+    const char* value) {
+    canvas_draw_rframe(canvas, x, y, 30, height, 2);
+    canvas_draw_icon(canvas, x + 7, y, icon);
+
+    FuriString* fitted = NULL;
+    if(canvas_string_width(canvas, value) > 28) {
+        fitted = furi_string_alloc_set_str(value);
+        elements_string_fit_width(canvas, fitted, 28);
+        value = furi_string_get_cstr(fitted);
+    }
+    canvas_draw_str_aligned(canvas, x + 15, y + height - 3, AlignCenter, AlignBottom, value);
+    if(fitted) furi_string_free(fitted);
 }
 
-static void draw_battery(Canvas* canvas, BatteryInfoModel* data, int x, int y) {
-    char emote[20] = {};
-    char header[20] = {};
-    char value[20] = {};
-
-    int32_t current = 1000.0f * data->gauge_current;
-
-    // Draw battery
-    canvas_draw_icon(canvas, x, y, &I_BatteryBody_52x28);
+static void draw_battery(Canvas* canvas, const BatteryInfoModel* data) {
+    const int32_t current = 1000.0f * data->gauge_current;
+    const bool high_drain = current < HIGH_DRAIN_CURRENT_THRESHOLD;
+    const Icon* face;
     if(current > 0) {
-        canvas_draw_icon(canvas, x + 16, y + 7, &I_FaceCharging_29x14);
-    } else if(current < HIGH_DRAIN_CURRENT_THRESHOLD) {
-        canvas_draw_icon(canvas, x + 16, y + 7, &I_FaceConfused_29x14);
+        face = &I_FaceCharging_29x14;
+    } else if(high_drain) {
+        face = &I_FaceConfused_29x14;
     } else if(data->charge < LOW_CHARGE_THRESHOLD) {
-        canvas_draw_icon(canvas, x + 16, y + 7, &I_FaceNopower_29x14);
+        face = &I_FaceNopower_29x14;
     } else {
-        canvas_draw_icon(canvas, x + 16, y + 7, &I_FaceNormal_29x14);
+        face = &I_FaceNormal_29x14;
     }
 
-    // Draw bubble
-    elements_bubble(canvas, 53, 0, 71, data->alt ? 28 : 39);
+    const int32_t battery_y = data->alt ? 0 : 5;
+    canvas_draw_icon(canvas, 0, battery_y, &I_BatteryBody_52x28);
+    canvas_draw_icon(canvas, 16, battery_y + 7, face);
 
-    // Set text
+    const int32_t bubble_height = data->alt ? 27 : 38;
+    elements_bubble(canvas, 53, 0, 71, bubble_height);
+
+    const char* emote = NULL;
+    const char* header;
+    char value[24] = "";
     if(current > 0) {
-        snprintf(emote, sizeof(emote), "%s", "Yummy!");
-        snprintf(header, sizeof(header), "%s", "Charging at");
+        if(!data->alt) emote = L10N(PowerSettingsAppYummy);
+        header = L10N(PowerSettingsAppChargingAt);
         snprintf(
             value,
             sizeof(value),
             L10N(PowerSettingsAppLuLuVLumA),
-            (uint32_t)(data->vbus_voltage),
+            (uint32_t)data->vbus_voltage,
             (uint32_t)(data->vbus_voltage * 10) % 10,
-            current);
+            (uint32_t)current);
     } else if(current < -5) {
-        // 0-5ma deadband
-        snprintf(
-            emote,
-            sizeof(emote),
-            "%s",
-            current < HIGH_DRAIN_CURRENT_THRESHOLD ? "Oh no!" : "Om-nom-nom!");
-        snprintf(header, sizeof(header), "%s", "Consumption is");
+        if(!data->alt) {
+            emote = high_drain ? L10N(PowerSettingsAppOhNo) : L10N(PowerSettingsAppOmNomNom);
+        }
+        header = L10N(PowerSettingsAppConsumptionIs);
         snprintf(
             value,
             sizeof(value),
-            "%ld %s",
-            ABS(current),
-            current < HIGH_DRAIN_CURRENT_THRESHOLD ? "mA!" : "mA");
+            high_drain ? L10N(PowerSettingsAppBatteryHighDrain) : L10N(PowerSettingsAppBatteryCurrent),
+            ABS(current));
     } else if(data->vbus_voltage > 0) {
         if(data->charge_voltage_limit < 4.2f) {
-            // Non-default battery charging limit, mention it
-            snprintf(emote, sizeof(emote), "%s", L10N(PowerSettingsAppCharged));
-            snprintf(header, sizeof(header), "%s", L10N(PowerSettingsAppLimitedTo));
+            if(!data->alt) emote = L10N(PowerSettingsAppCharged);
+            header = L10N(PowerSettingsAppLimitedTo);
             snprintf(
                 value,
                 sizeof(value),
-                "%lu.%luV",
-                (uint32_t)(data->charge_voltage_limit),
+                L10N(PowerSettingsAppBatteryVoltage),
+                (uint32_t)data->charge_voltage_limit,
                 (uint32_t)(data->charge_voltage_limit * 10) % 10);
         } else {
-            snprintf(header, sizeof(header), "%s", L10N(PowerSettingsAppCharged));
+            header = L10N(PowerSettingsAppCharged);
         }
     } else {
-        snprintf(header, sizeof(header), "%s", L10N(PowerSettingsAppNapping));
+        header = L10N(PowerSettingsAppNapping);
         snprintf(value, sizeof(value), L10N(PowerSettingsAppLdMA), ABS(current));
     }
 
-    if(data->alt) {
-        if(!value[0]) {
-            canvas_draw_str_aligned(canvas, x + 92, y + 14, AlignCenter, AlignCenter, header);
-        } else if(!header[0]) {
-            canvas_draw_str_aligned(canvas, x + 92, y + 14, AlignCenter, AlignCenter, value);
-        } else {
-            canvas_draw_str_aligned(canvas, x + 92, y + 9, AlignCenter, AlignCenter, header);
-            canvas_draw_str_aligned(canvas, x + 92, y + 19, AlignCenter, AlignCenter, value);
-        }
-    } else {
-        if(!emote[0] && header[0] && value[0]) {
-            canvas_draw_str_aligned(canvas, x + 92, y + 9, AlignCenter, AlignCenter, header);
-            canvas_draw_str_aligned(canvas, x + 92, y + 21, AlignCenter, AlignCenter, value);
-        } else {
-            canvas_draw_str_aligned(canvas, 92, y + 3, AlignCenter, AlignCenter, emote);
-            canvas_draw_str_aligned(canvas, 92, y + 15, AlignCenter, AlignCenter, header);
-            canvas_draw_str_aligned(canvas, 92, y + 27, AlignCenter, AlignCenter, value);
-        }
+    // Keep each line inside the bubble so a long translation cannot reach the battery.
+    const int32_t lines = 1 + (emote != NULL) + (value[0] != '\0');
+    const int32_t line_height = (bubble_height - 2) / lines;
+    int32_t y = 1;
+    if(emote) {
+        elements_text_box(canvas, 59, y, 67, line_height, AlignCenter, AlignCenter, emote, true);
+        y += line_height;
+    }
+    elements_text_box(canvas, 59, y, 67, line_height, AlignCenter, AlignCenter, header, true);
+    if(value[0]) {
+        elements_text_box(
+            canvas, 59, y + line_height, 67, line_height, AlignCenter, AlignCenter, value, true);
     }
 }
 
 static void battery_info_draw_callback(Canvas* canvas, void* context) {
     furi_assert(context);
-    BatteryInfoModel* model = context;
+    const BatteryInfoModel* model = context;
 
     canvas_clear(canvas);
     canvas_set_color(canvas, ColorBlack);
-    draw_battery(canvas, model, 0, model->alt ? 0 : 5);
+    draw_battery(canvas, model);
 
-    char batt_level[10];
-    char temperature[10];
-    char voltage[10];
-    char health[10];
+    canvas_set_font(canvas, FontBatteryPercent);
+    const int32_t y = model->alt ? 29 : 39;
+    const size_t height = model->alt ? 23 : 25;
+    char value[24];
+    snprintf(value, sizeof(value), L10N(PowerSettingsAppBatteryPercent), (unsigned)model->charge);
+    draw_stat(canvas, 1, y, height, &I_Battery_16x16, value);
 
-    snprintf(batt_level, sizeof(batt_level), "%lu%%", (uint32_t)model->charge);
     if(locale_get_measurement_unit() == LocaleMeasurementUnitsMetric) {
-        snprintf(temperature, sizeof(temperature), "%lu C", (uint32_t)model->gauge_temperature);
+        snprintf(
+            value,
+            sizeof(value),
+            L10N(PowerSettingsAppBatteryCelsius),
+            (int32_t)model->gauge_temperature);
     } else {
         snprintf(
-            temperature,
-            sizeof(temperature),
-            "%lu F",
-            (uint32_t)locale_celsius_to_fahrenheit(model->gauge_temperature));
+            value,
+            sizeof(value),
+            L10N(PowerSettingsAppBatteryFahrenheit),
+            (int32_t)locale_celsius_to_fahrenheit(model->gauge_temperature));
     }
-    snprintf(
-        voltage,
-        sizeof(voltage),
-        "%lu.%01lu V",
-        (uint32_t)model->gauge_voltage,
-        (uint32_t)(model->gauge_voltage * 10) % 10UL);
-    snprintf(health, sizeof(health), "%d%%", model->health);
+    draw_stat(canvas, 33, y, height, &I_Temperature_16x16, value);
 
-    int h = model->alt ? 28 : 42;
-    draw_stat(canvas, 8, h, &I_Battery_16x16, batt_level);
-    draw_stat(canvas, 40, h, &I_Temperature_16x16, temperature);
-    draw_stat(canvas, 72, h, &I_Voltage_16x16, voltage);
-    draw_stat(canvas, 104, h, &I_Health_16x16, health);
+    snprintf(
+        value,
+        sizeof(value),
+        L10N(PowerSettingsAppBatteryVoltage),
+        (uint32_t)model->gauge_voltage,
+        (uint32_t)(model->gauge_voltage * 10) % 10);
+    draw_stat(canvas, 65, y, height, &I_Voltage_16x16, value);
+    snprintf(value, sizeof(value), L10N(PowerSettingsAppBatteryPercent), (unsigned)model->health);
+    draw_stat(canvas, 97, y, height, &I_Health_16x16, value);
 
     if(model->alt) {
+        // Reserve the bottom 12 pixels for the navigation buttons and uptime.
         elements_button_left(canvas, L10N(CommonBack));
         elements_button_right(canvas, L10N(CommonNext));
-        char uptime[15];
         uint32_t sec = furi_get_tick() / furi_kernel_get_tick_frequency();
         snprintf(
-            uptime, sizeof(uptime), L10N(PowerSettingsApp02luh02lum02lus), sec / 3600, sec / 60 % 60, sec % 60);
-        canvas_draw_str_aligned(canvas, 64, 61, AlignCenter, AlignBottom, uptime);
+            value,
+            sizeof(value),
+            L10N(PowerSettingsApp02luh02lum02lus),
+            sec / 3600,
+            sec / 60 % 60,
+            sec % 60);
+        canvas_draw_str_aligned(canvas, 64, 61, AlignCenter, AlignBottom, value);
     }
 }
 

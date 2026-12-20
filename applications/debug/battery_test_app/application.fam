@@ -2,9 +2,11 @@ App(
     appid="battery_test",
     name="Battery Test",
     apptype=FlipperAppType.DEBUG,
+    fap_locales="locales",
     entry_point="battery_test_app",
     requires=[
         "gui",
+        "locale",
         "power",
     ],
     stack_size=1 * 1024,

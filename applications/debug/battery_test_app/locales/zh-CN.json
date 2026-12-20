@@ -1,0 +1,9 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "BatteryTestClose": "关闭电池测试？",
+    "BatteryTestExit": "退出",
+    "BatteryTestStay": "留下"
+  }
+}

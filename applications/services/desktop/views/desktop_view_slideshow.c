@@ -39,12 +39,14 @@ static void desktop_view_slideshow_draw_tour(Canvas* canvas, size_t frame) {
             canvas, 3, 11, 91, 40, AlignCenter, AlignCenter, L10N(DesktopTourSliders), true);
         break;
     case 3:
-        elements_text_box(
-            canvas, 3, 28, 122, 36, AlignCenter, AlignCenter, L10N(DesktopTourToggles), true);
+        canvas_set_font(canvas, FontCompact);
+        elements_multiline_text_aligned(
+            canvas, 64, 32, AlignCenter, AlignTop, L10N(DesktopTourToggles));
         break;
     case 4:
-        elements_text_box(
-            canvas, 3, 0, 122, 36, AlignCenter, AlignTop, L10N(DesktopTourSettings), true);
+        canvas_set_font(canvas, FontCompact);
+        elements_multiline_text_aligned(
+            canvas, 64, 1, AlignCenter, AlignTop, L10N(DesktopTourSettings));
         break;
     case 5:
         elements_text_box(

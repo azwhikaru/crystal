@@ -300,8 +300,8 @@ static void draw_list_item(
             }
         } else {
             path_extract_filename(file->path, str_buf, !ext);
-            if(file_type == ArchiveFileTypeFolder && model->tab_idx == ArchiveTabApplications &&
-               archive_is_home(model->archive->browser)) {
+            if(file_type == ArchiveFileTypeFolder &&
+               furi_string_equal_str(model->archive->browser->path, EXT_PATH("apps"))) {
                 for(size_t category = 0; category < COUNT_OF(archive_app_categories); category++) {
                     if(furi_string_equal_str(str_buf, archive_app_categories[category].directory)) {
                         furi_string_set_str(

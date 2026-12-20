@@ -1,6 +1,6 @@
 #include "dialog_ex.h"
 #include "localized_text_i.h"
-#include <gui/elements.h>
+#include <gui/elements_i.h>
 #include <furi.h>
 
 struct DialogEx {
@@ -87,16 +87,23 @@ static void dialog_ex_view_draw_callback(Canvas* canvas, void* _model) {
         canvas_draw_icon(canvas, model->icon.x, model->icon.y, model->icon.icon);
     }
 
-    // Draw header
+    canvas_set_font(canvas, model->body_font);
+    const bool has_buttons = *gui_localized_text_get(&model->left_text) ||
+                             *gui_localized_text_get(&model->center_text) ||
+                             *gui_localized_text_get(&model->right_text);
+    int32_t bottom = canvas_height(canvas);
+    if(has_buttons) bottom -= MAX(12u, canvas_current_font_height(canvas) + 1) + 1;
+
     canvas_set_font(canvas, model->header_font);
     const char* header = gui_localized_text_get(&model->header.text);
     if(*header) {
-        elements_multiline_text_aligned(
+        elements_multiline_text_bounded(
             canvas,
             model->header.x,
             model->header.y,
             model->header.horizontal,
             model->header.vertical,
+            bottom,
             header);
     }
 
@@ -104,12 +111,13 @@ static void dialog_ex_view_draw_callback(Canvas* canvas, void* _model) {
     canvas_set_font(canvas, model->body_font);
     const char* body = gui_localized_text_get(&model->text.text);
     if(*body) {
-        elements_multiline_text_aligned(
+        elements_multiline_text_bounded(
             canvas,
             model->text.x,
             model->text.y,
             model->text.horizontal,
             model->text.vertical,
+            bottom,
             body);
     }
 

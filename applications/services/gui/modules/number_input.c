@@ -1,7 +1,7 @@
 #include "number_input.h"
 #include "keyboard_common.h"
 
-#include <gui/elements.h>
+#include <gui/elements_i.h>
 #include <furi.h>
 #include <assets_icons.h>
 #include <lib/toolbox/strint.h>
@@ -249,10 +249,8 @@ static void number_input_view_draw_callback(Canvas* canvas, void* _model) {
                              (model->header ? furi_string_get_cstr(model->header) : NULL);
     if(header && *header) {
         canvas_set_font(canvas, FontCompact);
-        FuriString* fitted = furi_string_alloc_set_str(header);
-        elements_string_fit_width(canvas, fitted, canvas_width(canvas) - 4);
-        canvas_draw_str(canvas, 2, 10, furi_string_get_cstr(fitted));
-        furi_string_free(fitted);
+        elements_draw_fitted_text(
+            canvas, 2, 10, AlignLeft, AlignBottom, canvas_width(canvas) - 4, header);
     }
     canvas_set_font(canvas, FontKeyboard);
     // Draw keyboard

@@ -1,5 +1,5 @@
 #include <locale/locale_strings.h>
-#include "elements.h"
+#include "elements_i.h"
 #include "modules/list_layout_i.h"
 #include <m-core.h>
 #include <assets_icons.h>
@@ -313,7 +313,7 @@ void elements_button_center(Canvas* canvas, const char* str) {
     canvas_invert_color(canvas);
 }
 
-static size_t elements_line_width(Canvas* canvas, Align alignment, int32_t x) {
+size_t elements_line_width(Canvas* canvas, Align alignment, int32_t x) {
     int32_t canvas_size = canvas_width(canvas);
     x = CLAMP(x, canvas_size, 0);
     if(alignment == AlignLeft) return canvas_size - x;
@@ -337,20 +337,23 @@ static size_t elements_get_max_bytes_to_fit(Canvas* canvas, const char* text, si
     return cursor - text;
 }
 
-void elements_multiline_text_aligned(
+void elements_multiline_text_bounded(
     Canvas* canvas,
     int32_t x,
     int32_t y,
     Align horizontal,
     Align vertical,
+    int32_t bottom,
     const char* text) {
     furi_check(canvas);
     furi_check(text);
     if(!*text) return;
 
+    const size_t width = elements_line_width(canvas, horizontal, x);
+    if(!width) return;
+
     size_t lines_count = 0;
     size_t font_height = canvas_current_font_height(canvas);
-    size_t width = elements_line_width(canvas, horizontal, x);
     for(const char* cursor = text; *cursor;) {
         cursor += elements_get_max_bytes_to_fit(canvas, cursor, width);
         if(*cursor == '\n') cursor++;
@@ -370,25 +373,32 @@ void elements_multiline_text_aligned(
     if(anchored_on_screen && baseline < ascent) baseline = ascent;
 
     FuriString* line = furi_string_alloc();
-    const int32_t canvas_bottom = canvas_height(canvas);
-    for(const char* cursor = text; *cursor;) {
+    for(const char* cursor = text; *cursor && baseline + descender <= bottom;) {
         size_t count = elements_get_max_bytes_to_fit(canvas, cursor, width);
         furi_string_set_strn(line, cursor, count);
         cursor += count;
         if(*cursor == '\n') cursor++;
 
-        if(baseline + descender > canvas_bottom) break;
-        bool last_line = *cursor && baseline + (int32_t)font_height + descender > canvas_bottom;
-        if(last_line) {
-            furi_string_cat(line, L10N(CommonEllipsis));
-            elements_string_fit_width(canvas, line, width);
-        }
+        bool last_line = *cursor && baseline + (int32_t)font_height + descender > bottom;
+        if(last_line) furi_string_cat(line, L10N(CommonEllipsis));
+        elements_string_fit_width(canvas, line, width);
         canvas_draw_str_aligned(
             canvas, x, baseline, horizontal, AlignBottom, furi_string_get_cstr(line));
         if(last_line) break;
         baseline += (int32_t)font_height;
     }
     furi_string_free(line);
+}
+
+void elements_multiline_text_aligned(
+    Canvas* canvas,
+    int32_t x,
+    int32_t y,
+    Align horizontal,
+    Align vertical,
+    const char* text) {
+    elements_multiline_text_bounded(
+        canvas, x, y, horizontal, vertical, canvas_height(canvas), text);
 }
 
 void elements_multiline_text(Canvas* canvas, int32_t x, int32_t y, const char* text) {
@@ -692,6 +702,24 @@ void elements_string_fit_width(Canvas* canvas, FuriString* string, size_t width)
     furi_string_cat(string, L10N(CommonEllipsis));
 }
 
+void elements_draw_fitted_text(
+    Canvas* canvas,
+    int32_t x,
+    int32_t y,
+    Align horizontal,
+    Align vertical,
+    size_t width,
+    const char* text) {
+    if(canvas_string_width(canvas, text) <= width) {
+        canvas_draw_str_aligned(canvas, x, y, horizontal, vertical, text);
+    } else {
+        FuriString* fitted = furi_string_alloc_set_str(text);
+        elements_string_fit_width(canvas, fitted, width);
+        canvas_draw_str_aligned(canvas, x, y, horizontal, vertical, furi_string_get_cstr(fitted));
+        furi_string_free(fitted);
+    }
+}
+
 void elements_scrollable_text_line(
     Canvas* canvas,
     int32_t x,
@@ -910,11 +938,9 @@ void elements_text_box(
             }
             uint32_t codepoint = utf8_next(&current);
             size_t glyph_width = canvas_codepoint_width(canvas, codepoint);
-            if(draw_dots && glyph_x + (int32_t)(glyph_width + canvas_string_width(
-                                                                  canvas, L10N(CommonEllipsis))) >
-                                x + (int32_t)width) {
-                break;
-            }
+            size_t required =
+                glyph_width + (draw_dots ? canvas_string_width(canvas, L10N(CommonEllipsis)) : 0);
+            if(glyph_x + (int32_t)required > x + (int32_t)width) break;
             if(style.inverse) {
                 canvas_draw_box(
                     canvas,

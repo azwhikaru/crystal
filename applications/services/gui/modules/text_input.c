@@ -3,7 +3,7 @@
 #include "keyboard_common.h"
 #include <locale/locale_strings.h>
 #include <toolbox/utf8.h>
-#include <gui/elements.h>
+#include <gui/elements_i.h>
 #include <assets_icons.h>
 #include <furi.h>
 
@@ -366,10 +366,14 @@ static void text_input_view_draw_callback(Canvas* canvas, void* _model) {
     canvas_clear(canvas);
     canvas_set_color(canvas, ColorBlack);
     canvas_set_font(canvas, FontCompact);
-    FuriString* header = furi_string_alloc_set_str(locale_resource_text(model->header));
-    elements_string_fit_width(canvas, header, canvas_width(canvas) - 4);
-    canvas_draw_str(canvas, 2, 10, furi_string_get_cstr(header));
-    furi_string_free(header);
+    elements_draw_fitted_text(
+        canvas,
+        2,
+        10,
+        AlignLeft,
+        AlignBottom,
+        canvas_width(canvas) - 4,
+        locale_resource_text(model->header));
     elements_slightly_rounded_frame(canvas, 1, 12, 126, 15);
 
     canvas_set_font(canvas, FontSecondary);

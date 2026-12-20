@@ -2,7 +2,7 @@
 #include "byte_input.h"
 #include "keyboard_common.h"
 
-#include <gui/elements.h>
+#include <gui/elements_i.h>
 #include <furi.h>
 #include <assets_icons.h>
 
@@ -602,17 +602,25 @@ static void byte_input_view_draw_callback(Canvas* canvas, void* _model) {
     if(model->selected_row == -2) {
         canvas_set_font(canvas, FontCompact);
         canvas_draw_icon(canvas, 3, 1, &I_Pin_back_arrow_10x8);
-        canvas_draw_str_aligned(canvas, 16, 10, AlignLeft, AlignBottom, L10N(GuiBackToKeyboard));
+        elements_draw_fitted_text(
+            canvas,
+            16,
+            10,
+            AlignLeft,
+            AlignBottom,
+            canvas_width(canvas) - 18,
+            L10N(GuiBackToKeyboard));
         elements_button_center(canvas, L10N(CommonSave));
     } else {
         // Draw the header
         canvas_set_font(canvas, FontCompact);
-        if(model->selected_row == -1) {
-            canvas_draw_str(canvas, 10, 10, L10N(GuiMoveUpForAlternateInput));
-            canvas_draw_icon(canvas, 3, 4, &I_SmallArrowUp_3x5);
-        } else {
-            canvas_draw_str(canvas, 2, 10, locale_resource_text(model->header));
-        }
+        const bool show_hint = model->selected_row == -1;
+        const int32_t x = show_hint ? 10 : 2;
+        const char* text = show_hint ? L10N(GuiMoveUpForAlternateInput) :
+                                       locale_resource_text(model->header);
+        elements_draw_fitted_text(
+            canvas, x, 10, AlignLeft, AlignBottom, canvas_width(canvas) - x - 2, text);
+        if(show_hint) canvas_draw_icon(canvas, 3, 4, &I_SmallArrowUp_3x5);
         canvas_set_font(canvas, FontKeyboard);
         // Draw keyboard
         for(int8_t row = 0; row < keyboard_row_count; row++) {

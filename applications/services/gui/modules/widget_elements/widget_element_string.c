@@ -1,5 +1,6 @@
 #include "widget_element_i.h"
 #include "../localized_text_i.h"
+#include <gui/elements_i.h>
 
 typedef struct {
     uint8_t x;
@@ -18,8 +19,14 @@ static void gui_string_draw(Canvas* canvas, WidgetElement* element) {
     const char* text = gui_localized_text_get(&model->text);
     if(*text) {
         canvas_set_font(canvas, model->font);
-        canvas_draw_str_aligned(
-            canvas, model->x, model->y, model->horizontal, model->vertical, text);
+        elements_draw_fitted_text(
+            canvas,
+            model->x,
+            model->y,
+            model->horizontal,
+            model->vertical,
+            elements_line_width(canvas, model->horizontal, model->x),
+            text);
     }
 }
 

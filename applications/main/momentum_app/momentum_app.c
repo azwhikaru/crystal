@@ -1,5 +1,6 @@
 #include <locale/locale_strings.h>
 #include "momentum_app.h"
+#include <gui/elements.h>
 #include <string.h>
 
 static bool momentum_app_custom_event_callback(void* context, uint32_t event) {
@@ -401,34 +402,25 @@ MomentumApp* momentum_app_alloc() {
     app->dolphin_xp = stats.icounter;
     app->dolphin_angry = stats.butthurt;
 
-    // Will be "(version) (commit or date)"
-    app->version_tag = furi_string_alloc_set(version_get_version(NULL));
+    const char* version = version_get_version(NULL);
+    bool development = strcmp(version, "mntm-dev") == 0;
+    app->version_tag = furi_string_alloc_set(version);
+    furi_string_replace(app->version_tag, "mntm", "MNTM");
     size_t separator = furi_string_size(app->version_tag);
-    // Need canvas to calculate text length
+
     Canvas* canvas = gui_direct_draw_acquire(app->gui);
-    canvas_set_font(canvas, FontPrimary);
-    if(furi_string_equal(app->version_tag, "mntm-dev")) {
-        // Add space, add commit sha
-        furi_string_cat_printf(app->version_tag, " %s", version_get_githash(NULL));
-        // Make uppercase
-        for(size_t i = 0; i < furi_string_size(app->version_tag); ++i) {
-            furi_string_set_char(
-                app->version_tag, i, toupper(furi_string_get_char(app->version_tag, i)));
-        }
-        // Remove sha digits if necessary
-        while(canvas_string_width(canvas, furi_string_get_cstr(app->version_tag)) >=
-              canvas_width(canvas) - 8) {
-            furi_string_left(app->version_tag, furi_string_size(app->version_tag) - 1);
-        }
+    canvas_set_font(canvas, FontCompact);
+    size_t width = canvas_width(canvas) - 9;
+    furi_string_cat_printf(
+        app->version_tag, " %s", development ? version_get_githash(NULL) : version_get_builddate(NULL));
+    if(canvas_string_width(canvas, furi_string_get_cstr(app->version_tag)) > width) {
+        furi_string_left(app->version_tag, separator);
+        elements_string_fit_width(canvas, app->version_tag, width);
     } else {
-        // Make uppercase, add space, add build date
-        furi_string_replace(app->version_tag, "mntm", "MNTM");
-        furi_string_cat_printf(app->version_tag, " %s", version_get_builddate(NULL));
-    }
-    // Add spaces to align right
-    while(canvas_string_width(canvas, furi_string_get_cstr(app->version_tag)) <=
-          canvas_width(canvas) - 13) {
-        furi_string_replace_at(app->version_tag, separator, 0, " ");
+        size_t padding = canvas_string_width(canvas, " ");
+        while(canvas_string_width(canvas, furi_string_get_cstr(app->version_tag)) + padding <= width) {
+            furi_string_replace_at(app->version_tag, separator, 0, " ");
+        }
     }
     gui_direct_draw_release(app->gui);
 

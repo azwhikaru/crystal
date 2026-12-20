@@ -209,7 +209,7 @@
     "StorageErrorNotReady": "Storage not ready",
     "StorageErrorUnknown": "Unknown error",
     "StorageErrorUnsupported": "Unsupported action",
-    "StorageSettingsAboutInternalStorage": "About Internal Storage",
+    "StorageSettingsAboutInternalStorage": "Internal storage",
     "StorageSettingsAboutSDCard": "About SD Card",
     "StorageSettingsBenchmarkSDCard_3404e6": "Benchmark SD Card",
     "StorageSettingsCannotFormatSDCard": "Cannot Format SD Card",

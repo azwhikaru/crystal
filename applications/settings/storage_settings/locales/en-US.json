@@ -9,7 +9,7 @@
     "CommonUnknown": "Unknown",
     "DesktopKeybindWipeDevice": "Wipe Device",
     "StorageSettings02XSSVIISN": "%02X%s %s v%i.%i\nSN:%04lX %02i/%i",
-    "StorageSettingsAboutInternalStorage": "About Internal Storage",
+    "StorageSettingsAboutInternalStorage": "Internal storage",
     "StorageSettingsAboutSDCard": "About SD Card",
     "StorageSettingsAllDataWillBeLost": "All data will be lost!",
     "StorageSettingsBenchmark": "Benchmark",

@@ -14,8 +14,8 @@
     "Locale8": "8",
     "Locale9": "9",
     "LocaleBoth": "Both",
-    "LocaleButtonsVibro": "Buttons Vibro",
+    "LocaleButtonsVibro": "Key vibration",
     "LocaleRelease": "Release",
-    "LocaleVibroTrigger": "Vibro Trigger"
+    "LocaleVibroTrigger": "Vibrate on"
   }
 }

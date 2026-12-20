@@ -7,12 +7,12 @@
     "CommonDisconnectFromPCOrPhoneToUse": "Disconnect from\nPC or phone to\nuse this function.",
     "CommonNoSDCardOrAppDataFound": "No SD card or\napp data found.\nThis app will not\nwork without\nrequired files.",
     "CommonOK": "OK",
-    "U2fAuthenticationSuccessful": "Authentication successful!",
+    "U2fAuthenticationSuccessful": "Authenticated!",
     "U2fCertificateError": "Certificate error",
     "U2fConnectMeToComputer": "Connect me to computer",
     "U2fConnectToADevice": "Connect to a device",
     "U2fConnected": "Connected!",
-    "U2fPressOKToAuthenticate": "Press OK to authenticate",
+    "U2fPressOKToAuthenticate": "OK to authenticate",
     "U2fPressOKToRegister": "Press OK to register"
   }
 }

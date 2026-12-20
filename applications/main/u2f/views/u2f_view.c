@@ -2,7 +2,6 @@
 #include "u2f_view.h"
 #include <gui/elements.h>
 #include <assets_icons.h>
-#include <momentum/momentum.h>
 
 struct U2fView {
     View* view;
@@ -17,31 +16,61 @@ typedef struct {
 static void u2f_view_draw_callback(Canvas* canvas, void* _model) {
     U2fModel* model = _model;
 
-    canvas_draw_icon(canvas, 8, 14, &I_Drive_112x35);
-    canvas_set_font(canvas, FontSecondary);
+    const Icon* face;
+    const char* title;
+    bool confirm = false;
+    switch(model->display_msg) {
+    case U2fMsgNotConnected:
+        face = &I_Connect_me_62x31;
+        title = L10N(U2fConnectToADevice);
+        break;
+    case U2fMsgIdle:
+        face = &I_Connected_62x31;
+        title = L10N(U2fConnected);
+        break;
+    case U2fMsgRegister:
+        face = &I_Auth_62x31;
+        title = L10N(U2fPressOKToRegister);
+        confirm = true;
+        break;
+    case U2fMsgAuth:
+        face = &I_Auth_62x31;
+        title = L10N(U2fPressOKToAuthenticate);
+        confirm = true;
+        break;
+    case U2fMsgSuccess:
+        face = &I_Connected_62x31;
+        title = L10N(U2fAuthenticationSuccessful);
+        break;
+    case U2fMsgError:
+        face = &I_Error_62x31;
+        title = L10N(U2fCertificateError);
+        break;
+    default:
+        return;
+    }
 
-    if(model->display_msg == U2fMsgNotConnected) {
-        canvas_draw_icon(canvas, 22, 15, &I_Connect_me_62x31);
-        canvas_draw_str_aligned(canvas, 128 / 2, 3, AlignCenter, AlignTop, L10N(U2fConnectToADevice));
-    } else if(model->display_msg == U2fMsgIdle) {
-        canvas_draw_icon(canvas, 22, 15, &I_Connected_62x31);
-        canvas_draw_str_aligned(canvas, 128 / 2, 3, AlignCenter, AlignTop, L10N(U2fConnected));
-    } else if(model->display_msg == U2fMsgRegister) {
+    canvas_set_font(canvas, FontSecondary);
+    const size_t max_title_height = 12; // Leave room for the illustration and OK button.
+    if(canvas_current_font_height(canvas) > max_title_height) canvas_set_font(canvas, FontCompact);
+    const int32_t title_y = 1;
+    const int32_t center = canvas_width(canvas) / 2;
+    const int32_t drive_y = title_y + canvas_current_font_height(canvas) + 2;
+
+    FuriString* fitted = NULL;
+    if(canvas_string_width(canvas, title) > canvas_width(canvas) - 4) {
+        fitted = furi_string_alloc_set_str(title);
+        elements_string_fit_width(canvas, fitted, canvas_width(canvas) - 4);
+        title = furi_string_get_cstr(fitted);
+    }
+    canvas_draw_str_aligned(canvas, center, title_y, AlignCenter, AlignTop, title);
+    if(fitted) furi_string_free(fitted);
+
+    canvas_draw_icon(canvas, center - 56, drive_y, &I_Drive_112x35);
+    canvas_draw_icon(canvas, center - 42, drive_y + 1, face);
+    if(confirm) {
+        canvas_set_font(canvas, FontCompact);
         elements_button_center(canvas, L10N(CommonOK));
-        canvas_draw_icon(canvas, 22, 15, &I_Auth_62x31);
-        canvas_draw_str_aligned(canvas, 128 / 2, 3, AlignCenter, AlignTop, L10N(U2fPressOKToRegister));
-    } else if(model->display_msg == U2fMsgAuth) {
-        elements_button_center(canvas, L10N(CommonOK));
-        canvas_draw_icon(canvas, 22, 15, &I_Auth_62x31);
-        canvas_draw_str_aligned(
-            canvas, 128 / 2, 3, AlignCenter, AlignTop, L10N(U2fPressOKToAuthenticate));
-    } else if(model->display_msg == U2fMsgSuccess) {
-        canvas_draw_icon(canvas, 22, 15, &I_Connected_62x31);
-        canvas_draw_str_aligned(
-            canvas, 128 / 2, 3, AlignCenter, AlignTop, L10N(U2fAuthenticationSuccessful));
-    } else if(model->display_msg == U2fMsgError) {
-        canvas_draw_icon(canvas, 22, 15, &I_Error_62x31);
-        canvas_draw_str_aligned(canvas, 128 / 2, 3, AlignCenter, AlignTop, L10N(U2fCertificateError));
     }
 }
 

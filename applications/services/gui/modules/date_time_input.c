@@ -2,18 +2,16 @@
 #include "date_time_input.h"
 #include "furi_hal_rtc.h"
 #include <furi.h>
-#include <assets_icons.h>
+#include <gui/elements.h>
 
 #define get_state(m, r, c, f)                                                           \
     ((m)->editable.f ? ((m)->row == (r) && (m)->column == (c) ?                         \
                             ((m)->editing ? EditStateActiveEditing : EditStateActive) : \
                             EditStateNone) :                                            \
                        EditStateDisabled)
-#define ROW_0_Y (9)
-#define ROW_0_H (20)
-
-#define ROW_1_Y (40)
-#define ROW_1_H (20)
+#define ROW_0_Y 12
+#define ROW_1_Y 43
+#define ROW_H   18
 
 #define ROW_COUNT    2
 #define COLUMN_COUNT 3
@@ -67,14 +65,11 @@ static inline void date_time_input_draw_block(
     EditState state,
     const char* text) {
     furi_assert(canvas);
-    furi_assert(text);
-
     canvas_set_color(canvas, ColorBlack);
     if(state != EditStateDisabled) {
         if(state != EditStateNone) {
             if(state == EditStateActiveEditing) {
-                canvas_draw_icon(canvas, x + w / 2 - 2, y - 1 - 3, &I_SmallArrowUp_3x5);
-                canvas_draw_icon(canvas, x + w / 2 - 2, y + h + 1, &I_SmallArrowDown_3x5);
+                canvas_draw_line(canvas, x + w / 4, y + h + 1, x + 3 * w / 4, y + h + 1);
             }
             canvas_draw_rbox(canvas, x, y, w, h, 1);
             canvas_set_color(canvas, ColorWhite);
@@ -117,60 +112,35 @@ static inline void date_time_input_draw_text(
 static void date_time_input_draw_hour_24hr_callback(Canvas* canvas, DateTimeInputModel* model) {
     char buffer[4];
 
-    canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 0, ROW_1_Y - 2, L10N(GuiHHMMSS));
-    canvas_set_font(canvas, FontPrimary);
-
     snprintf(buffer, sizeof(buffer), "%02u", model->datetime->hour);
     date_time_input_draw_block(
-        canvas, 30, ROW_1_Y, 28, ROW_1_H, FontBigNumbers, get_state(model, 1, 0, hour), buffer);
-    canvas_draw_box(canvas, 60, ROW_1_Y + ROW_1_H - 7, 2, 2);
-    canvas_draw_box(canvas, 60, ROW_1_Y + ROW_1_H - 7 - 6, 2, 2);
+        canvas, 30, ROW_1_Y, 28, ROW_H, FontBigNumbers, get_state(model, 1, 0, hour), buffer);
+    canvas_draw_box(canvas, 60, ROW_1_Y + ROW_H - 7, 2, 2);
+    canvas_draw_box(canvas, 60, ROW_1_Y + ROW_H - 7 - 6, 2, 2);
 }
 
 static void date_time_input_draw_hour_12hr_callback(Canvas* canvas, DateTimeInputModel* model) {
     char buffer[4];
 
-    canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 0, ROW_1_Y - 2, L10N(GuiHHMMSS_ff6ffb));
-    canvas_set_font(canvas, FontPrimary);
-
     uint8_t hour = model->datetime->hour % 12;
-    // Show 12:00 instead of 00:00 for 12-hour time
     if(hour == 0) hour = 12;
 
-    // Placeholder spaces to make room for AM/PM since FontBigNumbers can't draw letters
-    date_time_input_draw_block(
-        canvas, 8, ROW_1_Y, 50, ROW_1_H, FontBigNumbers, get_state(model, 1, 0, hour), buffer);
-    canvas_draw_box(canvas, 60, ROW_1_Y + ROW_1_H - 7, 2, 2);
-    canvas_draw_box(canvas, 60, ROW_1_Y + ROW_1_H - 7 - 6, 2, 2);
+    const EditState state = get_state(model, 1, 0, hour);
+    date_time_input_draw_block(canvas, 8, ROW_1_Y, 50, ROW_H, FontBigNumbers, state, NULL);
+    canvas_draw_box(canvas, 60, ROW_1_Y + ROW_H - 7, 2, 2);
+    canvas_draw_box(canvas, 60, ROW_1_Y + ROW_H - 13, 2, 2);
 
     snprintf(buffer, sizeof(buffer), "%02u", hour);
+    date_time_input_draw_text(canvas, 8, ROW_1_Y, 25, ROW_H, FontBigNumbers, state, buffer);
     date_time_input_draw_text(
-        canvas, 8, ROW_1_Y, 30, ROW_1_H, FontBigNumbers, get_state(model, 1, 0, hour), buffer);
-
-    // The AM and PM text shift by 1 pixel so compensate to make them line up
-    if(model->datetime->hour < 12) {
-        date_time_input_draw_text(
-            canvas,
-            30,
-            ROW_1_Y + 3,
-            30,
-            ROW_1_H,
-            FontPrimary,
-            get_state(model, 1, 0, hour),
-            L10N(GuiAM));
-    } else {
-        date_time_input_draw_text(
-            canvas,
-            31,
-            ROW_1_Y + 3,
-            30,
-            ROW_1_H,
-            FontPrimary,
-            get_state(model, 1, 0, hour),
-            L10N(GuiPM));
-    }
+        canvas,
+        33,
+        ROW_1_Y,
+        24,
+        ROW_H,
+        FontCompact,
+        state,
+        model->datetime->hour < 12 ? L10N(GuiAM) : L10N(GuiPM));
 }
 
 static void date_time_input_draw_time_callback(Canvas* canvas, DateTimeInputModel* model) {
@@ -179,7 +149,16 @@ static void date_time_input_draw_time_callback(Canvas* canvas, DateTimeInputMode
     char buffer[4];
 
     // Draw hour depending on RTC time format
-    if(furi_hal_rtc_get_locale_timeformat() == FuriHalRtcLocaleTimeFormat24h) {
+    const bool is_24h = furi_hal_rtc_get_locale_timeformat() == FuriHalRtcLocaleTimeFormat24h;
+    canvas_set_font(canvas, FontCompact);
+    canvas_draw_str_aligned(
+        canvas, is_24h ? 44 : 33, ROW_1_Y - 2, AlignCenter, AlignBottom, L10N(GuiDateTimeHour));
+    canvas_draw_str_aligned(
+        canvas, 78, ROW_1_Y - 2, AlignCenter, AlignBottom, L10N(GuiDateTimeMinute));
+    canvas_draw_str_aligned(
+        canvas, 112, ROW_1_Y - 2, AlignCenter, AlignBottom, L10N(GuiDateTimeSecond));
+
+    if(is_24h) {
         date_time_input_draw_hour_24hr_callback(canvas, model);
     } else {
         date_time_input_draw_hour_12hr_callback(canvas, model);
@@ -187,13 +166,13 @@ static void date_time_input_draw_time_callback(Canvas* canvas, DateTimeInputMode
 
     snprintf(buffer, sizeof(buffer), "%02u", model->datetime->minute);
     date_time_input_draw_block(
-        canvas, 64, ROW_1_Y, 28, ROW_1_H, FontBigNumbers, get_state(model, 1, 1, minute), buffer);
-    canvas_draw_box(canvas, 94, ROW_1_Y + ROW_1_H - 7, 2, 2);
-    canvas_draw_box(canvas, 94, ROW_1_Y + ROW_1_H - 7 - 6, 2, 2);
+        canvas, 64, ROW_1_Y, 28, ROW_H, FontBigNumbers, get_state(model, 1, 1, minute), buffer);
+    canvas_draw_box(canvas, 94, ROW_1_Y + ROW_H - 7, 2, 2);
+    canvas_draw_box(canvas, 94, ROW_1_Y + ROW_H - 7 - 6, 2, 2);
 
     snprintf(buffer, sizeof(buffer), "%02u", model->datetime->second);
     date_time_input_draw_block(
-        canvas, 98, ROW_1_Y, 28, ROW_1_H, FontBigNumbers, get_state(model, 1, 2, second), buffer);
+        canvas, 98, ROW_1_Y, 28, ROW_H, FontBigNumbers, get_state(model, 1, 2, second), buffer);
 }
 
 static void date_time_input_draw_date_callback(Canvas* canvas, DateTimeInputModel* model) {
@@ -201,20 +180,24 @@ static void date_time_input_draw_date_callback(Canvas* canvas, DateTimeInputMode
 
     char buffer[6];
 
-    canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 0, ROW_0_Y - 2, L10N(GuiYYYYMMD));
-    canvas_set_font(canvas, FontPrimary);
+    canvas_set_font(canvas, FontCompact);
+    canvas_draw_str_aligned(
+        canvas, 30, ROW_0_Y - 2, AlignCenter, AlignBottom, L10N(GuiDateTimeYear));
+    canvas_draw_str_aligned(
+        canvas, 78, ROW_0_Y - 2, AlignCenter, AlignBottom, L10N(GuiDateTimeMonth));
+    canvas_draw_str_aligned(
+        canvas, 112, ROW_0_Y - 2, AlignCenter, AlignBottom, L10N(GuiDateTimeDay));
     snprintf(buffer, sizeof(buffer), "%04u", model->datetime->year);
     date_time_input_draw_block(
-        canvas, 2, ROW_0_Y, 56, ROW_0_H, FontBigNumbers, get_state(model, 0, 0, year), buffer);
+        canvas, 2, ROW_0_Y, 56, ROW_H, FontBigNumbers, get_state(model, 0, 0, year), buffer);
     snprintf(buffer, sizeof(buffer), "%02u", model->datetime->month);
     date_time_input_draw_block(
-        canvas, 64, ROW_0_Y, 28, ROW_0_H, FontBigNumbers, get_state(model, 0, 1, month), buffer);
-    canvas_draw_box(canvas, 64 - 5, ROW_0_Y + (ROW_0_H / 2), 4, 2);
+        canvas, 64, ROW_0_Y, 28, ROW_H, FontBigNumbers, get_state(model, 0, 1, month), buffer);
+    canvas_draw_box(canvas, 64 - 5, ROW_0_Y + (ROW_H / 2), 4, 2);
     snprintf(buffer, sizeof(buffer), "%02u", model->datetime->day);
     date_time_input_draw_block(
-        canvas, 98, ROW_0_Y, 28, ROW_0_H, FontBigNumbers, get_state(model, 0, 2, day), buffer);
-    canvas_draw_box(canvas, 98 - 5, ROW_0_Y + (ROW_0_H / 2), 4, 2);
+        canvas, 98, ROW_0_Y, 28, ROW_H, FontBigNumbers, get_state(model, 0, 2, day), buffer);
+    canvas_draw_box(canvas, 98 - 5, ROW_0_Y + (ROW_H / 2), 4, 2);
 }
 
 static void date_time_input_view_draw_callback(Canvas* canvas, void* _model) {

@@ -174,7 +174,6 @@ bool infrared_scene_rpc_on_event(void* context, SceneManagerEvent event) {
             event.event == InfraredCustomEventTypeRpcExit ||
             event.event == InfraredCustomEventTypeRpcSessionClose ||
             event.event == InfraredCustomEventTypePopupClosed) {
-            scene_manager_stop(infrared->scene_manager);
             view_dispatcher_stop(infrared->view_dispatcher);
 
             if(event.event == InfraredCustomEventTypeRpcExit) {

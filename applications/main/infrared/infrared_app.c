@@ -242,6 +242,15 @@ static void infrared_free(InfraredApp* infrared) {
     furi_thread_join(infrared->task_thread);
     furi_thread_free(infrared->task_thread);
 
+    // A loader exit stops the event loop while the current scene is still active.
+    infrared_tx_stop(infrared);
+    if(infrared_brute_force_is_started(infrared->brute_force)) {
+        infrared_brute_force_stop(infrared->brute_force);
+    }
+    scene_manager_stop(infrared->scene_manager);
+    infrared_set_tx_pin(infrared, FuriHalInfraredTxPinInternal);
+    infrared_enable_otg(infrared, false);
+
     ViewDispatcher* view_dispatcher = infrared->view_dispatcher;
     InfraredAppState* app_state = &infrared->app_state;
 
@@ -603,6 +612,7 @@ int32_t infrared_app(void* p) {
                                          L10N(InfraredFailedToLoadS_54fc3b);
 
                 infrared_show_error_message(infrared, format, file_path);
+                infrared_free(infrared);
                 return -1;
             }
 
@@ -626,8 +636,6 @@ int32_t infrared_app(void* p) {
 
     view_dispatcher_run(infrared->view_dispatcher);
 
-    infrared_set_tx_pin(infrared, FuriHalInfraredTxPinInternal);
-    infrared_enable_otg(infrared, false);
     infrared_free(infrared);
 
     return 0;

@@ -9,6 +9,7 @@ from pathlib import Path
 from locale_resources import CHINESE, DEFAULT_LANGUAGE, discover_catalogs
 
 INDEX_MAGIC = b"ZPX1"
+DEFAULT_METRICS = bytes((12, 11, 11, 0, 255))
 INDEX_ENTRY = struct.Struct("<IBBBbb3x")
 EXTRA_CHARACTERS = (
     "你好世界汉化汉字中文测试文件目录设置简体繁體日本語かなカナ"
@@ -109,20 +110,26 @@ def write_builtin(path, glyphs, codepoints):
     data = bytearray()
     offsets = []
     records = {}
-    metrics = {}
+    metrics = {DEFAULT_METRICS: 0}
     for code in codes:
         _, advance, width, height, x, y, bitmap = glyphs[code]
         metrics_record = struct.pack("<BBBbb", advance, width, height, x, y)
         metrics_index = metrics.setdefault(metrics_record, len(metrics))
         if metrics_index > 255:
             raise ValueError("The built-in glyph metrics exceed the one-byte index")
-        record = bytes([metrics_index]) + pack_bitmap(width, height, bitmap)
+        # The offset marks the common full-width cell in its high bit.
+        # These records start directly with pixels.
+        pixels = pack_bitmap(width, height, bitmap)
+        record = bytes([metrics_index]) + pixels
         if record not in records:
-            records[record] = len(data)
-            data.extend(record)
+            offset = len(data)
+            if offset >= 0x8000:
+                raise ValueError("The built-in glyph cache exceeds its 15-bit index capacity")
+            records[record] = offset if metrics_index else offset | 0x8000
+            data.extend(record if metrics_index else pixels)
         offsets.append(records[record])
-    if len(data) > 0x10000:
-        raise ValueError("The built-in glyph cache exceeds its 16-bit index capacity")
+    if len(data) > 0x8000:
+        raise ValueError("The built-in glyph cache exceeds its 15-bit index capacity")
 
     # Adjacent glyphs share the high bytes of their Unicode codepoint.
     # Keep an end index per occupied page and only one byte per glyph.

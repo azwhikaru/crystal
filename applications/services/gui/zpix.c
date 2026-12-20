@@ -70,9 +70,11 @@ static bool zpix_builtin_lookup(uint32_t codepoint, ZpixGlyph* glyph) {
         }
     }
     if(left == end || zpix_builtin_codes[left] != code) return false;
-    const uint8_t* data = zpix_builtin_data + zpix_builtin_offsets[left];
-    zpix_read_metrics(zpix_builtin_metrics + 5 * data[0], glyph);
-    zpix_unpack_bitmap(data + 1, glyph);
+    const uint16_t offset = zpix_builtin_offsets[left];
+    const uint8_t* data = zpix_builtin_data + (offset & 0x7FFFu);
+    const uint8_t metrics = (offset & 0x8000u) ? 0 : *data++;
+    zpix_read_metrics(zpix_builtin_metrics + 5 * metrics, glyph);
+    zpix_unpack_bitmap(data, glyph);
     return true;
 }
 

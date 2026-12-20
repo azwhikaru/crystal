@@ -65,8 +65,19 @@ change-notification details.
 - Check the 128 × 64 landscape display and any 64 × 128 portrait views.
   Measure text in pixels with the selected font. Reserve room for icons,
   scrollbars, selection frames, and soft keys.
-- Use a bounded one-line field or a measured text box where appropriate.
-  `FontCompact` selects Zpix even when an asset pack supplies other fonts.
+- Pass the complete label to the control. Selected menu items and settings
+  values scroll through whole glyphs inside their allotted width. An
+  unselected row previews the leading characters. Verify the last glyph
+  and the reset when focus moves. Reserve the icon, arrow, and scrollbar
+  columns before passing a width to the renderer.
+- For your own one-line field, use `elements_draw_fitted_text()` with an
+  explicit pixel budget or `elements_scrollable_text_line()` with
+  `ELEMENTS_TEXT_SCROLL_AUTO`. The GUI refreshes while displayed text
+  needs animation. For multiline dialogs, use a bounded text area and
+  allow overflow to advance through complete pages. Shared locked-item
+  and validation notices support Up and Down when a scrollbar is shown.
+  Press OK or Back to close a notice. Use `FontCompact` to select Zpix
+  even when an asset pack supplies other fonts.
   Give Zpix 12 pixels for the line plus any space needed around the text.
   Standard settings and submenus use 16-pixel rows in every language.
   Check the first row, last visible row, and selection after scrolling.

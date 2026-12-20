@@ -12,12 +12,13 @@ from locale_resources import DEFAULT_LANGUAGE
 # the arguments of the call. Anchors use the 128-pixel maximum display width.
 BOXES = {
     "elements_text_box": (3, 4, "wrap"),
-    "elements_draw_fitted_text": (5, None, "line"),
+    "elements_draw_fitted_text": (5, None, "scroll"),
+    "elements_draw_scroll_text": (4, None, "scroll"),
     "widget_add_text_box_element": (3, 4, "wrap"),
     "widget_add_text_scroll_element": (3, None, "scroll"),
     "elements_scrollable_text_line": (3, None, "scroll"),
     "elements_scrollable_text_line_centered": (3, None, "scroll"),
-    "button_panel_add_centered_label": (3, None, "line"),
+    "button_panel_add_centered_label": (3, None, "scroll"),
     "button_panel_add_text_item": (6, 7, "line"),
 }
 ANCHORS = {
@@ -27,7 +28,7 @@ ANCHORS = {
     "elements_multiline_text_aligned": (1, 3, "wrap"),
     "elements_multiline_text_bounded": (1, 3, "wrap"),
     "elements_multiline_text_framed": (1, None, "raw"),
-    "widget_add_string_element": (1, 3, "line"),
+    "widget_add_string_element": (1, 3, "scroll"),
     "widget_add_string_multiline_element": (1, 3, "wrap"),
     "dialog_message_set_header": (2, 4, "wrap"),
     "dialog_message_set_text": (2, 4, "wrap"),
@@ -182,12 +183,16 @@ class TextLayoutAudit:
                     pixels, lines, widest_glyph = metrics
                     counts["measured"] += 1
                     result = None
-                    if widest_glyph > width or (height is not None and 12 * lines > height):
+                    paginates = base in ("elements_text_box", "widget_add_text_box_element") and (
+                        expression(tokens, args, 8) == "true"
+                    )
+                    if widest_glyph > width or (height is not None and 12 * lines > height and
+                                                not paginates):
                         result = "exceeds_area"
                     elif pixels > width:
                         result = {"raw": "edge_overflow", "line": "shortened",
                                   "wrap": "wrapped", "scroll": None}[mode]
-                    elif mode in ("raw", "line") and base not in (
+                    elif mode in ("raw", "line", "scroll") and base not in (
                         "elements_multiline_text", "elements_multiline_text_framed"
                     ) and "\n" in text:
                         result = "multiline_in_single_line"

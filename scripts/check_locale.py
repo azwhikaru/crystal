@@ -79,6 +79,8 @@ UI_TEXT_ARGUMENTS = {
     "elements_multiline_text_aligned": (5,),
     "elements_multiline_text_bounded": (6,),
     "elements_draw_fitted_text": (6,),
+    "elements_draw_scroll_text": (5,),
+    "elements_button_bounded": (1,),
     "elements_bubble_str": (3,),
     "elements_scrollable_text_line": (4,),
     "elements_scrollable_text_line_centered": (4,),

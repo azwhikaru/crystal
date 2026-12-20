@@ -144,6 +144,20 @@ Declare `fap_file_assets="files"` and `cdefines=["LOCALE_APP_CATALOG"]`
 in the manifest. Keep `locale_app_ids.h` on the app's include path. The
 generated `files/locales/` directory goes into the package.
 
+## Fit localized text on the LCD
+
+Pass the complete UTF-8 label to menus and widgets so the shared controls
+can reveal overflow. Focus a list item to read the rest of a long label.
+With custom rendering, reserve space for icons and pass the remaining
+pixel width to `elements_scrollable_text_line()` or its centered variant.
+Use `ELEMENTS_TEXT_SCROLL_AUTO` for automatic scrolling in a GUI view.
+The legacy ellipsis argument is retained in the SDK signature.
+
+Use `widget_add_text_box_element()` with pagination enabled for
+multiline text that can exceed its region. Leave room for captions
+when placing text beside artwork. Use a text-scroll widget for longer
+copy that needs manual navigation.
+
 ## Verify a release
 
 1. Build with the release SDK and launch the FAP in English and
@@ -152,6 +166,8 @@ generated `files/locales/` directory goes into the package.
    12-pixel line for Zpix. Check the first and last pixel rows of the
    text, and leave at least two clear rows below an icon before drawing
    its caption. Measure the layout on the emulator's LCD at native size.
+   Check the beginning and the end of a scrolling label, the initial
+   position after changing selection, and the final page of a notice.
 2. Install a matching test system pack on an emulator card, select its
    language in **Settings → System → Language**, and reopen the app.
    Check its translations and English fallback. The Locale Example has

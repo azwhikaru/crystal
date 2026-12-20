@@ -1067,8 +1067,13 @@ void gui_list_draw_locked(Canvas* canvas, GuiListNotice* notice, const char* tex
     const size_t first = (notice->page - 1) * rows;
     const int32_t visible = MIN(rows, lines - first);
 
+    if(draw_icon && momentum_settings.popup_overlay) canvas_draw_overlay(canvas);
     canvas_set_color(canvas, ColorWhite);
-    canvas_draw_box(canvas, margin, margin, width, height);
+    if(draw_icon) {
+        canvas_draw_box(canvas, margin, margin, width, height);
+    } else {
+        canvas_draw_box(canvas, 0, 0, canvas_width(canvas), canvas_height(canvas));
+    }
     canvas_set_color(canvas, ColorBlack);
     canvas_draw_rframe(canvas, margin, margin, width, height, 3);
     canvas_draw_rframe(canvas, margin + 1, margin + 1, width - 2, height - 2, 2);

@@ -8,7 +8,6 @@
 #include <assets_icons.h>
 #include <m-array.h>
 #include <stdint.h>
-#include <momentum/settings.h>
 
 struct VariableItem {
     GuiLocalizedText label;
@@ -145,9 +144,6 @@ static void variable_item_list_draw_callback(Canvas* canvas, void* _model) {
     elements_scrollbar(canvas, model->position, VariableItemArray_size(model->items));
 
     if(model->notice.page && model->position < VariableItemArray_size(model->items)) {
-        if(momentum_settings.popup_overlay) {
-            canvas_draw_overlay(canvas);
-        }
         gui_list_draw_locked(
             canvas,
             &model->notice,

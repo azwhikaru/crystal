@@ -154,6 +154,8 @@ persistence. For characters outside Zpix, use the
    affected apps and plugins. Use the updater and SD resources from the
    same revision as the DFU.
 4. Boot a clean emulator device and upgrade a copy of an older device.
+   Compare the clean card to the update archive before launch. Save the
+   booted commit and capture evidence against the firmware and card used.
    Check startup, language changes, persistence, partial translations,
    core screens with the card removed, and the rebuilt app packages.
    Check the LCD in both languages and record any hardware-only paths.

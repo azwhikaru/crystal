@@ -156,6 +156,14 @@ SDK exports before calling a firmware-internal drawing helper from a FAP.
 Use a reusable `FuriString` for several immediate draw calls when a busy
 view repeatedly formats small values.
 
+Keep names embedded in artwork and data tables in the app's catalog.
+The Resistance Calculator draws its readout labels and color names around
+the resistor graphic. The Pomodoro guide draws localized copy beside the
+QR code. Tuning Fork stores instrument and tuning resource references
+alongside the pitch data. Keep scale names, frequencies, or other data
+needed by the program in their native representation and format a
+separate display string.
+
 Build the text budget around the longest expected formatted value.
 Check sign, precision, units, maximum counts, and late-arriving data.
 For a dashboard, budget each value and heading independently. Keep
@@ -209,9 +217,14 @@ Each candidate needs review in context. Dynamic values, text baked
 into artwork, orientation, and overlap between independently drawn
 controls require LCD checks.
 
-Record the exact package, entry point, and states exercised on screen.
-For a synthetic fixture, record which shared behavior it verifies. A
-valid package or passing fixture leaves the other screens to be verified.
+Record the exact package, entry route, language, and states exercised.
+Distinguish an entry-screen capture from a run that exercises settings,
+input, results, and error paths. Link each run to screenshots at LCD
+resolution and to the package hash. Carry an earlier run forward only
+when the package is byte-identical and the shared renderer, fonts, and
+resources used by that run still match. Reproduce hardware-dependent
+screens with a fixture where the emulator can model the device and
+record which behavior still needs hardware.
 
 Open an app through the routes people use, including firmware shortcuts.
 For Nightstand Clock, short-press Left on the desktop. Press OK to start

@@ -358,6 +358,19 @@ static bool locale_simplified_chinese(const char* tag) {
            strcmp(tag, "zh-Hans") == 0 || strncmp(tag, "zh-Hans-", 8) == 0;
 }
 
+uint8_t locale_app_tag_priority(const char* requested, const char* candidate) {
+    if(strcmp(requested, candidate) == 0) return LOCALE_TAG_SIZE + 2;
+
+    const size_t length = strlen(candidate);
+    if(strncmp(requested, candidate, length) == 0 && requested[length] == '-') {
+        return length + 2;
+    }
+    if(strcmp(candidate, LOCALE_CHINESE_TAG) == 0 && locale_simplified_chinese(requested)) {
+        return 2;
+    }
+    return strcmp(candidate, LOCALE_DEFAULT_TAG) == 0;
+}
+
 static char* locale_read_external(
     LocaleResource resource,
     const char* requested,

@@ -5,6 +5,7 @@ import argparse
 import ast
 import io
 import json
+import struct
 import sys
 import tarfile
 import tempfile
@@ -16,7 +17,7 @@ from pathlib import Path, PurePosixPath
 from check_locale import (
     CATALOG, ROOT, check_source, collect_catalogs, native_sources, resources_for, source_files,
 )
-from locale_pack import write_pack
+from locale_pack import app_display_names, write_pack
 from locale_resources import CHINESE, domain_id, merge_catalogs, read_catalog
 from text_layout_audit import TextLayoutAudit, overflow_counts
 
@@ -79,7 +80,31 @@ def scan_manifest(path, catalogs, firmware, layout):
     return {"source_files": len(files), "candidates": findings}
 
 
-def check_embedded_packs(appid, app, binary, workdir, errors):
+def elf_section(content, name):
+    header = struct.Struct("<16sHHIIIIIHHHHHH")
+    section = struct.Struct("<10I")
+    fields = header.unpack_from(content)
+    if fields[0][:7] != b"\x7fELF\x01\x01\x01":
+        raise ValueError("expected a little-endian 32-bit ELF package")
+    table, size, count, strings = fields[6], fields[11], fields[12], fields[13]
+    if size != section.size or strings >= count or table + size * count > len(content):
+        raise ValueError("invalid ELF section table")
+    headers = [section.unpack_from(content, table + i * size) for i in range(count)]
+    names_offset, names_size = headers[strings][4:6]
+    if names_offset + names_size > len(content):
+        raise ValueError("invalid ELF section names")
+    names = content[names_offset : names_offset + names_size]
+    for fields in headers:
+        index, offset, length = fields[0], fields[4], fields[5]
+        if names[index:].split(b"\0", 1)[0] != name:
+            continue
+        if offset + length > len(content):
+            raise ValueError("invalid ELF section extent")
+        return content[offset : offset + length]
+    return b""
+
+
+def check_embedded_packs(appid, app, binary, workdir, errors, is_fap):
     catalog = read_catalog(app.locales)
     if catalog.scope != "app":
         raise ValueError(f"{app.locales}: expected an app catalog")
@@ -92,6 +117,9 @@ def check_embedded_packs(appid, app, binary, workdir, errors):
             languages.append(tag)
         else:
             errors.append(f"{appid}: packaged {tag} data is missing or stale")
+    if is_fap and (expected := app_display_names(catalog)):
+        if elf_section(binary, b".fapnames") != expected:
+            errors.append(f"{appid}: display-name metadata is missing or stale")
     zh = catalog.languages.get(CHINESE)
     fallback = sorted(catalog.default.keys() - (zh.messages.keys() if zh else set()))
     return {"pack_languages": languages, "zh_cn_fallback_keys": fallback}
@@ -136,7 +164,8 @@ def audit(archive_path):
                 info["locale_parent"] = app.locale_parent
             elif app.locales:
                 with archive.extractfile(member) as stream:
-                    info.update(check_embedded_packs(appid, app, stream.read(), root, errors))
+                    info.update(check_embedded_packs(
+                        appid, app, stream.read(), root, errors, suffix == ".fap"))
             packages[package] = info
 
     if not packages:

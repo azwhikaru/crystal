@@ -2,6 +2,7 @@
   "language": "fr-FR",
   "name": "Français",
   "messages": {
+    "AppName": "Exemple de langue",
     "ExampleActiveLanguage": "Langue : %s",
     "ExampleGreeting": "Bonjour !",
     "ExampleTitle": "Langues"

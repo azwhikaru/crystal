@@ -14,12 +14,9 @@ static bool fap_selector_item_callback(
     FuriString* item_name) {
     UNUSED(context);
     Storage* storage = furi_record_open(RECORD_STORAGE);
-    bool success = flipper_application_load_name_and_icon(file_path, storage, icon_ptr, item_name);
+    bool success =
+        flipper_application_load_display_name_and_icon(file_path, storage, icon_ptr, item_name);
     furi_record_close(RECORD_STORAGE);
-    if(success) {
-        LocaleResource label = locale_app_ref(furi_string_get_cstr(item_name));
-        if(label.id) furi_string_set_str(item_name, locale_resource_text(label));
-    }
     return success;
 }
 

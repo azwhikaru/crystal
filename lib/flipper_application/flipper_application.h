@@ -155,6 +155,13 @@ bool flipper_application_load_name_and_icon(
     uint8_t** icon_ptr,
     FuriString* item_name);
 
+/** Read browser metadata, using the system locale for the package name. */
+bool flipper_application_load_display_name_and_icon(
+    FuriString* path,
+    Storage* storage,
+    uint8_t** icon_ptr,
+    FuriString* item_name);
+
 #ifdef __cplusplus
 }
 #endif

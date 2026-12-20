@@ -91,6 +91,7 @@ class FlipperApplication:
     _assets_dirs: List[object] = field(default_factory=list)
     _section_fapmeta: Optional[object] = None
     _section_fapfileassets: Optional[object] = None
+    _section_fapnames: Optional[object] = None
 
     @property
     def embeds_plugins(self):

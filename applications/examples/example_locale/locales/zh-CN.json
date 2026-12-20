@@ -2,6 +2,7 @@
   "language": "zh-CN",
   "name": "中文",
   "messages": {
+    "AppName": "多语言示例",
     "ExampleActiveLanguage": "语言：%s",
     "ExampleFallback": "回退文字",
     "ExampleGreeting": "你好！",

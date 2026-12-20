@@ -7,7 +7,8 @@ import SCons.Warnings
 from ansi.color import fg
 from fbt.appmanifest import FlipperApplication, FlipperAppType, FlipperManifestException
 from fbt.elfmanifest import assemble_manifest_data
-from locale_resources import catalog_sources
+from locale_pack import APP_NAME_KEY
+from locale_resources import catalog_sources, read_catalog
 from fbt.fapassets import FileBundler
 from fbt.sdk.cache import SdkCache
 from fbt.util import resolve_real_dir_node
@@ -18,6 +19,7 @@ from SCons.Node.FS import Entry, File
 
 _FAP_META_SECTION = ".fapmeta"
 _FAP_FILEASSETS_SECTION = ".fapassets"
+_FAP_NAMES_SECTION = ".fapnames"
 
 
 @dataclass
@@ -138,6 +140,12 @@ class AppBuilder:
             })
             targets.extend(pack_dir.File(tag + ".l10n") for tag in language_files)
             command += ["app", "--output", self.locale_assets_dir.abspath]
+            if (self.app.apptype != FlipperAppType.PLUGIN
+                    and APP_NAME_KEY in read_catalog(pathlib.Path(source_dir.abspath)).default):
+                names = self.app_work_dir.File(_FAP_NAMES_SECTION)
+                self.app._section_fapnames = names
+                targets.append(names)
+                command += ["--display-names", names.abspath]
 
         command += [
             "--source", source_dir.abspath,
@@ -578,6 +586,16 @@ def generate_embed_app_metadata_actions(source, target, env, for_signature):
                 "${_FAP_FILEASSETS_SECTION}=${APP._section_fapfileassets}",
                 "--set-section-flags",
                 "${_FAP_FILEASSETS_SECTION}=contents,noload,readonly,data",
+            )
+        )
+
+    if app._section_fapnames:
+        objcopy_args.extend(
+            (
+                "--add-section",
+                _FAP_NAMES_SECTION + "=${APP._section_fapnames}",
+                "--set-section-flags",
+                _FAP_NAMES_SECTION + "=contents,noload,readonly,data",
             )
         )
 

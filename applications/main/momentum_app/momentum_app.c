@@ -186,7 +186,8 @@ void momentum_app_push_mainmenu_app(MomentumApp* app, FuriString* exe) {
     if(furi_string_start_with(exe, "/")) {
         uint8_t unused_icon[FAP_MANIFEST_MAX_ICON_SIZE];
         uint8_t* unused_icon_ptr = unused_icon;
-        if(!flipper_application_load_name_and_icon(exe, app->storage, &unused_icon_ptr, label)) {
+        if(!flipper_application_load_display_name_and_icon(
+               exe, app->storage, &unused_icon_ptr, label)) {
             const char* end = strrchr(furi_string_get_cstr(exe), '/');
             furi_string_set(label, end ? end + 1 : furi_string_get_cstr(exe));
         }

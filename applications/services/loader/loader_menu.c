@@ -247,7 +247,7 @@ bool loader_menu_load_fap_meta(
     const Icon** icon) {
     *icon = NULL;
     uint8_t* icon_buf = malloc(CUSTOM_ICON_MAX_SIZE);
-    if(!flipper_application_load_name_and_icon(path, storage, &icon_buf, name)) {
+    if(!flipper_application_load_display_name_and_icon(path, storage, &icon_buf, name)) {
         free(icon_buf);
         icon_buf = NULL;
         return false;

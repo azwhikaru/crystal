@@ -70,6 +70,21 @@ boundary. For example, the Infrared app can display a translated label
 for `Vol_up` while using the original token to identify the signal.
 User-authored names can pass through as text.
 
+## Localize the name in the launcher
+
+Add the optional `AppName` key to `en-US.json` and translate it in
+each language catalog. Use a single line of 1 to 95 UTF-8 bytes. The
+firmware build and matching SDK place these translations in a
+small FAP metadata section. The app browser, Archive, and menu pickers
+can display the name before the app loads. The installed path and
+manifest name remain the app's identity for launch and existing clients.
+The browser checks the system language, its parent tags, and the English
+package entry. Packages that predate this metadata keep their normal
+name lookup.
+
+Use `L10N(AppName)` when the title inside the app has the same wording.
+Keep specific screen titles in their own keys.
+
 ## Choose an API by lifetime
 
 ```c

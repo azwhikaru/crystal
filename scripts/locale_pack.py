@@ -19,6 +19,10 @@ HEADER = struct.Struct("<4sHHIIII32s48s")
 ENTRY = struct.Struct("<IIHHI")
 MAX_SLOTS = 65536
 MAX_PROBES = 64
+APP_NAME_KEY = "AppName"
+APP_NAME_MAGIC = b"FNM1"
+APP_NAME_MAX_BYTES = 95
+APP_NAMES_SECTION_MAX_BYTES = 8192
 
 
 def write_pack(path, domain, language):
@@ -80,13 +84,37 @@ def write_ids(path, messages, domain=None):
     path.write_text("\n".join(lines) + "\n", encoding="ascii")
 
 
-def write_app(directory, domain, output, header):
+def app_display_names(catalog):
+    """Serialize optional launcher names independently of the UI packs."""
+    if APP_NAME_KEY not in catalog.default:
+        return b""
+
+    data = bytearray(APP_NAME_MAGIC)
+    for tag, language in sorted(catalog.languages.items()):
+        if APP_NAME_KEY not in language.messages:
+            continue
+        name = language.messages[APP_NAME_KEY]
+        encoded = name.encode("utf-8")
+        if (not encoded or len(encoded) > APP_NAME_MAX_BYTES or name.strip() != name
+                or any(ord(char) < 32 or ord(char) == 127 for char in name)):
+            raise ValueError(f"{tag}: {APP_NAME_KEY} must be a single line of 1-95 UTF-8 bytes")
+        code = tag.encode("ascii")
+        data.extend((len(code) + 1, len(encoded) + 1))
+        data.extend(code + b"\0" + encoded + b"\0")
+    return bytes(data)
+
+
+def write_app(directory, domain, output, header, display_names=None):
     catalog = read_catalog(directory)
     if catalog.scope != "app":
         raise ValueError(f"{directory}: app catalogs must use app scope")
     identifier = domain_id(domain)
     if identifier == 0:
         raise ValueError("system is reserved for firmware resources")
+    names = app_display_names(catalog)
+    if display_names is not None:
+        display_names.parent.mkdir(parents=True, exist_ok=True)
+        display_names.write_bytes(names)
     write_ids(header, catalog.default, identifier)
     pack_dir = output / "locales"
     pack_dir.mkdir(parents=True, exist_ok=True)
@@ -156,6 +184,7 @@ def main():
     app.add_argument("--domain", required=True)
     app.add_argument("--output", type=Path, required=True)
     app.add_argument("--header", type=Path, required=True)
+    app.add_argument("--display-names", type=Path)
     ids = commands.add_parser("ids", help="build only the ID header for an embedded plugin")
     ids.add_argument("--source", type=Path, required=True)
     ids.add_argument("--domain", required=True)
@@ -181,7 +210,7 @@ def main():
     font.add_argument("--output", type=Path, required=True, help="directory copied to /ext/locales")
     args = parser.parse_args()
     if args.command == "app":
-        write_app(args.source, args.domain, args.output, args.header)
+        write_app(args.source, args.domain, args.output, args.header, args.display_names)
     elif args.command == "ids":
         catalog = read_catalog(args.source)
         if catalog.scope != "app":

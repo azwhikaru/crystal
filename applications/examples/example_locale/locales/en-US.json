@@ -2,6 +2,7 @@
   "language": "en-US",
   "name": "English",
   "messages": {
+    "AppName": "Locale demo",
     "ExampleActiveLanguage": "Tag: %s",
     "ExampleFallback": "Fallback label",
     "ExampleGreeting": "Hello!",

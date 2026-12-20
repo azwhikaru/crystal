@@ -298,8 +298,7 @@ static void draw_list_item(
         if(file_type == ArchiveFileTypeApplication) {
             if(file->custom_icon_data) {
                 custom_icon_data = file->custom_icon_data;
-                furi_string_set_str(str_buf, locale_resource_text(
-                    locale_app_ref(furi_string_get_cstr(file->custom_name))));
+                furi_string_set(str_buf, file->custom_name);
             } else {
                 file_type = ArchiveFileTypeUnknown;
                 path_extract_filename(file->path, str_buf, !ext);

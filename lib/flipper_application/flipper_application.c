@@ -6,6 +6,7 @@
 #include <storage/storage_processing.h>
 #ifndef FURI_RAM_EXEC
 #include <locale/locale_resource_i.h>
+#include <toolbox/utf8.h>
 #endif
 
 #include <m-list.h>
@@ -366,11 +367,79 @@ const FlipperAppPluginDescriptor*
     return lib_descriptor;
 }
 
-bool flipper_application_load_name_and_icon(
+#ifndef FURI_RAM_EXEC
+#define FAP_NAMES_TEXT_SIZE 96
+
+static bool flipper_application_read_display_name(
+    File* file,
+    size_t offset,
+    size_t size,
+    void* context) {
+    char magic[4];
+    if(size < sizeof(magic) || size > 8192 || size > UINT32_MAX - offset ||
+       (uint64_t)offset + size > storage_file_size(file) ||
+       !storage_file_seek(file, offset, true) ||
+       storage_file_read(file, magic, sizeof(magic)) != sizeof(magic) ||
+       memcmp(magic, "FNM1", sizeof(magic)) != 0) {
+        return false;
+    }
+
+    char requested[LOCALE_TAG_SIZE];
+    locale_get_tag(requested);
+    const size_t end = offset + size;
+    size_t position = offset + sizeof(magic);
+    uint8_t best_priority = 0;
+    uint8_t best_length = 0;
+    size_t best_offset = 0;
+    while(position < end) {
+        uint8_t lengths[2];
+        char tag[LOCALE_TAG_SIZE];
+        if(end - position < sizeof(lengths) || !storage_file_seek(file, position, true) ||
+           storage_file_read(file, lengths, sizeof(lengths)) != sizeof(lengths)) {
+            return false;
+        }
+        position += sizeof(lengths);
+        const uint8_t tag_length = lengths[0];
+        const uint8_t name_length = lengths[1];
+        if(tag_length < 3 || tag_length > sizeof(tag) || name_length < 2 ||
+           name_length > FAP_NAMES_TEXT_SIZE || (size_t)tag_length + name_length > end - position ||
+           storage_file_read(file, tag, tag_length) != tag_length ||
+           strnlen(tag, tag_length) != (size_t)tag_length - 1) {
+            return false;
+        }
+
+        const uint8_t priority = locale_app_tag_priority(requested, tag);
+        if(priority > best_priority) {
+            best_priority = priority;
+            best_offset = position + tag_length;
+            best_length = name_length;
+        }
+        position += tag_length + name_length;
+    }
+
+    char name[FAP_NAMES_TEXT_SIZE];
+    if(!best_length || !storage_file_seek(file, best_offset, true) ||
+       storage_file_read(file, name, best_length) != best_length ||
+       strnlen(name, best_length) != (size_t)best_length - 1) {
+        return false;
+    }
+    for(const char* cursor = name; *cursor;) {
+        const uint32_t codepoint = utf8_next(&cursor);
+        if(codepoint == UTF8_INVALID_CODEPOINT || codepoint < ' ' || codepoint == 127) {
+            return false;
+        }
+    }
+    furi_string_set_str(context, name);
+    return true;
+}
+#endif
+
+static bool flipper_application_load_browser_info(
     FuriString* path,
     Storage* storage,
     uint8_t** icon_ptr,
-    FuriString* item_name) {
+    FuriString* item_name,
+    bool localize) {
     furi_check(path);
     furi_check(storage);
     furi_check(icon_ptr);
@@ -399,7 +468,21 @@ bool flipper_application_load_name_and_icon(
             if(manifest->has_icon) {
                 memcpy(*icon_ptr, manifest->icon, FAP_MANIFEST_MAX_ICON_SIZE);
             }
-            furi_string_set(item_name, manifest->name);
+            char fallback[sizeof(manifest->name) + 1];
+            memcpy(fallback, manifest->name, sizeof(manifest->name));
+            fallback[sizeof(manifest->name)] = 0;
+            furi_string_set(item_name, fallback);
+#ifndef FURI_RAM_EXEC
+            if(localize &&
+               elf_process_section(
+                   app->elf, ".fapnames", flipper_application_read_display_name, item_name) !=
+                   ElfProcessSectionResultSuccess) {
+                LocaleResource label = locale_app_ref(fallback);
+                if(label.id) furi_string_set_str(item_name, locale_resource_text(label));
+            }
+#else
+            UNUSED(localize);
+#endif
             load_success = true;
         } else {
             FURI_LOG_E(TAG, "Failed to preload %s", furi_string_get_cstr(path));
@@ -419,4 +502,20 @@ bool flipper_application_load_name_and_icon(
     }
 
     return load_success;
+}
+
+bool flipper_application_load_name_and_icon(
+    FuriString* path,
+    Storage* storage,
+    uint8_t** icon_ptr,
+    FuriString* item_name) {
+    return flipper_application_load_browser_info(path, storage, icon_ptr, item_name, false);
+}
+
+bool flipper_application_load_display_name_and_icon(
+    FuriString* path,
+    Storage* storage,
+    uint8_t** icon_ptr,
+    FuriString* item_name) {
+    return flipper_application_load_browser_info(path, storage, icon_ptr, item_name, true);
 }

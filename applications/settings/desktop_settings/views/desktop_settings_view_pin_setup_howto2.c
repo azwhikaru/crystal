@@ -21,15 +21,18 @@ static void desktop_settings_view_pin_setup_howto2_draw(Canvas* canvas, void* mo
     furi_assert(canvas);
     UNUSED(model);
 
-    canvas_set_font(canvas, FontSecondary);
-    elements_multiline_text_aligned(
+    elements_text_box(
         canvas,
-        64,
-        0,
+        2,
+        1,
+        124,
+        48,
         AlignCenter,
-        AlignTop,
-        L10N(DesktopSettingsForgottenPINCanOnlyBeReset));
+        AlignCenter,
+        L10N(DesktopSettingsForgottenPINCanOnlyBeReset),
+        true);
 
+    canvas_set_font(canvas, FontCompact);
     elements_button_right(canvas, L10N(CommonOK));
     elements_button_left(canvas, L10N(CommonCancel));
 }

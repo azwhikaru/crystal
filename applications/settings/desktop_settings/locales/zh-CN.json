@@ -37,7 +37,7 @@
     "DesktopSettingsEnable": "开启",
     "DesktopSettingsEnterFrom4To10Arrows": "输入 4 至 10 个方向键：",
     "DesktopSettingsEnterYourCurrentPIN": "输入当前 PIN 码：",
-    "DesktopSettingsForgottenPINCanOnlyBeReset": "忘记 PIN 仅能通过\n重置整机解决。\n参阅文档：如何重置 PIN。",
+    "DesktopSettingsForgottenPINCanOnlyBeReset": "忘记 PIN 码后\n须恢复出厂设置。\n请参阅 PIN 重置指南。",
     "DesktopSettingsForgottenPINCanOnlyBeResetWith": "忘记 PIN 码需\n重置整台设备。\n详见官方文档。",
     "DesktopSettingsHappyMode": "快乐模式",
     "DesktopSettingsHold": "长按",

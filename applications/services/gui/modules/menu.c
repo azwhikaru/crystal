@@ -149,7 +149,7 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
             } else {
                 shift_position = 0;
             }
-            canvas_set_font(canvas, FontSecondary);
+            canvas_set_font(canvas, FontCompact);
             size_t item_i;
             size_t x_off, y_off;
             for(uint8_t i = 0; i < 6; i++) {
@@ -188,17 +188,7 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
                     width += 6;
                     height += 4;
                     elements_bold_rounded_frame(
-                        canvas, pos_x - width / 2, pos_y - height / 2, width, height + 5);
-                    canvas_set_font(canvas, FontBatteryPercent);
-                    furi_string_set_str(name, L10N(GuiMenuStart));
-                    elements_string_fit_width(canvas, name, width - 4);
-                    canvas_draw_str_aligned(
-                        canvas,
-                        pos_x,
-                        pos_y + height / 2 + 1,
-                        AlignCenter,
-                        AlignBottom,
-                        furi_string_get_cstr(name));
+                        canvas, pos_x - width / 2, pos_y - height / 2, width, height);
 
                     canvas_draw_rframe(canvas, 0, 0, 128, 18, 3);
                     canvas_draw_line(canvas, 60, 18, 64, 26);
@@ -233,8 +223,10 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
         }
         case MenuStylePs4: {
             canvas_set_font(canvas, FontSecondary);
+            furi_string_set_str(name, furi_hal_version_get_name_ptr());
+            elements_string_fit_width(canvas, name, 61);
             canvas_draw_str_aligned(
-                canvas, 1, 1, AlignLeft, AlignTop, furi_hal_version_get_name_ptr());
+                canvas, 1, 1, AlignLeft, AlignTop, furi_string_get_cstr(name));
             Dolphin* dolphin = furi_record_open(RECORD_DOLPHIN);
             furi_string_printf(name, L10N(GuiMenuLevel), dolphin_get_level(dolphin->state->data.icounter));
             furi_record_close(RECORD_DOLPHIN);
@@ -253,14 +245,6 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
                     width += 10;
                     height += 10;
                     pos_y += 2;
-                    canvas_draw_box(canvas, pos_x - width / 2, pos_y + height / 2, width, 9);
-                    canvas_set_color(canvas, ColorWhite);
-                    canvas_set_font(canvas, FontBatteryPercent);
-                    canvas_draw_str_aligned(
-                        canvas, pos_x, pos_y + height / 2 + 1, AlignCenter, AlignTop, L10N(GuiMenuStart));
-
-                    canvas_set_color(canvas, ColorBlack);
-                    canvas_set_font(canvas, FontSecondary);
                     menu_get_name(item, name, true);
                     size_t scroll_counter = menu_scroll_counter(model, true);
                     elements_scrollable_text_line(
@@ -398,9 +382,9 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
             canvas_draw_line(canvas, 5, 15, 59, 15);
             canvas_draw_line(canvas, 7, 17, 61, 17);
             canvas_draw_line(canvas, 10, 19, 63, 19);
-            char title[20];
-            snprintf(title, sizeof(title), "%s", furi_hal_version_get_name_ptr());
-            canvas_draw_str(canvas, 5, 12, title);
+            furi_string_set_str(name, furi_hal_version_get_name_ptr());
+            elements_string_fit_width(canvas, name, 56);
+            canvas_draw_str(canvas, 5, 12, furi_string_get_cstr(name));
             DateTime curr_dt;
             furi_hal_rtc_get_datetime(&curr_dt);
             uint8_t hour = curr_dt.hour;
@@ -414,7 +398,7 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
                     hour = (momentum_settings.midnight_format_00 ? 0 : 12);
                 }
             }
-            canvas_set_font(canvas, FontSecondary);
+            canvas_set_font(canvas, FontCompact);
             char clk[20];
             snprintf(clk, sizeof(clk), "%02u:%02u", hour, min);
             canvas_draw_str(canvas, 5, 34, clk);
@@ -441,12 +425,12 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
             }
 
             // Display OTG state
-            char ext5v_display[20];
-            snprintf(ext5v_display, sizeof(ext5v_display), L10N(GuiOtgState), ext5v ? L10N(GuiOtgOn) : L10N(GuiOtgOff));
-            canvas_draw_str(canvas, 5, 56, ext5v_display);
+            furi_string_printf(
+                name, L10N(GuiOtgState), ext5v ? L10N(GuiOtgOn) : L10N(GuiOtgOff));
+            elements_string_fit_width(canvas, name, 36);
+            canvas_draw_str(canvas, 5, 56, furi_string_get_cstr(name));
 
             MenuItem* item = MenuItemArray_get(model->items, position);
-            menu_get_name(item, name, true);
             elements_bold_rounded_frame(canvas, 42, 23, 35, 33);
             menu_centered_icon(canvas, item, 43, 24, 35, 32);
             canvas_draw_frame(canvas, 0, 0, 128, 64);

@@ -1,5 +1,6 @@
 #include "variable_item_list.h"
 #include "localized_text_i.h"
+#include "list_layout_i.h"
 #include <locale/locale_strings.h>
 #include <gui/elements.h>
 #include <gui/canvas.h>
@@ -38,6 +39,7 @@ typedef struct {
     uint8_t window_position;
 
     GuiLocalizedText header;
+    uint8_t viewport_height;
     size_t scroll_counter;
     bool locked_message_visible;
 } VariableItemListModel;
@@ -54,20 +56,25 @@ static bool variable_item_list_has_header(const VariableItemListModel* model) {
 }
 
 static size_t variable_item_list_items_on_screen(VariableItemListModel* model) {
-    size_t res = 4;
-    return variable_item_list_has_header(model) ? res - 1 : res;
+    size_t height = model->viewport_height ? model->viewport_height : 64;
+    return gui_list_layout(height, variable_item_list_has_header(model)).rows;
 }
 
 static void variable_item_list_draw_callback(Canvas* canvas, void* _model) {
     VariableItemListModel* model = _model;
 
-    const uint8_t item_height = 16;
+    model->viewport_height = canvas_height(canvas);
+    bool header = variable_item_list_has_header(model);
+    const GuiListLayout layout = gui_list_layout(model->viewport_height, header);
+    const uint8_t inset = (layout.row_height - 16) / 2;
+    model->window_position = gui_list_window(
+        model->window_position, model->position, VariableItemArray_size(model->items), layout.rows);
     uint8_t item_width = canvas_width(canvas) - 5;
 
     canvas_clear(canvas);
 
     FuriString* display_text = furi_string_alloc();
-    if(variable_item_list_has_header(model)) {
+    if(header) {
         canvas_set_font(canvas, FontPrimary);
         furi_string_set_str(display_text, gui_localized_text_get(&model->header));
         elements_string_fit_width(canvas, display_text, item_width - 4);
@@ -82,18 +89,15 @@ static void variable_item_list_draw_callback(Canvas* canvas, void* _model) {
     for(VariableItemArray_it(it, model->items); !VariableItemArray_end_p(it);
         VariableItemArray_next(it)) {
         uint8_t item_position = position - model->window_position;
-        uint8_t items_on_screen = variable_item_list_items_on_screen(model);
-        uint8_t y_offset = variable_item_list_has_header(model) ? item_height : 0;
-
-        if(item_position < items_on_screen) {
+        if(item_position < layout.rows) {
             const VariableItem* item = VariableItemArray_cref(it);
-            uint8_t item_y = y_offset + (item_position * item_height);
-            uint8_t item_text_y = item_y + item_height - 4;
+            uint8_t item_y = layout.top + item_position * layout.row_height + inset;
+            uint8_t item_text_y = item_y + 12;
             size_t scroll_counter = 0;
 
             if(position == model->position) {
                 canvas_set_color(canvas, ColorBlack);
-                elements_slightly_rounded_box(canvas, 0, item_y + 1, item_width, item_height - 2);
+                elements_slightly_rounded_box(canvas, 0, item_y + 1, item_width, 14);
                 canvas_set_color(canvas, ColorWhite);
                 scroll_counter = model->scroll_counter;
                 if(scroll_counter < 1) { // Show text beginning a little longer
@@ -154,18 +158,9 @@ static void variable_item_list_draw_callback(Canvas* canvas, void* _model) {
         if(momentum_settings.popup_overlay) {
             canvas_draw_overlay(canvas);
         }
-        canvas_set_color(canvas, ColorWhite);
-        canvas_draw_box(canvas, 8, 10, 110, 48);
-        canvas_set_color(canvas, ColorBlack);
-        canvas_draw_icon(canvas, 10, 14, &I_WarningDolphin_45x42);
-        canvas_draw_rframe(canvas, 8, 8, 112, 50, 3);
-        canvas_draw_rframe(canvas, 9, 9, 110, 48, 2);
-        elements_multiline_text_aligned(
+        gui_list_draw_locked(
             canvas,
-            84,
-            32,
-            AlignCenter,
-            AlignCenter,
+            canvas_width(canvas) < canvas_height(canvas),
             gui_localized_text_get(
                 &VariableItemArray_get(model->items, model->position)->locked_message));
     }
@@ -462,6 +457,7 @@ VariableItemList* variable_item_list_alloc(void) {
             VariableItemArray_init(model->items);
             model->position = 0;
             model->window_position = 0;
+            model->viewport_height = 0;
             model->header = (GuiLocalizedText){0};
             model->scroll_counter = 0;
         },

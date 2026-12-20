@@ -1,5 +1,6 @@
 #include "submenu.h"
 #include "localized_text_i.h"
+#include "list_layout_i.h"
 
 #include <assets_icons.h>
 #include <gui/elements.h>
@@ -73,6 +74,7 @@ ARRAY_DEF(
 typedef struct {
     SubmenuItemArray_t items;
     GuiLocalizedText header;
+    uint8_t viewport_height;
     size_t position;
     size_t window_position;
 
@@ -90,20 +92,25 @@ static bool submenu_has_header(const SubmenuModel* model) {
 }
 
 static size_t submenu_items_on_screen(SubmenuModel* model) {
-    size_t res = (model->is_vertical) ? 8 : 4;
-    return submenu_has_header(model) ? res - 1 : res;
+    size_t height = model->viewport_height ? model->viewport_height : (model->is_vertical ? 128 : 64);
+    return gui_list_layout(height, submenu_has_header(model)).rows;
 }
 
 static void submenu_view_draw_callback(Canvas* canvas, void* _model) {
     SubmenuModel* model = _model;
 
-    const uint8_t item_height = 16;
+    model->viewport_height = canvas_height(canvas);
+    bool header = submenu_has_header(model);
+    const GuiListLayout layout = gui_list_layout(model->viewport_height, header);
+    const uint8_t inset = (layout.row_height - 16) / 2;
+    model->window_position = gui_list_window(
+        model->window_position, model->position, SubmenuItemArray_size(model->items), layout.rows);
     uint8_t item_width = canvas_width(canvas) - 5;
 
     canvas_clear(canvas);
 
     FuriString* disp_str = furi_string_alloc();
-    if(submenu_has_header(model)) {
+    if(header) {
         canvas_set_font(canvas, FontPrimary);
         furi_string_set_str(disp_str, gui_localized_text_get(&model->header));
         elements_string_fit_width(canvas, disp_str, item_width - 4);
@@ -117,19 +124,18 @@ static void submenu_view_draw_callback(Canvas* canvas, void* _model) {
     for(SubmenuItemArray_it(it, model->items); !SubmenuItemArray_end_p(it);
         SubmenuItemArray_next(it)) {
         const size_t item_position = position - model->window_position;
-        const size_t items_on_screen = submenu_items_on_screen(model);
-        uint8_t y_offset = submenu_has_header(model) ? item_height : 0;
         bool is_locked = SubmenuItemArray_cref(it)->locked;
 
-        if(item_position < items_on_screen) {
+        if(item_position < layout.rows) {
+            uint8_t item_y = layout.top + item_position * layout.row_height + inset;
             if(position == model->position) {
                 canvas_set_color(canvas, ColorBlack);
                 elements_slightly_rounded_box(
                     canvas,
                     0,
-                    y_offset + (item_position * item_height) + 1,
+                    item_y + 1,
                     item_width,
-                    item_height - 2);
+                    14);
                 canvas_set_color(canvas, ColorWhite);
             } else {
                 canvas_set_color(canvas, ColorBlack);
@@ -139,7 +145,7 @@ static void submenu_view_draw_callback(Canvas* canvas, void* _model) {
                 canvas_draw_icon(
                     canvas,
                     item_width - 10,
-                    y_offset + (item_position * item_height) + item_height - 12,
+                    item_y + 4,
                     &I_Lock_7x8);
             }
 
@@ -149,7 +155,7 @@ static void submenu_view_draw_callback(Canvas* canvas, void* _model) {
             canvas_draw_str(
                 canvas,
                 6,
-                y_offset + (item_position * item_height) + item_height - 4,
+                item_y + 12,
                 furi_string_get_cstr(disp_str));
         }
 
@@ -160,26 +166,9 @@ static void submenu_view_draw_callback(Canvas* canvas, void* _model) {
     elements_scrollbar(canvas, model->position, SubmenuItemArray_size(model->items));
 
     if(model->locked_message_visible) {
-        const uint8_t frame_x = 7;
-        const uint8_t frame_width = canvas_width(canvas) - frame_x * 2;
-        const uint8_t frame_y = 7;
-        const uint8_t frame_height = canvas_height(canvas) - frame_y * 2;
-
-        canvas_set_color(canvas, ColorWhite);
-        canvas_draw_box(canvas, frame_x + 2, frame_y + 2, frame_width - 4, frame_height - 4);
-
-        canvas_set_color(canvas, ColorBlack);
-        canvas_draw_icon(
-            canvas, frame_x + 2, canvas_height(canvas) - frame_y - 2 - 42, &I_WarningDolphin_45x42);
-
-        canvas_draw_rframe(canvas, frame_x, frame_y, frame_width, frame_height, 3);
-        canvas_draw_rframe(canvas, frame_x + 1, frame_y + 1, frame_width - 2, frame_height - 2, 2);
-        elements_multiline_text_aligned(
+        gui_list_draw_locked(
             canvas,
-            (model->is_vertical) ? 32 : 84,
-            (model->is_vertical) ? 42 : 32,
-            AlignCenter,
-            AlignCenter,
+            model->is_vertical,
             gui_localized_text_get(
                 &SubmenuItemArray_get(model->items, model->position)->locked_message));
     }
@@ -255,6 +244,7 @@ Submenu* submenu_alloc(void) {
             SubmenuItemArray_init(model->items);
             model->position = 0;
             model->window_position = 0;
+            model->viewport_height = 0;
             model->header = (GuiLocalizedText){0};
         },
         true);
@@ -454,6 +444,7 @@ void submenu_reset(Submenu* submenu) {
             model->position = 0;
             model->window_position = 0;
             model->is_vertical = false;
+            model->viewport_height = 0;
             gui_localized_text_clear(&model->header);
             model->locked_message_visible = false;
         },
@@ -634,6 +625,7 @@ void submenu_set_orientation(Submenu* submenu, ViewOrientation orientation) {
         SubmenuModel * model,
         {
             model->is_vertical = is_vertical;
+            model->viewport_height = 0;
 
             // Recalculating the position
             // Need if _set_orientation is called after _set_selected_item

@@ -1,5 +1,6 @@
 #include <locale/locale_strings.h>
 #include "menu.h"
+#include "list_layout_i.h"
 
 #include "locale/locale.h"
 #include <gui/elements.h>
@@ -15,7 +16,6 @@
 #include <momentum/momentum.h>
 #include <m-string.h>
 
-#define MENU_COMPACT_ROWS 6U
 
 struct Menu {
     View* view;
@@ -344,16 +344,19 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
             break;
         }
         case MenuStyleCompact: {
-            // Compact rows use the full 10 pixels required by the compact Zpix font.
-            const size_t page_size = 2 * MENU_COMPACT_ROWS;
+            const bool cjk = gui_list_uses_cjk_spacing();
+            const size_t rows = cjk ? 5 : 6;
+            const int32_t row_height = cjk ? 12 : 10;
+            const int32_t inset = cjk ? 3 : 1;
+            const size_t page_size = 2 * rows;
             canvas_set_font(canvas, FontCompact);
 
             for(size_t column = 0; column < 2; column++) {
-                for(size_t row = 0; row < MENU_COMPACT_ROWS; row++) {
-                    size_t index = column * MENU_COMPACT_ROWS + row + (position - (position % page_size));
+                for(size_t row = 0; row < rows; row++) {
+                    size_t index = column * rows + row + (position - (position % page_size));
                     if(index >= items_count) continue;
                     int32_t x = 64 * column;
-                    int32_t y = 2 + 10 * row;
+                    int32_t y = 2 + row_height * row;
                     bool selected = index == position;
                     if(selected) {
                         canvas_draw_box(canvas, x, y, 64, 10);
@@ -363,7 +366,7 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
                     item = MenuItemArray_get(model->items, index);
                     menu_get_name(item, name, true);
                     elements_scrollable_text_line(
-                        canvas, x + 1, y + 8, 62, name, menu_scroll_counter(model, selected), false);
+                        canvas, x + inset, y + 8, 64 - 2 * inset, name, menu_scroll_counter(model, selected), false);
 
                     if(selected) canvas_set_color(canvas, ColorBlack);
                 }
@@ -945,13 +948,15 @@ static void menu_process_left(Menu* menu) {
                     position = position - 5;
                 }
                 break;
-            case MenuStyleCompact:
-                if(position % (2 * MENU_COMPACT_ROWS) < MENU_COMPACT_ROWS) {
-                    if(position + MENU_COMPACT_ROWS < count) position += MENU_COMPACT_ROWS;
+            case MenuStyleCompact: {
+                size_t rows = gui_list_uses_cjk_spacing() ? 5 : 6;
+                if(position % (2 * rows) < rows) {
+                    if(position + rows < count) position += rows;
                 } else {
-                    position -= MENU_COMPACT_ROWS;
+                    position -= rows;
                 }
                 break;
+            }
 
             default:
                 break;
@@ -1010,13 +1015,15 @@ static void menu_process_right(Menu* menu) {
                     position = position - 5;
                 }
                 break;
-            case MenuStyleCompact:
-                if(position % (2 * MENU_COMPACT_ROWS) < MENU_COMPACT_ROWS) {
-                    if(position + MENU_COMPACT_ROWS < count) position += MENU_COMPACT_ROWS;
+            case MenuStyleCompact: {
+                size_t rows = gui_list_uses_cjk_spacing() ? 5 : 6;
+                if(position % (2 * rows) < rows) {
+                    if(position + rows < count) position += rows;
                 } else {
-                    position -= MENU_COMPACT_ROWS;
+                    position -= rows;
                 }
                 break;
+            }
 
             default:
                 break;

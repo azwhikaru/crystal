@@ -1,5 +1,6 @@
 #include <locale/locale_strings.h>
 #include "elements.h"
+#include "modules/list_layout_i.h"
 #include <m-core.h>
 #include <assets_icons.h>
 #include <furi_hal_resources.h>
@@ -933,4 +934,54 @@ void elements_text_box(
         }
     }
     canvas_set_font(canvas, FontSecondary);
+}
+
+bool gui_list_uses_cjk_spacing(void) {
+    char tag[LOCALE_TAG_SIZE];
+    locale_get_tag(tag);
+    if(tag[2] && tag[2] != '-') return false;
+    return (tag[0] == 'z' && tag[1] == 'h') || (tag[0] == 'j' && tag[1] == 'a') ||
+           (tag[0] == 'k' && tag[1] == 'o');
+}
+
+GuiListLayout gui_list_layout(size_t height, bool header) {
+    uint8_t row_height = gui_list_uses_cjk_spacing() ? 20 : 16;
+    size_t heading = header ? 16 : 0;
+    size_t available = height > heading ? height - heading : 0;
+    return (GuiListLayout){
+        .row_height = row_height,
+        .rows = MAX(1u, available / row_height),
+        .top = heading + (available % row_height) / 2,
+    };
+}
+
+size_t gui_list_window(size_t window, size_t selection, size_t count, size_t rows) {
+    if(count <= rows) return 0;
+    window = MIN(window, count - rows);
+    if(selection < window) return selection;
+    if(selection - window >= rows) return selection - rows + 1;
+    return window;
+}
+
+void gui_list_draw_locked(Canvas* canvas, bool portrait, const char* text) {
+    const int32_t origin = 7;
+    const int32_t right = canvas_width(canvas) - origin;
+    const int32_t bottom = canvas_height(canvas) - origin;
+    const Icon* illustration = &I_WarningDolphin_45x42;
+    const int32_t icon_width = icon_get_width(illustration);
+    const int32_t icon_x = portrait ? ((int32_t)canvas_width(canvas) - icon_width) / 2 : origin + 2;
+    const int32_t icon_y = bottom - 2 - icon_get_height(illustration);
+    const int32_t text_x = portrait ? origin + 3 : icon_x + icon_width + 3;
+    const int32_t text_y = origin + 3;
+    const int32_t text_bottom = portrait ? icon_y - 1 : bottom - 3;
+
+    canvas_set_color(canvas, ColorWhite);
+    canvas_draw_box(canvas, origin + 2, origin + 2, right - origin - 4, bottom - origin - 4);
+    canvas_set_color(canvas, ColorBlack);
+    canvas_draw_icon(canvas, icon_x, icon_y, illustration);
+    canvas_draw_rframe(canvas, origin, origin, right - origin, bottom - origin, 3);
+    canvas_draw_rframe(canvas, origin + 1, origin + 1, right - origin - 2, bottom - origin - 2, 2);
+    elements_text_box(
+        canvas, text_x, text_y, right - text_x - 3, text_bottom - text_y,
+        AlignCenter, AlignCenter, text, true);
 }

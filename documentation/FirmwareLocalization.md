@@ -67,7 +67,9 @@ change-notification details.
   scrollbars, selection frames, and soft keys.
 - Use a bounded one-line field or a measured text box where appropriate.
   `FontCompact` fits dense rows with the same Zpix glyph repertoire.
-  Test the bottom line as well as the heading and artwork.
+  Test the bottom line as well as the heading and artwork. Submenu and
+  settings rows use roomier spacing for Chinese, Japanese and Korean.
+  Check the scroll position as the row count changes.
 - Keep captions separate from image data. The bundled desktop animations
   use `Text: @i18n:DesktopBubbleWavesFarewell` in `meta.txt` and resolve
   the caption in `applications/services/desktop/locales/`. Use a plain

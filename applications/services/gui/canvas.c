@@ -141,13 +141,7 @@ size_t canvas_height(const Canvas* canvas) {
 size_t canvas_current_font_height(const Canvas* canvas) {
     furi_check(canvas);
     if(canvas->use_unicode_font) return UNICODE_FONT_LINE_HEIGHT;
-    size_t font_height = u8g2_GetMaxCharHeight(&canvas->fb);
-
-    if(canvas->fb.font == u8g2_font_haxrcorp4089_tr) {
-        font_height += 1;
-    }
-
-    return font_height;
+    return u8g2_GetMaxCharHeight(&canvas->fb);
 }
 
 size_t canvas_current_font_width(const Canvas* canvas) {

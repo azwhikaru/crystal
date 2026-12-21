@@ -15,6 +15,7 @@
 #include <locale/locale_pack_i.h>
 #include <gui/unicode_font.h>
 #include <parity.h>
+#include <builtin_refs.h>
 #include <dirent.h>
 #include <stdarg.h>
 #include <sys/stat.h>
@@ -632,6 +633,20 @@ static void test_unicode_font(void) {
     UnicodeFont font;
     memset(&font, 0, sizeof(font));
     UnicodeGlyph glyph;
+    // Pixel-for-pixel verification of ALL compressed built-in glyphs
+    for(size_t i = 0; i < COUNT_OF(BUILTIN_REFS); i++) {
+        const BuiltinRef* r = &BUILTIN_REFS[i];
+        memset(&glyph, 0xAA, sizeof(glyph));
+        unicode_font_get_glyph(&font, r->cp, &glyph);
+        CHECK(glyph.advance == r->adv);
+        CHECK(glyph.width == r->w);
+        CHECK(glyph.height == r->h);
+        CHECK(glyph.x_offset == r->x);
+        CHECK(glyph.y_offset == r->y);
+        if(r->len) {
+            CHECK(memcmp(glyph.bitmap, r->bm, r->len) == 0);
+        }
+    }
     unicode_font_get_glyph(&font, 'A', NULL);
     unicode_font_get_glyph(&font, 'A', &glyph);
     CHECK(glyph.advance == 6 && glyph.width > 0);

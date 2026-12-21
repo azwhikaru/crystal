@@ -130,6 +130,90 @@ def crop_glyph(advance, width, height, x, y, bitmap):
     return advance, new_width, new_height, x + left, y + bottom, bytes(cropped)
 
 
+def _row_xor_nibbles(width, height, bitmap):
+    """Convert a glyph bitmap into 4-bit nibbles of its row-XOR bit stream."""
+    row_bytes = (width + 7) // 8
+    prev = 0
+    bitbuf = 0
+    nbits = 0
+    nibbles = []
+    for row in range(height):
+        raw = int.from_bytes(bitmap[row * row_bytes : (row + 1) * row_bytes], "big")
+        val = raw >> (row_bytes * 8 - width) if width else 0
+        xor_val = val ^ prev
+        prev = val
+        bitbuf = (bitbuf << width) | xor_val
+        nbits += width
+        while nbits >= 4:
+            nbits -= 4
+            nibbles.append((bitbuf >> nbits) & 0xF)
+    if nbits:
+        nibbles.append((bitbuf << (4 - nbits)) & 0xF)
+    return nibbles
+
+
+def _build_canonical_huffman(freq, max_len=12):
+    """Build canonical Huffman tables for 16 nibble symbols (length <= max_len)."""
+    import heapq
+
+    full_freq = {s: max(1, freq.get(s, 0)) for s in range(16)}
+    heap = [[w, [s, 0]] for s, w in full_freq.items()]
+    heapq.heapify(heap)
+    while len(heap) > 1:
+        lo = heapq.heappop(heap)
+        hi = heapq.heappop(heap)
+        for pair in lo[1:]:
+            pair[1] += 1
+        for pair in hi[1:]:
+            pair[1] += 1
+        heapq.heappush(heap, [lo[0] + hi[0]] + lo[1:] + hi[1:])
+    lengths = {s: length for s, length in heap[0][1:]}
+    if max(lengths.values()) > max_len:
+        ordered = sorted(range(16), key=lambda s: (-full_freq[s], s))
+        for s in ordered:
+            lengths[s] = min(max_len, max(1, lengths[s]))
+        while sum(1 << (max_len - l) for l in lengths.values()) > (1 << max_len):
+            for s in reversed(ordered):
+                if lengths[s] < max_len:
+                    lengths[s] += 1
+                    break
+    actual_max = max(lengths.values())
+    counts = [sum(1 for l in lengths.values() if l == k) for k in range(1, actual_max + 1)]
+    syms = sorted(range(16), key=lambda s: (lengths[s], s))
+    codes = {}
+    code = 0
+    idx = 0
+    for k in range(1, actual_max + 1):
+        for _ in range(counts[k - 1]):
+            codes[syms[idx]] = (code, k)
+            code += 1
+            idx += 1
+        code <<= 1
+    return counts, syms, codes
+
+
+class _BitWriter:
+    def __init__(self):
+        self.buf = bytearray()
+        self.cur = 0
+        self.nbits = 0
+
+    def write(self, value, nbits):
+        for shift in range(nbits - 1, -1, -1):
+            self.cur = (self.cur << 1) | ((value >> shift) & 1)
+            self.nbits += 1
+            if self.nbits == 8:
+                self.buf.append(self.cur)
+                self.cur = 0
+                self.nbits = 0
+
+    def align_byte(self):
+        if self.nbits:
+            self.buf.append(self.cur << (8 - self.nbits))
+            self.cur = 0
+            self.nbits = 0
+
+
 def write_builtin(path, glyphs, codepoints):
     codes = sorted(codepoints & glyphs.keys())
     missing = sorted(codepoints - glyphs.keys())
@@ -143,29 +227,44 @@ def write_builtin(path, glyphs, codepoints):
         cropped[code] = entry
         counts[struct.pack("<BBBbb", *entry[:5])] += 1
     default_metrics = counts.most_common(1)[0][0] if counts else bytes((12, 0, 0, 0, 0))
-    data = bytearray()
-    offsets = []
-    records = {}
     metrics = {default_metrics: 0}
+    glyph_records = []
+    nibble_freq = Counter()
     for code in codes:
         advance, width, height, x, y, bitmap = cropped[code]
+        if width > 24 or height > 16:
+            raise ValueError("Built-in glyph exceeds the 24x16 cell buffer")
         metrics_record = struct.pack("<BBBbb", advance, width, height, x, y)
         metrics_index = metrics.setdefault(metrics_record, len(metrics))
-        if metrics_index > 255:
-            raise ValueError("The built-in glyph metrics exceed the one-byte index")
-        # The offset marks the common full-width cell in its high bit.
-        # These records start directly with pixels.
-        pixels = pack_bitmap(width, height, bitmap)
-        record = bytes([metrics_index]) + pixels
-        if record not in records:
-            offset = len(data)
-            if offset >= 0x8000:
-                raise ValueError("The built-in glyph cache exceeds its 15-bit index capacity")
-            records[record] = offset if metrics_index else offset | 0x8000
-            data.extend(record if metrics_index else pixels)
-        offsets.append(records[record])
-    if len(data) > 0x8000:
-        raise ValueError("The built-in glyph cache exceeds its 15-bit index capacity")
+        if metrics_index >= 64:
+            raise ValueError("The built-in glyph metrics exceed the 6-bit index")
+        nibbles = _row_xor_nibbles(width, height, bitmap)
+        nibble_freq.update(nibbles)
+        glyph_records.append((metrics_index, nibbles))
+
+    huff_counts, huff_syms, huff_codes = _build_canonical_huffman(nibble_freq)
+
+    # Group glyphs into byte-aligned blocks of 8; glyphs inside a block are bit-packed.
+    writer = _BitWriter()
+    blocks = []
+    for index, (metrics_index, nibbles) in enumerate(glyph_records):
+        if index % 8 == 0:
+            writer.align_byte()
+            if len(writer.buf) >= 0x10000:
+                raise ValueError("The built-in glyph stream exceeds its 16-bit block index")
+            blocks.append(len(writer.buf))
+        if metrics_index == 0:
+            writer.write(0, 1)
+        else:
+            writer.write(1, 1)
+            writer.write(metrics_index, 6)
+        for nib in nibbles:
+            code_val, code_len = huff_codes[nib]
+            writer.write(code_val, code_len)
+    writer.align_byte()
+    data = bytes(writer.buf)
+    if len(data) >= 0x10000:
+        raise ValueError("The built-in glyph stream exceeds its 16-bit block index")
 
     # Adjacent glyphs share the high bytes of their Unicode codepoint.
     # Keep an end index per occupied page and only one byte per glyph.
@@ -176,7 +275,7 @@ def write_builtin(path, glyphs, codepoints):
         raise ValueError("The built-in glyph count exceeds its 16-bit index capacity")
 
     lines = [
-        "/* Generated from FusionPixel12 BDF. */",
+        "/* Generated from FusionPixel12 BDF (block-of-8 4-bit row-XOR canonical Huffman). */",
         "#include <stdint.h>",
         "#include <stddef.h>",
         "#include <gui/unicode_font.h>",
@@ -186,12 +285,19 @@ def write_builtin(path, glyphs, codepoints):
         "const uint8_t unicode_font_builtin_codes[] = {",
         *array_lines((f"0x{code & 0xFF:02X}" for code in codes)),
         "};",
-        "const uint16_t unicode_font_builtin_offsets[] = {",
-        *array_lines(map(str, offsets)),
+        "const uint16_t unicode_font_builtin_blocks[] = {",
+        *array_lines(map(str, blocks)),
         "};",
         "const uint8_t unicode_font_builtin_metrics[] = {",
         *array_lines((f"0x{byte:02X}" for record in metrics for byte in record)),
         "};",
+        "const uint8_t unicode_font_builtin_huff_counts[] = {",
+        "    " + ", ".join(map(str, huff_counts)) + ",",
+        "};",
+        "const uint8_t unicode_font_builtin_huff_syms[16] = {",
+        "    " + ", ".join(map(str, huff_syms)) + ",",
+        "};",
+        f"const uint8_t unicode_font_builtin_huff_max_len = {len(huff_counts)};",
         "const uint8_t unicode_font_builtin_data[] = {",
         *array_lines((f"0x{byte:02X}" for byte in data)),
         "};",
@@ -200,6 +306,7 @@ def write_builtin(path, glyphs, codepoints):
     ]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines), encoding="ascii")
+    print(f"{FONT_BASENAME}: {len(codes)} glyphs, {len(metrics)} metrics, {len(blocks)} blocks, {len(data)} B Huffman stream")
 
 
 def write_index(path, font, glyphs):

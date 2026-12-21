@@ -9,8 +9,11 @@
 
 extern const UnicodeFontPage unicode_font_builtin_pages[];
 extern const uint8_t unicode_font_builtin_codes[];
-extern const uint16_t unicode_font_builtin_offsets[];
+extern const uint16_t unicode_font_builtin_blocks[];
 extern const uint8_t unicode_font_builtin_metrics[];
+extern const uint8_t unicode_font_builtin_huff_counts[];
+extern const uint8_t unicode_font_builtin_huff_syms[16];
+extern const uint8_t unicode_font_builtin_huff_max_len;
 extern const uint8_t unicode_font_builtin_data[];
 extern const size_t unicode_font_builtin_page_count;
 
@@ -22,23 +25,69 @@ static void unicode_font_read_metrics(const uint8_t* data, UnicodeGlyph* glyph) 
     glyph->y_offset = (int8_t)data[4];
 }
 
-// Flash glyphs omit the unused low bits of each row. Expand straight into
-// the existing row-aligned buffer, which the SD font reader also uses.
-static void unicode_font_unpack_bitmap(const uint8_t* data, UnicodeGlyph* glyph) {
-    size_t bit = 0;
+static uint32_t unicode_font_read_bit(const uint8_t* data, size_t* bit) {
+    const size_t pos = (*bit)++;
+    return (data[pos >> 3] >> (7u - (pos & 7u))) & 1u;
+}
+
+static uint8_t unicode_font_huff_decode(const uint8_t* data, size_t* bit) {
+    uint32_t code = 0;
+    uint32_t first = 0;
+    size_t idx = 0;
+    for(uint8_t len = 1; len <= unicode_font_builtin_huff_max_len; len++) {
+        code = (code << 1) | unicode_font_read_bit(data, bit);
+        const uint8_t count = unicode_font_builtin_huff_counts[len - 1];
+        if(code < first + count) {
+            return unicode_font_builtin_huff_syms[idx + (code - first)];
+        }
+        idx += count;
+        first = (first + count) << 1;
+    }
+    return 0;
+}
+
+// Built-in flash glyphs are stored in byte-aligned blocks of 8 using 1-bit/7-bit
+// metrics headers and 4-bit row-XOR canonical Huffman symbols.
+static void unicode_font_decode_glyph(
+    const uint8_t* data,
+    size_t* bit,
+    UnicodeGlyph* glyph,
+    bool write_bitmap) {
+    uint8_t metrics = 0;
+    if(unicode_font_read_bit(data, bit)) {
+        for(uint8_t i = 0; i < 6u; i++) {
+            metrics = (uint8_t)((metrics << 1) | unicode_font_read_bit(data, bit));
+        }
+    }
+    const uint8_t* m = unicode_font_builtin_metrics + 5u * metrics;
+    const uint8_t w = m[1];
+    const uint8_t h = m[2];
+    if(!write_bitmap) {
+        const size_t nibbles = ((size_t)w * h + 3u) / 4u;
+        for(size_t i = 0; i < nibbles; i++) {
+            (void)unicode_font_huff_decode(data, bit);
+        }
+        return;
+    }
+    unicode_font_read_metrics(m, glyph);
+    const size_t row_bytes = ((size_t)w + 7u) / 8u;
+    const uint32_t row_mask = w ? ((1u << w) - 1u) : 0u;
+    uint32_t prev = 0;
+    uint32_t acc = 0;
+    uint8_t acc_bits = 0;
     uint8_t* output = glyph->bitmap;
-    for(size_t row = 0; row < glyph->height; row++) {
-        for(uint8_t remaining = glyph->width; remaining;) {
-            uint8_t count = MIN(remaining, 8);
-            size_t byte = bit / 8;
-            size_t shift = bit % 8;
-            uint8_t pixels = data[byte] << shift;
-            if(shift + count > 8) {
-                pixels |= data[byte + 1] >> (8 - shift);
-            }
-            *output++ = pixels & (0xFFu << (8 - count));
-            bit += count;
-            remaining -= count;
+    for(uint8_t row = 0; row < h; row++) {
+        while(acc_bits < w) {
+            acc = (acc << 4) | unicode_font_huff_decode(data, bit);
+            acc_bits = (uint8_t)(acc_bits + 4u);
+        }
+        acc_bits = (uint8_t)(acc_bits - w);
+        const uint32_t xor_val = (acc >> acc_bits) & row_mask;
+        const uint32_t row_val = xor_val ^ prev;
+        prev = row_val;
+        const uint32_t aligned = row_val << (row_bytes * 8u - w);
+        for(size_t b = 0; b < row_bytes; b++) {
+            *output++ = (uint8_t)(aligned >> ((row_bytes - 1u - b) * 8u));
         }
     }
 }
@@ -55,7 +104,8 @@ static bool unicode_font_builtin_lookup(uint32_t codepoint, UnicodeGlyph* glyph)
             right = mid;
         }
     }
-    if(left == unicode_font_builtin_page_count || unicode_font_builtin_pages[left].page != page) return false;
+    if(left == unicode_font_builtin_page_count || unicode_font_builtin_pages[left].page != page)
+        return false;
 
     uint8_t code = codepoint & 0xFF;
     size_t end = unicode_font_builtin_pages[left].end;
@@ -70,11 +120,12 @@ static bool unicode_font_builtin_lookup(uint32_t codepoint, UnicodeGlyph* glyph)
         }
     }
     if(left == end || unicode_font_builtin_codes[left] != code) return false;
-    const uint16_t offset = unicode_font_builtin_offsets[left];
-    const uint8_t* data = unicode_font_builtin_data + (offset & 0x7FFFu);
-    const uint8_t metrics = (offset & 0x8000u) ? 0 : *data++;
-    unicode_font_read_metrics(unicode_font_builtin_metrics + 5 * metrics, glyph);
-    unicode_font_unpack_bitmap(data, glyph);
+    size_t bit = (size_t)unicode_font_builtin_blocks[left >> 3] * 8u;
+    const size_t skip = left & 7u;
+    for(size_t i = 0; i < skip; i++) {
+        unicode_font_decode_glyph(unicode_font_builtin_data, &bit, glyph, false);
+    }
+    unicode_font_decode_glyph(unicode_font_builtin_data, &bit, glyph, true);
     return true;
 }
 

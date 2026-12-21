@@ -99,13 +99,34 @@ def generate_fixtures(work):
 
     bdf = REPO_ROOT / "assets/fonts/FusionPixel12.bdf"
     glyphs = generate_unicode_font.read_bdf(bdf)
-    generate_unicode_font.write_builtin(
-        gen / "unicode_font_data.c",
-        glyphs,
-        generate_unicode_font.builtin_codepoints(REPO_ROOT, minimal=False, firmware_only=True),
+    builtin_cps = generate_unicode_font.builtin_codepoints(
+        REPO_ROOT, minimal=False, firmware_only=True
     )
+    generate_unicode_font.write_builtin(gen / "unicode_font_data.c", glyphs, builtin_cps)
     shutil.copyfile(bdf, sd / "ext/fonts/FusionPixel12.bdf")
     generate_unicode_font.write_index(sd / "ext/fonts/FusionPixel12.idx", bdf, glyphs)
+
+    # Emit exact reference cropped bitmaps for all built-in glyphs for pixel-for-pixel check
+    ref_lines = [
+        "#pragma once",
+        "#include <stdint.h>",
+        "#include <stddef.h>",
+        "typedef struct { uint32_t cp; uint8_t adv, w, h; int8_t x, y; uint8_t len; uint8_t bm[48]; } BuiltinRef;",
+        "static const BuiltinRef BUILTIN_REFS[] = {",
+    ]
+    for cp in sorted(builtin_cps & glyphs.keys()):
+        _, adv, w, h, x, y, bm = glyphs[cp]
+        adv, w, h, x, y, bm = generate_unicode_font.crop_glyph(adv, w, h, x, y, bm)
+        # Apply same clamp as unicode_font_get_glyph
+        if w:
+            x = max(0, x)
+            adv = max(adv, min(255, x + w))
+        bm_hex = ", ".join(f"0x{b:02X}" for b in bm)
+        ref_lines.append(
+            f"    {{0x{cp:X}u, {adv}, {w}, {h}, {x}, {y}, {len(bm)}, {{{bm_hex}}}}},"
+        )
+    ref_lines.append("};")
+    (gen / "builtin_refs.h").write_text("\n".join(ref_lines) + "\n", encoding="utf-8")
 
     fw_fr = locale_resources.LanguageCatalog("fr-FR", "Français", {"CommonBack": "Retour"})
     locale_pack.write_pack(sd / "ext/locales/fr-FR.l10n", 0, fw_fr)

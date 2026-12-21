@@ -200,9 +200,10 @@ void archive_scene_info_on_enter(void* context) {
     view_dispatcher_switch_to_view(instance->view_dispatcher, ArchiveViewWidget);
 
     scene_manager_set_scene_state(instance->scene_manager, ArchiveAppSceneInfo, true);
+    // The worker formats text and resolves language packs from SD while the view is active.
     instance->info_thread = furi_thread_alloc_ex(
         "ArchiveInfoWorker",
-        1024,
+        2048,
         (FuriThreadCallback)(is_dir ? archive_scene_info_dirwalk : archive_scene_info_md5sum),
         instance);
     furi_thread_start(instance->info_thread);

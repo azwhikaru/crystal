@@ -1,0 +1,10 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "UnitTestsFailed": "FAILED",
+    "UnitTestsFailedTest": "Failed Test:",
+    "UnitTestsPassed": "PASSED",
+    "UnitTestsSummary": "Failed tests: %zu\nConsumed: %lu ms\nLeaked: %ld"
+  }
+}

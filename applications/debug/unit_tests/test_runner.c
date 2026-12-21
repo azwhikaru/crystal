@@ -8,6 +8,7 @@
 #include <loader/loader.h>
 #include <storage/storage.h>
 #include <dialogs/dialogs.h>
+#include <locale/locale_strings.h>
 #include <notification/notification_messages.h>
 
 #include <loader/firmware_api/firmware_api.h>
@@ -154,7 +155,7 @@ static void test_runner_run_internal(TestRunner* instance) {
         }
 
         while(true) {
-            if(instance->cli && cli_is_pipe_broken_or_is_etx_next_char(instance->pipe)) {
+            if(instance->pipe && cli_is_pipe_broken_or_is_etx_next_char(instance->pipe)) {
                 break;
             }
 
@@ -186,13 +187,13 @@ static void test_runner_run_internal(TestRunner* instance) {
             if(!result) {
                 printf("Failed to execute test: %s\r\n", file_basename_cstr);
 
-                if(!instance->cli) {
+                if(!instance->pipe) {
                     notification_message(instance->notification, &sequence_error);
 
                     DialogsApp* dialogs = furi_record_open(RECORD_DIALOGS);
                     DialogMessage* message = dialog_message_alloc();
-                    dialog_message_set_header(
-                        message, "Failed Test:", 64, 30, AlignCenter, AlignBottom);
+                    dialog_message_set_header_ref(
+                        message, L10N_REF(UnitTestsFailedTest), 64, 30, AlignCenter, AlignBottom);
                     dialog_message_set_text(
                         message, file_basename_cstr, 64, 34, AlignCenter, AlignTop);
                     dialog_message_show(dialogs, message);
@@ -228,7 +229,7 @@ void test_runner_run(TestRunner* instance) {
         test_runner_run_internal(instance);
 
         if(instance->minunit_run != 0) {
-            printf("\r\nFailed tests: %d\r\n", instance->total_failed);
+            printf("\r\nFailed tests: %zu\r\n", instance->total_failed);
 
             // Time report
             cycle_counter = (furi_get_tick() - cycle_counter);
@@ -237,7 +238,8 @@ void test_runner_run(TestRunner* instance) {
             // Wait for tested services and apps to deallocate memory
             furi_delay_ms(200);
             uint32_t heap_after = memmgr_get_free_heap();
-            printf("Leaked: %ld\r\n", heap_before - heap_after);
+            const long leaked = (long)heap_before - (long)heap_after;
+            printf("Leaked: %ld\r\n", leaked);
 
             // Final Report
             if(instance->total_failed == 0) {
@@ -248,29 +250,24 @@ void test_runner_run(TestRunner* instance) {
                 printf("Status: FAILED\r\n");
             }
 
-            if(!instance->cli) {
-                char text[70];
-                snprintf(
-                    text,
-                    sizeof(text),
-                    "Failed tests: %d\n"
-                    "Consumed: %lu ms\n"
-                    "Leaked: %ld",
-                    instance->total_failed,
-                    cycle_counter,
-                    heap_before - heap_after);
+            if(!instance->pipe) {
+                FuriString* text = furi_string_alloc_printf(
+                    L10N(UnitTestsSummary), instance->total_failed, cycle_counter, leaked);
                 DialogsApp* dialogs = furi_record_open(RECORD_DIALOGS);
                 DialogMessage* message = dialog_message_alloc();
-                dialog_message_set_header(
+                dialog_message_set_header_ref(
                     message,
-                    instance->total_failed == 0 ? "PASSED" : "FAILED",
+                    instance->total_failed == 0 ? L10N_REF(UnitTestsPassed) :
+                                                  L10N_REF(UnitTestsFailed),
                     64,
                     8,
                     AlignCenter,
                     AlignTop);
-                dialog_message_set_text(message, text, 64, 38, AlignCenter, AlignCenter);
+                dialog_message_set_text(
+                    message, furi_string_get_cstr(text), 64, 38, AlignCenter, AlignCenter);
                 dialog_message_show(dialogs, message);
                 dialog_message_free(message);
+                furi_string_free(text);
                 furi_record_close(RECORD_DIALOGS);
             }
         }

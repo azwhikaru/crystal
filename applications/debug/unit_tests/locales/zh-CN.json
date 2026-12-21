@@ -1,0 +1,10 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "UnitTestsFailed": "未通过",
+    "UnitTestsFailedTest": "失败的测试：",
+    "UnitTestsPassed": "通过",
+    "UnitTestsSummary": "失败数：%zu\n耗时：%lu ms\n内存泄漏：%ld"
+  }
+}

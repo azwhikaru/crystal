@@ -1,17 +1,25 @@
-# Flipper Momentum Localization Handoff (`r41` — `31f3e624`)
+# Flipper Momentum Localization Handoff (`r41` — `4c0b49c2`)
 
 ## Current Release & Git State
 - **Branch**: `fork/momentum-mntm-012` (local only, no remote; never push)
-- **Main Commit / Tag**: `31f3e624` (local tag `mntm-012-i18n-ui-r41`), API **`87.8`**
+- **Main Commit / Tag**: `4c0b49c2f` (local tag `mntm-012-i18n-ui-r41`), API **`87.8`**
 - **Submodule (`applications/external`)**: `17c72b42` on `fork/i18n-mntm-012`
-- **Legacy font naming cleanup**: Zero legacy font references remain in either main repo or submodule. Internal files renamed to `unicode_font.{h,c}` and `scripts/generate_unicode_font.py`; compact sorted binary-search SD index uses **`UFN2`** magic (`606,972 B`, 37,935 glyphs).
+- **Legacy font naming cleanup**: Zero legacy font references remain in either main repo or submodule. Internal files use `unicode_font.{h,c}` and `scripts/generate_unicode_font.py`; compact sorted binary-search SD index uses **`UFN2`** magic (`606,972 B`, 37,935 glyphs).
 
-## Key `r41` Optimizations & Budgets
+## Key `r41` Optimizations & Fixes
 - **Flash headroom**:
-  - `firmware.dfu`: **`877,729 / 880,640 B`** (**+2,911 B free**, up from +151 B; **+2,760 B reclaimed**)
-  - `firmware.bin`: **`877,420 / 880,640 B`** (**+3,220 B free**)
-  - `updater.bin`: **`127,557 / 131,072 B`** (**+3,515 B free**, up from +1,811 B; **+1,704 B reclaimed**)
+  - `firmware.dfu`: **`877,793 / 880,640 B`** (**+2,847 B free**)
+  - `firmware.bin`: **`877,484 / 880,640 B`** (**+3,156 B free**)
+  - `updater.bin`: **`127,561 / 131,072 B`** (**+3,511 B free**)
   - Achieved by removing dead `u8g2_font_haxrcorp4089_tr` (`-956 B`) and compressing built-in glyphs with **Block-of-8 + 4-bit Row-XOR canonical Huffman** (`592` firmware glyphs, `40` metrics, `74` blocks, `7,277 B` stream; pixel-for-pixel verified).
+- **Localized FAP stack overflow & Settings -> About crash fix (`4c0b49c2f`)**:
+  - `applications/services/locale/locale_resource.c`: `locale_read_pack()` now heap-allocates `LocalePackHeader` (104 B, guarded by `locale_heap_has_block`) instead of keeping it on the caller thread stack.
+  - `lib/flipper_application/flipper_application.c`: `flipper_application_alloc_thread()` enforces a minimum **`2048 B`** stack whenever `app->locale_binding != NULL` (protecting all 1 KiB localized FAPs against SD pack lookup MPU faults).
+  - `applications/settings/about/application.fam`: explicitly raised `stack_size` to `2 * 1024`.
+- **Passport barcode overlap fix (`4c0b49c2f`)**:
+  - `applications/settings/dolphin_passport/passport.c`: clears the decorative barcode area (`x=99..119, y=27..35`) before rendering line 3 (`等级：1`) and tightens line widths to `63 / 61 / 60 / 63` inside the curved right border bevel.
+- **Input app name localization (`31f3e624`)**:
+  - Added `AppNamesInput` (`Input` -> `输入`) plus regression test `test_settings_apps_mapped_in_locale_app_ref`.
 - **Font engine (`applications/services/gui/unicode_font.c`)**:
   - Upgraded glyph cache to **16-slot LRU** + per-generation `missing_fonts` negative bitmask.
   - Compact sorted **`UFN2`** binary-search index (`FusionPixel12.idx`: `606,972 B` vs ~2.30 MiB flat table).
@@ -25,19 +33,19 @@
   - Host C (`test_locale_host.c`): **3,848 assertions PASS** (incl. all 592 compressed built-in glyphs pixel-for-pixel), 0 leaks, 0 open handles.
   - Dual-slot boot recovery: 3/3 PASS.
   - C-vs-Python `format_signature` parity: 25/25 PASS.
-- **WSL `ccache 4.11.2`**: installed user-space at `~/.local/bin/ccache` (4.0 GB cap, 5,044/5,045 cacheable calls = 99.98%).
+- **WSL `ccache 4.11.2`**: installed user-space at `~/.local/bin/ccache` (4.0 GB cap, 99.97% cacheable).
 
 ## Release Audit & Emulator Installation
 - `scripts/audit_release_locales.py`: 259 FAPs, 116 FALs, 235 external FAPs (230 with `zh-CN`), 0 candidates, 0 errors.
-- Staged release: `C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r41\` (64 MiB `sd.img`: 33,939 KiB free, 2,153 files verified byte-for-byte).
-- FlipperEmu `default` upgraded from `r39b` (`868fea34`, API `87.7`) to **`r41` (`31f3e624`, API `87.8`)**, incl. `AppNamesInput` (`Input` -> `输入`):
-  - 378 changed release files synced, **2,061 user files preserved byte-for-byte**, obsolete legacy `/fonts/` BDF/IDX pair removed, FAT32 FSInfo `483,876 KiB` free.
-  - Verified `info device`, `FAT32`, `FusionPixel12.idx = 606,972 B`, Sub-GHz RAW Chinese UI (`读取` / `读取原始信号` / `已保存` / `手动添加`), Fault B auto-restore, 0 `[CRASH]`.
+- Staged release: `C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r41\` (64 MiB `sd.img`: 2,153 files verified, `SHA256SUMS.txt` updated for `4c0b49c2f`).
+- FlipperEmu `default` running **`r41` (`4c0b49c2`, API `87.8`)**:
+  - Clean 512 MiB FAT32 `sd.img` preserving **all 2,461 files (incl. 2,061 user files)** with updated `/apps/assets/{about,passport}.fap` and `/Manifest`.
+  - E2E verified (`verification/r41-about-passport-verify.log`): `info device` (`mntm-012-i18n-ui-r41` / `4c0b49c2` / `dirty: false` / API `87.8`), `FAT32`, `FusionPixel12.idx = 606,972 B`, About navigated across all pages (`about-p1.png`, `about-p2-hw.png`, `about-p3-fw.png`) with zero crash, Passport (`passport-zh.png`) rendered cleanly with zero barcode/border overlap, `0 [CRASH]`.
   - Cleanly stopped — double-click `Start-FlipperZeroEmu.cmd` to launch immediately.
 
 ## Workspace Cleanup
-- WSL: removed stale build dirs, `dist/f7-D`, old backup tar/sha256, and stale artifacts (~5 GB apparent).
-- Windows: kept ONLY `FlipperZeroEmu-Windows-0.2.0-x64\`, `dist\f7-C\emu-mntm-012-i18n-ui-r41\`, `devices\default\` (active runtime files only), and `HANDOFF.md` (**10.17 GB** physical disk reclaimed on `C:`).
+- WSL: stale build/backup dirs pruned.
+- Windows: kept ONLY `FlipperZeroEmu-Windows-0.2.0-x64\`, `dist\f7-C\emu-mntm-012-i18n-ui-r41\`, `devices\default\`, and `HANDOFF.md`.
 
 ---
 

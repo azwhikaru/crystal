@@ -90,13 +90,10 @@ if env["COMPACT"] and not (env["DEBUG"] or env["LIB_DEBUG"]):
         lib_options["CCFLAGS"] = ["-Oz"]
     if env["IS_BASE_FIRMWARE"]:
         env.AppendUnique(CPPDEFINES=[("FURI_LOG_MAX_LEVEL", "FuriLogLevelInfo")])
-    if env["FIRMWARE_LTO"]:
+    if env["IS_BASE_FIRMWARE"] and env["FIRMWARE_LTO"]:
         # Fat objects retain normal machine code for relocatable FAPs. The
         # one-to-one partition avoids Thumb literal-offset errors in GCC 12.
-        if env["IS_BASE_FIRMWARE"]:
-            env.AppendUnique(CCFLAGS=["-flto", "-ffat-lto-objects"])
-        else:
-            env.AppendUnique(CCFLAGS=["-flto"])
+        env.AppendUnique(CCFLAGS=["-flto", "-ffat-lto-objects"])
         env.AppendUnique(LINKFLAGS=["-flto=auto", "-flto-partition=1to1", "-Oz"])
 
 env.PreConfigureFwEnvionment()

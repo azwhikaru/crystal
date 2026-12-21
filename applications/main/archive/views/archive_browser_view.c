@@ -303,6 +303,10 @@ static void draw_list_item(
                 file_type = ArchiveFileTypeUnknown;
                 path_extract_filename(file->path, str_buf, !ext);
             }
+        } else if(
+            file_type == ArchiveFileTypeSearch &&
+            furi_string_equal_str(file->path, "/app:search/Search for files")) {
+            furi_string_set_str(str_buf, L10N(ArchiveSearchFiles));
         } else {
             path_extract_filename(file->path, str_buf, !ext);
             if(file_type == ArchiveFileTypeSetting ||
@@ -402,14 +406,14 @@ static void archive_render_status_bar(Canvas* canvas, ArchiveBrowserViewModel* m
     canvas_draw_box(canvas, 107, 0, 20, 13);
 
     canvas_set_color(canvas, ColorBlack);
-    canvas_draw_rframe(canvas, 0, 0, 51, 14, 1);
+    canvas_draw_rframe(canvas, 0, -1, 51, 15, 1);
     if(tab_name) {
-        elements_draw_fitted_text(canvas, 25, 11, AlignCenter, AlignBottom, 47, tab_name);
+        elements_draw_fitted_text(canvas, 25, 10, AlignCenter, AlignBottom, 47, tab_name);
     } else {
         elements_scrollable_text_line_centered(
             canvas,
             25,
-            11,
+            10,
             47,
             model->archive->browser->formatted_path,
             model->menu ? 0 : model->scroll_counter,
@@ -418,11 +422,11 @@ static void archive_render_status_bar(Canvas* canvas, ArchiveBrowserViewModel* m
     }
 
     if(clip) {
-        canvas_draw_rframe(canvas, 67, 0, 29, 14, 1);
+        canvas_draw_rframe(canvas, 67, -1, 29, 15, 1);
         elements_draw_fitted_text(
             canvas,
             81,
-            11,
+            10,
             AlignCenter,
             AlignBottom,
             25,

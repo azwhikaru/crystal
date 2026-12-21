@@ -16,6 +16,7 @@
 #include <gui/unicode_font.h>
 #include <parity.h>
 #include <builtin_refs.h>
+#include <catalog_refs.h>
 #include <dirent.h>
 #include <stdarg.h>
 #include <sys/stat.h>
@@ -766,6 +767,26 @@ int main(int argc, char** argv) {
     test_tag_parity();
     test_pack_corruption();
     test_locale_service_and_app();
+    {
+        /* Exhaustive compressed firmware catalog round-trip & ring wraparound test */
+        const size_t nrefs = sizeof(CATALOG_REFS) / sizeof(CATALOG_REFS[0]);
+        CHECK(nrefs > 400);
+        for(size_t pass = 0; pass < 3; pass++) {
+            for(size_t i = 0; i < nrefs; i++) {
+                LocaleText t = locale_builtin_message(CATALOG_REFS[i].id);
+                CHECK(t.en != NULL);
+                CHECK(strcmp(t.en, CATALOG_REFS[i].en) == 0);
+                if(CATALOG_REFS[i].zh) {
+                    CHECK(t.zh_cn != NULL);
+                    CHECK(strcmp(t.zh_cn, CATALOG_REFS[i].zh) == 0);
+                } else {
+                    CHECK(t.zh_cn == NULL);
+                }
+            }
+        }
+        LocaleText miss = locale_builtin_message(0xDEADBEEFu);
+        CHECK(miss.en == NULL && miss.zh_cn == NULL);
+    }
     test_plural_and_format();
     test_unicode_font();
     CHECK(g_storage_open_count == 0);

@@ -3,12 +3,13 @@
 #include <stddef.h>
 #include <stdint.h>
 
-typedef struct {
-    uint32_t id;
-    uint16_t en_offset;
-    uint16_t zh_offset;
-} LocaleCatalogEntry;
+#define LOCALE_CATALOG_BLOCK_SIZE 16u
+#define LOCALE_BUILTIN_TEXT_CAP   128u
 
-extern const LocaleCatalogEntry locale_catalog[];
+extern const uint32_t locale_catalog_ids[];
 extern const size_t locale_catalog_count;
-extern const char locale_catalog_strings[];
+extern const uint16_t locale_catalog_blocks[];
+extern const uint16_t locale_catalog_huff_counts[];
+extern const uint16_t locale_catalog_huff_syms[];
+extern const uint8_t locale_catalog_huff_max_len;
+extern const uint8_t locale_catalog_data[];

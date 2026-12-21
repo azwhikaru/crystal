@@ -47,7 +47,6 @@
     "UpdaterStackRemoveCmdError": "卸载协议栈命令错误",
     "UpdaterStackRemoveWaitFailed": "等待卸载协议栈失败",
     "UpdaterStackWriteError": "协议栈写入失败",
-    "UpdaterUPDATING": "更新中",
     "UpdaterUncorrValueMismatch": "值不匹配",
     "UpdaterUninstallingRadioFW": "卸载无线固件",
     "UpdaterUnknownError": "未知错误",

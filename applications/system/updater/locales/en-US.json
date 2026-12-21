@@ -47,7 +47,6 @@
     "UpdaterStackRemoveCmdError": "Stack remove: cmd error",
     "UpdaterStackRemoveWaitFailed": "Stack remove: wait failed",
     "UpdaterStackWriteError": "Stack write: error",
-    "UpdaterUPDATING": "UPDATING",
     "UpdaterUncorrValueMismatch": "Uncorr. value mismatch",
     "UpdaterUninstallingRadioFW": "Uninstalling radio FW",
     "UpdaterUnknownError": "Unknown error",

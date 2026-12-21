@@ -140,26 +140,42 @@ size_t canvas_height(const Canvas* canvas) {
 
 size_t canvas_current_font_height(const Canvas* canvas) {
     furi_check(canvas);
+#ifdef FURI_RAM_EXEC
+    return UNICODE_FONT_LINE_HEIGHT;
+#else
     if(canvas->use_unicode_font) return UNICODE_FONT_LINE_HEIGHT;
     return u8g2_GetMaxCharHeight(&canvas->fb);
+#endif
 }
 
 size_t canvas_current_font_width(const Canvas* canvas) {
     furi_check(canvas);
+#ifdef FURI_RAM_EXEC
+    return UNICODE_FONT_MAX_WIDTH;
+#else
     if(canvas->use_unicode_font) return UNICODE_FONT_MAX_WIDTH;
     return u8g2_GetMaxCharWidth(&canvas->fb);
+#endif
 }
 
 size_t canvas_current_font_ascent(const Canvas* canvas) {
     furi_check(canvas);
+#ifdef FURI_RAM_EXEC
+    return UNICODE_FONT_ASCENT;
+#else
     if(canvas->use_unicode_font) return UNICODE_FONT_ASCENT;
     return MAX(0, u8g2_GetAscent(&canvas->fb));
+#endif
 }
 
 size_t canvas_current_font_descender(const Canvas* canvas) {
     furi_check(canvas);
+#ifdef FURI_RAM_EXEC
+    return UNICODE_FONT_DESCENT;
+#else
     if(canvas->use_unicode_font) return UNICODE_FONT_DESCENT;
     return MAX(0, -u8g2_GetDescent(&canvas->fb));
+#endif
 }
 
 const CanvasFontParameters* canvas_get_font_params(const Canvas* canvas, Font font) {
@@ -211,6 +227,10 @@ void canvas_invert_color(Canvas* canvas) {
 
 void canvas_set_font(Canvas* canvas, Font font) {
     furi_check(canvas);
+#ifdef FURI_RAM_EXEC
+    UNUSED(font);
+    canvas->use_unicode_font = true;
+#else
     u8g2_SetFontMode(&canvas->fb, 1);
     canvas->use_unicode_font = font == FontPrimary || font == FontSecondary || font == FontCompact;
     // Default fonts use the built-in Unicode font. An explicitly selected Momentum asset pack may
@@ -229,13 +249,19 @@ void canvas_set_font(Canvas* canvas, Font font) {
     } else {
         furi_crash();
     }
+#endif
 }
 
 void canvas_set_custom_u8g2_font(Canvas* canvas, const uint8_t* font) {
     furi_check(canvas);
+#ifdef FURI_RAM_EXEC
+    UNUSED(font);
+    canvas->use_unicode_font = true;
+#else
     canvas->use_unicode_font = false;
     u8g2_SetFontMode(&canvas->fb, 1);
     u8g2_SetFont(&canvas->fb, font);
+#endif
 }
 
 static void canvas_transform_text(
@@ -306,21 +332,11 @@ static size_t canvas_unicode_font_draw(Canvas* canvas, int32_t x, int32_t y, uin
     return glyph.advance;
 }
 
+#ifndef FURI_RAM_EXEC
 static size_t canvas_u8g2_width(Canvas* canvas, uint32_t codepoint) {
     if(canvas->use_unicode_font || codepoint > UINT16_MAX) return 0;
     int8_t width = u8g2_GetGlyphWidth(&canvas->fb, (uint16_t)codepoint);
     return width > 0 ? (size_t)width : 0;
-}
-
-static size_t
-    canvas_draw_codepoint_absolute(Canvas* canvas, int32_t x, int32_t y, uint32_t codepoint) {
-    size_t native_width = canvas_u8g2_width(canvas, codepoint);
-    if(native_width) {
-        u8g2_DrawGlyph(&canvas->fb, x, y, (uint16_t)codepoint);
-        return native_width;
-    }
-    if(codepoint < 0x20) return 0;
-    return canvas_unicode_font_draw(canvas, x, y, codepoint);
 }
 
 static bool canvas_is_ascii(const char* str) {
@@ -329,16 +345,32 @@ static bool canvas_is_ascii(const char* str) {
     }
     return true;
 }
+#endif
+
+static size_t
+    canvas_draw_codepoint_absolute(Canvas* canvas, int32_t x, int32_t y, uint32_t codepoint) {
+#ifndef FURI_RAM_EXEC
+    size_t native_width = canvas_u8g2_width(canvas, codepoint);
+    if(native_width) {
+        u8g2_DrawGlyph(&canvas->fb, x, y, (uint16_t)codepoint);
+        return native_width;
+    }
+#endif
+    if(codepoint < 0x20) return 0;
+    return canvas_unicode_font_draw(canvas, x, y, codepoint);
+}
 
 void canvas_draw_str(Canvas* canvas, int32_t x, int32_t y, const char* str) {
     furi_check(canvas);
     if(!str) return;
     x += canvas->offset_x;
     y += canvas->offset_y;
+#ifndef FURI_RAM_EXEC
     if(!canvas->use_unicode_font && canvas_is_ascii(str)) {
         u8g2_DrawUTF8(&canvas->fb, x, y, str);
         return;
     }
+#endif
     while(*str) {
         size_t advance = canvas_draw_codepoint_absolute(canvas, x, y, utf8_next(&str));
         canvas_transform_text(canvas->font_direction, x, y, advance, 0, &x, &y);
@@ -391,7 +423,9 @@ void canvas_draw_str_aligned(
 uint16_t canvas_string_width(Canvas* canvas, const char* str) {
     furi_check(canvas);
     if(!str) return 0;
+#ifndef FURI_RAM_EXEC
     if(!canvas->use_unicode_font && canvas_is_ascii(str)) return u8g2_GetUTF8Width(&canvas->fb, str);
+#endif
 
     uint32_t width = 0;
     while(*str && width < UINT16_MAX) {
@@ -402,8 +436,12 @@ uint16_t canvas_string_width(Canvas* canvas, const char* str) {
 
 size_t canvas_codepoint_width(Canvas* canvas, uint32_t codepoint) {
     furi_check(canvas);
+#ifndef FURI_RAM_EXEC
     size_t native_width = canvas_u8g2_width(canvas, codepoint);
     if(native_width || codepoint < 0x20) return native_width;
+#else
+    if(codepoint < 0x20) return 0;
+#endif
     UnicodeGlyph glyph;
     unicode_font_get_glyph(&canvas->unicode_font, codepoint, &glyph);
     return glyph.advance;

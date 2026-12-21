@@ -35,7 +35,7 @@
     "PowerSettingsAppLdMA": "(~%ld mA)",
     "PowerSettingsAppLimitCharge": "充电限制",
     "PowerSettingsAppLimitedTo": "限制到",
-    "PowerSettingsAppLuLuVLumA": "%lu.%lu V %lu mA",
+    "PowerSettingsAppLuLuVLumA": "%lu.%luV %lumA",
     "PowerSettingsAppMA": "mA!",
     "PowerSettingsAppMA_4bcbfc": "mA",
     "PowerSettingsAppMayHelpWithSomeFirmwareIssues": "可解决部分\n固件问题",

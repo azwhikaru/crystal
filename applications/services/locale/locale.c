@@ -27,23 +27,166 @@ const char* locale_text(LocaleText message) {
 }
 
 #ifndef FURI_RAM_EXEC
-LocaleText locale_builtin_message(uint32_t id) {
+#define LOCALE_BUILTIN_RING_SIZE 2048u
+#define LOCALE_SYM_END           0x0000u
+#define LOCALE_SYM_MISSING       0x0001u
+
+static char locale_builtin_ring[LOCALE_BUILTIN_RING_SIZE];
+static size_t locale_builtin_ring_pos;
+
+static uint16_t locale_huff_next(size_t* bit_pos, size_t bit_end) {
+    uint32_t code = 0;
+    size_t first = 0;
+    for(uint8_t len = 1; len <= locale_catalog_huff_max_len; len++) {
+        if(*bit_pos >= bit_end) return LOCALE_SYM_END;
+        uint32_t bit = (locale_catalog_data[*bit_pos >> 3] >> (7u - (*bit_pos & 7u))) & 1u;
+        (*bit_pos)++;
+        code = (code << 1) | bit;
+        uint16_t count = locale_catalog_huff_counts[len - 1];
+        if(code < count) return locale_catalog_huff_syms[first + code];
+        code -= count;
+        first += count;
+    }
+    return LOCALE_SYM_END;
+}
+
+static size_t locale_append_utf8(char* out, size_t cap, size_t pos, uint16_t cp) {
+    if(cp < 0x80u) {
+        if(pos + 1u < cap) out[pos++] = (char)cp;
+    } else if(cp < 0x800u) {
+        if(pos + 2u < cap) {
+            out[pos++] = (char)(0xC0u | (cp >> 6));
+            out[pos++] = (char)(0x80u | (cp & 0x3Fu));
+        }
+    } else {
+        if(pos + 3u < cap) {
+            out[pos++] = (char)(0xE0u | (cp >> 12));
+            out[pos++] = (char)(0x80u | ((cp >> 6) & 0x3Fu));
+            out[pos++] = (char)(0x80u | (cp & 0x3Fu));
+        }
+    }
+    return pos;
+}
+
+static bool locale_catalog_find(uint32_t id, size_t* out_index) {
     size_t first = 0;
     size_t last = locale_catalog_count;
     while(first < last) {
         size_t mid = first + (last - first) / 2;
-        if(locale_catalog[mid].id < id) {
+        if(locale_catalog_ids[mid] < id) {
             first = mid + 1;
         } else {
             last = mid;
         }
     }
-    if(first == locale_catalog_count || locale_catalog[first].id != id) return (LocaleText){0};
-    const LocaleCatalogEntry* entry = &locale_catalog[first];
-    return (LocaleText){
-        .en = locale_catalog_strings + entry->en_offset,
-        .zh_cn = entry->zh_offset == UINT16_MAX ? NULL : locale_catalog_strings + entry->zh_offset,
-    };
+    if(first == locale_catalog_count || locale_catalog_ids[first] != id) return false;
+    *out_index = first;
+    return true;
+}
+
+static void locale_catalog_decode_entry(
+    size_t index,
+    char* en_out,
+    size_t en_cap,
+    size_t* en_len,
+    char* zh_out,
+    size_t zh_cap,
+    size_t* zh_len,
+    bool* zh_same,
+    bool* zh_missing) {
+    size_t block = index / LOCALE_CATALOG_BLOCK_SIZE;
+    size_t skip = index % LOCALE_CATALOG_BLOCK_SIZE;
+    size_t bit_pos = (size_t)locale_catalog_blocks[block] * 8u;
+    size_t bit_end = (size_t)locale_catalog_blocks[block + 1u] * 8u;
+
+    for(size_t i = 0; i < skip; i++) {
+        while(locale_huff_next(&bit_pos, bit_end) != LOCALE_SYM_END) {
+        }
+        while(locale_huff_next(&bit_pos, bit_end) != LOCALE_SYM_END) {
+        }
+    }
+
+    size_t ep = 0;
+    uint16_t sym;
+    while((sym = locale_huff_next(&bit_pos, bit_end)) != LOCALE_SYM_END) {
+        if(en_out) ep = locale_append_utf8(en_out, en_cap, ep, sym);
+    }
+    if(en_out && en_cap) en_out[ep] = '\0';
+    if(en_len) *en_len = ep + 1u;
+
+    sym = locale_huff_next(&bit_pos, bit_end);
+    if(sym == LOCALE_SYM_END) {
+        if(zh_same) *zh_same = true;
+        if(zh_missing) *zh_missing = false;
+        if(zh_len) *zh_len = 0;
+        return;
+    }
+    if(sym == LOCALE_SYM_MISSING) {
+        while(locale_huff_next(&bit_pos, bit_end) != LOCALE_SYM_END) {
+        }
+        if(zh_same) *zh_same = false;
+        if(zh_missing) *zh_missing = true;
+        if(zh_len) *zh_len = 0;
+        return;
+    }
+
+    size_t zp = 0;
+    if(zh_out) zp = locale_append_utf8(zh_out, zh_cap, zp, sym);
+    while((sym = locale_huff_next(&bit_pos, bit_end)) != LOCALE_SYM_END) {
+        if(zh_out) zp = locale_append_utf8(zh_out, zh_cap, zp, sym);
+    }
+    if(zh_out && zh_cap) zh_out[zp] = '\0';
+    if(zh_same) *zh_same = false;
+    if(zh_missing) *zh_missing = false;
+    if(zh_len) *zh_len = zp + 1u;
+}
+
+static bool locale_builtin_copy_default(uint32_t id, char* out, size_t cap) {
+    size_t index = 0;
+    if(!out || !cap || !locale_catalog_find(id, &index)) return false;
+    locale_catalog_decode_entry(index, out, cap, NULL, NULL, 0, NULL, NULL, NULL);
+    return true;
+}
+
+LocaleText locale_builtin_message(uint32_t id) {
+    size_t index = 0;
+    if(!locale_catalog_find(id, &index)) return (LocaleText){0};
+    char en_buf[LOCALE_BUILTIN_TEXT_CAP];
+    char zh_buf[LOCALE_BUILTIN_TEXT_CAP];
+    size_t en_len = 0;
+    size_t zh_len = 0;
+    bool zh_same = false;
+    bool zh_missing = false;
+    locale_catalog_decode_entry(
+        index,
+        en_buf,
+        sizeof(en_buf),
+        &en_len,
+        zh_buf,
+        sizeof(zh_buf),
+        &zh_len,
+        &zh_same,
+        &zh_missing);
+    const bool copy_zh = !zh_same && !zh_missing;
+    const size_t total = en_len + (copy_zh ? zh_len : 0u);
+    if(total > LOCALE_BUILTIN_RING_SIZE) return (LocaleText){0};
+    FURI_CRITICAL_ENTER();
+    if(locale_builtin_ring_pos + total > LOCALE_BUILTIN_RING_SIZE) {
+        locale_builtin_ring_pos = 0;
+    }
+    char* en_ptr = locale_builtin_ring + locale_builtin_ring_pos;
+    memcpy(en_ptr, en_buf, en_len);
+    locale_builtin_ring_pos += en_len;
+    char* zh_ptr = NULL;
+    if(copy_zh) {
+        zh_ptr = locale_builtin_ring + locale_builtin_ring_pos;
+        memcpy(zh_ptr, zh_buf, zh_len);
+        locale_builtin_ring_pos += zh_len;
+    } else if(zh_same) {
+        zh_ptr = en_ptr;
+    }
+    FURI_CRITICAL_EXIT();
+    return (LocaleText){.en = en_ptr, .zh_cn = zh_ptr};
 }
 
 const char* locale_message(uint32_t id) {
@@ -104,9 +247,19 @@ LocaleResource locale_app_ref(const char* name) {
         L10N_REF(BadUsbUSB),
     };
     if(name) {
+#ifndef FURI_RAM_EXEC
+        char default_buf[LOCALE_BUILTIN_TEXT_CAP];
+        for(size_t i = 0; i < COUNT_OF(names); i++) {
+            if(locale_builtin_copy_default(names[i].id, default_buf, sizeof(default_buf)) &&
+               strcmp(name, default_buf) == 0) {
+                return names[i];
+            }
+        }
+#else
         for(size_t i = 0; i < COUNT_OF(names); i++) {
             if(strcmp(name, locale_resource_default(names[i])) == 0) return names[i];
         }
+#endif
     }
     return locale_resource_literal(name);
 }

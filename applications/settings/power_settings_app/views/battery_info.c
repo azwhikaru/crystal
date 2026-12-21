@@ -119,8 +119,8 @@ static void battery_info_draw_callback(Canvas* canvas, void* context) {
     draw_battery(canvas, model);
 
     canvas_set_font(canvas, FontBatteryPercent);
-    const int32_t y = model->alt ? 29 : 39;
-    const size_t height = model->alt ? 23 : 25;
+    const int32_t y = model->alt ? 28 : 39;
+    const size_t height = model->alt ? 22 : 25;
     char value[24];
     snprintf(value, sizeof(value), L10N(PowerSettingsAppBatteryPercent), (unsigned)model->charge);
     draw_stat(canvas, 1, y, height, &I_Battery_16x16, value);
@@ -145,13 +145,15 @@ static void battery_info_draw_callback(Canvas* canvas, void* context) {
     draw_stat(canvas, 97, y, height, &I_Health_16x16, value);
 
     if(model->alt) {
-        // Reserve the bottom 12 pixels for the navigation buttons and uptime.
+        // Reserve the bottom 14 pixels for the navigation buttons and uptime.
+        canvas_set_font(canvas, FontSecondary);
         const char* back = L10N(CommonBack);
         const char* next = L10N(PowerSettingsAppBatteryNext);
         elements_button_left(canvas, back);
         elements_button_right(canvas, next);
         const int32_t left = canvas_string_width(canvas, back) + 16;
         const int32_t right = canvas_width(canvas) - canvas_string_width(canvas, next) - 16;
+        canvas_set_font(canvas, FontBatteryPercent);
         uint32_t sec = furi_get_tick() / furi_kernel_get_tick_frequency();
         snprintf(
             value,
@@ -162,7 +164,7 @@ static void battery_info_draw_callback(Canvas* canvas, void* context) {
             sec % 60);
         const int32_t uptime_width = right - left;
         if(uptime_width > 0) {
-            battery_draw_text(canvas, (left + right) / 2, 61, uptime_width, value);
+            battery_draw_text(canvas, (left + right) / 2, 60, uptime_width, value);
         }
     }
 }

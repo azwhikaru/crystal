@@ -35,7 +35,7 @@
     "PowerSettingsAppLdMA": "(~%ld mA)",
     "PowerSettingsAppLimitCharge": "Limit Charge",
     "PowerSettingsAppLimitedTo": "Limited to",
-    "PowerSettingsAppLuLuVLumA": "%lu.%lu V %lu mA",
+    "PowerSettingsAppLuLuVLumA": "%lu.%luV %lumA",
     "PowerSettingsAppMA": "mA!",
     "PowerSettingsAppMA_4bcbfc": "mA",
     "PowerSettingsAppMayHelpWithSomeFirmwareIssues": "May help with some firmware\n issues",

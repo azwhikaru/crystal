@@ -96,6 +96,22 @@ def generate_fixtures(work):
     generate_locale_catalog.write_catalog(catalog, gen / "locale_catalog.c")
     generate_locale_catalog.write_legacy(gen / "locale_legacy.h", catalog)
     locale_pack.write_ids(gen / "locale_ids.h", catalog.default)
+    zh_msgs = catalog.languages.get(locale_resources.CHINESE)
+    zh_map = zh_msgs.messages if zh_msgs else {}
+    cat_ref_lines = [
+        "#pragma once",
+        "#include <stdint.h>",
+        "typedef struct { uint32_t id; const char* en; const char* zh; } CatalogRef;",
+        "static const CatalogRef CATALOG_REFS[] = {",
+    ]
+    for key in sorted(catalog.default.keys()):
+        mid = locale_resources.message_id(key)
+        en_s = c_escape(catalog.default[key])
+        zh_v = zh_map.get(key)
+        zh_s = "NULL" if zh_v is None else c_escape(zh_v)
+        cat_ref_lines.append(f"    {{0x{mid:08X}u, {en_s}, {zh_s}}},")
+    cat_ref_lines.append("};")
+    (gen / "catalog_refs.h").write_text("\n".join(cat_ref_lines) + "\n", encoding="utf-8")
 
     bdf = REPO_ROOT / "assets/fonts/FusionPixel12.bdf"
     glyphs = generate_unicode_font.read_bdf(bdf)

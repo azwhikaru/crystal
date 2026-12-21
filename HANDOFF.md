@@ -6,9 +6,9 @@
 | --- | --- |
 | Firmware branch | fork/momentum-mntm-012 |
 | Momentum base | mntm-012 at e1784e741 |
-| Emulator release | mntm-012-i18n-ui-r33 at 4ebdcf1b5 |
+| Emulator release | mntm-012-i18n-ui-r34 at 9223f5aef |
 | Target and SDK | F7, API 87.4 |
-| Momentum Apps | 3c6a11d593b278716faea03679fd5d92d938b092 on fork/i18n-mntm-012 |
+| Momentum Apps | bc02cb04f8000853cd62674acf55d25a08c0b458 on fork/i18n-mntm-012 |
 | Momentum Apps base | 85b0cdb4e7dec08d16db6ceea3ec3fc5078bedb4 |
 
 The work began on Official 1.5.1 and was ported to Momentum. The private
@@ -51,7 +51,12 @@ Release r33 adds app-owned catalogs to USB MIDI, Minesweeper, Chess, and
 Multi-Dice. Minesweeper draws its title over the existing animation and
 reserves a full-height status footer. Chess separates its localized
 status from ASCII move notation. Multi-Dice reserves up to two rows for
-rolls and scrolls long answers.
+rolls and scrolls long answers. Release r34 adds the Video Player and
+Flizzer Tracker catalogs. Video Player localizes file and playback
+state messages and validates the container before loading frames.
+Flizzer Tracker replaces the baked help text, reserves an editor
+caption strip, and explains its compact notation in the selected
+language.
 
 ## Build and open in FlipperEmu
 
@@ -60,15 +65,15 @@ For a fresh checkout, use the
 In the firmware checkout, build the tag with its pinned submodules.
 
 ```sh
-git switch --detach mntm-012-i18n-ui-r33
+git switch --detach mntm-012-i18n-ui-r34
 python3 scripts/check_locale.py
 FBT_NO_SYNC=1 ./fbt -j8 DEBUG=0 COMPACT=1 updater_package sdk_tree
 python3 scripts/audit_release_locales.py \
-  dist/f7-C/flipper-z-f7-update-mntm-012-i18n-ui-r33.tgz /tmp/app-locales-r33.json
+  dist/f7-C/flipper-z-f7-update-mntm-012-i18n-ui-r34.tgz /tmp/app-locales-r34.json
 ```
 
 The Windows release is in
-`C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r33`.
+`C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r34`.
 It contains the full DFU, update archive, SDK, 64 MiB FAT32 `sd.img`,
 and `SHA256SUMS.txt`. The clean image was verified against all
 2,152 files in the update resources and booted with its matching DFU.
@@ -78,19 +83,19 @@ the Windows Flipper workspace.
 
 ```powershell
 $emu = (Resolve-Path '.\FlipperZeroEmu-Windows-0.2.0-x64').Path
-$release = (Resolve-Path '.\dist\f7-C\emu-mntm-012-i18n-ui-r33').Path
+$release = (Resolve-Path '.\dist\f7-C\emu-mntm-012-i18n-ui-r34').Path
 $device = 'i18n-handoff'
 New-Item -ItemType Directory -Path "$emu\devices\$device" -ErrorAction Stop
 Copy-Item -LiteralPath "$release\sd.img" -Destination "$emu\devices\$device\sd.img"
-& "$emu\FlipperEmu.cmd" -d $device run -f "$release\flipper-z-f7-full-mntm-012-i18n-ui-r33.dfu"
+& "$emu\FlipperEmu.cmd" -d $device run -f "$release\flipper-z-f7-full-mntm-012-i18n-ui-r34.dfu"
 ```
 
 For an existing profile, back up flash and the card, stage the changed
 release files on a copy of its card, and verify the booted commit and
-card mount. The default profile runs r33 with its existing 512 MiB card.
-The staged update verified 21 changed release files and preserved 2,407
-other files byte-for-byte. The installed Multi-Dice title and action
-displayed Simplified Chinese.
+card mount. The default profile runs r34 with its existing 512 MiB card.
+The staged update verified 23 changed release files and preserved 2,408
+other files byte-for-byte. The installed Flizzer Tracker editor displayed
+its Simplified Chinese caption.
 See `verification/default-firmware.txt`, `verification/default-sd-sync.txt`,
 `verification/default-backup-path.txt`, and `verification/default-screen.txt`
 in the Windows release.
@@ -128,11 +133,11 @@ font pipeline, cache, and upstream integration.
 
 The archive contains 258 FAPs and 116 FALs. The audit matched the packages
 to their manifests and verified their declared locale packs. A total of
-67 of 234 Momentum Apps FAPs ship Simplified Chinese. Arkanoid, Game of
+69 of 234 Momentum Apps FAPs ship Simplified Chinese. Arkanoid, Game of
 Life, Paint, Pong, and WAV Player have reviewed language-neutral controls.
-A further 162 Momentum FAPs still need a catalog or a review that
+A further 160 Momentum FAPs still need a catalog or a review that
 establishes language-neutral controls. The release has no bilingual
-evidence for 302 of its 374 FAP and FAL entries.
+evidence for 301 of its 374 FAP and FAL entries.
 
 The r30 production packages were tested in English and Simplified Chinese.
 Space Playground was exercised with a legacy configuration, edited settings,
@@ -157,7 +162,7 @@ covers the bet, held cards, outcome, and next bet. Tanks covers the mode
 selector and single-player status column. Air Arkanoid covers the title,
 settings, absent-sensor message, and playfield.
 
-The r33 release card passed both language runs for the four new apps.
+The r33 release card passed both language runs for four new apps.
 USB MIDI covers the local controls, USB/IP note messages, and return to
 the serial console. Minesweeper covers settings, help through the final
 line, loss, and restart. Chess covers settings, move history, checkmate,
@@ -165,8 +170,15 @@ and saved board notation. The Chess speech effects use the original
 English synthesizer. Multi-Dice covers all fifteen modes, including
 six dice, the result timer, and sampled randomized answers.
 
-The inventory lists 72 packages with bilingual evidence and 83 with
-interaction evidence for the observed states. It retains evidence for 80
+The r34 release card passed both language runs in Video Player and
+Flizzer Tracker. Video Player covers motion, pause, seeking, volume,
+and invalid and truncated containers. Flizzer Tracker covers song,
+instrument, and program views, audio settings, the help QR code,
+file-name entry and cancellation, and the copy and paste menu.
+Physical audio and the Tracker's less common file states still need coverage.
+
+The inventory lists 73 packages with bilingual evidence and 85 with
+interaction evidence for the observed states. It retains evidence for 83
 byte-matched packages from the preceding release. Both SD font files
 were byte-identical. The r31 font comparison covered all 699 built-in
 firmware glyphs and 292 built-in updater glyphs.
@@ -174,11 +186,11 @@ firmware glyphs and 292 built-in updater glyphs.
 Use \`verification/package-inventory.tsv\` for package hashes, states,
 and links to current and earlier evidence. Native LCD captures and logs
 are under \`verification/expanded-ui\`. Replay scripts are under
-\`verification/harness\`. The source audit lists 5,831 text candidates
+\`verification/harness\`. The source audit lists 5,739 text candidates
 and 257 potential placement issues. A source candidate requires review
 in the relevant UI context.
 
-The build and audit are under \`build/l10n_work/r33\`. Minesweeper's
+The build and audit are under \`build/l10n_work/r34\`. Minesweeper's
 win screen and the less common Chess draw outcomes still need
 interaction evidence. Air Labyrinth's motion sensor, Tanks co-op, and
 physical HC-SR04 readings still need hardware coverage.

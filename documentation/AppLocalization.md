@@ -199,7 +199,9 @@ rectangles shared by every animation frame before drawing the resource.
 Check every frame for artwork under those rectangles. Map packaged
 names to stable resources and display custom filenames as entered.
 Give a selected filename time to scroll from its first glyph through
-its final glyph.
+its final glyph. Flizzer Tracker preserves the QR code and renders
+the help instructions in a separate column. Its grid keeps compact
+tracker notation with a localized caption for the selected field.
 
 Use a text resource with a field-specific width for each caption.
 Chess uses Zpix for localized status and smaller ASCII for standard

@@ -1,0 +1,19 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "DTMF 海豚",
+    "UiBluebox": "蓝盒",
+    "UiDetail": "细节",
+    "UiDialer": "拨号器",
+    "UiDualToneF1HzF2Hz": "双音\nF1: %u Hz\nF2: %u Hz\n",
+    "UiGapsMs": "空隙:%u ms\n",
+    "UiMisc": "其他",
+    "UiPMs": "P: %u * %u ms\n",
+    "UiPlayingTones": "播放音调",
+    "UiRedboxCA": "红盒( CA)",
+    "UiRedboxUK": "红盒 (英国)",
+    "UiRedboxUS": "红盒( 美国)",
+    "UiSingleToneFHz": "单管\nF:%u Hz\n"
+  }
+}

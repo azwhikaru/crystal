@@ -1,0 +1,17 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[WII] EC Analyser",
+    "UiAccel": "Accel",
+    "UiButton": "Button",
+    "UiCal": "Cal:",
+    "UiExit": "Exit",
+    "UiInitialisePerhipheral": "Initialise Perhipheral",
+    "UiJoy": "Joy",
+    "UiProtocolAnalyser": "Protocol Analyser",
+    "UiReadValuesSeeLog": "Read values [see log]",
+    "UiRestartScanner": "Restart Scanner",
+    "UiWiiExtensionController": "Wii Extension Controller"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Tic Tac Toe",
+    "Player": "Turn: %c",
+    "PlayerScore": "%c: %u",
+    "Score": "Score"
+  }
+}

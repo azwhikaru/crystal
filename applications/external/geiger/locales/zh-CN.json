@@ -1,0 +1,17 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[J305] 盖革计数器",
+    "Title": "盖革计数器",
+    "Version": "版本 %s",
+    "PulsesPerSecond": "%lu 次/秒",
+    "PulsesPerMinute": "%lu 次/分",
+    "MicrosievertHour": "%.2f µSv/h",
+    "MillisievertYear": "%.2f mSv/y",
+    "RadHour": "%.4f rad/h",
+    "MilliroentgenHour": "%.2f mR/h",
+    "MicroroentgenHour": "%.2f µR/h",
+    "Credit": "github.com/nmrr"
+  }
+}

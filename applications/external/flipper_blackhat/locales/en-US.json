@@ -1,0 +1,28 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[A33] Flipper Blackhat",
+    "UiConnectWiFi": "Connect WiFi",
+    "UiDeauthBroadcast": "Deauth Broadcast",
+    "UiEnableAP": "Enable AP",
+    "UiEvilPortal": "Evil Portal",
+    "UiGetIP": "Get IP",
+    "UiGetParams": "Get Params",
+    "UiListNetworks": "List Networks",
+    "UiReboot": "Reboot",
+    "UiRunScript": "Run Script",
+    "UiSSH": "SSH",
+    "UiScanForScripts": "Scan for Scripts",
+    "UiSetAPSSID": "Set AP SSID",
+    "UiSetInetPassword": "Set inet Password",
+    "UiSetInetSSID": "Set inet SSID",
+    "UiShell": "Shell",
+    "UiStart": "start",
+    "UiStartEvilTwin": "Start Evil Twin",
+    "UiStartKismet": "Start Kismet",
+    "UiStop": "stop",
+    "UiTestInternetPing": "Test Internet (ping)",
+    "UiWifiDeviceInfo": "Wifi Device Info"
+  }
+}

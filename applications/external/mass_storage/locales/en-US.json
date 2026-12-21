@@ -1,0 +1,33 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Mass Storage",
+    "UiConnectionIsActive": "Connection\nis active!",
+    "UiCreateDiskImage": "Create Disk Image",
+    "UiCreateImage": "Create Image",
+    "UiDisconnectFromPCOrPhoneToUse": "Disconnect from\nPC or phone to\nuse this function.",
+    "UiEnterValue": "Enter Value",
+    "UiErrorCreatingImage": "Error Creating Image!",
+    "UiImageCreated": "Image Created!",
+    "UiImageFormattingFailed": "Image formatting failed",
+    "UiImageName": "Image Name",
+    "UiImageNameEmptyDefault": "Image name, empty = default",
+    "UiImageSize": "Image Size",
+    "UiResetToDefaults": "Reset to Defaults",
+    "UiSCSIProductID": "SCSI Product ID",
+    "UiSCSIRevision": "SCSI Revision",
+    "UiSCSISerial": "SCSI Serial",
+    "UiSCSIVendorID": "SCSI Vendor ID",
+    "UiSaveConfig": "Save Config",
+    "UiSelectDiskImage": "Select Disk Image",
+    "UiSpoofUSBIdentity": "Spoof USB Identity",
+    "UiUSBConfiguration": "USB Configuration",
+    "UiUSBManufacturer": "USB Manufacturer",
+    "UiUSBMassStorage": "USB Mass Storage",
+    "UiUSBProduct": "USB Product",
+    "UiUSBProductID": "USB Product ID",
+    "UiUSBSerial": "USB Serial",
+    "UiUSBVendorID": "USB Vendor ID"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "无线频率扫描",
+    "Frequency": "频率：%.2f MHz",
+    "Locked": "已锁定",
+    "Scanning": "正在扫描",
+    "Sensitivity": "灵敏度：%.2f",
+    "Strength": "信号：%.2f"
+  }
+}

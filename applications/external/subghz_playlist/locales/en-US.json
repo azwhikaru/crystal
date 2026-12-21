@@ -1,0 +1,16 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Sub-GHz Playlist",
+    "UiInf": "[%d/Inf]",
+    "UiItemsInPlaylist": "%d Items in playlist",
+    "UiNoPlaylistLoaded": "No playlist loaded",
+    "UiR": "R-",
+    "UiR_65e8d469": "R+",
+    "UiRepeatInf": "Repeat: inf",
+    "UiRepeatNo": "Repeat: no",
+    "UiRepeatX": "Repeat: %dx",
+    "UiStart": "Start"
+  }
+}

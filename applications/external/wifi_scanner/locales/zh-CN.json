@@ -1,0 +1,19 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[ESP] WiFi 扫描器",
+    "UiAttachWiFiScannerModule": "附加 WiFi 扫描器模块",
+    "UiCHNL": "信道：%d",
+    "UiENCR": "加密：%s",
+    "UiHiddenSSID": "(隐藏的 SSID)",
+    "UiInitializing": "正在初始化…",
+    "UiL": "L 级",
+    "UiMonitorMode": "监视器模式",
+    "UiNA": "N/A",
+    "UiO": "欧",
+    "UiRSSI": "RSSI: %d 号",
+    "UiScanning": "正在扫描",
+    "UiSomethingWrong": "出问题了"
+  }
+}

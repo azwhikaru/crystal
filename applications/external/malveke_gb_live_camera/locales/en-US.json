@@ -1,0 +1,12 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[GB] Live Camera",
+    "Camera": "Camera",
+    "Cartridge": "Insert cart",
+    "GameBoy": "GAME BOY",
+    "Ok": "OK",
+    "Waiting": "Waiting for"
+  }
+}

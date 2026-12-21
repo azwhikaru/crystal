@@ -1,0 +1,20 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[NMEA] 附近的文件",
+    "UiAbout": "关于",
+    "UiCalculatingDistances": "正在计算距离...",
+    "UiExit": "退出",
+    "UiNoFilesFound": "未找到文件",
+    "UiNoGPSModule": "没有 GPS 模块",
+    "UiPleaseConnectGPSModule": "请连接 GPS 模块",
+    "UiPressBackToExit": "按回键退出",
+    "UiRefreshList": "刷新列表",
+    "UiSatellites": "卫星: %d",
+    "UiScanFailed": "扫描失败",
+    "UiV": "%s v%s",
+    "UiVListsSubGHzNFCAndRFID": "\u001b#%s v%s\n\n按距离列出附近的 Sub-GHz、NFC 和 RFID 文件（需要 GPS）。\n\n文件须包含 Lat: 和 Lon: 坐标。Momentum 和 RogueMaster 启用 GPS 时可以记录坐标。\n\n选择文件即可在相应应用中打开。\n\n作者：@Stichoza\n\nhttps://github.com/Stichoza/flipper-nearby-files",
+    "UiWaitingForGPS": "正在等待 GPS..."
+  }
+}

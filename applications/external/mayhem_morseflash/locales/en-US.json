@@ -1,0 +1,13 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[MAYHEM] Morse Flash",
+    "UiHelp": "Help",
+    "UiMorseFlasherForMayhemFinBasedOn": "Morse Flasher for\nMayhem Fin\n\nBased on UART terminal by\ncool4uma, which is a\nmodified WiFi Marauder\ncompanion by 0xchocolate\n\n",
+    "UiNewCustomMessage": "New custom message",
+    "UiPressBACKToReturn": "Press BACK to return\n",
+    "UiQuickMessage": "Preset",
+    "UiSendNewMorseMessage": "Send new morse message"
+  }
+}

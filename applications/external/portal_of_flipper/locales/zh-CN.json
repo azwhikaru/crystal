@@ -1,0 +1,15 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "Flipper 传送门",
+    "UiCouldnTLoadFile": "无法加载文件",
+    "UiEmulateHID": "模拟 HID",
+    "UiEmulateXbox360": "模拟 Xbox 360",
+    "UiFailedToStart": "启动失败",
+    "UiIncompleteData": "数据不完整",
+    "UiLoadFigure": "< 损失图>",
+    "UiNotMifareClassic": "不是米发尔经典",
+    "UiWrongKey": "键错"
+  }
+}

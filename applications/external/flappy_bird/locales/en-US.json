@@ -1,0 +1,18 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Flappy Bird",
+    "Best": "Best: %d",
+    "CharacterTitle": "Choose a bird",
+    "ChooseHint": "Up to choose a bird",
+    "ConfirmHint": "OK to confirm",
+    "GameOver": "Game Over",
+    "GhostTitle": "Yappy Ghost",
+    "NewBest": "New record!",
+    "Score": "Score: %d",
+    "StartHint": "OK to start",
+    "Title": "Flappy Bird",
+    "YapperTitle": "Yappy Bird"
+  }
+}

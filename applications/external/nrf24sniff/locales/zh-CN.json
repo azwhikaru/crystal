@@ -1,0 +1,13 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[NRF24] 嗅探器",
+    "UiChannelSniffing": "信道：%d  监听：%s",
+    "UiFoundUnique": "发现：%d  唯一：%u",
+    "UiNo": "否",
+    "UiSampleTimeMs": "采样：%d ms",
+    "UiTransferRateMbps": "速率：%d Mbps",
+    "UiYes": "是"
+  }
+}

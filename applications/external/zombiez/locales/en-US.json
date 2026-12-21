@@ -1,0 +1,12 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Zombiez",
+    "GameOver": "Game Over",
+    "Marker": "@",
+    "Reload": "Hold OK",
+    "Restart": "Hold OK to retry",
+    "Score": "Score: %u"
+  }
+}

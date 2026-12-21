@@ -1,0 +1,12 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "MTP",
+    "Back": "press Back",
+    "Disconnect": "Unplug USB or",
+    "PlugIn": "Connect the USB cable",
+    "Title": "MTP Transfer",
+    "Waiting": "Waiting\nfor USB"
+  }
+}

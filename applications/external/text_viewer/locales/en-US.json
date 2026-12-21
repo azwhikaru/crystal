@@ -1,0 +1,11 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Text Viewer",
+    "OpenFailed": "\u001b#Error\u001b#\nCannot open file",
+    "FileTooSmall": "\u001b#Error\u001b#\nFile is too small",
+    "FileTooLarge": "\u001b#Error\u001b#\nFile is too large",
+    "FileSystemError": "\u001b#Error\u001b#\nFile system error"
+  }
+}

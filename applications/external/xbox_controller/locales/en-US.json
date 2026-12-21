@@ -1,0 +1,13 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Xbox Controller",
+    "Hold": "Hold",
+    "Media": "Media",
+    "Mute": "Mute",
+    "Play": "Play",
+    "Power": "Power",
+    "XboxOne": "Xbox One"
+  }
+}

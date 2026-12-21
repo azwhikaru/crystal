@@ -1,0 +1,21 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "Ammo": "Ammo:",
+    "AppName": "Laser Tag",
+    "Blue": "Blue",
+    "GameOver": "Game over",
+    "Health": "Health:",
+    "Left": "Left",
+    "Red": "Red",
+    "Reload": "Down to reload",
+    "Restart": "OK to restart",
+    "Right": "Right",
+    "SelectTeam": "Select team",
+    "SourceHost": "github.com/RocketGod-git",
+    "SourceRepository": "Flipper-Zero-Laser-Tag",
+    "TeamBlue": "Team: Blue",
+    "TeamRed": "Team: Red"
+  }
+}

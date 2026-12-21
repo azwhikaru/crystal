@@ -1,0 +1,9 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "IR Scope",
+    "Auto": "Auto",
+    "Scale": "%u us / sample"
+  }
+}

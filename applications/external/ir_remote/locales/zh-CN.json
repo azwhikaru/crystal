@@ -1,0 +1,14 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "红外遥控器",
+    "BackToExit": "按返回键退出",
+    "ConfigureMap": "请配置按键映射",
+    "Exit": "退出",
+    "InvalidConfig": "配置无效",
+    "Tap": "短按",
+    "Hold": "长按",
+    "Unmapped": "–"
+  }
+}

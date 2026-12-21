@@ -1,0 +1,17 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Air Arkanoid",
+    "Back": "Back",
+    "Exit": "Quit",
+    "Framerate": "FPS",
+    "NoImu": "No IMU",
+    "Off": "Off",
+    "On": "On",
+    "Play": "Play",
+    "Settings": "Settings",
+    "Sound": "Sound",
+    "Win": "You win!"
+  }
+}

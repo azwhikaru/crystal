@@ -1,0 +1,12 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "MTP 文件传输",
+    "Back": "或按返回键",
+    "Disconnect": "拔出 USB",
+    "PlugIn": "请连接 USB 线",
+    "Title": "MTP 文件传输",
+    "Waiting": "等待 USB\n主机连接"
+  }
+}

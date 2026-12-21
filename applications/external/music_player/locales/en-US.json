@@ -1,0 +1,9 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Music Player",
+    "OpenError": "Can't load music file",
+    "Title": "Music Player"
+  }
+}

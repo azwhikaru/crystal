@@ -1,0 +1,19 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "Active": "敌 %u",
+    "AppName": "坦克大战",
+    "Defeat": "游戏结束",
+    "Host": "合作主机",
+    "Join": "合作客机",
+    "Lives": "命 %u",
+    "Points": "分 %u",
+    "Received": "收 %u",
+    "Remaining": "余 %u",
+    "Score": "得分：%u",
+    "Sent": "发 %u",
+    "Single": "单人游戏",
+    "Victory": "胜利"
+  }
+}

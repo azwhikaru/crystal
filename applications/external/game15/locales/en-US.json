@@ -1,0 +1,14 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Game 15",
+    "Best": "Best",
+    "Continue": "Continue",
+    "Moves": "Moves",
+    "Reset": "Reset",
+    "Restore": "Restoring game",
+    "Solved": "Puzzle solved",
+    "Time": "Time"
+  }
+}

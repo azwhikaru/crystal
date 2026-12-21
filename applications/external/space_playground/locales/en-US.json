@@ -1,0 +1,15 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Space Playground",
+    "AsteroidInterval": "Asteroid interval",
+    "AsteroidSpeed": "Asteroid speed",
+    "DebrisCount": "Debris count",
+    "Gravity": "Gravity",
+    "GridSpacing": "Grid spacing",
+    "GridSpeed": "Grid speed",
+    "Planets": "Planets",
+    "TrailDuration": "Trail duration"
+  }
+}

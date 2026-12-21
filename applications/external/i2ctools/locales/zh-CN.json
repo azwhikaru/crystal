@@ -1,0 +1,27 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[I2C] I2C 工具",
+    "UiA": "自",
+    "UiAddr": "地址： ",
+    "UiC0SCL": "C0 - > SCL ",
+    "UiC1SDA": "C1-> SDA 函数",
+    "UiData": "数据 :",
+    "UiFrame": "框架 : ",
+    "UiGNDGND": "GND->GND",
+    "UiN": "N",
+    "UiNoPeripheralsFound": "没有找到外围",
+    "UiNothingRecorded": "无记录",
+    "UiOnlyUse3v3Levels": "只使用 3v3 级别",
+    "UiRead": "读取",
+    "UiResult": "结果 : ",
+    "UiScan": "扫描",
+    "UiSend": "发送",
+    "UiStart": "开始",
+    "UiStop": "停止",
+    "UiValue": "数值 : ",
+    "UiWiring": "线程 : ",
+    "UiWrite": "写入"
+  }
+}

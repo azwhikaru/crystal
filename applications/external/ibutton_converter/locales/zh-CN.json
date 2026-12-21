@@ -1,0 +1,26 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "iButton 转换器",
+    "UiC1": "C1 级",
+    "UiC2": "C2 级",
+    "UiC2Alt": "C2(备选案文)",
+    "UiC3": "C3",
+    "UiC4": "C4 级",
+    "UiC5": "第 5 类",
+    "UiC6": "C6 导弹",
+    "UiC7": "C7 型导弹",
+    "UiCannotCreateAppFolder": "无法创建\n应用目录",
+    "UiCannotLoadKeyFile": "无法加载\n密钥文件",
+    "UiCannotSaveKeyFile": "无法保存\n密钥文件",
+    "UiDirect": "直接",
+    "UiInfo": "信息",
+    "UiNameTheKey": "命名钥匙",
+    "UiReversed": "已反转",
+    "UiSave": "保存",
+    "UiSaved": "已保存",
+    "UiSelectFile": "选择文件",
+    "UiSourceKey": "资料来源:%s\n\u001b# %s %s \u001b#\n"
+  }
+}

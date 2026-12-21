@@ -1,0 +1,16 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "HC-SR04 测距",
+    "Distance": "距离：%.3f m",
+    "Echo": "回波：%lu us",
+    "EchoPin": "14/RX -> Echo",
+    "Measure": "测距",
+    "Measuring": "测量中",
+    "NoEcho": "未收到回波",
+    "PowerRequired": "开启 GPIO 5 V\n或连接 USB",
+    "Title": "HC-SR04 超声波测距",
+    "TriggerPin": "13/TX -> Trig"
+  }
+}

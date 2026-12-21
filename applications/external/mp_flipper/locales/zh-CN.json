@@ -1,0 +1,13 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "MicroPython",
+    "Exit": "退出",
+    "ExitConfirm": "退出 MicroPython？",
+    "No": "否",
+    "Open": "打开",
+    "Title": "uPython",
+    "Yes": "是"
+  }
+}

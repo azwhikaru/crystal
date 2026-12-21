@@ -1,0 +1,15 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "2048",
+    "GameOver": "游戏结束",
+    "Moves": "步数",
+    "NewGame": "新游戏",
+    "NewRecord": "刷新纪录",
+    "Resume": "继续",
+    "Score": "得分",
+    "TopScore": "最高分",
+    "YourScore": "你的得分"
+  }
+}

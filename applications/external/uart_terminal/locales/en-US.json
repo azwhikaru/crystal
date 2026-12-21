@@ -1,0 +1,21 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[UART] UART Terminal",
+    "UiFastCmd": "Fast cmd",
+    "UiHelp": "Help",
+    "UiOpenPort": "Open port",
+    "UiPressBACKToReturn": "Press BACK to return\n",
+    "UiSendATCommand": "Send AT command",
+    "UiSendATCommandToUART": "Send AT command to UART",
+    "UiSendCommand": "Send command",
+    "UiSendCommandToUART": "Send command to UART",
+    "UiSendPacket": "Send packet",
+    "UiSetup": "Setup",
+    "UiText": "...",
+    "UiText_8bb1d29a": "|",
+    "UiUARTTerminal": "\u001b#\u001b!         UART Terminal            \u001b!\n",
+    "UiUARTTerminalForFlipperATCommandIs": "\nUART terminal for Flipper\n\nAT Command is using CR+LF\nSend command is using CR\nmode from Setup\n\nI'm in github: cool4uma\n\nThis app is a modified\nWiFi Marauder companion,\nThanks 0xchocolate(github)\nfor great code and app.\n\n"
+  }
+}

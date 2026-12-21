@@ -1,0 +1,30 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "About": "About",
+    "AppName": "[TEA5767] FM Radio",
+    "Excellent": "Excellent",
+    "Fair": "Fair",
+    "FrequencySetting": "Frequency",
+    "FrequencyValue": "%.1f MHz",
+    "Good": "Good",
+    "Instructions": "FM Radio (v1.1)\nCreated by Coolshrimp\n\nUp / Down: select preset\nLeft / Right: seek\nOK: toggle mute",
+    "Listen": "Listen Now",
+    "Missing": "TEA5767 not detected",
+    "Mono": "Mono",
+    "Mute": "Mute",
+    "Muted": "Muted",
+    "Playing": "Playing",
+    "Poor": "Poor",
+    "Presets": "Mem",
+    "SeekDown": "−",
+    "SeekUp": "+",
+    "Signal": "%s %d",
+    "Stereo": "Stereo",
+    "Title": "FM Radio",
+    "Unmute": "Unmute",
+    "VolumeSetting": "Volume",
+    "Wiring": "15: SDA · 16: SCL"
+  }
+}

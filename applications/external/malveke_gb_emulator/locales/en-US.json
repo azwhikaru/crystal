@@ -1,0 +1,10 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[GB] Emulator",
+    "UiConnect": "Connect",
+    "UiIntoFlipper": "to host",
+    "UiOk": "Ok"
+  }
+}

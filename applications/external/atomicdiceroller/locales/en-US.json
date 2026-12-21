@@ -1,0 +1,12 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[J305] Atomic Dice Roller",
+    "CountsPerSecond": "%lu cps",
+    "HashCrc32": "Hash: CRC32",
+    "HashMd5": "Hash: MD5",
+    "RangeBinary": "Range: 0–1",
+    "RangeDice": "Range: 1–6"
+  }
+}

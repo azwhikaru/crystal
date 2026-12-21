@@ -1,0 +1,28 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[AS7331] 紫外线测量",
+    "UiAbout": "关于",
+    "UiConf": "合并",
+    "UiDescription": "\u001b# 说明\n",
+    "UiDevelopedBy": "开发者：%s\n",
+    "UiDisclaimerInfoProvidedAsIsNotLiable": "\u001b#免责声明\n所提供的信息;\n无需承担使用责任。\n",
+    "UiGithub": "GitHub：%s\n\n",
+    "UiHelp": "帮助",
+    "UiI2CAddress": "I2C 地址",
+    "UiInformation": "\u001b# 资料\n",
+    "UiMWM2": "mW/平方米",
+    "UiMainUVValuesShownWithRawValue": "显示的主要紫外线值\n旁边的原始价值表。\n避免低度/高度警告\n调整收益/风险。\n右侧: Max 每天安全\n紫外线照射(每分钟)\n8h day) \n百分比表示每个百分比\n紫外线类型的贡献.\n",
+    "UiMeasureUVRadiationUsing": "使用\n测量紫外线辐射\n",
+    "UiMin": "分钟",
+    "UiSCL16C0SDA15C13V3": "  SCL: 16 [C0]\nSDA: 15 [C1]\n3V3: 9 [3V3]\nGND: 11 或 18 [GND]\n",
+    "UiTheAS7331Sensor": "AS7331 传感器。\n",
+    "UiUWCm2": "uW/平方厘米 2",
+    "UiUnit": "单位",
+    "UiUsage": "\u001b# 用法:\n",
+    "UiVersion": "版本：%s\n",
+    "UiWM2": "W/m2",
+    "UiWiring": "\u001b# 有线:\n"
+  }
+}

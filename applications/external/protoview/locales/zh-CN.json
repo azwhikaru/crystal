@@ -1,0 +1,30 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "ProtoView",
+    "SaveVertical": "保\n存",
+    "UiA": "自",
+    "UiDEBUGTimerSamplingIsON": "(DEBUG 定时器采样已上)",
+    "UiDirectSamplingDisplaysThe": "直接采样显示",
+    "UiE": "e 个",
+    "UiField": "%s 战地 %d / %d",
+    "UiFrequency": "频率",
+    "UiLongOkCreateIncrDecr": "Long OK: 创建, < > incr/ decr",
+    "UiModulation": "调制",
+    "UiNoSignalDecoded": "没有信号解码",
+    "UiOkSendLongOkSave": "OK: 发送, 长 OK: 保存",
+    "UiResolutionUsecPixel": "分辨率(使用/像素)。",
+    "UiS": "",
+    "UiSaveSignalFilename": "保存信号文件名",
+    "UiSignalCreator": "信号创建器",
+    "UiTheCapturedSignalInReal": "真实的被捕获的信号",
+    "UiTimeLikeInACRTTVSet": "时间,像在 CRT 电视机。",
+    "UiToStartStopPressOK": "要开始/ 停止, 请按“ 确定”",
+    "UiUpDownNextFieldOkEdit": "上下行: 下一个字段, 好: 编辑",
+    "UiUpDownSelectOkChoose": "上下行: 选择, 好: 选择",
+    "UiUseUPDOWNToChangeThe": "使用 UP/ DOWN 来修改",
+    "UiUseUpAndDownToModify": "使用上下修改",
+    "UiV": "v"
+  }
+}

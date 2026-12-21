@@ -1,0 +1,14 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[GB] 联机相机",
+    "UiConnect": "请连接",
+    "UiHost": "主机",
+    "UiIntoFlipper": "至主机",
+    "UiMALVEKEFlipperGBCam": "[MALVEKE] Flipper GB Cam",
+    "UiOk": "确定",
+    "UiPassword": "密码",
+    "UiSSID": "SSID"
+  }
+}

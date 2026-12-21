@@ -1,0 +1,33 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "USB 大容量存储",
+    "UiConnectionIsActive": "连接仍在使用",
+    "UiCreateDiskImage": "创建磁盘图像",
+    "UiCreateImage": "创建图像",
+    "UiDisconnectFromPCOrPhoneToUse": "请断开电脑\n或手机连接后\n使用此功能。",
+    "UiEnterValue": "输入值",
+    "UiErrorCreatingImage": "创建图像出错 !",
+    "UiImageCreated": "图像创建 !",
+    "UiImageFormattingFailed": "图像格式化失败",
+    "UiImageName": "图像名称",
+    "UiImageNameEmptyDefault": "图像名, 为空 = 默认",
+    "UiImageSize": "图像大小",
+    "UiResetToDefaults": "重置为默认值",
+    "UiSCSIProductID": "SCSI 产品标识",
+    "UiSCSIRevision": "SCSI 修订",
+    "UiSCSISerial": "SCSI 序列",
+    "UiSCSIVendorID": "SCSI 供应商标识",
+    "UiSaveConfig": "保存配置",
+    "UiSelectDiskImage": "选择磁盘图像",
+    "UiSpoofUSBIdentity": "Spoof USB 身份标识",
+    "UiUSBConfiguration": "USB 配置",
+    "UiUSBManufacturer": "USB 制造商",
+    "UiUSBMassStorage": "USB 质量存储",
+    "UiUSBProduct": "USB 产品",
+    "UiUSBProductID": "USB 产品标识",
+    "UiUSBSerial": "USB 串口",
+    "UiUSBVendorID": "USB 供应商标识"
+  }
+}

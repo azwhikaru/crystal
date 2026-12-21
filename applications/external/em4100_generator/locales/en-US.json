@@ -1,0 +1,9 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "EM4100 Key Generator",
+    "UiLfrfidFuzzer": "lfrfid_fuzzer/",
+    "UiSavedAs": "Saved as"
+  }
+}

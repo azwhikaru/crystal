@@ -1,0 +1,13 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[ESP32] Evil Portal",
+    "UiAPNameSSID": "AP Name/SSID",
+    "UiBLUEWaitingGREENGoodREDBadThis": "BLUE = Waiting\nGREEN = Good\nRED = Bad\n\nThis project is a WIP.\ngithub.com/bigbrodude6119/flipper-zero-evil-portal\n\nVersion 0.0.2\n\n",
+    "UiLogsSaved": "Logs saved.\n\n",
+    "UiPressBACKToReturn": "Press BACK to return\n",
+    "UiResetingPortalPressBACKToReturn": "Reseting portal\nPress BACK to return\n\n\n\n",
+    "UiStartingPortalMarauderTakesAFewSecs": "Starting portal\nMarauder takes a few secs to start\nPress BACK to return\n"
+  }
+}

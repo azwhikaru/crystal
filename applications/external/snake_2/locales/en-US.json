@@ -1,0 +1,15 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Snake 2.0",
+    "Endless": "Endless mode",
+    "ExitHint": "Hold Back to exit",
+    "GameOver": "Game Over",
+    "Off": "Off",
+    "On": "On",
+    "Pause": "Paused",
+    "Score": "Score: %u",
+    "Win": "You won!"
+  }
+}

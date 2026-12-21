@@ -1,0 +1,16 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[GPIO] Timelapse",
+    "BacklightAuto": "Auto light",
+    "BacklightOff": "Light off",
+    "BacklightOn": "Light on",
+    "Bulb": "BULB: %li s",
+    "Frames": "Frames",
+    "Infinite": "Repeat: %li s",
+    "Left": "Left: %li f / %li s",
+    "Planned": "Set: %li f / %li s",
+    "Seconds": "Seconds"
+  }
+}

@@ -1,0 +1,1 @@
+#define MAX_NOTES_PER_TUNING 20

@@ -1,0 +1,17 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "蓝牙延时快门",
+    "Author": "Nem0oo",
+    "AwaitBluetooth": "等待蓝牙\n连接",
+    "Delay": "间隔",
+    "ResetCount": "清零张数",
+    "Seconds": "%i 秒",
+    "Shots": "%i 张",
+    "SingleShot": "单张拍摄",
+    "Start": "开始",
+    "Stop": "停止",
+    "Title": "iOS 延时快门"
+  }
+}

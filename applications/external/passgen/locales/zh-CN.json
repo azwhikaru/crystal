@@ -1,0 +1,14 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "密码生成器",
+    "Exit": "退出",
+    "Length": "%d 位",
+    "SampleAllLetters": "Ab12",
+    "SampleDigits": "1234",
+    "SampleDigitsLower": "ab12",
+    "SampleLowercase": "abcd",
+    "SampleMixed": "Ab1#"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "坦克对战",
+    "Angle": "%u°",
+    "Power": "力 %u",
+    "Turn": "玩家 %u",
+    "Wind": "风 %+d"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Cyborg Detector",
+    "UiCYBORGDETECTOR": "CYBORG DETECTOR",
+    "UiScanning": "Scanning..."
+  }
+}

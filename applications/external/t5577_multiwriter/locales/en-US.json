@@ -1,0 +1,22 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "T5577 Multiwriter",
+    "UiAllUnsavedDataWillBeLost": "All unsaved data will be lost!",
+    "UiCannotCreateAppFolder": "Cannot create\napp folder",
+    "UiError": "Error",
+    "UiExit": "Exit",
+    "UiExitToRFIDMenu": "Exit to RFID Menu?",
+    "UiMakeSureThisCardIsWritableAnd": "Make sure this\ncard is writable\nand not\nprotected.",
+    "UiStay": "Stay",
+    "UiStillTryingToWrite": "Still trying to write...",
+    "UiSuccessfullyWritten": "Successfully\nwritten!",
+    "UiThisProtocolCannotBeWritten": "This protocol\ncannot be written",
+    "UiUnsupportedLfrfidProtocol": "Unsupported\nlfrfid protocol!",
+    "UiWriteFirstKey": "Write first key",
+    "UiWriteSecondKey": "Write second key",
+    "UiWriteThirdKey": "Write third key",
+    "UiWriting": "Writing"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "体感打砖块",
+    "Back": "返回",
+    "Exit": "退出",
+    "Framerate": "帧率",
+    "NoImu": "无传感器",
+    "Off": "关",
+    "On": "开",
+    "Play": "开始",
+    "Settings": "设置",
+    "Sound": "音效",
+    "Win": "挑战成功"
+  }
+}

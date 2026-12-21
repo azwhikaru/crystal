@@ -1,0 +1,27 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[I2C] i2c Tools",
+    "UiA": "A",
+    "UiAddr": "Addr: ",
+    "UiC0SCL": "C0->SCL",
+    "UiC1SDA": "C1->SDA",
+    "UiData": "Data:",
+    "UiFrame": "Frame: ",
+    "UiGNDGND": "GND->GND",
+    "UiN": "N",
+    "UiNoPeripheralsFound": "No peripherals found",
+    "UiNothingRecorded": "Nothing Recorded",
+    "UiOnlyUse3v3Levels": "Only use 3v3 levels",
+    "UiRead": "Read",
+    "UiResult": "Result: ",
+    "UiScan": "Scan",
+    "UiSend": "Send",
+    "UiStart": "Start",
+    "UiStop": "Stop",
+    "UiValue": "Value: ",
+    "UiWiring": "Wiring: ",
+    "UiWrite": "Write"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AppName": "电压计算器",
+    "About": "关于",
+    "AboutText": "\u001b#电压计算器\n\n输入两个非零值，\n将未知量留为 0。\n用 _ 输入小数点。\n\n(c) Andrew Diamond\n\n感谢 Derek Jamison\n编写 Flipper 教程。\nGitHub：\njamisonderek\n\n感谢 Flipper Zero\n开发者分享经验。",
+    "Calculate": "计算",
+    "Current": "电流",
+    "CurrentResult": "电流：%s A",
+    "EnterCurrent": "输入电流",
+    "EnterResistance": "输入电阻",
+    "EnterVoltage": "输入电压",
+    "InvalidValue": "请输入有效数字。\n用 _ 输入小数点。",
+    "NeedTwoValues": "请至少输入两个非零值。",
+    "Resistance": "电阻",
+    "ResistanceResult": "电阻：%s 欧姆\n",
+    "ResultOutOfRange": "计算结果超出范围。",
+    "Title": "电压计算器",
+    "Voltage": "电压",
+    "VoltageResult": "电压：%s V\n"
+  }
+}

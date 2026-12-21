@@ -1,0 +1,10 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "井字棋",
+    "Player": "轮到 %c",
+    "PlayerScore": "%c：%u",
+    "Score": "比分"
+  }
+}

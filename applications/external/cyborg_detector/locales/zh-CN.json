@@ -1,0 +1,9 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "Cyborg 检测器",
+    "UiCYBORGDETECTOR": "Cyborg 检测器",
+    "UiScanning": "扫描中…"
+  }
+}

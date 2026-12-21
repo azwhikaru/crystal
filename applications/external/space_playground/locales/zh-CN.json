@@ -1,0 +1,15 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "太空沙盒",
+    "AsteroidInterval": "小行星间隔",
+    "AsteroidSpeed": "小行星速度",
+    "DebrisCount": "碎片数量",
+    "Gravity": "引力",
+    "GridSpacing": "网格间距",
+    "GridSpeed": "网格速度",
+    "Planets": "行星数量",
+    "TrailDuration": "尾迹时长"
+  }
+}

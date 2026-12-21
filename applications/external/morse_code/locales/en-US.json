@@ -1,0 +1,9 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Morse Code",
+    "InputHint": "Tap / Hold",
+    "Pulse": "Dit: %lu ms"
+  }
+}

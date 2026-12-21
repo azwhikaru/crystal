@@ -1,0 +1,13 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Simon Says",
+    "GameOver": "Game Over",
+    "HighScore": "High score",
+    "NewHighScore": "New record",
+    "Restart": "OK to restart",
+    "Start": "Press OK to start",
+    "Welcome": "Simon Says"
+  }
+}

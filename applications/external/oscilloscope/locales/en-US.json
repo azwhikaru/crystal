@@ -1,0 +1,30 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "About": "About",
+    "AppName": "[GPIO] Oscilloscope",
+    "Capture": "Capture",
+    "Fft": "FFT",
+    "FrequencyReadout": "Freq: %.1f Hz",
+    "FrequencyUnavailable": "Freq: —",
+    "InfoTitle": "Oscilloscope",
+    "Information": "Version: %s\n\nConnect the 0–2.5 V input to pin 16 (PC0) and ground to pin 18 (GND).\n\nDeveloped by %s\nGitHub: %s",
+    "Maximum": "Max: %.2f V",
+    "Measurement": "Measurement",
+    "Minimum": "Min: %.2f V",
+    "NameSignal": "Name signal",
+    "PeakToPeak": "Vpp: %.2f V",
+    "Period": "Time period",
+    "Record": "REC",
+    "Run": "Run",
+    "Save": "Save",
+    "Scale": "Scale",
+    "Setup": "Setup",
+    "Stop": "Stop",
+    "Time": "Time",
+    "TimeReadout": "Time: %s",
+    "Voltage": "Voltage",
+    "Window": "FFT window"
+  }
+}

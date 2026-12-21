@@ -1,0 +1,19 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[NRF24] 信道扫描",
+    "UiExit": "退出",
+    "UiLeftRightToSelectChannel": "选择频道的左/ 右",
+    "UiMHZ": "%d MHZ",
+    "UiNRF24NotFound": "没有找到核弹 24!",
+    "UiOKScanStopLongInfinite": "OK:扫描/停止。长:无限。",
+    "UiScan": "扫描",
+    "UiScanning": "扫描中…",
+    "UiScanning_ac5ec8fc": "正在扫描",
+    "UiStop": "停止",
+    "UiToGetItSFrequency": "  以获得它的频率",
+    "UiUpDownToChangeChannelTime": "上 / 下更改频道时间。",
+    "UiUs": "%d 我们"
+  }
+}

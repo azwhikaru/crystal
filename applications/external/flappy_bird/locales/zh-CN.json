@@ -1,0 +1,18 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "像素小鸟",
+    "Best": "纪录：%d",
+    "CharacterTitle": "选择角色",
+    "ChooseHint": "按上键选择角色",
+    "ConfirmHint": "按确认键确认",
+    "GameOver": "游戏结束",
+    "GhostTitle": "幽灵小鸟",
+    "NewBest": "刷新纪录！",
+    "Score": "得分：%d",
+    "StartHint": "按确认键开始",
+    "Title": "像素小鸟",
+    "YapperTitle": "吵闹小鸟"
+  }
+}

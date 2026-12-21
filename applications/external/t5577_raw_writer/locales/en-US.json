@@ -1,0 +1,25 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "T5577 Raw Writer",
+    "UiAbout": "About",
+    "UiBlock": "Block %u",
+    "UiBlockData": "Block Data",
+    "UiConfig": "Config",
+    "UiEditBlock": "Edit Block",
+    "UiEnterBlockData": "Enter Block %u Data",
+    "UiEnterName": "Enter name",
+    "UiFinished": "Finished!",
+    "UiHoldCardNext": "Hold card next",
+    "UiLoad": "Load",
+    "UiMaxUserBlock": "Max User Block",
+    "UiModulation": "Modulation",
+    "UiRFClock": "RF Clock",
+    "UiSave": "Save",
+    "UiT5577RawWriterV12AuthorTorron": "T5577 Raw Writer v1.2\n\nAuthor: @Torron\n\nGithub: https://github.com/zinongli/T5577_Raw_Writer",
+    "UiToFlipperSBack": "to Flipper's back",
+    "UiWrite": "Write",
+    "UiWriting": "Writing"
+  }
+}

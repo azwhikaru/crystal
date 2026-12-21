@@ -1,0 +1,15 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Tone Generator",
+    "AdjustTone": "Adjust Tone",
+    "Frequency": "Frequency",
+    "FrequencyValue": "%u Hz",
+    "PlayTone": "Play Tone",
+    "Sine": "Sine",
+    "Square": "Square",
+    "Volume": "Volume",
+    "Waveform": "Waveform"
+  }
+}

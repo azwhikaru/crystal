@@ -1,0 +1,29 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "FlipBoard 信号",
+    "UiACTION": "操作：",
+    "UiAction": "操作 %d（",
+    "UiAddKeystroke": "添加按键",
+    "UiAllButtons": "所有按钮",
+    "UiBeSureDeviceIsConnectedToFlipper": "请将配件\n连接到\nFlipper。",
+    "UiButton": "按键",
+    "UiConfigureAction": "配置操作",
+    "UiCount": "数量",
+    "UiEnterMessage1": "输入消息 1",
+    "UiEnterMessage2": "输入消息 2",
+    "UiEnterMessage3": "输入消息 3",
+    "UiEnterMessage4": "输入消息 4",
+    "UiFlipBoard": "FlipBoard",
+    "UiFlipSignalIRSUBGHZ": "翻转符号( IR/ SUBGHZ)",
+    "UiKeystroke": "按键",
+    "UiMessage1": "消息 1",
+    "UiMessage2": "消息 2",
+    "UiMessage3": "消息 3",
+    "UiMessage4": "消息 4",
+    "UiRetry": "重试",
+    "UiScanThisQRCodeToAccessGitHub": "扫描这个\n二维码\n访问\nGitHub 图像\n说明。",
+    "UiUSBInitFailureBeSureQFlipperIs": "USB Init 故障...\n\n确定 qFlipper 不是\n运行!."
+  }
+}

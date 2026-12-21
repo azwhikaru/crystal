@@ -1,0 +1,10 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[DIAG] GPIO Badge",
+    "EffectControls": "Up/Down: Effect",
+    "SpeedControls": "Left/Right: Speed",
+    "Title": "GPIO Badge"
+  }
+}

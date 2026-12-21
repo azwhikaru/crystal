@@ -1,0 +1,25 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[FTDI232H] FlipTDI",
+    "UiAbout": "关于",
+    "UiDescription": "任务说明",
+    "UiDevelopedBy": "开发者：%s\n",
+    "UiEmulateFT232HAsyncBitbangModeMaxFreq": "- 模拟 FT232H Async bitbang 模式,最大为 50kHz\n",
+    "UiEmulateFT232HMPSSEModeMaxFreq70kHz": "- 模拟 FT232H MPSSE 模式,最大为 70kHz\n",
+    "UiEmulateFT232HSPIModeHalfDuplexFix": "- 模拟 FT232H SPI 模式(双倍半),固定 freq 2MHz,最大块大小 4096 字节\n",
+    "UiEmulateFT232HSyncBitbangModeMaxFreq": "- 模拟 FT232H 同步比特邦模式,最大为 freq 70kHz\n",
+    "UiEmulateFT232HVCPMode": "- 模拟 FT232H VCP 模式\n",
+    "UiEmulatorFT232H": "FT232H.\n\n模拟器\n\n",
+    "UiFlipTDI": "\u001b# \u001b! 翻转 TDI \u001b!\n",
+    "UiGithub": "GitHub：%s\n\n",
+    "UiInformation": "信息",
+    "UiMore": "更多",
+    "UiVersion": "版本：%s\n",
+    "UiWhatItCanDo": "它可以做什么:",
+    "UiWiringGPIO": "连接 GPIO",
+    "UiWiringSPI": "连接 SPI",
+    "UiWiringUART": "连接 UART"
+  }
+}

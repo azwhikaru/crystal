@@ -1,0 +1,13 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "生命之根",
+    "Credit": "作者 @Xorboo",
+    "GameOver": "游戏结束",
+    "Restart": "按确认键重玩",
+    "Score": "得分：%d",
+    "Start": "按确认键开始",
+    "Welcome": "生根吧"
+  }
+}

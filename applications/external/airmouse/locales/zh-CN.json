@@ -1,0 +1,22 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "惯性传感器鼠标",
+    "Bluetooth": "蓝牙",
+    "BluetoothMode": "蓝牙鼠标",
+    "Calibrating": "正在校准",
+    "Calibration": "校准",
+    "Close": "退出当前模式？",
+    "ConnectSensor": "请连接传感器",
+    "Exit": "退出",
+    "HoldBack": "长按返回键退出",
+    "Menu": "菜单",
+    "SensorError": "传感器错误",
+    "Stay": "继续",
+    "Unpair": "清除蓝牙配对",
+    "Usb": "USB",
+    "UsbMode": "USB 鼠标",
+    "Wait": "请稍候"
+  }
+}

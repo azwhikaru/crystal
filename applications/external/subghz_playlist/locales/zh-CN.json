@@ -1,0 +1,16 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "Sub-GHz 播放列表",
+    "UiInf": "[%d/Inf]",
+    "UiItemsInPlaylist": "%d 播放列表中的项目",
+    "UiNoPlaylistLoaded": "未装入播放列表",
+    "UiR": "瑞丝...",
+    "UiR_65e8d469": "R+ 语录",
+    "UiRepeatInf": "重复: inf",
+    "UiRepeatNo": "重复:没有",
+    "UiRepeatX": "重复：%d 次",
+    "UiStart": "开始"
+  }
+}

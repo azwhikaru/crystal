@@ -1,0 +1,26 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[NRF24] Mouse Jacker",
+    "UiAddressIndex": "地址索引:%d/%d",
+    "UiBrowseForDuckyScript": "浏览鸭子脚本",
+    "UiConnectNRF24ToGPIO": "把 NRF24 连接到 GPIO!",
+    "UiErrorNoMousejackerFolder": "错误: 没有劫持鼠标文件夹",
+    "UiErrorNoNrf24sniffFolder": "错误: 没有 nrf24ssiff 文件夹",
+    "UiLoading": "正在加载…",
+    "UiLoadingError": "装入错误",
+    "UiLoadingErrorEmptyFile": "装入错误/ 空文件",
+    "UiOrAddressesTxtFile": "或地址.txt 文件",
+    "UiOrDuckyscriptFile": "或 Duckyscript 文件 :",
+    "UiPleaseWait": "请等一下!",
+    "UiPressBack": "按返回键",
+    "UiPressBackToExitIfItStuck": "按回键退出( 如果卡住)",
+    "UiPressOkButtonTo": "按下“好”按钮 ",
+    "UiRunNRF24SniffAppFirst": "先跑(NRF24:Sniff)应用!",
+    "UiRunningDuckyscript": "正在运行 Duckyscript",
+    "UiSelectAddress": "<- 选择地址 - >",
+    "UiToExit": "要退出的选项",
+    "UiUnknownError": "未知错误"
+  }
+}

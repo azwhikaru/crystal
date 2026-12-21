@@ -1,0 +1,33 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[GPIO] Sentry Safe",
+    "UiAVulnerability": "一种弱点。",
+    "UiBLACKGND": " BLACK <- > GND 光谱  ",
+    "UiCodeWithANewOneUsing": "代码,使用新代码",
+    "UiDone": "没问题!",
+    "UiGREENC1": " 绿色 <- > C1   ",
+    "UiHoldOKHelp": "抓好 = 帮助",
+    "UiMasterLock": "- 锁大师",
+    "UiOpenSafesByOverwritting": "过错打开保险箱",
+    "UiPPrimaryCode": "\"P\" = 主码",
+    "UiPlaceWiresChoseCode": "位置电线, 选择代码,",
+    "UiPressOKItSOpen": "按好,它打开了!",
+    "UiPressOKSend": "按 OK = 发送",
+    "UiQR": "__QR__",
+    "UiSENTRYSAFE": "Sentry Safe",
+    "UiSENTRYSAFEOPENER": "[安全观察]",
+    "UiSSecondaryCode": "'S' = 二级代码",
+    "UiSending": "发送中…",
+    "UiSentrySafe": "- 哨兵安全系统",
+    "UiSetCodeTo00000ToDelete": "将代码设定为 00000 以删除",
+    "UiSupportedSafes": "支持的保险箱 :",
+    "UiText": "",
+    "UiText_bd4fe56e": "+----------------+",
+    "UiThanksToArsLock": "多亏了阿斯洛克",
+    "UiUseArrowsToSelectEdit": "方向键选择和编辑",
+    "UiV20H4ckd4ddy": "v2.0 - @h4ckd4ddy ",
+    "UiWIRING": "---[接线]---"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AppName": "点按测速",
+    "Title": "点按测速",
+    "Intro": "按 OK 键\n开始计拍",
+    "Start": "开始",
+    "Taps": "按键 %d",
+    "Samples": "采样 %d",
+    "Interval": "间隔 %lu ms"
+  }
+}

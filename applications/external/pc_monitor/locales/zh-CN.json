@@ -1,0 +1,18 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "电脑监视器",
+    "Checking": "正在检查蓝牙",
+    "Cpu": "CPU",
+    "DesktopApp": "电脑端软件",
+    "Gpu": "GPU",
+    "Inactive": "蓝牙未启用",
+    "Lost": "连接已断开",
+    "NoData": "没有数据",
+    "Ram": "内存",
+    "ScanCode": "扫码下载",
+    "Vram": "显存",
+    "Waiting": "等待连接"
+  }
+}

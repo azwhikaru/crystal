@@ -1,0 +1,22 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[BMI/LSM] Air Mouse",
+    "Bluetooth": "Bluetooth",
+    "BluetoothMode": "Bluetooth mouse",
+    "Calibrating": "Calibrating",
+    "Calibration": "Calibration",
+    "Close": "Close current mode?",
+    "ConnectSensor": "Connect the sensor",
+    "Exit": "Exit",
+    "HoldBack": "Hold Back to exit",
+    "Menu": "Menu",
+    "SensorError": "Sensor error",
+    "Stay": "Stay",
+    "Unpair": "Clear BT Pairings",
+    "Usb": "USB",
+    "UsbMode": "USB mouse",
+    "Wait": "Please wait"
+  }
+}

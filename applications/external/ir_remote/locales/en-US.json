@@ -1,0 +1,14 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "IR Remote",
+    "BackToExit": "Back to exit",
+    "ConfigureMap": "Configure the button map",
+    "Exit": "Exit",
+    "InvalidConfig": "Invalid configuration",
+    "Tap": "Tap",
+    "Hold": "Hold",
+    "Unmapped": "–"
+  }
+}

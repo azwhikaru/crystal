@@ -1,0 +1,27 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Sub-GHz Bruteforcer",
+    "Ui1": "-1",
+    "Ui1_6677efac": "+1",
+    "UiCannotParseFile": "Cannot parse\nfile: %s",
+    "UiErrorDuringSaving": "Error during saving!",
+    "UiNameOfFile": "Name of file",
+    "UiOneByte": "One byte",
+    "UiPT2262Code": "PT2262Code",
+    "UiPleaseSelectValuesToCalc": "Please select values to calc:",
+    "UiRepeats": "Repeats",
+    "UiRepeats_80c25a08": "repeats",
+    "UiResend": "Resend",
+    "UiSave": "Save",
+    "UiSaved": "Saved!",
+    "UiSelect": "Select",
+    "UiShowExtra": "Show Extra",
+    "UiStart": "Start",
+    "UiStop": "Stop",
+    "UiTe": "Te",
+    "UiTimeDelay": "TimeDelay",
+    "UiTwoBytes": "Two bytes"
+  }
+}

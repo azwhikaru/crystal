@@ -1,0 +1,14 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "十六进制编辑器",
+    "Browse": "浏览字节",
+    "Byte": "字节：%02X",
+    "Decrease": "−",
+    "Edit": "编辑字节",
+    "EditAction": "编辑",
+    "Increase": "+",
+    "Save": "保存"
+  }
+}

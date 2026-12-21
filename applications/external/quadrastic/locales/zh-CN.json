@@ -1,0 +1,31 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "方块躲避",
+    "About": "关于",
+    "Best": "最高分：%lu",
+    "CreditDeveloper": "开发 Ivan Barsukov",
+    "CreditGraphics": "美术 DarKaoz",
+    "CreditInspiration": "灵感 David Martinez",
+    "CreditLink": "GitHub @ivanbarsukov",
+    "Difficulty": "难度",
+    "Easy": "简单",
+    "GameOver": "游戏结束",
+    "Hard": "困难",
+    "Insane": "极难",
+    "Led": "指示灯",
+    "Menu": "主菜单",
+    "Normal": "普通",
+    "Off": "关",
+    "On": "开",
+    "PlayHint": "按确认键开始",
+    "Quit": "退出",
+    "Resume": "继续",
+    "Score": "得分：%lu",
+    "Settings": "设置",
+    "Sound": "音效",
+    "Title": "方块躲避",
+    "Vibrate": "振动"
+  }
+}

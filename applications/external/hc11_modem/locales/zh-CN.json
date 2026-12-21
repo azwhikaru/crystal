@@ -1,0 +1,26 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "HC-11 调制解调器",
+    "UiAbout": "关于",
+    "UiConfiguration": "配置",
+    "UiCurrentlyOnlyTransmissions": "模式 3 (FU3)",
+    "UiHC11Address": "HC-11 地址",
+    "UiHC11Channel": "HC-11 信道",
+    "UiHC11Mode": "HC-11 模式",
+    "UiHC11Modem": "HC-11 调制解调器",
+    "UiMode1FU1InReceptionOnly": "模式 1 (FU1) 仅接收。",
+    "UiMode3FU3WorksReliably": "可可靠收发；",
+    "UiModem": "调制解调器",
+    "UiSendDataToFromAHC11": "与 HC-11 模块收发数据",
+    "UiStart": "开始",
+    "UiStop": "停止",
+    "UiTxPower": "发射功率",
+    "UiUSBChannel": "USB 信道",
+    "UiUSBPassthrough": "USB 串口透传",
+    "UiV": "v",
+    "UiWARNING": "警告",
+    "UiWirelessRFUARTModule": "无线 RF UART 模块 "
+  }
+}

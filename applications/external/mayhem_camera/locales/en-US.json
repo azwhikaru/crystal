@@ -1,0 +1,10 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[MAYHEM] Camera",
+    "UiU0RTX": "U0R - TX",
+    "UiU0TRX": "U0T - RX",
+    "UiWaitingESP32CAM": "Waiting ESP32-CAM..."
+  }
+}

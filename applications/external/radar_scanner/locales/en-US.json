@@ -1,0 +1,18 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "Active": "Active",
+    "AppName": "[RCWL0516] Radar Scan",
+    "Clear": "No presence",
+    "Ground": "GND to GND",
+    "GroundAlt": "GND to pin 3",
+    "Muted": "Muted",
+    "Output": "OUT to 7 (C3)",
+    "OutputAlt": "OUT to 2 (A7)",
+    "Power": "VIN: 5V",
+    "Presence": "Presence detected",
+    "Standby": "Standby",
+    "Title": "Microwave Radar"
+  }
+}

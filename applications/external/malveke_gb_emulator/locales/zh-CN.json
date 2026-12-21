@@ -1,0 +1,10 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[GB] 模拟器",
+    "UiConnect": "请连接",
+    "UiIntoFlipper": "至主机",
+    "UiOk": "确定"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "Xbox 红外遥控器",
+    "Hold": "长按返回",
+    "Media": "媒体",
+    "Mute": "静音",
+    "Play": "播放",
+    "Power": "电源",
+    "XboxOne": "Xbox One"
+  }
+}

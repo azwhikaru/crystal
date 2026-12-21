@@ -1,0 +1,10 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[ESP8266] Deauther",
+    "UiAttachWiFiDeautherModule": "Attach WiFi Deauther module",
+    "UiInitializing": "Initializing...",
+    "UiSomethingWrong": "Something wrong"
+  }
+}

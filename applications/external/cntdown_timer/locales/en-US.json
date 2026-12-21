@@ -1,0 +1,12 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Count Down Timer",
+    "Pause": "Pause",
+    "Restart": "Restart",
+    "Start": "Start",
+    "TimeUp": "Time's up",
+    "Title": "Countdown"
+  }
+}

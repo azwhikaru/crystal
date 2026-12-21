@@ -1,0 +1,21 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[UART] 串口终端",
+    "UiFastCmd": "快捷命令",
+    "UiHelp": "帮助",
+    "UiOpenPort": "打开串口",
+    "UiPressBACKToReturn": "按返回键返回\n",
+    "UiSendATCommand": "发送 AT 命令",
+    "UiSendATCommandToUART": "向 UART 发送 AT 命令",
+    "UiSendCommand": "发送命令",
+    "UiSendCommandToUART": "向 UART 发送命令",
+    "UiSendPacket": "发送数据包",
+    "UiSetup": "设置",
+    "UiText": "...",
+    "UiText_8bb1d29a": "|",
+    "UiUARTTerminal": "\u001b# \u001b! UART 终端 \u001b!\n",
+    "UiUARTTerminalForFlipperATCommandIs": "\nFlipper 的 UART 终端\n\nAT 命令使用 CR+LF\n发送命令使用 CR\n可在设置中选择模式。\n\nGitHub：cool4uma\n\n此应用基于修改后的 WiFi Marauder 配套工具。\n感谢 0xchocolate (GitHub) 提供的代码。\n\n"
+  }
+}

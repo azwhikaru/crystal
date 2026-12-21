@@ -1,0 +1,24 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Fmatrix",
+    "Exit": "Exit",
+    "Inverted": "Invert colors",
+    "Lowercase": "Lowercase",
+    "MaxLength": "Max length",
+    "MaxSpeed": "Max speed",
+    "MinLength": "Min length",
+    "MinSpeed": "Min speed",
+    "Numbers": "Numbers",
+    "Off": "Off",
+    "On": "On",
+    "Settings": "Settings",
+    "SpawnRate": "Spawn rate",
+    "Start": "Start rain",
+    "StepValue": "<%d>",
+    "Symbols": "Symbols",
+    "Uppercase": "Uppercase",
+    "Version": "fmatrix v0.3.5"
+  }
+}

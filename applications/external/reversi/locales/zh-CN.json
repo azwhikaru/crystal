@@ -1,0 +1,16 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AppName": "黑白棋",
+    "CpuTurn": "电脑回合",
+    "Draw": "平局",
+    "GameOver": "对局结束",
+    "Lose": "你输了",
+    "NewGame": "新对局",
+    "Restart": "OK 重开",
+    "Resume": "继续",
+    "Win": "你赢了",
+    "YourTurn": "你的回合"
+  }
+}

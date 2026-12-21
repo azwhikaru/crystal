@@ -1,0 +1,13 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "三菱空调遥控器",
+    "AutoSymbol": "自",
+    "Direction": "导风",
+    "Fan": "风速",
+    "Mode": "模式",
+    "Power": "关机",
+    "Title": "空调遥控"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[WII] EC 分析仪",
+    "UiAccel": "阿克尔",
+    "UiButton": "按键",
+    "UiCal": "卡尔:",
+    "UiExit": "退出",
+    "UiInitialisePerhipheral": "初始化 Perhiphheral",
+    "UiJoy": "欢乐",
+    "UiProtocolAnalyser": "协议分析器",
+    "UiReadValuesSeeLog": "读取值 [参见日志]",
+    "UiRestartScanner": "重新启动扫描仪",
+    "UiWiiExtensionController": "Wii 扩展控制器"
+  }
+}

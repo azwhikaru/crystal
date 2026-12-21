@@ -1,0 +1,29 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "POCSAG 寻呼机",
+    "UiAbout": "关于",
+    "UiConfig": "配置",
+    "UiDescription": "任务说明",
+    "UiDevelopedBy": "开发者:\n%s\n\n",
+    "UiExt": "外置",
+    "UiFrequency": "频率：",
+    "UiGithub": "GitHub：%s\n\n",
+    "UiHopping": "跳频：",
+    "UiInformation": "信息",
+    "UiInt": "内置",
+    "UiLockKeyboard": "锁定按键",
+    "UiLocked": "已锁定",
+    "UiModulation": "调制：",
+    "UiPOCSAGPager": "\u001b#\u001b!        POCSAG 传呼机       \u001b!\n",
+    "UiReceiveMessages": "接收消息",
+    "UiReceivingPOCSAGPagerMessagesDefaultFrequencyIs": "接收 POCSAG Pager\n消息\n默认频率被设定为\nDAPNET - 439987500\n\n使用配置按钮设置频率\n定制频率通常可以在列表的末尾找到 - 使用右箭键来滚动到结尾\n\n添加新的调制和\n频率创建文件\n/pocsag/ settingers.t\n并复制了\nsubghz/assets/ setting_user. 例如,\n的内容被输入了新的\n设置. txt\n\n",
+    "UiScanning": "扫描中…",
+    "UiSupportedProtocolsPOCSAG512POCSAG1200POCSAG": "辅助协议:\nPOCSAG 512\nPOCSAG 1200\nPOCSAG 24\n",
+    "UiText": " -----",
+    "UiToUnlockPress": "解锁请按：",
+    "UiUnlocked": "已解锁",
+    "UiVersion": "版本：%s\n"
+  }
+}

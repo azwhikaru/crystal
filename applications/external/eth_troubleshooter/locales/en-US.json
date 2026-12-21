@@ -1,0 +1,26 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[W5500] Ethernet",
+    "UiConnect": "connect",
+    "UiDfNext": "df next",
+    "UiDhcpReq": "dhcp req.",
+    "UiDns": "dns",
+    "UiGw": "gw",
+    "UiInit": "init",
+    "UiInitOk": "init ok",
+    "UiIp": "ip",
+    "UiMacInit": "mac init",
+    "UiMask": "mask",
+    "UiNoInit": "no init",
+    "UiOnline": "online",
+    "UiPing": "ping",
+    "UiPwrOn": "pwr on",
+    "UiReset": "reset",
+    "UiStaticIp": "static ip",
+    "UiStop": "stop",
+    "UiText": "+",
+    "UiUnknown": "unknown"
+  }
+}

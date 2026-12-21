@@ -1,0 +1,30 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "餐厅呼叫器",
+    "UiFirstPager": "第一页",
+    "UiFirstStation": "第一站站点",
+    "UiGeneratingData": "生成数据",
+    "UiLEDFX": "LED 灯效：",
+    "UiLastPager": "最后一页",
+    "UiLastStation": "最后一个站点",
+    "UiOFF": "关",
+    "UiON": "开",
+    "UiPager": "呼机: %lu",
+    "UiPagerType": "寻呼机类型 :",
+    "UiSaveSettings": "保存设置",
+    "UiSendData": "发送数据",
+    "UiSendingData": "发送数据",
+    "UiSetFirstPager": "设置首页",
+    "UiSetFirstStation": "设置第一站",
+    "UiSetLastPager": "设置最后的呼叫器",
+    "UiSetLastStation": "设置最后一个站",
+    "UiSettings": "设置",
+    "UiSignalRepeat": "信号重复",
+    "UiStart": "开始",
+    "UiStation": "基站：%lu",
+    "UiTriggerTool": "触发工具",
+    "UiVersion": "版本:%s"
+  }
+}

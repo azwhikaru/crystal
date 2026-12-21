@@ -1,0 +1,22 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "T5577 批量写入",
+    "UiAllUnsavedDataWillBeLost": "未保存数据将丢失！",
+    "UiCannotCreateAppFolder": "无法创建\n应用目录",
+    "UiError": "错误",
+    "UiExit": "退出",
+    "UiExitToRFIDMenu": "返回 RFID 菜单？",
+    "UiMakeSureThisCardIsWritableAnd": "确认此卡\n可写入且\n未受保护。",
+    "UiStay": "留在此处",
+    "UiStillTryingToWrite": "仍在尝试写入…",
+    "UiSuccessfullyWritten": "写入成功！",
+    "UiThisProtocolCannotBeWritten": "此协议\n不支持写入",
+    "UiUnsupportedLfrfidProtocol": "不支持的\nlfrfid 协议!",
+    "UiWriteFirstKey": "写入第一个密钥",
+    "UiWriteSecondKey": "写入第二个密钥",
+    "UiWriteThirdKey": "写入第三个密钥",
+    "UiWriting": "正在写入"
+  }
+}

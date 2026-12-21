@@ -1,0 +1,17 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "FlipBIP Crypto Wallet",
+    "UiBIP39Passphrase": "BIP39 Passphrase:",
+    "UiBIP39Words": "BIP39 Words:",
+    "UiCurrentWalletWillBeDeletedProceed": "Current wallet\nwill be deleted!\nProceed?",
+    "UiEnterBIP39Passphrase": "Enter BIP39 passphrase",
+    "UiEnterMnemonicPhrase": "Enter mnemonic phrase",
+    "UiGenerateNewWallet": "Generate new wallet",
+    "UiNo": "No",
+    "UiRegenerateWallet": "Regenerate wallet",
+    "UiSettings": "Settings",
+    "UiYes": "Yes"
+  }
+}

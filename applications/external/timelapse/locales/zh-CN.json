@@ -1,0 +1,16 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "GPIO 延时摄影",
+    "BacklightAuto": "自动背光",
+    "BacklightOff": "背光关",
+    "BacklightOn": "背光开",
+    "Bulb": "B 门：%li 秒",
+    "Frames": "帧数",
+    "Infinite": "循环：%li 秒",
+    "Left": "剩余：%li 帧 / %li 秒",
+    "Planned": "设定：%li 帧 / %li 秒",
+    "Seconds": "秒数"
+  }
+}

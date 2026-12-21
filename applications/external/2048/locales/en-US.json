@@ -1,0 +1,15 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "2048",
+    "GameOver": "Game Over",
+    "Moves": "Moves",
+    "NewGame": "New Game",
+    "NewRecord": "New record!",
+    "Resume": "Resume",
+    "Score": "Score",
+    "TopScore": "Top Score",
+    "YourScore": "Your Score"
+  }
+}

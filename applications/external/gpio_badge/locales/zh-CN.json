@@ -1,0 +1,10 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "GPIO 彩灯徽章",
+    "EffectControls": "上下键切换灯效",
+    "SpeedControls": "左右键调节速度",
+    "Title": "GPIO 彩灯徽章"
+  }
+}

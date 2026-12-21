@@ -1,0 +1,28 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[AS7331] UV Meter",
+    "UiAbout": "About",
+    "UiConf": "Conf",
+    "UiDescription": "\u001b#Description\n",
+    "UiDevelopedBy": "Developed by: %s\n",
+    "UiDisclaimerInfoProvidedAsIsNotLiable": "\u001b#Disclaimer\nInfo provided as-is;\nnot liable for usage.\n",
+    "UiGithub": "Github: %s\n\n",
+    "UiHelp": "Help",
+    "UiI2CAddress": "I2C Address",
+    "UiInformation": "\u001b#Information\n",
+    "UiMWM2": "mW/m2",
+    "UiMainUVValuesShownWithRawValue": "Main UV values shown with\nraw value meters beside.\nAvoid low/high warnings by\nadjusting Gain/Exposure.\nRight side: Max daily safe\nUV exposure (minutes per\n8h day).\nPercentages indicates each\nUV type's contribution.\n",
+    "UiMeasureUVRadiationUsing": "Measure UV radiation using\n",
+    "UiMin": "min",
+    "UiSCL16C0SDA15C13V3": "  SCL: 16 [C0]\n  SDA: 15 [C1]\n  3V3: 9 [3V3]\n  GND: 11 or 18 [GND]\n",
+    "UiTheAS7331Sensor": "the AS7331 sensor.\n",
+    "UiUWCm2": "uW/cm2",
+    "UiUnit": "Unit",
+    "UiUsage": "\u001b#Usage:\n",
+    "UiVersion": "Version: %s\n",
+    "UiWM2": "W/m2",
+    "UiWiring": "\u001b#Wiring:\n"
+  }
+}

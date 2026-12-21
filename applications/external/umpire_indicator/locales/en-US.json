@@ -1,0 +1,15 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Umpire Indicator",
+    "Ball": "Ball",
+    "ControlsBallStrike": "← Ball     ↑ Strike",
+    "ControlsOutUndo": "→ Out      ↓ Undo",
+    "ControlsResetExit": "Back Clear / Hold Exit",
+    "ControlsStart": "OK Start",
+    "Out": "Out",
+    "Strike": "Strike",
+    "Title": "Umpire Indicator"
+  }
+}

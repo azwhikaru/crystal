@@ -1,0 +1,24 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "MIFARE 模糊测试",
+    "UiA": "A:",
+    "UiC": "c:",
+    "UiClassic1k": "经典 1k",
+    "UiClassic4k": "经典 4k",
+    "UiFromFile": "从文件",
+    "UiLoadUIDsFromFile": "从文件装入 UID",
+    "UiMifareFuzzerAttack": "米法尔·富泽尔(攻击)",
+    "UiMifareFuzzerCard": "米法尔·富泽尔(卡)",
+    "UiMifareFuzzerEmulator": "Mifare Fuzzer( 模拟器)",
+    "UiRandomValues": "随机值",
+    "UiStart": "开始",
+    "UiStop": "停止",
+    "UiT": "t:",
+    "UiT1": "t-1 级",
+    "UiT1_8b17e4cd": "t+1 键",
+    "UiTestValues": "测试值",
+    "UiUltralight": "超光线"
+  }
+}

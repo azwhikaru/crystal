@@ -1,0 +1,11 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AppName": "文本查看器",
+    "OpenFailed": "\u001b#错误\u001b#\n无法打开文件",
+    "FileTooSmall": "\u001b#错误\u001b#\n文件太小",
+    "FileTooLarge": "\u001b#错误\u001b#\n文件太大",
+    "FileSystemError": "\u001b#错误\u001b#\n文件系统异常"
+  }
+}

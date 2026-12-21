@@ -1,0 +1,25 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "T5577 原始写入",
+    "UiAbout": "关于",
+    "UiBlock": "数据块 %u",
+    "UiBlockData": "块数据",
+    "UiConfig": "配置",
+    "UiEditBlock": "编辑块",
+    "UiEnterBlockData": "输入区块 %u 数据",
+    "UiEnterName": "输入名称",
+    "UiFinished": "结束了!",
+    "UiHoldCardNext": "下一个握住牌",
+    "UiLoad": "加载",
+    "UiMaxUserBlock": "最大用户块",
+    "UiModulation": "调制",
+    "UiRFClock": "RF 时钟",
+    "UiSave": "保存",
+    "UiT5577RawWriterV12AuthorTorron": "T5577 Raw Writer v1.2\n\n作者: @Torron\n\n吉图布:https://github.com/zinongli/T5577_Raw_Writer",
+    "UiToFlipperSBack": "到飞盘的后背",
+    "UiWrite": "写入",
+    "UiWriting": "正在写入"
+  }
+}

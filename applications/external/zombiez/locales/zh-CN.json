@@ -1,0 +1,12 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "僵尸生存",
+    "GameOver": "游戏结束",
+    "Marker": "@",
+    "Reload": "长按确认",
+    "Restart": "长按确认键重玩",
+    "Score": "得分：%u"
+  }
+}

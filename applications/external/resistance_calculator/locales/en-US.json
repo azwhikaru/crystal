@@ -1,0 +1,27 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Resistance Calculator",
+    "Bands3": "3-band resistor",
+    "Bands4": "4-band resistor",
+    "Bands5": "5-band resistor",
+    "Bands6": "6-band resistor",
+    "ColourBlack": "Bk",
+    "ColourBlue": "Bl",
+    "ColourBrown": "Br",
+    "ColourGold": "Go",
+    "ColourGray": "Gy",
+    "ColourGreen": "Gr",
+    "ColourOrange": "Or",
+    "ColourPurple": "Pu",
+    "ColourRed": "Re",
+    "ColourSilver": "Si",
+    "ColourWhite": "Wh",
+    "ColourYellow": "Ye",
+    "Resistance": "Resistance",
+    "TempCoeff": "Temp coeff",
+    "Title": "Resistors",
+    "Tolerance": "Tolerance"
+  }
+}

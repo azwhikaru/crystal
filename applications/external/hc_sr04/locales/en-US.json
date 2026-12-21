@@ -1,0 +1,16 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[HC-SR] Dist. Sensor",
+    "Distance": "Distance: %.3f m",
+    "Echo": "Echo: %lu us",
+    "EchoPin": "14/RX -> Echo",
+    "Measure": "Measure",
+    "Measuring": "Measuring",
+    "NoEcho": "No echo",
+    "PowerRequired": "Enable GPIO 5 V\nor connect USB",
+    "Title": "HC-SR04 Distance",
+    "TriggerPin": "13/TX -> Trig"
+  }
+}

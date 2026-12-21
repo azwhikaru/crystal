@@ -1,0 +1,31 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Weebo",
+    "UiAcknowledgements": "Acknowledgements",
+    "UiCardDetected": "Card detected",
+    "UiCouldnTLoadFile": "Couldn't load file",
+    "UiDuplicate": "Duplicate",
+    "UiEmulate": "Emulate",
+    "UiEmulating": "Emulating",
+    "UiIncompleteData": "Incomplete data",
+    "UiInfo": "Info",
+    "UiKeyRetailBinMissing": "key_retail.bin missing",
+    "UiNameTheCard": "Name the card",
+    "UiNotNTAG215": "Not NTAG215",
+    "UiNotUltralightProtocol": "Not Ultralight protocol",
+    "UiPresentNTAG215": "Present NTAG215",
+    "UiRemix": "Remix",
+    "UiSaved": "Saved",
+    "UiSaved_d23acd71": "Saved!",
+    "UiWrite": "Write",
+    "UiWriteFailure": "Write failure",
+    "UiWriteSuccess": "Write success",
+    "UiWriteSuccess_20d57bb9": "Write Success!",
+    "UiWritingConfigData": "Writing config data",
+    "UiWritingUserData": "Writing user data",
+    "UiWrongCard": "Wrong card",
+    "UiWrongPassword": "Wrong password"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Flame RNG",
+    "ValueReady": "New value\nOK to save",
+    "Waiting": "Waiting for IR"
+  }
+}

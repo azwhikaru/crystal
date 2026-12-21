@@ -1,0 +1,17 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Combo Cracker",
+    "UiAbout": "About",
+    "UiComboLockCrackerBasedOnSamyKamkar": "Combo Lock Cracker\n---\nBased on Samy Kamkar's Master Lock research.\nCrack Combo Locks in 8 tries\nhttps://samy.pl/master/\nREADME at https://github.com/CharlesTheGreat77/ComboCracker-FZ\n",
+    "UiCrackLock": "Crack Lock",
+    "UiFirstLock": "First Lock:",
+    "UiLockType": "LockType: ",
+    "UiOKToCalculate": "OK to calculate",
+    "UiResistance": "Resistance:",
+    "UiSecondLock": "Second Lock:",
+    "UiText": ">",
+    "UiTutorial": "Tutorial"
+  }
+}

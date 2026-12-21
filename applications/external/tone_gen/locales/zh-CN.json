@@ -1,0 +1,15 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AppName": "音调发生器",
+    "AdjustTone": "音调设置",
+    "Frequency": "频率",
+    "FrequencyValue": "%u Hz",
+    "PlayTone": "播放音调",
+    "Sine": "正弦波",
+    "Square": "方波",
+    "Volume": "音量",
+    "Waveform": "波形"
+  }
+}

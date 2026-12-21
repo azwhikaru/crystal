@@ -1,0 +1,31 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Quadrastic",
+    "About": "About",
+    "Best": "Best: %lu",
+    "CreditDeveloper": "Dev: Ivan Barsukov",
+    "CreditGraphics": "Art: DarKaoz",
+    "CreditInspiration": "Idea: David Martinez",
+    "CreditLink": "GitHub @ivanbarsukov",
+    "Difficulty": "Difficulty",
+    "Easy": "Easy",
+    "GameOver": "Game Over",
+    "Hard": "Hard",
+    "Insane": "Extreme",
+    "Led": "LED",
+    "Menu": "Menu",
+    "Normal": "Normal",
+    "Off": "Off",
+    "On": "On",
+    "PlayHint": "Press OK to play",
+    "Quit": "Quit",
+    "Resume": "Resume",
+    "Score": "Score: %lu",
+    "Settings": "Settings",
+    "Sound": "Sound",
+    "Title": "Quadrastic",
+    "Vibrate": "Vibrate"
+  }
+}

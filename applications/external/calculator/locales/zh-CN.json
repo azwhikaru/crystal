@@ -1,0 +1,9 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AppName": "计算器",
+    "ClearKey": "清",
+    "Invalid": "算式有误"
+  }
+}

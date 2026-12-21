@@ -1,0 +1,19 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[NRF24] Channel Scan",
+    "UiExit": "Exit",
+    "UiLeftRightToSelectChannel": "Left / Right to select channel",
+    "UiMHZ": "%d MHZ",
+    "UiNRF24NotFound": "NRF24 not found!",
+    "UiOKScanStopLongInfinite": "OK: scan / stop. Long: infinite.",
+    "UiScan": "Scan",
+    "UiScanning": "scanning...",
+    "UiScanning_ac5ec8fc": "scanning",
+    "UiStop": "Stop",
+    "UiToGetItSFrequency": "  to get it's frequency",
+    "UiUpDownToChangeChannelTime": "Up / Down to change channel time.",
+    "UiUs": "%d us"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Solitaire",
+    "Finish": "Hold OK to finish",
+    "Play": "Play",
+    "SolveTime": "Time elapsed",
+    "Title": "Solitaire",
+    "Win": "You win!"
+  }
+}

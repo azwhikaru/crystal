@@ -1,0 +1,12 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "NFC / RFID 场检测",
+    "KiloHertz": "%.02f kHz",
+    "Nfc": "NFC",
+    "NfcFrequency": "13.56 MHz",
+    "Rfid": "低频 RFID",
+    "TouchReader": "靠近读卡器"
+  }
+}

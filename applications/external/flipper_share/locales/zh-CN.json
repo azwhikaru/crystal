@@ -1,0 +1,28 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "Flipper 文件共享",
+    "UiAbout": "关于",
+    "UiBack": "返回",
+    "UiCancel": "取消",
+    "UiCompleteBytesRead": "完成 ! %lu 字节已读取",
+    "UiFileInfo": "文件信息",
+    "UiFileSelected": "选中的文件",
+    "UiFlipperShareFlipperShareAFileSharing": "\nFlipper Share (flipper_share)\nA 文件共享应用通过 Sub-GHz\n开发由@lomalkin\ngithub.com/lomalkin",
+    "UiHashFailed": "哈什失败",
+    "UiKB": "%.*s, %lu KB ",
+    "UiKB_3b311e08": "%.*s, %lu KB\n%u %% ",
+    "UiNoFileSelected": "未选择文件",
+    "UiOK": "确定",
+    "UiProgress": "进度:%u %%",
+    "UiReceive": "接收",
+    "UiReceiving": "正在接收…",
+    "UiSavedTo": "保存至:\n%.*s",
+    "UiSend": "发送",
+    "UiSending": "发送中…",
+    "UiStarting": "开始...",
+    "UiSuccess": "成功！",
+    "UiWaitingForAnnounce": "正在等待宣布..."
+  }
+}

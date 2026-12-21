@@ -1,0 +1,33 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "FlipTrader 行情",
+    "UiAbout": "关于",
+    "UiAssets": "资产",
+    "UiERRORNotConnectedToWifi": "[错误] 未连接 WiFi",
+    "UiERRORUnusualError": "[错误] 发生异常…",
+    "UiEnsureYourWiFiDeveloperBoardOrPico": "请连接 WiFi 开发板\n或 Pico W，并安装\n最新的 FlipperHTTP\n固件。",
+    "UiFailedToReceiveData": "接收数据失败。",
+    "UiFailedToReconnect": "重新连接失败。",
+    "UiFlipperHTTPError": "FlipperHTTP 出错",
+    "UiIfYourBoardIsConnected": "如果开发板已连接，",
+    "UiLatestFlipperHTTPFlash": "最新 FlipperHTTP 固件。",
+    "UiLoading": "正在加载…",
+    "UiMakeSureYouHaveFlashed": "请确认已经烧录",
+    "UiPassword": "密码",
+    "UiPleaseConnectToTheBoard": "请连接开发板。",
+    "UiPressBACKAndRetry": "按返回键重试。",
+    "UiPressBACKToReturn": "按返回键返回。",
+    "UiProcessed": "已处理...",
+    "UiProcessing": "正在处理...",
+    "UiReceiving": "正在接收…",
+    "UiSSID": "SSID",
+    "UiSTATUSConnectingToAP": "[状态] 正在连接 AP…",
+    "UiSending": "发送中…",
+    "UiUpdateYourWiFiSettings": "更新您的 WiFi 设置。",
+    "UiWiFi": "WiFi",
+    "UiWifiDevBoardDisconnected": "WiFi 开发板未连接",
+    "UiYourWiFiDevboardWithThe": "WiFi 开发板所需的"
+  }
+}

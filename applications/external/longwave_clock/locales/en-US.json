@@ -1,0 +1,20 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[GPIO] Longwave Clock",
+    "Ui0": "0",
+    "Ui1": "1",
+    "UiAbout": "About",
+    "UiDataPin": "Data pin",
+    "UiGPIOData": "GPIO data",
+    "UiGeneralInfos": "General infos",
+    "UiInverted": "inverted",
+    "UiListenToLongwaveSendersTransmittingAtomicPrecisi": "Listen to longwave senders transmitting atomic precision time signals, either using GPIO and special modules or using demo mode to simulate reception.\n\nMade by Andrea Micheloni\n@m7i-org | m7i.org\n\n...because it's always time for learning.",
+    "UiLongWaveTimeStationsBroadcastTheExact": "Long-wave time stations broadcast the exact time and date. Use a tuned receiver with a sufficiently large ferrite core and low-pass filtering. Keep the core 3-5 cm from Flipper and at least 1 m from monitors or other E/M radiation. Reception is best near a window or outdoors at night. Keep the core level and perpendicular to the transmitter.",
+    "UiNormal": "normal",
+    "UiRunMode": "Run mode",
+    "UiStartTheReceiver": "Start the receiver",
+    "UiStartTheSimulation": "Start the simulation"
+  }
+}

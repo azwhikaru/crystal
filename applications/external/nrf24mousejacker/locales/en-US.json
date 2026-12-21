@@ -1,0 +1,26 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[NRF24] Mouse Jacker",
+    "UiAddressIndex": "Address index: %d/%d",
+    "UiBrowseForDuckyScript": "browse for ducky script",
+    "UiConnectNRF24ToGPIO": "Connect NRF24 to GPIO!",
+    "UiErrorNoMousejackerFolder": "Error: No mousejacker folder",
+    "UiErrorNoNrf24sniffFolder": "Error: No nrf24sniff folder",
+    "UiLoading": "Loading...",
+    "UiLoadingError": "loading error",
+    "UiLoadingErrorEmptyFile": "loading error / empty file",
+    "UiOrAddressesTxtFile": "or addresses.txt file",
+    "UiOrDuckyscriptFile": "or duckyscript file",
+    "UiPleaseWait": "Please wait!",
+    "UiPressBack": "press back",
+    "UiPressBackToExitIfItStuck": "Press back to exit (if it stuck)",
+    "UiPressOkButtonTo": "Press Ok button to ",
+    "UiRunNRF24SniffAppFirst": "Run (NRF24: Sniff) app first!",
+    "UiRunningDuckyscript": "Running duckyscript",
+    "UiSelectAddress": "<- select address ->",
+    "UiToExit": "to exit",
+    "UiUnknownError": "Unknown Error"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "FlipBoard Simon",
+    "UiAction": "Action %d (",
+    "UiAddKeystroke": "Add Keystroke",
+    "UiAllButtons": "all buttons",
+    "UiBeSureDeviceIsConnectedToFlipper": "Be sure\ndevice is\nconnected\nto Flipper.",
+    "UiButton": "button",
+    "UiCREATINGNEWGAME": "CREATING NEW GAME",
+    "UiConfigureAction": "Configure Action",
+    "UiCount": "Count",
+    "UiEnterMessage1": "Enter message 1",
+    "UiEnterMessage2": "Enter message 2",
+    "UiEnterMessage3": "Enter message 3",
+    "UiEnterMessage4": "Enter message 4",
+    "UiFlipBoard": "FlipBoard",
+    "UiKeystroke": "Keystroke",
+    "UiLOSTOKTOPLAY": "LOST. OK TO PLAY",
+    "UiMessage1": "Message 1",
+    "UiMessage2": "Message 2",
+    "UiMessage3": "Message 3",
+    "UiMessage4": "Message 4",
+    "UiPRESSOKTOPLAY": "PRESS OK TO PLAY",
+    "UiRetry": "Retry",
+    "UiScanThisQRCodeToAccessGitHub": "Scan this\nQR code\nto access\nGitHub\ninstructions.",
+    "UiTEACHINGNOTES": "TEACHING NOTES",
+    "UiUSBInitFailureBeSureQFlipperIs": "USB Init Failure...\n\nBe sure qFlipper is NOT\nrunning!",
+    "UiWINOKTOPLAY": "WIN! OK TO PLAY",
+    "UiYOURTURN": "YOUR TURN"
+  }
+}

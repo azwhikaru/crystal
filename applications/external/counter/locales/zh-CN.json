@@ -1,0 +1,8 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AppName": "计数器",
+    "CounterTitle": "计数器"
+  }
+}

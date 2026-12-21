@@ -1,0 +1,22 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[GPIO] 引脚探索器",
+    "UiAbout": "关于",
+    "UiConfig": "配置",
+    "UiGPIOExplorerThisIsTheMostComplete": "GPIO 探索器\n---\n用于学习和探索 GPIO 功能。\n---\n在配置菜单中选择要使用的引脚。\n---\n注意：连接 LED 前，务必串联至少 100 欧姆的电阻。\n---\n作者：dun-crop\nGitHub: https://github.com/EvgeniGenchev07/\ngpio_explorer\nDiscord: @dun-crop",
+    "UiGPIOReader": "GPIO 读取",
+    "UiHIGH": "HIGH",
+    "UiLED": "LED",
+    "UiLOW": "LOW",
+    "UiPin": "平分:%s",
+    "UiPinState": "平克州:%s",
+    "UiPressOkTo": "按 Ok 键至 %s",
+    "UiPressOrToChangeTheColor": "按下 < 或 > 更改颜色",
+    "UiPressOrToChangeThePin": "按下 < 或 > 来更改指针",
+    "UiRGBLight": "RGB 光线",
+    "UiStart": "开始",
+    "UiStop": "停止"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "Active": "运行中",
+    "AppName": "微波雷达检测",
+    "Clear": "未检测到活动",
+    "Ground": "GND 接地",
+    "GroundAlt": "GND 接引脚 3",
+    "Muted": "静音",
+    "Output": "OUT 接 7 (C3)",
+    "OutputAlt": "OUT 接 2 (A7)",
+    "Power": "VIN: 5 V",
+    "Presence": "检测到活动",
+    "Standby": "待机",
+    "Title": "微波雷达"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "炸弹鸭",
+    "GameOver": "游戏结束",
+    "Next": "下一关：%d",
+    "Win": "你赢了！"
+  }
+}

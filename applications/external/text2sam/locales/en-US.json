@@ -1,0 +1,8 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Text to SAM",
+    "SpeechText": "Text to speak"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Counter",
+    "CounterTitle": "Counter"
+  }
+}

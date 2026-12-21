@@ -1,0 +1,12 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "俄罗斯方块",
+    "ExitAction": "退出游戏",
+    "ExitButton": "长按返回键",
+    "GameOver": "游戏结束",
+    "Lines": "消行数",
+    "Paused": "已暂停"
+  }
+}

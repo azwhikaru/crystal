@@ -1,0 +1,33 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[ESP32GPS] Wardriver",
+    "UiApp": "app",
+    "UiAppReleaseV20": "appRelease=v2.0",
+    "UiBack": "Back",
+    "UiCH": "CH: %d",
+    "UiChangeUART": "Change UART",
+    "UiChannel": "channel",
+    "UiChannel_6d44b7db": "Channel",
+    "UiCurrentLatitude": "CurrentLatitude",
+    "UiCurrentLongitude": "CurrentLongitude",
+    "UiFirstSeen": "FirstSeen",
+    "UiFlipperZero": "Flipper Zero",
+    "UiFound": "Found!",
+    "UiGPSChannelInvalid": "GPS channel invalid!",
+    "UiGPSDATA": "GPS DATA",
+    "UiInTheMomentum": "in the Momentum",
+    "UiMAC": "MAC",
+    "UiModelS33": "model=S33",
+    "UiNoAPS": "No AP's",
+    "UiRSSI": "RSSI",
+    "UiReleaseMomentumFW": "release=MomentumFW",
+    "UiSSID": "SSID",
+    "UiSats": "%d sats",
+    "UiSeenSAgo": "Seen: %02d:%02d:%02d (%lds ago)",
+    "UiSignalStrengthDBm": "Signal strength: %ddBm",
+    "UiWardriver": "Wardriver",
+    "UiWigleWifi14": "WigleWifi-1.4"
+  }
+}

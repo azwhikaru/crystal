@@ -1,0 +1,20 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[GPIO] 长波时钟",
+    "Ui0": "0",
+    "Ui1": "1",
+    "UiAbout": "关于",
+    "UiDataPin": "数据针",
+    "UiGPIOData": "GPIO 数据",
+    "UiGeneralInfos": "一般资料",
+    "UiInverted": "反转",
+    "UiListenToLongwaveSendersTransmittingAtomicPrecisi": "通过 GPIO 和专用模块接收原子钟精度的长波时间信号，或使用演示模式模拟接收。\n\n作者：Andrea Micheloni\n@m7i-org | m7i.org\n\n……随时都可以学习。",
+    "UiLongWaveTimeStationsBroadcastTheExact": "长波授时台广播精确的时间和日期。使用调谐的接收器，配备足够大的铁氧体磁芯和低通滤波器。磁芯与 Flipper 间隔 3-5 cm，并距显示器等电磁辐射源至少 1 m。夜间靠窗或室外接收效果最好。尽量保持磁芯水平并垂直于发射台方向。",
+    "UiNormal": "普通",
+    "UiRunMode": "运行模式",
+    "UiStartTheReceiver": "启动接收器",
+    "UiStartTheSimulation": "开始模拟"
+  }
+}

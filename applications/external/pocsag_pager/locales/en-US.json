@@ -1,0 +1,29 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "POCSAG Pager",
+    "UiAbout": "About",
+    "UiConfig": "Config",
+    "UiDescription": "Description",
+    "UiDevelopedBy": "Developed by:\n%s\n\n",
+    "UiExt": "Ext",
+    "UiFrequency": "Frequency:",
+    "UiGithub": "Github: %s\n\n",
+    "UiHopping": "Hopping:",
+    "UiInformation": "Information",
+    "UiInt": "Int",
+    "UiLockKeyboard": "Lock Keyboard",
+    "UiLocked": "Locked",
+    "UiModulation": "Modulation:",
+    "UiPOCSAGPager": "\u001b#\u001b!        POCSAG Pager       \u001b!\n",
+    "UiReceiveMessages": "Receive messages",
+    "UiReceivingPOCSAGPagerMessagesDefaultFrequencyIs": "Receiving POCSAG Pager \nmessages \nDefault frequency is set to\nDAPNET - 439987500\n\nUse Config button to set frequency\nCustom frequencies usually can be found in the end of the list - use right arrow button to scroll to the end\n\nTo add new modulations and\nfrequencies create file\n/pocsag/settings.txt\nAnd copy \nsubghz/assets/setting_user.example\ncontents into new\nsettings.txt\n\n",
+    "UiScanning": "Scanning...",
+    "UiSupportedProtocolsPOCSAG512POCSAG1200POCSAG": "Supported protocols:\nPOCSAG 512\nPOCSAG 1200\nPOCSAG 2400\n",
+    "UiText": " -----",
+    "UiToUnlockPress": "To unlock\npress:",
+    "UiUnlocked": "Unlocked",
+    "UiVersion": "Version: %s\n"
+  }
+}

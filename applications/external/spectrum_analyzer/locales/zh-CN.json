@@ -1,0 +1,16 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "频谱分析仪",
+    "UiDEFAULT": "默认",
+    "UiMode": "模式:%s",
+    "UiModulation": "模块:%s",
+    "UiNARROW": "窄带",
+    "UiPRECISE": "精确",
+    "UiPeakMhzDbm": "峰:%3.2f Mhz %3.1f dbm",
+    "UiULTRANARROW": "超窄带",
+    "UiULTRAWIDE": "超宽带",
+    "UiWIDE": "宽带"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Radio Scanner",
+    "Frequency": "Freq: %.2f MHz",
+    "Locked": "Locked",
+    "Scanning": "Scanning",
+    "Sensitivity": "Sens: %.2f",
+    "Strength": "RSSI: %.2f"
+  }
+}

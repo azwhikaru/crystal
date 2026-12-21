@@ -1,0 +1,20 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "Sub-GHz 定时任务",
+    "UiFile": "文件 : ",
+    "UiInterval": "间隔 :",
+    "UiMode": "模式 :",
+    "UiNextTX": "下一个 TX : ",
+    "UiPlaylistOf": "[%d 号车牌",
+    "UiPleaseSelectPlaylistTxtOrSubFile": "请选择\n播放列表(*.txt)或\n*.sub 文件!",
+    "UiRepeats": "重复:",
+    "UiScheduleRunning": "调度运行",
+    "UiSelectFile": "选择文件",
+    "UiSingle": "[单",
+    "UiStart": "开始",
+    "UiTXDelay": "TX 延迟 :",
+    "UiTiming": "时间:"
+  }
+}

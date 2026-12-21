@@ -1,0 +1,17 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Free Roam",
+    "UiAbout": "About",
+    "UiConnectToWiFi": "[Connect To WiFi]",
+    "UiRun": "Run",
+    "UiSettings": "Settings",
+    "UiText": "...",
+    "UiText_8bb1d29a": "|",
+    "UiUserName": "User Name",
+    "UiUserPassword": "User Password",
+    "UiWiFiPassword": "WiFi Password",
+    "UiWiFiSSID": "WiFi SSID"
+  }
+}

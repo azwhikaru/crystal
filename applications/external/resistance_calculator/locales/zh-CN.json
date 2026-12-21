@@ -1,0 +1,27 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AppName": "电阻色环",
+    "Bands3": "3 环电阻",
+    "Bands4": "4 环电阻",
+    "Bands5": "5 环电阻",
+    "Bands6": "6 环电阻",
+    "ColourBlack": "黑",
+    "ColourBlue": "蓝",
+    "ColourBrown": "棕",
+    "ColourGold": "金",
+    "ColourGray": "灰",
+    "ColourGreen": "绿",
+    "ColourOrange": "橙",
+    "ColourPurple": "紫",
+    "ColourRed": "红",
+    "ColourSilver": "银",
+    "ColourWhite": "白",
+    "ColourYellow": "黄",
+    "Resistance": "阻值",
+    "TempCoeff": "温度系数",
+    "Title": "电阻色环",
+    "Tolerance": "误差"
+  }
+}

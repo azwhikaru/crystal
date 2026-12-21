@@ -1,0 +1,13 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "uPython",
+    "Exit": "Exit",
+    "ExitConfirm": "Close uPython?",
+    "No": "No",
+    "Open": "Open",
+    "Title": "uPython",
+    "Yes": "Yes"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[MAYHEM] 摩斯闪光",
+    "UiHelp": "帮助",
+    "UiMorseFlasherForMayhemFinBasedOn": "摩斯闪光器,用于\n马来芬\n\n根据 UART 终端\n凉爽 4uma,这是一个\n已修改的 WiFi Marauder\n由 0xchocolate 伴奏 , 由 0xchocolate 伴奏。\n\n",
+    "UiNewCustomMessage": "自定义消息",
+    "UiPressBACKToReturn": "按返回键返回\n",
+    "UiQuickMessage": "快捷消息",
+    "UiSendNewMorseMessage": "发送新摩斯消息"
+  }
+}

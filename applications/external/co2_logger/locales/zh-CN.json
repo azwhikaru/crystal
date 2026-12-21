@@ -1,0 +1,22 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[MH-Z19] 二氧化碳记录器",
+    "Title": "二氧化碳记录",
+    "SensorUnavailable": "传感器不可用",
+    "Disconnected": "未连接",
+    "Settings": "设置",
+    "Recording": "每 %s 记录",
+    "NotRecording": "未记录",
+    "StorageUnavailable": "SD 卡不可用",
+    "Interval": "记录间隔",
+    "AutoDim": "自动调暗",
+    "CsvLogging": "CSV 记录",
+    "On": "开",
+    "Off": "关",
+    "Seconds": "%lu 秒",
+    "Ppm": "ppm",
+    "Setup": "设置"
+  }
+}

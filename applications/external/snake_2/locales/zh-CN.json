@@ -1,0 +1,15 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "贪吃蛇 2.0",
+    "Endless": "无尽模式",
+    "ExitHint": "长按返回键退出",
+    "GameOver": "游戏结束",
+    "Off": "关",
+    "On": "开",
+    "Pause": "已暂停",
+    "Score": "得分：%u",
+    "Win": "你赢了！"
+  }
+}

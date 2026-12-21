@@ -1,0 +1,9 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "红外随机数",
+    "ValueReady": "已取得新值\n按确认键保存",
+    "Waiting": "等待红外信号"
+  }
+}

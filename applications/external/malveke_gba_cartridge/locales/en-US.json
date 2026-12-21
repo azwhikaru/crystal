@@ -1,0 +1,24 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[GBA] Cartridge",
+    "UiAndInsertGBA": "Insert a GBA",
+    "UiBootLogo": "Boot Logo",
+    "UiCartridge": "Cartridge",
+    "UiCartridgeInformation": "Cartridge Information",
+    "UiConnectMalveke": "Fit Malveke",
+    "UiGameCodeREV": "Game Code / REV",
+    "UiLoading": "Loading...",
+    "UiNO": "NO",
+    "UiNone": "None",
+    "UiOK": "OK",
+    "UiOk": "Ok",
+    "UiParseError": "Parse error",
+    "UiROMChecksum": "ROM Checksum",
+    "UiROMSize": "ROM Size",
+    "UiRefresh": "Refresh...",
+    "UiSaveType": "Save Type",
+    "UiToTheFlipperAnd": "to Flipper"
+  }
+}

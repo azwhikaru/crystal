@@ -1,0 +1,14 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[GB] Link-Camera",
+    "UiConnect": "Connect",
+    "UiHost": "Host",
+    "UiIntoFlipper": "to host",
+    "UiMALVEKEFlipperGBCam": "[MALVEKE] Flipper GB Cam",
+    "UiOk": "Ok",
+    "UiPassword": "Password",
+    "UiSSID": "SSID"
+  }
+}

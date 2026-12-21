@@ -1,0 +1,16 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Spectrum Analyzer",
+    "UiDEFAULT": "DEFAULT",
+    "UiMode": "Mode: %s",
+    "UiModulation": "Modulation: %s",
+    "UiNARROW": "NARROW",
+    "UiPRECISE": "PRECISE",
+    "UiPeakMhzDbm": "Peak: %3.2f Mhz %3.1f dbm",
+    "UiULTRANARROW": "ULTRANARROW",
+    "UiULTRAWIDE": "ULTRAWIDE",
+    "UiWIDE": "WIDE"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "老虎机",
+    "Best": "最佳 $%d",
+    "Bet": "投注 $%u",
+    "GameOver": "余额不足",
+    "Okay": "确定",
+    "Spin": "转动",
+    "Spinning": "转动中",
+    "Win": "你赢了"
+  }
+}

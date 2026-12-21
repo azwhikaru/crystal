@@ -1,0 +1,26 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[KT0803] FM 发射器",
+    "UiConfigure": "[配置]",
+    "UiFreqMHz": "频率：%.1f MHz",
+    "UiI2CWriteFailed": "I2C 写入失败",
+    "UiInitStatus": "启动状态",
+    "UiInitializing": "正在初始化…",
+    "UiKT0803Init": "KT0803 输入",
+    "UiLBack": "L: 回来",
+    "UiMHz": "(%s ) %.1f - %.1f MHz",
+    "UiNoKT0803FoundConnectModuleFirst": "找不到 KT0803 !\n连接模块",
+    "UiOKNext": "好:下一个",
+    "UiReadyToSetFrequency": "准备设定频率",
+    "UiSelectRegion": "选择区域",
+    "UiSetFrequency": "设定频率",
+    "UiSetFrequencyOnModuleTo": "将模块上的频率设定为",
+    "UiStartInit": "[开始入声]",
+    "UiSuccessDevice0x": "成功!\n设备: 0x %02X",
+    "UiText": ">",
+    "UiTransmitAUXSignal": "传送 AUX 信号",
+    "UiUDSet": "U/D: 设置"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[GPIO] Explorer",
+    "UiAbout": "About",
+    "UiConfig": "Config",
+    "UiGPIOExplorerThisIsTheMostComplete": "GPIO Explorer\n---\nThis is the most complete\napp to start exploring the\nGPIO functionalities.\n---\nYou can configure the pins\nthat you want to use from\nthe configure menu.\n---\nNOTE: ALWAYS PUT\nAT LEAST 100 Ohm\nRESISTORS BEFORE\nYOU CONNECT THE LEDS.\n---\nauthor: dun-crop\nGitHub: https://github.com/EvgeniGenchev07/\ngpio_explorer\nDiscord: @dun-crop",
+    "UiGPIOReader": "GPIO Reader",
+    "UiHIGH": "HIGH",
+    "UiLED": "LED",
+    "UiLOW": "LOW",
+    "UiPin": "Pin: %s",
+    "UiPinState": "Pin state: %s",
+    "UiPressOkTo": "Press Ok to %s",
+    "UiPressOrToChangeTheColor": "Press < or > to change the color",
+    "UiPressOrToChangeThePin": "Press < or > to change the pin",
+    "UiRGBLight": "RGB Light",
+    "UiStart": "Start",
+    "UiStop": "Stop"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[ESP8266] IFTTT 按钮",
+    "UiAbout": "关于",
+    "UiBackToReturnToTheMenu": "返回到菜单",
+    "UiCommandOrPressAndHold": "命令或按住并按住",
+    "UiIFTTTVirtualButton": "IFTT 虚拟按钮",
+    "UiPressBack": "按返回键",
+    "UiPressRightToSendIFTTT": "按右键发送 IFTT",
+    "UiSENDMODULE": "发送模块",
+    "UiSendIFTTTCommand": "发送 IFTT 命令",
+    "UiVersion02": "版本 0.2"
+  }
+}

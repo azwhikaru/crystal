@@ -1,0 +1,12 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "NFC/RFID Detector",
+    "KiloHertz": "%.02f kHz",
+    "Nfc": "NFC",
+    "NfcFrequency": "13.56 MHz",
+    "Rfid": "LF RFID",
+    "TouchReader": "Touch the\nreader"
+  }
+}

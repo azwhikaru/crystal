@@ -1,0 +1,26 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[KT0803] FM Transmitter",
+    "UiConfigure": "[ Configure ]",
+    "UiFreqMHz": "Freq: %.1f MHz",
+    "UiI2CWriteFailed": "I2C write failed",
+    "UiInitStatus": "Init Status",
+    "UiInitializing": "Initializing...",
+    "UiKT0803Init": "KT0803 Init",
+    "UiLBack": "L:Back",
+    "UiMHz": "(%s) %.1f-%.1f MHz",
+    "UiNoKT0803FoundConnectModuleFirst": "No KT0803 found!\nConnect module first",
+    "UiOKNext": "OK:Next",
+    "UiReadyToSetFrequency": "Ready to set frequency",
+    "UiSelectRegion": "Select Region",
+    "UiSetFrequency": "Set Frequency",
+    "UiSetFrequencyOnModuleTo": "Set frequency on module to",
+    "UiStartInit": "[ Start Init ]",
+    "UiSuccessDevice0x": "Success!\nDevice: 0x%02X",
+    "UiText": ">",
+    "UiTransmitAUXSignal": "transmit AUX signal",
+    "UiUDSet": "U/D:Set"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "USB Game Controller",
+    "Connecting": "Connecting",
+    "Controller": "Gamepad",
+    "HoldBack": "Hold Back\nto exit"
+  }
+}

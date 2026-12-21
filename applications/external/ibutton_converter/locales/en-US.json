@@ -1,0 +1,26 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "iButton Converter",
+    "UiC1": "C1",
+    "UiC2": "C2",
+    "UiC2Alt": "C2 (Alt)",
+    "UiC3": "C3",
+    "UiC4": "C4",
+    "UiC5": "C5",
+    "UiC6": "C6",
+    "UiC7": "C7",
+    "UiCannotCreateAppFolder": "Cannot create\napp folder",
+    "UiCannotLoadKeyFile": "Cannot load\nkey file",
+    "UiCannotSaveKeyFile": "Cannot save\nkey file",
+    "UiDirect": "Direct",
+    "UiInfo": "Info",
+    "UiNameTheKey": "Name the key",
+    "UiReversed": "Reversed",
+    "UiSave": "Save",
+    "UiSaved": "Saved",
+    "UiSelectFile": "Select file",
+    "UiSourceKey": "Source key: %s\n\u001b#%s %s\u001b#\n"
+  }
+}

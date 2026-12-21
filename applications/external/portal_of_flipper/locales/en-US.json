@@ -1,0 +1,15 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Portal Of Flipper",
+    "UiCouldnTLoadFile": "Couldn't load file",
+    "UiEmulateHID": "Emulate HID",
+    "UiEmulateXbox360": "Emulate Xbox 360",
+    "UiFailedToStart": "Failed to start",
+    "UiIncompleteData": "Incomplete data",
+    "UiLoadFigure": "<Load figure>",
+    "UiNotMifareClassic": "Not Mifare Classic",
+    "UiWrongKey": "Wrong key"
+  }
+}

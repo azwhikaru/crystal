@@ -309,32 +309,16 @@ and stop the stopwatch, press OK again to resume, and press Left to
 reset. Check English and Simplified Chinese with both time formats and
 exercise the morning and afternoon labels.
 
-## Restore and port the bundled Momentum Apps changes
+## Bundled Momentum Apps changes
 
-The firmware pins a local Momentum Apps revision. The incremental
-bundle at `patches/momentum-apps-i18n.bundle` carries the app changes
-above the upstream base. On a new checkout with an empty
-`applications/external` directory, import the base and bundle before
-the first full build.
+The localized Momentum Apps sources are vendored directly under
+`applications/external/` in this repository (imported from
+`fork/i18n-mntm-012` at `17c72b424`, 11,574 tracked files). The obsolete
+incremental bundle `patches/momentum-apps-i18n.bundle` has been removed,
+so `git clone --recursive` and `./fbt` work directly without any manual
+bundle import.
 
-```sh
-repo=$(git rev-parse --show-toplevel)
-apps="$repo/applications/external"
-git init "$apps"
-git -C "$apps" fetch --depth=1 \
-  https://github.com/Next-Flip/Momentum-Apps.git \
-  85b0cdb4e7dec08d16db6ceea3ec3fc5078bedb4
-git -C "$apps" fetch "$repo/patches/momentum-apps-i18n.bundle" \
-  refs/heads/fork/i18n-mntm-012
-git -C "$apps" checkout --detach FETCH_HEAD
-git -C "$repo" submodule init applications/external
-git -C "$repo" submodule absorbgitdirs applications/external
-git -C "$repo" submodule update --no-fetch applications/external
-git -C "$repo" submodule update --init --recursive
-```
-
-For a new upstream revision, inspect or cherry-pick the app commits
-above the listed base, rebuild the FAPs, and run the package and emulator
-checks. Keep each app's manifest ID, locale directory, and resources
-together. Update the firmware's submodule pin and incremental bundle
-when recording the port.
+When porting updates from upstream Momentum Apps, apply the changes
+under `applications/external/`, rebuild the FAPs, and run the package
+and emulator checks. Keep each app's manifest ID, locale directory, and
+resources together.

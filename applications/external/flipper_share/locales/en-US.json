@@ -1,0 +1,28 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Flipper Share",
+    "UiAbout": "About",
+    "UiBack": "Back",
+    "UiCancel": "Cancel",
+    "UiCompleteBytesRead": "Complete! %lu bytes read",
+    "UiFileInfo": "File Info",
+    "UiFileSelected": "File Selected",
+    "UiFlipperShareFlipperShareAFileSharing": "\nFlipper Share (flipper_share)\nA file sharing app via Sub-GHz\nDeveloped by @lomalkin\ngithub.com/lomalkin",
+    "UiHashFailed": "Hash failed",
+    "UiKB": "%.*s, %lu KB",
+    "UiKB_3b311e08": "%.*s, %lu KB\n%u%%",
+    "UiNoFileSelected": "No file selected",
+    "UiOK": "OK",
+    "UiProgress": "Progress: %u%%",
+    "UiReceive": "Receive",
+    "UiReceiving": "Receiving...",
+    "UiSavedTo": "Saved to:\n%.*s",
+    "UiSend": "Send",
+    "UiSending": "Sending...",
+    "UiStarting": "Starting...",
+    "UiSuccess": "Success!",
+    "UiWaitingForAnnounce": "Waiting for announce..."
+  }
+}

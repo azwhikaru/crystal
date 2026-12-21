@@ -1,0 +1,30 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "About": "关于",
+    "AppName": "示波器",
+    "Capture": "波形记录",
+    "Fft": "FFT",
+    "FrequencyReadout": "频率：%.1f Hz",
+    "FrequencyUnavailable": "频率：—",
+    "InfoTitle": "示波器",
+    "Information": "版本：%s\n\n输入 0–2.5 V 信号接引脚 16 (PC0)，地线接引脚 18 (GND)。\n\n开发者：%s\nGitHub：%s",
+    "Maximum": "最大：%.2f V",
+    "Measurement": "测量模式",
+    "Minimum": "最小：%.2f V",
+    "NameSignal": "命名波形",
+    "PeakToPeak": "峰峰值：%.2f V",
+    "Period": "时间周期",
+    "Record": "录制",
+    "Run": "开始测量",
+    "Save": "保存",
+    "Scale": "倍率",
+    "Setup": "设置",
+    "Stop": "停止",
+    "Time": "时域",
+    "TimeReadout": "周期：%s",
+    "Voltage": "电压",
+    "Window": "FFT 窗口"
+  }
+}

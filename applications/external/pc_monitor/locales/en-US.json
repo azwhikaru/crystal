@@ -1,0 +1,18 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "PC Monitor",
+    "Checking": "Checking Bluetooth",
+    "Cpu": "CPU",
+    "DesktopApp": "PC software",
+    "Gpu": "GPU",
+    "Inactive": "Bluetooth inactive",
+    "Lost": "Connection lost",
+    "NoData": "No data",
+    "Ram": "RAM",
+    "ScanCode": "Scan QR code",
+    "Vram": "VRAM",
+    "Waiting": "Awaiting connection"
+  }
+}

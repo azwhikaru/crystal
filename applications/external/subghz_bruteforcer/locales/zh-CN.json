@@ -1,0 +1,27 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "Sub-GHz 穷举工具",
+    "Ui1": "-1",
+    "Ui1_6677efac": "+1",
+    "UiCannotParseFile": "无法解析\n文件 : %s",
+    "UiErrorDuringSaving": "保存时出错 !",
+    "UiNameOfFile": "文件名称",
+    "UiOneByte": "一个字节",
+    "UiPT2262Code": "PT2262 代码",
+    "UiPleaseSelectValuesToCalc": "请选择要计算值 :",
+    "UiRepeats": "重复次数",
+    "UiRepeats_80c25a08": "重复次数",
+    "UiResend": "重新发送",
+    "UiSave": "保存",
+    "UiSaved": "已保存！",
+    "UiSelect": "选择",
+    "UiShowExtra": "显示额外",
+    "UiStart": "开始",
+    "UiStop": "停止",
+    "UiTe": "泰语",
+    "UiTimeDelay": "时间延迟",
+    "UiTwoBytes": "两个字节"
+  }
+}

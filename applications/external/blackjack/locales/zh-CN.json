@@ -1,0 +1,28 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "Again": "重玩",
+    "Animation": "动画时长",
+    "AppName": "二十一点",
+    "Bust": "爆牌",
+    "DealerTurn": "庄家回合",
+    "Double": "加倍",
+    "GameOver": "筹码用完",
+    "Hand": "点数：%u",
+    "Hit": "要牌",
+    "Lose": "本局负",
+    "MessageTime": "提示时长",
+    "Money": "$%lu",
+    "MoneyShort": "$%lu %c",
+    "RoundPrice": "每局下注",
+    "RoundStart": "开始新局",
+    "Settings": "设置",
+    "Start": "开始",
+    "StartMoney": "初始筹码",
+    "Stay": "停牌",
+    "Tie": "平局",
+    "Title": "二十一点",
+    "Win": "本局胜"
+  }
+}

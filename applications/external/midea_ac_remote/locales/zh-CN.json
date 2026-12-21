@@ -1,0 +1,14 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "美的空调遥控器",
+    "AutoSymbol": "自",
+    "Direction": "扫风",
+    "Fan": "风速",
+    "Led": "灯",
+    "Mode": "模式",
+    "Power": "电源",
+    "Title": "空调遥控"
+  }
+}

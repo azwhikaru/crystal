@@ -1,0 +1,30 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "ProtoView",
+    "SaveVertical": "S\nA\nV\nE",
+    "UiA": "a",
+    "UiDEBUGTimerSamplingIsON": "(DEBUG timer sampling is ON)",
+    "UiDirectSamplingDisplaysThe": "Direct sampling displays the",
+    "UiE": "e",
+    "UiField": "%s field %d/%d",
+    "UiFrequency": "Frequency",
+    "UiLongOkCreateIncrDecr": "Long ok: create, < > incr/decr",
+    "UiModulation": "Modulation",
+    "UiNoSignalDecoded": "No signal decoded",
+    "UiOkSendLongOkSave": "ok: send, long ok: save",
+    "UiResolutionUsecPixel": "resolution (usec/pixel).",
+    "UiS": "s",
+    "UiSaveSignalFilename": "Save signal filename",
+    "UiSignalCreator": "Signal creator",
+    "UiTheCapturedSignalInReal": "the captured signal in real",
+    "UiTimeLikeInACRTTVSet": "time, like in a CRT TV set.",
+    "UiToStartStopPressOK": "To start/stop, press OK",
+    "UiUpDownNextFieldOkEdit": "up/down: next field, ok: edit",
+    "UiUpDownSelectOkChoose": "up/down: select, ok: choose",
+    "UiUseUPDOWNToChangeThe": "Use UP/DOWN to change the",
+    "UiUseUpAndDownToModify": "Use up and down to modify",
+    "UiV": "v"
+  }
+}

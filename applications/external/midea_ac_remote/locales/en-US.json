@@ -1,0 +1,14 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Midea AC Remote",
+    "AutoSymbol": "A",
+    "Direction": "Swing",
+    "Fan": "Fan",
+    "Led": "LED",
+    "Mode": "Mode",
+    "Power": "Power",
+    "Title": "AC Remote"
+  }
+}

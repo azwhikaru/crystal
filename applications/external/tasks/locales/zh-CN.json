@@ -1,0 +1,23 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "待办事项",
+    "AddTask": "+ 新建任务",
+    "Cancel": "取消",
+    "Delete": "删除",
+    "DeleteQuestion": "删除任务？",
+    "Description": "任务说明",
+    "Done": "已完成任务",
+    "EditDescription": "编辑说明",
+    "Editing": "编辑 %s",
+    "Empty": "暂无任务",
+    "MarkDone": "标为完成",
+    "MarkTodo": "移回待办",
+    "NewDescription": "输入任务说明",
+    "NewName": "输入任务名称",
+    "Rename": "重命名",
+    "TaskName": "任务名称",
+    "Todo": "待办任务"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "About": "关于",
+    "AppName": "TEA5767 FM 收音机",
+    "Excellent": "强",
+    "Fair": "一般",
+    "FrequencySetting": "频率",
+    "FrequencyValue": "%.1f MHz",
+    "Good": "良好",
+    "Instructions": "FM 收音机 (v1.1)\n作者：Coolshrimp\n\n上下键：切换预设\n左右键：搜索电台\n确定键：切换静音",
+    "Listen": "收听广播",
+    "Missing": "未检测到 TEA5767",
+    "Mono": "单声道",
+    "Mute": "静音",
+    "Muted": "静音",
+    "Playing": "播放",
+    "Poor": "弱",
+    "Presets": "台",
+    "SeekDown": "向下",
+    "SeekUp": "向上",
+    "Signal": "%s %d",
+    "Stereo": "立体声",
+    "Title": "FM 收音",
+    "Unmute": "取消静音",
+    "VolumeSetting": "音量",
+    "Wiring": "15: SDA · 16: SCL"
+  }
+}

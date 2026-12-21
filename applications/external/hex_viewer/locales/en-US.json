@@ -1,0 +1,29 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "HEX Viewer",
+    "Address": "Addr",
+    "Back": "Back",
+    "Empty": "Empty file",
+    "Haptic": "Vibration",
+    "Info": "Size: %lu B\nHex: 0x%lX\nPath:\n%s",
+    "InfoHeading": "File info",
+    "Intro": "Browse file bytes",
+    "Led": "LED effects",
+    "Menu": "Menu",
+    "Off": "Off",
+    "On": "On",
+    "Open": "Open",
+    "OpenError": "Cannot open file",
+    "OpenFile": "Open file",
+    "PositionHint": "Go to (0-100%)",
+    "SaveSettings": "Save settings",
+    "ScrollTo": "Go to position",
+    "SelectAction": "Select action",
+    "ShowInfo": "File information",
+    "Sound": "Sound",
+    "Text": "Text",
+    "Title": "Hex Viewer v2.0"
+  }
+}

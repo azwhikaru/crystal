@@ -1,0 +1,27 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "Again": "Again",
+    "AppName": "Video Poker",
+    "Balance": "$%d",
+    "Best": "Peak balance",
+    "Bet": "Bet: %d",
+    "Broke": "Out of chips",
+    "Flush": "Flush",
+    "FourKind": "Four of a kind",
+    "FullHouse": "Full house",
+    "HoldHint": "OK Hold · ↓ Draw",
+    "Nothing": "No win",
+    "Pair": "Pair",
+    "Payout": "%s: ×%d",
+    "PlaceBet": "OK to bet",
+    "Pot": "Pot: %d",
+    "RoyalFlush": "Royal flush",
+    "Start": "Start",
+    "Straight": "Straight",
+    "StraightFlush": "Straight flush",
+    "ThreeKind": "Three of a kind",
+    "TwoPair": "Two pair"
+  }
+}

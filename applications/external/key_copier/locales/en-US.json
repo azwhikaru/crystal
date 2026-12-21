@@ -1,0 +1,22 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Key Copier",
+    "Ui3DPrintingACopy": "3D-printing a copy!",
+    "UiAKeyToEventually": "a key to eventually",
+    "UiBack": "Back",
+    "UiCheckOut": "Check out",
+    "UiEnterName": "Enter name",
+    "UiHelp": "Help",
+    "UiKeyCopierV15": "Key Copier v1.5",
+    "UiKeyMakerApp15AuthorTorron": "Key Maker App 1.5\nAuthor: @Torron\n\nTo measure your key:\n\n1. Place it on top of the screen.\n\n2. Use the contour to align your key.\n\n3. Adjust each pin's depth until they match. It's easier if you look with one eye closed.\n\nGithub: github.com/zinongli/KeyCopier \n\nSpecial thanks to Derek Jamison's Skeleton App Template.",
+    "UiLoad": "Load",
+    "UiMeasure": "Measure",
+    "UiSave": "Save",
+    "UiSelectKeyFormat": "Select Key Format",
+    "UiTalkingSasquachS": "@TalkingSasquach's",
+    "UiVideoFromDecoding": "video from decoding",
+    "UiVideoInstruction": "Video Instruction"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "FlipTrader",
+    "UiAbout": "About",
+    "UiAssets": "Assets",
+    "UiERRORNotConnectedToWifi": "[ERROR] Not connected to Wifi.",
+    "UiERRORUnusualError": "[ERROR] Unusual error...",
+    "UiEnsureYourWiFiDeveloperBoardOrPico": "Connect a WiFi board\nor Pico W. Install the\nlatest FlipperHTTP\nfirmware on the board.",
+    "UiFailedToReceiveData": "Failed to receive data.",
+    "UiFailedToReconnect": "Failed to reconnect.",
+    "UiFlipperHTTPError": "FlipperHTTP Error",
+    "UiIfYourBoardIsConnected": "If your board is connected,",
+    "UiLatestFlipperHTTPFlash": "latest FlipperHTTP flash.",
+    "UiLoading": "Loading...",
+    "UiMakeSureYouHaveFlashed": "make sure you have flashed",
+    "UiPassword": "Password",
+    "UiPleaseConnectToTheBoard": "Please connect to the board.",
+    "UiPressBACKAndRetry": "Press BACK and retry.",
+    "UiPressBACKToReturn": "Press BACK to return.",
+    "UiProcessed": "Processed...",
+    "UiProcessing": "Processing...",
+    "UiReceiving": "Receiving...",
+    "UiSSID": "SSID",
+    "UiSTATUSConnectingToAP": "[STATUS]Connecting to AP...",
+    "UiSending": "Sending...",
+    "UiUpdateYourWiFiSettings": "Update your WiFi settings.",
+    "UiWiFi": "WiFi",
+    "UiWifiDevBoardDisconnected": "Wifi Dev Board disconnected.",
+    "UiYourWiFiDevboardWithThe": "your WiFi Devboard with the"
+  }
+}

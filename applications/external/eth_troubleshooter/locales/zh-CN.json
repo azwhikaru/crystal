@@ -1,0 +1,26 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[W5500] 以太网工具",
+    "UiConnect": "连接",
+    "UiDfNext": "df 下一个",
+    "UiDhcpReq": "DHCP 请求",
+    "UiDns": "数字",
+    "UiGw": "千维",
+    "UiInit": "输入",
+    "UiInitOk": "进来吧好",
+    "UiIp": "IP ",
+    "UiMacInit": "mac 输入",
+    "UiMask": "掩码",
+    "UiNoInit": "没有输入",
+    "UiOnline": "在线",
+    "UiPing": "叮当",
+    "UiPwrOn": "打开",
+    "UiReset": "重置",
+    "UiStaticIp": "静态 ip",
+    "UiStop": "停止",
+    "UiText": "+",
+    "UiUnknown": "未知"
+  }
+}

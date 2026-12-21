@@ -1,0 +1,13 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Jetpack Joyride",
+    "Best": "Best: %u m",
+    "Distance": "Distance: %u m",
+    "NewBest": "New record",
+    "Result": "Run complete",
+    "RunCoins": "Coins: %u",
+    "Total": "Total: %u"
+  }
+}

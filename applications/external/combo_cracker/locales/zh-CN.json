@@ -1,0 +1,17 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "组合码工具",
+    "UiAbout": "关于",
+    "UiComboLockCrackerBasedOnSamyKamkar": "Combo 锁断架\n---\n基于 Samy Kamkar 的\"主锁\"研究.\n八分之一的锁\nhttps://samy.pl/master/\n读取在 https://github.com/CharlesTheGreat77/ComboCracker-FZ\n",
+    "UiCrackLock": "断裂锁",
+    "UiFirstLock": "第一个锁定 :",
+    "UiLockType": "锁定类型 : ",
+    "UiOKToCalculate": "确定可以计算",
+    "UiResistance": "抵抗:",
+    "UiSecondLock": "第二锁:",
+    "UiText": ">",
+    "UiTutorial": "教学"
+  }
+}

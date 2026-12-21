@@ -1,0 +1,13 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Roots of Life",
+    "Credit": "by @Xorboo",
+    "GameOver": "Game Over",
+    "Restart": "OK to restart",
+    "Score": "Score: %d",
+    "Start": "OK to start",
+    "Welcome": "Grow your roots"
+  }
+}

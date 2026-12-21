@@ -1,0 +1,10 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Yappy Invaders",
+    "GameOver": "Game Over",
+    "Restart": "OK to restart",
+    "Score": "Score: %d"
+  }
+}

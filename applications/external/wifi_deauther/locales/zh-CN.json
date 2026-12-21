@@ -1,0 +1,15 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[ESP8266] Deauther v2",
+    "UiAddCommandArguments": "添加命令参数",
+    "UiAddTargetFromAPList": "从 AP 列表中添加目标",
+    "UiAddTargetFromSSIDList": "从 SSID 列表中添加目标",
+    "UiEnterSSIDNameToAdd": "输入要添加的 SSID 名称",
+    "UiEnterSSIDsToGenerate": "输入要生成的 # SSID",
+    "UiNoHelpHereOnlyPain": "这里没有帮助只有疼痛\n",
+    "UiPressBACKToSendStopscan": "按返回键发送 stopscan\n",
+    "UiRemoveTargetFromSSIDList": "从 SSID 列表中删除目标"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "IR Intervalometer",
+    "BurstCount": "B. size",
+    "BurstDelay": "B. gap",
+    "Canon": "Canon IR",
+    "Config": "Cfg",
+    "InitialDelay": "Init gap",
+    "Nikon": "Nikon IR",
+    "Pentax": "Pentax IR",
+    "ShotCount": "Shots",
+    "ShotDelay": "Shot gap",
+    "ShotReadout": "Shot: %d",
+    "Snap": "Snap",
+    "Sony": "Sony IR",
+    "Start": "Run",
+    "Stop": "Stop",
+    "Trigger": "Camera"
+  }
+}

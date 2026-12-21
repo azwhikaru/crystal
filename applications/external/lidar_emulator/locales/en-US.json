@@ -1,0 +1,8 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "LIDAR Emulator",
+    "UiPredefinedGUNs": "Predefined GUNs"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[LED] Flashlight",
+    "LightOn": "Light is on",
+    "Title": "Flashlight",
+    "TurnOff": "OK to turn off",
+    "TurnOn": "OK to turn on"
+  }
+}

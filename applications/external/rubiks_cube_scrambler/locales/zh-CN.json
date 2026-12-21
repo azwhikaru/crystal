@@ -1,0 +1,11 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AppName": "魔方打乱",
+    "New": "OK 重来",
+    "Title": "魔方打乱",
+    "VibrateOff": "振动 −",
+    "VibrateOn": "振动 +"
+  }
+}

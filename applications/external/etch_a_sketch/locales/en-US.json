@@ -1,0 +1,10 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Etch a Sketch",
+    "ClearHint": "Hold Back to clear",
+    "DrawHint": "Hold OK to draw",
+    "Title": "Etch A Sketch"
+  }
+}

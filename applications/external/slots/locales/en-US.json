@@ -1,0 +1,14 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Slot Machine",
+    "Best": "Best $%d",
+    "Bet": "Bet $%u",
+    "GameOver": "Out of credits",
+    "Okay": "OK",
+    "Spin": "Spin",
+    "Spinning": "Spinning",
+    "Win": "You win"
+  }
+}

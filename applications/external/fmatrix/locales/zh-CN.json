@@ -1,0 +1,24 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "字符雨",
+    "Exit": "退出",
+    "Inverted": "反色",
+    "Lowercase": "小写字母",
+    "MaxLength": "最大长度",
+    "MaxSpeed": "最高速度",
+    "MinLength": "最小长度",
+    "MinSpeed": "最低速度",
+    "Numbers": "数字",
+    "Off": "关",
+    "On": "开",
+    "Settings": "设置",
+    "SpawnRate": "生成频率",
+    "Start": "开始字符雨",
+    "StepValue": "<%d>",
+    "Symbols": "符号",
+    "Uppercase": "大写字母",
+    "Version": "字符雨 v0.3.5"
+  }
+}

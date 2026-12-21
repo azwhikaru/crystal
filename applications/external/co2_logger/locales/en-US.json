@@ -1,0 +1,22 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[MH-Z19] CO2 Logger",
+    "Title": "CO2 Logger",
+    "SensorUnavailable": "Sensor unavailable",
+    "Disconnected": "Disconnected",
+    "Settings": "Settings",
+    "Recording": "Log: %s",
+    "NotRecording": "Not logging",
+    "StorageUnavailable": "SD unavailable",
+    "Interval": "Interval",
+    "AutoDim": "Auto dim",
+    "CsvLogging": "CSV logging",
+    "On": "On",
+    "Off": "Off",
+    "Seconds": "%lu s",
+    "Ppm": "ppm",
+    "Setup": "Setup"
+  }
+}

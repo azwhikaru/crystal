@@ -1,0 +1,13 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "二维码",
+    "Correction": "纠错",
+    "LoadFailed": "无法显示二维码",
+    "Loading": "正在读取",
+    "Mode": "模式",
+    "TooLong": "内容过长",
+    "Version": "版本"
+  }
+}

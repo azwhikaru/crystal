@@ -1,0 +1,23 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Voltage Calculator",
+    "About": "About",
+    "AboutText": "\u001b#Voltage Calculator\n\nEnter two nonzero\nvalues. Leave the\nunknown at zero.\nUse _ for a decimal\npoint.\n\n(c) Andrew Diamond\n\nThanks to Derek\nJamison for his\nFlipper tutorials.\nGitHub:\njamisonderek\n\nThanks to Flipper\nZero developers for\nsharing their work.",
+    "Calculate": "Calculate",
+    "Current": "Current",
+    "CurrentResult": "Current: %s A",
+    "EnterCurrent": "Enter current",
+    "EnterResistance": "Enter resistance",
+    "EnterVoltage": "Enter voltage",
+    "InvalidValue": "Invalid number.\nUse _ for decimals.",
+    "NeedTwoValues": "Enter at least two\nnonzero values.",
+    "Resistance": "Resistance",
+    "ResistanceResult": "Resistance: %s ohm\n",
+    "ResultOutOfRange": "The result is out of range.",
+    "Title": "Voltage Calculator",
+    "Voltage": "Voltage",
+    "VoltageResult": "Voltage: %s V\n"
+  }
+}

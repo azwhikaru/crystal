@@ -1,0 +1,13 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[GPIO] Reader (aureli1c)",
+    "High": "High",
+    "HighImpedance": "High impedance",
+    "Low": "Low",
+    "PullDown": "Pull down",
+    "PullUp": "Pull up",
+    "Title": "GPIO reader"
+  }
+}

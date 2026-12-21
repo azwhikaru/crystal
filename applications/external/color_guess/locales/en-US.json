@@ -1,0 +1,28 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Color Guess",
+    "AdjustHint": "↑↓ Edit digits",
+    "Closeness": "Match %u%%",
+    "Easy": "Easy",
+    "GuessPrompt": "Guess the",
+    "Hard": "Hard",
+    "LedColor": "LED color",
+    "LedEffects": "LED effects",
+    "Medium": "Medium",
+    "NewRound": "New round",
+    "Off": "Off",
+    "On": "On",
+    "PlayGame": "Play game",
+    "SetColor": "Set color",
+    "SetLedColor": "Set LED color",
+    "Settings": "Settings",
+    "Start": "Start",
+    "TimeSpent": "Time %s",
+    "Title": "Color Guess",
+    "Version": "v%s",
+    "Vibration": "Vibration",
+    "Win": "You won!"
+  }
+}

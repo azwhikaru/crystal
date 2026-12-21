@@ -1,0 +1,16 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "视频播放器",
+    "OpenFailed": "无法打开视频",
+    "InvalidVideo": "视频无效",
+    "InvalidVideoHelp": "请检查视频\n格式和文件大小。",
+    "ReadFailed": "播放已停止",
+    "ReadFailedHelp": "无法读取视频。",
+    "Busy": "扬声器正忙",
+    "NoMemory": "内存不足",
+    "Okay": "确定",
+    "Paused": "已暂停"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AppName": "床头时钟",
+    "PeriodAm": "上午",
+    "PeriodPm": "下午",
+    "StopwatchReset": "归零",
+    "StopwatchStop": "停止",
+    "StopwatchResume": "继续"
+  }
+}

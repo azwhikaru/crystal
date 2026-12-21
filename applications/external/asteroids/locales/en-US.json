@@ -1,0 +1,18 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Asteroids",
+    "Best": "Best: %lu",
+    "CreditAntiRez": "AntiRez",
+    "CreditSimplyMinimal": "SimplyMinimal",
+    "Credits": "Developers",
+    "GameOver": "Game Over",
+    "NewBest": "New best: %lu",
+    "Paused": "Paused",
+    "Restart": "Restart",
+    "Score": "Score: %lu",
+    "Skip": "Press any key",
+    "Title": "Asteroids++"
+  }
+}

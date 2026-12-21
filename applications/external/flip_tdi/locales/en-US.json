@@ -1,0 +1,25 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[FTDI232H] FlipTDI",
+    "UiAbout": "About",
+    "UiDescription": "Description",
+    "UiDevelopedBy": "Developed by: %s\n",
+    "UiEmulateFT232HAsyncBitbangModeMaxFreq": "- Emulate FT232H Async bitbang mode, max freq 50kHz \n",
+    "UiEmulateFT232HMPSSEModeMaxFreq70kHz": "- Emulate FT232H MPSSE mode, max freq 70kHz \n",
+    "UiEmulateFT232HSPIModeHalfDuplexFix": "- Emulate FT232H SPI mode (half duplex), fix freq 2MHz, max block size 4096 byte\n",
+    "UiEmulateFT232HSyncBitbangModeMaxFreq": "- Emulate FT232H Sync bitbang mode, max freq 70kHz \n",
+    "UiEmulateFT232HVCPMode": "- Emulate FT232H VCP mode\n",
+    "UiEmulatorFT232H": "Emulator FT232H.\n\n",
+    "UiFlipTDI": "\u001b#\u001b!                FlipTDI               \u001b!\n",
+    "UiGithub": "Github: %s\n\n",
+    "UiInformation": "Information",
+    "UiMore": "More",
+    "UiVersion": "Version: %s\n",
+    "UiWhatItCanDo": "What it can do:",
+    "UiWiringGPIO": "Wiring GPIO",
+    "UiWiringSPI": "Wiring SPI",
+    "UiWiringUART": "Wiring UART"
+  }
+}

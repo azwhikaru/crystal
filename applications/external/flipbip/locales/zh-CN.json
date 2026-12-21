@@ -1,0 +1,17 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "FlipBIP 加密钱包",
+    "UiBIP39Passphrase": "BIP39 密码句 :",
+    "UiBIP39Words": "BIP39 词:",
+    "UiCurrentWalletWillBeDeletedProceed": "当前钱包\n将被删除 !\n继续 ?",
+    "UiEnterBIP39Passphrase": "输入 BIP39 密码句",
+    "UiEnterMnemonicPhrase": "输入元词组",
+    "UiGenerateNewWallet": "生成新钱包",
+    "UiNo": "否",
+    "UiRegenerateWallet": "重生成钱包",
+    "UiSettings": "设置",
+    "UiYes": "是"
+  }
+}

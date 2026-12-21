@@ -1,0 +1,9 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "红外示波器",
+    "Auto": "自动量程",
+    "Scale": "%u 微秒/采样"
+  }
+}

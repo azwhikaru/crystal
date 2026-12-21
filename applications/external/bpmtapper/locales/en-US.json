@@ -1,0 +1,13 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "BPM Tapper",
+    "Title": "BPM Tapper",
+    "Intro": "Tap OK to\nstart",
+    "Start": "Go",
+    "Taps": "Taps %d",
+    "Samples": "Queue %d",
+    "Interval": "Interval %lu ms"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AppName": "程序员计算器",
+    "Author": "作者",
+    "BinToDec": "二 → 十",
+    "BinToHex": "二 → 十六",
+    "BinaryOnly": "限 0 或 1",
+    "ByteRange": "范围：0–255",
+    "Clear": "清",
+    "DecToBin": "十 → 二",
+    "DecToChar": "十 → 字符",
+    "DecToHex": "十 → 十六",
+    "DecimalOnly": "请输入数字",
+    "HexToBin": "十六 → 二",
+    "HexToDec": "十六 → 十",
+    "Invalid": "输入有误",
+    "PressM": "按 M 切换",
+    "SelectMode": "选择进制"
+  }
+}

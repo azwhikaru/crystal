@@ -1,0 +1,9 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "USB MIDI 乐器",
+    "Idle": "暂无音符",
+    "Playing": "演奏 %s%d"
+  }
+}

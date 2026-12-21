@@ -1,0 +1,17 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[J305] Geiger Counter",
+    "Title": "Geiger Counter",
+    "Version": "Version %s",
+    "PulsesPerSecond": "%lu cps",
+    "PulsesPerMinute": "%lu cpm",
+    "MicrosievertHour": "%.2f µSv/h",
+    "MillisievertYear": "%.2f mSv/y",
+    "RadHour": "%.4f rad/h",
+    "MilliroentgenHour": "%.2f mR/h",
+    "MicroroentgenHour": "%.2f µR/h",
+    "Credit": "github.com/nmrr"
+  }
+}

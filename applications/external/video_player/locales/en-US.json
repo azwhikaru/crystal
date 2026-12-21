@@ -1,0 +1,16 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Video Player",
+    "OpenFailed": "Cannot open video",
+    "InvalidVideo": "Invalid video",
+    "InvalidVideoHelp": "Check the format\nand file size.",
+    "ReadFailed": "Playback stopped",
+    "ReadFailedHelp": "Could not read video.",
+    "Busy": "Speaker busy",
+    "NoMemory": "Memory is full",
+    "Okay": "OK",
+    "Paused": "Paused"
+  }
+}

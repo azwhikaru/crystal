@@ -1,0 +1,12 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AppName": "倒计时",
+    "Pause": "暂停",
+    "Restart": "重来",
+    "Start": "开始",
+    "TimeUp": "时间到",
+    "Title": "倒计时"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "几何跳跃",
+    "AddLevels": "将 .gflvl 文件放入",
+    "BackHint": "按返回键回到菜单",
+    "Complete": "关卡完成！",
+    "GameOver": "游戏结束",
+    "Level": "关卡：%s",
+    "NoLevels": "没有找到关卡",
+    "Progress": "进度：%d%%",
+    "RestartHint": "按确认键重玩",
+    "Title": "几何跳跃"
+  }
+}

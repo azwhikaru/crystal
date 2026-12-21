@@ -1,0 +1,33 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "FlipWeather",
+    "UiAbout": "About",
+    "UiERRORNotConnectedToWifi": "[ERROR] Not connected to Wifi.",
+    "UiERRORUnknownError": "[ERROR] Unknown error.",
+    "UiERRORUnusualError": "[ERROR] Unusual error...",
+    "UiERRORWiFiError": "[ERROR] WiFi error.",
+    "UiEnsureYourWiFiDeveloperBoardOrPico": "Connect a WiFi board\nor Pico W. Install the\nlatest FlipperHTTP\nfirmware on the board.",
+    "UiFlipperHTTPError": "FlipperHTTP Error",
+    "UiIfYourBoardIsConnected": "If your board is connected,",
+    "UiLatestFlipperHTTPFlash": "latest FlipperHTTP flash.",
+    "UiLoading": "Loading...",
+    "UiMakeSureYouHaveFlashed": "make sure you have flashed",
+    "UiPassword": "Password",
+    "UiPleaseConnectToTheBoard": "Please connect to the board.",
+    "UiPressBACKAndRetry": "Press BACK and retry.",
+    "UiPressBACKToReturn": "Press BACK to return.",
+    "UiProcessed": "Processed...",
+    "UiProcessing": "Processing...",
+    "UiReceiving": "Receiving...",
+    "UiSSID": "SSID",
+    "UiSTATUSConnectingToAP": "[STATUS]Connecting to AP...",
+    "UiSending": "Sending...",
+    "UiSettings": "Settings",
+    "UiUpdateYourWiFiSettings": "Update your WiFi settings.",
+    "UiWeather": "Weather",
+    "UiWifiDevBoardDisconnected": "Wifi Dev Board disconnected.",
+    "UiYourWiFiDevboardWithThe": "your WiFi Devboard with the"
+  }
+}

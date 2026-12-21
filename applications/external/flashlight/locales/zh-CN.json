@@ -1,0 +1,11 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "LED 照明",
+    "LightOn": "照明已开启",
+    "Title": "LED 照明",
+    "TurnOff": "按确认键关灯",
+    "TurnOn": "按确认键开灯"
+  }
+}

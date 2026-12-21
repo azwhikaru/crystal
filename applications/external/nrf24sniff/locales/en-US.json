@@ -1,0 +1,13 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[NRF24] Sniffer",
+    "UiChannelSniffing": "Channel: %d    Sniffing: %s",
+    "UiFoundUnique": "Found: %d       Unique: %u",
+    "UiNo": "No",
+    "UiSampleTimeMs": "Sample Time: %d ms",
+    "UiTransferRateMbps": "Transfer rate: %dMbps",
+    "UiYes": "Yes"
+  }
+}

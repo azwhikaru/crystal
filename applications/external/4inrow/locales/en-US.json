@@ -1,0 +1,12 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "4 in a Row",
+    "Draw": "Draw",
+    "Next": "Next round",
+    "Score": "%c: %u",
+    "Turn": "Turn: %c",
+    "Win": "Player %c wins"
+  }
+}

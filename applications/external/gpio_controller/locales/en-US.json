@@ -1,0 +1,15 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[GPIO] Controller",
+    "High": "High",
+    "Input": "Input",
+    "Low": "Low",
+    "Mode": "Mode",
+    "Output": "Output",
+    "PullUp": "Input pull-up",
+    "Unset": "Unset",
+    "Value": "Value"
+  }
+}

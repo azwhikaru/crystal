@@ -1,0 +1,28 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AppName": "颜色竞猜",
+    "AdjustHint": "↑↓ 调整数值",
+    "Closeness": "接近 %u%%",
+    "Easy": "简单",
+    "GuessPrompt": "猜一猜",
+    "Hard": "困难",
+    "LedColor": "LED 颜色",
+    "LedEffects": "LED 灯效",
+    "Medium": "中等",
+    "NewRound": "下一轮",
+    "Off": "关",
+    "On": "开",
+    "PlayGame": "开始游戏",
+    "SetColor": "设置颜色",
+    "SetLedColor": "设置 LED 颜色",
+    "Settings": "设置",
+    "Start": "开始",
+    "TimeSpent": "用时 %s",
+    "Title": "颜色竞猜",
+    "Version": "版本 %s",
+    "Vibration": "振动反馈",
+    "Win": "猜对了！"
+  }
+}

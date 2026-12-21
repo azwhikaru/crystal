@@ -1,0 +1,14 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "HEX Editor",
+    "Browse": "Browse bytes",
+    "Byte": "Byte: %02X",
+    "Decrease": "−",
+    "Edit": "Edit byte",
+    "EditAction": "Edit",
+    "Increase": "+",
+    "Save": "Save"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[ESP8266] Deauther v2",
+    "UiAddCommandArguments": "Add command arguments",
+    "UiAddTargetFromAPList": "Add target from AP list",
+    "UiAddTargetFromSSIDList": "Add target from SSID list",
+    "UiEnterSSIDNameToAdd": "Enter SSID name to add",
+    "UiEnterSSIDsToGenerate": "Enter # SSIDs to generate",
+    "UiNoHelpHereOnlyPain": "No help here\nonly pain\n",
+    "UiPressBACKToSendStopscan": "Press BACK to send stopscan\n",
+    "UiRemoveTargetFromSSIDList": "Remove target from SSID list"
+  }
+}

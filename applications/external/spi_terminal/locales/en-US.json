@@ -1,0 +1,11 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[SPI] Terminal",
+    "UiAbout": "About",
+    "UiConfig": "Config",
+    "UiPressOKForHelp": "Press OK for help",
+    "UiRun": "Run"
+  }
+}

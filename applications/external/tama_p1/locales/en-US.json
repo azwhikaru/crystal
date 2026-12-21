@@ -1,0 +1,18 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Tamagotchi",
+    "LayoutSmall": "Landscape S",
+    "LayoutBig": "Landscape L",
+    "LayoutFull": "Landscape full",
+    "LayoutPortraitRight": "Portrait right",
+    "LayoutPortraitLeft": "Portrait left",
+    "Speed": "Speed ×%u",
+    "Close": "Close",
+    "Save": "Save",
+    "SaveExit": "Save+Exit",
+    "NoRom": "ROM missing",
+    "Halted": "Emulation halted"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "Weebo",
+    "UiAcknowledgements": "鸣谢",
+    "UiCardDetected": "检测出卡片",
+    "UiCouldnTLoadFile": "无法加载文件",
+    "UiDuplicate": "复制",
+    "UiEmulate": "模拟",
+    "UiEmulating": "模拟中",
+    "UiIncompleteData": "数据不完整",
+    "UiInfo": "信息",
+    "UiKeyRetailBinMissing": "键 _ retail.bin 缺少",
+    "UiNameTheCard": "命名卡片",
+    "UiNotNTAG215": "不是 NTAG215 号",
+    "UiNotUltralightProtocol": "非超光线协议",
+    "UiPresentNTAG215": "现为 NTAG215",
+    "UiRemix": "重混合",
+    "UiSaved": "已保存",
+    "UiSaved_d23acd71": "已保存！",
+    "UiWrite": "写入",
+    "UiWriteFailure": "写入失败",
+    "UiWriteSuccess": "写入成功",
+    "UiWriteSuccess_20d57bb9": "写成功!",
+    "UiWritingConfigData": "写入配置数据",
+    "UiWritingUserData": "写入用户数据",
+    "UiWrongCard": "卡片错误",
+    "UiWrongPassword": "密码错误"
+  }
+}

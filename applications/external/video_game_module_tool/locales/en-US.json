@@ -1,0 +1,22 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[VGM] Video Game Module Tool",
+    "BadFile": "Invalid or\nunsupported\nfile",
+    "Cancel": "Cancel",
+    "Confirm": "OK",
+    "ConnectModule": "Connect\nthe Video\nGame Module",
+    "Custom": "Install Firmware from File",
+    "Disconnected": "Module\ndisconnected",
+    "DoneTitle": "Module updated",
+    "Install": "Install",
+    "InstallFailed": "Install failed",
+    "InstallQuestion": "Install\n%s?",
+    "Installing": "Installing",
+    "Official": "Install Official Firmware",
+    "Retry": "Retry",
+    "Rgb": "Install RGB Firmware",
+    "UnknownError": "Unknown\nerror"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Air Labyrinth",
+    "Credit": "@codeallnight v0.1",
+    "Demo": "Game Module Demo"
+  }
+}

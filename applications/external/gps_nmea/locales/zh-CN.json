@@ -1,0 +1,23 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AppName": "NMEA GPS",
+    "Altitude": "海拔",
+    "AltitudeValue": "%.1f %c",
+    "BacklightOff": "背光已关闭",
+    "BacklightOn": "背光已开启",
+    "BaudRateTitle": "波特率",
+    "BaudRateValue": "%lu 波特",
+    "Course": "航向",
+    "DeepSleepOff": "深度睡眠已关闭",
+    "DeepSleepOn": "深度睡眠已开启",
+    "Latitude": "纬度",
+    "Longitude": "经度",
+    "SatelliteCount": "卫星 %d",
+    "Speed": "速度",
+    "SpeedUnitTitle": "速度单位",
+    "SpeedValue": "%.2f %s",
+    "UtcFixTime": "%02d:%02d:%02d UTC"
+  }
+}

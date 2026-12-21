@@ -1,0 +1,15 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "GPIO 控制器",
+    "High": "高",
+    "Input": "输入",
+    "Low": "低",
+    "Mode": "模式",
+    "Output": "输出",
+    "PullUp": "上拉输入",
+    "Unset": "未设置",
+    "Value": "电平"
+  }
+}

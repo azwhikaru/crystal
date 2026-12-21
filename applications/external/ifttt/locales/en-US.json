@@ -1,0 +1,16 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[ESP8266] IFTTT Btn",
+    "UiAbout": "About",
+    "UiBackToReturnToTheMenu": "back to return to the menu",
+    "UiCommandOrPressAndHold": "command or press and hold",
+    "UiIFTTTVirtualButton": "IFTTT Virtual button",
+    "UiPressBack": "press back",
+    "UiPressRightToSendIFTTT": "Press right to send IFTTT",
+    "UiSENDMODULE": "SEND MODULE",
+    "UiSendIFTTTCommand": "Send IFTTT command",
+    "UiVersion02": "Version 0.2"
+  }
+}

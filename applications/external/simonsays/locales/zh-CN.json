@@ -1,0 +1,13 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "记忆游戏",
+    "GameOver": "游戏结束",
+    "HighScore": "最高分",
+    "NewHighScore": "刷新纪录",
+    "Restart": "按确认键重玩",
+    "Start": "按确认键开始",
+    "Welcome": "西蒙说"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "VGM 空中鼠标",
+    "Bluetooth": "蓝牙遥控",
+    "Exit": "返回键退出",
+    "ModuleError": "传感器错误",
+    "NotConnected": "模块未连接",
+    "Title": "空中鼠标",
+    "Unpair": "取消配对",
+    "Usb": "USB 遥控"
+  }
+}

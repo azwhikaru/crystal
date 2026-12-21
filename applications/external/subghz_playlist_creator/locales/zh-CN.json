@@ -1,0 +1,19 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "Sub-GHz 列表制作",
+    "UiAddFile": "[+] 添加文件",
+    "UiCreate": "创建",
+    "UiEdit": "编辑",
+    "UiEnterPlaylistName": "输入播放列表名称",
+    "UiExit": "退出",
+    "UiFileExists": "文件已存在",
+    "UiNo": "否",
+    "UiOverwrite": "覆盖?",
+    "UiSSavePlaylist": "[s] 保存播放列表",
+    "UiSubGhzPlaylistCreator": "子 Ghz 播放列表创建者",
+    "UiWelcome": "欢迎!",
+    "UiYes": "是"
+  }
+}

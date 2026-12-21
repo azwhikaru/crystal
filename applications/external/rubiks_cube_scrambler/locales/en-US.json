@@ -1,0 +1,11 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Rubik's Cube Scrambler",
+    "New": "OK New",
+    "Title": "Cube Scrambler",
+    "VibrateOff": "Vib −",
+    "VibrateOn": "Vib +"
+  }
+}

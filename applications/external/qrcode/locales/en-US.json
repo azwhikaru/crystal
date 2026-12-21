@@ -1,0 +1,13 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "QR Code",
+    "Correction": "ECC",
+    "LoadFailed": "Cannot show QR code",
+    "Loading": "Loading",
+    "Mode": "Mode",
+    "TooLong": "Message is too long",
+    "Version": "Ver."
+  }
+}

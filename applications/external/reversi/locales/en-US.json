@@ -1,0 +1,16 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Reversi",
+    "CpuTurn": "CPU turn",
+    "Draw": "Draw",
+    "GameOver": "Game over",
+    "Lose": "You lose",
+    "NewGame": "New game",
+    "Restart": "OK: New",
+    "Resume": "Resume",
+    "Win": "You win",
+    "YourTurn": "Your turn"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "BT Trigger",
+    "Author": "Nem0oo",
+    "AwaitBluetooth": "Waiting for\nBluetooth",
+    "Delay": "Delay",
+    "ResetCount": "Reset count",
+    "Seconds": "%i s",
+    "Shots": "%i shots",
+    "SingleShot": "Single shot",
+    "Start": "Start",
+    "Stop": "Stop",
+    "Title": "iOS Camera Timer"
+  }
+}

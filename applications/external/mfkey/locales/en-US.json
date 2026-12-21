@@ -1,0 +1,27 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "MFKey",
+    "UiCollectNoncesByReading": "Collect nonces by reading",
+    "UiComplete": "Complete",
+    "UiCrackingInProg": "Cracking: %d/%d - in prog.",
+    "UiDictSolvesInProgress": "Dict solves: %d (in progress)",
+    "UiError": "Error",
+    "UiHelp": "Help",
+    "UiKeysAddedToUserDict": "Keys added to user dict: %d",
+    "UiKeysInDict": "Keys in dict: %d",
+    "UiMFKey": "MFKey",
+    "UiNfcMfkey32": "nfc/mfkey32",
+    "UiNoFreeRAM": "No free RAM",
+    "UiNoNoncesFound": "No nonces found",
+    "UiNoncesAlreadyCracked": "Nonces already cracked",
+    "UiRAMB": "RAM: %zub",
+    "UiReady": "Ready",
+    "UiRoundETASec": "Round: %d/%d - ETA %02d Sec",
+    "UiSENKeyCandidates": "SEN key candidates: %d",
+    "UiStart": "Start",
+    "UiTagOrReaderInNFCApp": "tag or reader in NFC app:",
+    "UiTotalETASec": "Total ETA %03d Sec"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AppName": "音乐播放器",
+    "OpenError": "无法打开音乐文件",
+    "Title": "音乐播放器"
+  }
+}

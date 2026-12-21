@@ -1,0 +1,12 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "GB 实时相机",
+    "Camera": "相机",
+    "Cartridge": "请插入卡带",
+    "GameBoy": "GAME BOY",
+    "Ok": "确定",
+    "Waiting": "等待连接"
+  }
+}

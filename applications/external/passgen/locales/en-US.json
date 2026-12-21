@@ -1,0 +1,14 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Password Generator",
+    "Exit": "Exit",
+    "Length": "Len: %d",
+    "SampleAllLetters": "Ab12",
+    "SampleDigits": "1234",
+    "SampleDigitsLower": "ab12",
+    "SampleLowercase": "abcd",
+    "SampleMixed": "Ab1#"
+  }
+}

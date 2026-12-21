@@ -1,0 +1,13 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "GPIO 读取器（aureli1c）",
+    "High": "高电平",
+    "HighImpedance": "高阻态",
+    "Low": "低电平",
+    "PullDown": "下拉",
+    "PullUp": "上拉",
+    "Title": "GPIO 读取器"
+  }
+}

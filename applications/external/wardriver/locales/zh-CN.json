@@ -1,0 +1,33 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[ESP32GPS] Wardriver",
+    "UiApp": "应用",
+    "UiAppReleaseV20": "应用程序释放=v2.0",
+    "UiBack": "返回",
+    "UiCH": "频道 %d",
+    "UiChangeUART": "更改 UART",
+    "UiChannel": "信道",
+    "UiChannel_6d44b7db": "信道",
+    "UiCurrentLatitude": "当前纬度",
+    "UiCurrentLongitude": "当前纬度",
+    "UiFirstSeen": "第一次见",
+    "UiFlipperZero": "翻转零",
+    "UiFound": "发现啦!",
+    "UiGPSChannelInvalid": "GPS 频道无效 !",
+    "UiGPSDATA": "GPS 数据",
+    "UiInTheMomentum": "状态中",
+    "UiMAC": "MAC",
+    "UiModelS33": "型号=S33",
+    "UiNoAPS": "没有 AP 的",
+    "UiRSSI": "RSSI",
+    "UiReleaseMomentumFW": "释放=运动 FW",
+    "UiSSID": "SSID",
+    "UiSats": "%d 位数",
+    "UiSeenSAgo": "见: %02d:%02d:%02d (%ld 刚才",
+    "UiSignalStrengthDBm": "信号强度: %d dBm",
+    "UiWardriver": "区河",
+    "UiWigleWifi14": "维格勒维菲-1.4"
+  }
+}

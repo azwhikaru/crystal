@@ -1,9 +1,9 @@
 # Flipper Momentum Localization Handoff (`r41` — `5c7e6428a`)
 
 ## Current Release & Git State
-- **Branch**: `fork/momentum-mntm-012` (local only, no remote; never push)
-- **Main Commit / Tag**: `5c7e6428a` (local tag `mntm-012-i18n-ui-r41`), API **`87.8`**
-- **Submodule (`applications/external`)**: `17c72b42` on `fork/i18n-mntm-012`
+- **Remote**: `https://github.com/azwhikaru/crystal` (`main` branch, tag `mntm-012-i18n-ui-r41`)
+- **Base Build Commit**: `5c7e6428a` (API **`87.8`**; tag `mntm-012-i18n-ui-r41` updated to self-contained vendored commit)
+- **Bundled Apps (`applications/external`)**: vendored directly in the repository (imported from `17c72b424` on `fork/i18n-mntm-012`, 11,574 files); obsolete `patches/momentum-apps-i18n.bundle` removed
 - **Legacy font naming cleanup**: Zero legacy font references remain in either main repo or submodule. Internal files use `unicode_font.{h,c}` and `scripts/generate_unicode_font.py`; compact sorted binary-search SD index uses **`UFN2`** magic (`606,972 B`, 37,935 glyphs).
 
 ## 标准压缩与构建规范（长期执行）

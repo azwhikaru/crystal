@@ -1,0 +1,9 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "EM4100 密钥生成器",
+    "UiLfrfidFuzzer": "lfrfid_fuzzer/",
+    "UiSavedAs": "保存为"
+  }
+}

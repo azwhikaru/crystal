@@ -1,0 +1,29 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "十六进制查看器",
+    "Address": "地址",
+    "Back": "返回",
+    "Empty": "空文件",
+    "Haptic": "振动",
+    "Info": "大小：%lu B\n十六进制：0x%lX\n路径：\n%s",
+    "InfoHeading": "文件信息",
+    "Intro": "查看文件字节",
+    "Led": "LED 灯效",
+    "Menu": "菜单",
+    "Off": "关",
+    "On": "开",
+    "Open": "打开",
+    "OpenError": "无法打开文件",
+    "OpenFile": "打开文件",
+    "PositionHint": "跳转 (0-100%)",
+    "SaveSettings": "保存设置",
+    "ScrollTo": "跳转到位置",
+    "SelectAction": "选择操作",
+    "ShowInfo": "文件信息",
+    "Sound": "声音",
+    "Text": "文本",
+    "Title": "十六进制查看器 2.0"
+  }
+}

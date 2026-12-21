@@ -1,0 +1,18 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "电子宠物",
+    "LayoutSmall": "横屏小",
+    "LayoutBig": "横屏大",
+    "LayoutFull": "横屏全幅",
+    "LayoutPortraitRight": "右转竖屏",
+    "LayoutPortraitLeft": "左转竖屏",
+    "Speed": "%u 倍速",
+    "Close": "关闭",
+    "Save": "保存",
+    "SaveExit": "保存并退出",
+    "NoRom": "缺少 ROM",
+    "Halted": "模拟已停止"
+  }
+}

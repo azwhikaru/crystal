@@ -1,0 +1,12 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Nightstand Clock",
+    "PeriodAm": "AM",
+    "PeriodPm": "PM",
+    "StopwatchReset": "Reset",
+    "StopwatchStop": "Stop",
+    "StopwatchResume": "Resume"
+  }
+}

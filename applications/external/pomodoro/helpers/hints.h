@@ -1,0 +1,53 @@
+#pragma once
+
+#include <locale/locale_strings.h>
+
+static const LocaleResource work_hints[] = {
+    L10N_REF(FocusHint01),
+    L10N_REF(FocusHint02),
+    L10N_REF(FocusHint03),
+    L10N_REF(FocusHint04),
+    L10N_REF(FocusHint05),
+    L10N_REF(FocusHint06),
+    L10N_REF(FocusHint07),
+    L10N_REF(FocusHint08),
+    L10N_REF(FocusHint09),
+    L10N_REF(FocusHint10),
+    L10N_REF(FocusHint11),
+    L10N_REF(FocusHint12),
+    L10N_REF(FocusHint13),
+    L10N_REF(FocusHint14),
+    L10N_REF(FocusHint15),
+    L10N_REF(FocusHint16),
+    L10N_REF(FocusHint17),
+    L10N_REF(FocusHint18),
+    L10N_REF(FocusHint19),
+    L10N_REF(FocusHint20),
+    L10N_REF(FocusHint21),
+    L10N_REF(FocusHint22),
+};
+
+static const LocaleResource break_hints[] = {
+    L10N_REF(BreakHint01),
+    L10N_REF(BreakHint02),
+    L10N_REF(BreakHint03),
+    L10N_REF(BreakHint04),
+    L10N_REF(BreakHint05),
+    L10N_REF(BreakHint06),
+    L10N_REF(BreakHint07),
+    L10N_REF(BreakHint08),
+    L10N_REF(BreakHint09),
+    L10N_REF(BreakHint10),
+    L10N_REF(BreakHint11),
+    L10N_REF(BreakHint12),
+    L10N_REF(BreakHint13),
+    L10N_REF(BreakHint14),
+    L10N_REF(BreakHint15),
+    L10N_REF(BreakHint16),
+    L10N_REF(BreakHint17),
+    L10N_REF(BreakHint18),
+    L10N_REF(BreakHint19),
+    L10N_REF(BreakHint20),
+    L10N_REF(BreakHint21),
+    L10N_REF(BreakHint22),
+};

@@ -1,0 +1,27 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "Again": "重玩",
+    "AppName": "视频扑克",
+    "Balance": "$%d",
+    "Best": "最高余额",
+    "Bet": "下注：%d",
+    "Broke": "筹码用完",
+    "Flush": "同花",
+    "FourKind": "四条",
+    "FullHouse": "葫芦",
+    "HoldHint": "确认保留  ↓ 换牌",
+    "Nothing": "未中奖",
+    "Pair": "一对",
+    "Payout": "%s：×%d",
+    "PlaceBet": "确认下注",
+    "Pot": "底池：%d",
+    "RoyalFlush": "皇家同花顺",
+    "Start": "开始",
+    "Straight": "顺子",
+    "StraightFlush": "同花顺",
+    "ThreeKind": "三条",
+    "TwoPair": "两对"
+  }
+}

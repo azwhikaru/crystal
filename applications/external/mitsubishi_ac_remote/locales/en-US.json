@@ -1,0 +1,13 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Mitsubishi AC Remote",
+    "AutoSymbol": "A",
+    "Direction": "Vane",
+    "Fan": "Fan",
+    "Mode": "Mode",
+    "Power": "Off",
+    "Title": "AC Remote"
+  }
+}

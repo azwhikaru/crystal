@@ -1,0 +1,10 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Bomberduck",
+    "GameOver": "Game Over",
+    "Next": "Next level: %d",
+    "Win": "You win!"
+  }
+}

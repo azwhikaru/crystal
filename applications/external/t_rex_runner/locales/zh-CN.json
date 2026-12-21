@@ -1,0 +1,9 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "恐龙跑酷",
+    "GameOver": "游戏结束",
+    "Score": "得分：%d"
+  }
+}

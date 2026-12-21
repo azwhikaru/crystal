@@ -1,0 +1,10 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "图片查看器",
+    "FormatHint": "请使用未压缩的\n128 × 64 .bm 图像。",
+    "OK": "确定",
+    "OpenError": "无法打开图像"
+  }
+}

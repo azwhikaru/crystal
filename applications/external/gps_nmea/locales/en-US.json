@@ -1,0 +1,23 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[NMEA] GPS",
+    "Altitude": "Alt.",
+    "AltitudeValue": "%.1f %c",
+    "BacklightOff": "Backlight off",
+    "BacklightOn": "Backlight on",
+    "BaudRateTitle": "Baud rate",
+    "BaudRateValue": "%lu baud",
+    "Course": "Course",
+    "DeepSleepOff": "Deep sleep off",
+    "DeepSleepOn": "Deep sleep on",
+    "Latitude": "Latitude",
+    "Longitude": "Longitude",
+    "SatelliteCount": "Sats: %d",
+    "Speed": "Speed",
+    "SpeedUnitTitle": "Speed unit",
+    "SpeedValue": "%.2f %s",
+    "UtcFixTime": "%02d:%02d:%02d UTC"
+  }
+}

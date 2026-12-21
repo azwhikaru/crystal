@@ -1,0 +1,15 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AppName": "棒球计数",
+    "Ball": "坏球",
+    "ControlsBallStrike": "← 坏球     ↑ 好球",
+    "ControlsOutUndo": "→ 出局     ↓ 撤销",
+    "ControlsResetExit": "返回清空，长按退出",
+    "ControlsStart": "OK 开始",
+    "Out": "出局",
+    "Strike": "好球",
+    "Title": "棒球计数"
+  }
+}

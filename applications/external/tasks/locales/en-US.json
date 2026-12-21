@@ -1,0 +1,23 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Tasks",
+    "AddTask": "+ New task",
+    "Cancel": "Cancel",
+    "Delete": "Delete",
+    "DeleteQuestion": "Delete task?",
+    "Description": "Description",
+    "Done": "Tasks - done",
+    "EditDescription": "Edit description",
+    "Editing": "Editing %s",
+    "Empty": "No tasks yet",
+    "MarkDone": "Mark as done",
+    "MarkTodo": "Mark as to do",
+    "NewDescription": "New description",
+    "NewName": "New name",
+    "Rename": "Rename",
+    "TaskName": "Task name",
+    "Todo": "Tasks - to do"
+  }
+}

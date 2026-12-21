@@ -1,0 +1,19 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "Active": "E %u",
+    "AppName": "Tanks",
+    "Defeat": "Game over",
+    "Host": "Host co-op",
+    "Join": "Join co-op",
+    "Lives": "L %u",
+    "Points": "P %u",
+    "Received": "R %u",
+    "Remaining": "R %u",
+    "Score": "Score: %u",
+    "Sent": "S %u",
+    "Single": "Single player",
+    "Victory": "You win!"
+  }
+}

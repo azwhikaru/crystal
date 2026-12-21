@@ -1,0 +1,12 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Tetris",
+    "ExitAction": "to quit",
+    "ExitButton": "Hold Back",
+    "GameOver": "Game Over",
+    "Lines": "Lines",
+    "Paused": "Paused"
+  }
+}

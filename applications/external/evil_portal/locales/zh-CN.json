@@ -1,0 +1,13 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[ESP32] Evil Portal",
+    "UiAPNameSSID": "AP 名称/SSID",
+    "UiBLUEWaitingGREENGoodREDBadThis": "BLUE = 等待\nGREEN = 良好\nRED = 坏\n\n这个项目是一款 WIP.\ngithub.com/ bigbrodude6119/flipper-0-evil-portal\n\n版本 0.0.2\n\n",
+    "UiLogsSaved": "保存了日志。\n\n",
+    "UiPressBACKToReturn": "按返回键返回\n",
+    "UiResetingPortalPressBACKToReturn": "重置出入口\n新闻回放\n\n\n\n",
+    "UiStartingPortalMarauderTakesAFewSecs": "开始入口\nMarauder 需要几秒钟开始\n按回\n"
+  }
+}

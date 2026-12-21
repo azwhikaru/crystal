@@ -1,0 +1,27 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "MFKey",
+    "UiCollectNoncesByReading": "通过读取来收集非 ces",
+    "UiComplete": "完成",
+    "UiCrackingInProg": "裂口:%d / %d - 在 prog.",
+    "UiDictSolvesInProgress": "诏解:%d (进行中)",
+    "UiError": "错误",
+    "UiHelp": "帮助",
+    "UiKeysAddedToUserDict": "添加到用户 dict 的密钥: %d",
+    "UiKeysInDict": "密码中的密钥:%d",
+    "UiMFKey": "MFKey 键",
+    "UiNfcMfkey32": "nfc/mfkey32 数据",
+    "UiNoFreeRAM": "没有免费内存",
+    "UiNoNoncesFound": "没有找到非 ces",
+    "UiNoncesAlreadyCracked": "直径已经破解",
+    "UiRAMB": "内存:%zu b",
+    "UiReady": "就绪",
+    "UiRoundETASec": "回合:%d / %d - ETA %02d Sec",
+    "UiSENKeyCandidates": "SEN 主要候选人:%d",
+    "UiStart": "开始",
+    "UiTagOrReaderInNFCApp": "NFC app 中标签或读取器 :",
+    "UiTotalETASec": "共计 %03d 塞克"
+  }
+}

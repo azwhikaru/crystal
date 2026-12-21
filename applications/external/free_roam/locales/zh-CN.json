@@ -1,0 +1,17 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "自由漫游",
+    "UiAbout": "关于",
+    "UiConnectToWiFi": "[连接到 WiFi]",
+    "UiRun": "运行",
+    "UiSettings": "设置",
+    "UiText": "...",
+    "UiText_8bb1d29a": "|",
+    "UiUserName": "用户名",
+    "UiUserPassword": "用户密码",
+    "UiWiFiPassword": "WiFi 密码",
+    "UiWiFiSSID": "WiFi SSID"
+  }
+}

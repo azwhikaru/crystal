@@ -1,0 +1,14 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[VGM] Air Mouse",
+    "Bluetooth": "Bluetooth Remote",
+    "Exit": "Back to exit",
+    "ModuleError": "Sensor error",
+    "NotConnected": "Module disconnected",
+    "Title": "Air Mouse",
+    "Unpair": "Remove Pairing",
+    "Usb": "USB Remote"
+  }
+}

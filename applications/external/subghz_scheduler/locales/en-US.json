@@ -1,0 +1,20 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Sub-GHz Scheduler",
+    "UiFile": "File: ",
+    "UiInterval": "Interval:",
+    "UiMode": "Mode:",
+    "UiNextTX": "Next TX: ",
+    "UiPlaylistOf": "[Playlist of %d]",
+    "UiPleaseSelectPlaylistTxtOrSubFile": "Please select\nplaylist (*.txt) or\n *.sub file!",
+    "UiRepeats": "Repeats:",
+    "UiScheduleRunning": "Schedule Running",
+    "UiSelectFile": "Select File",
+    "UiSingle": "[Single]",
+    "UiStart": "Start",
+    "UiTXDelay": "TX Delay:",
+    "UiTiming": "Timing:"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Sub-GHz Playlist Creator",
+    "UiAddFile": "[+] Add file",
+    "UiCreate": "Create",
+    "UiEdit": "Edit",
+    "UiEnterPlaylistName": "Enter playlist name",
+    "UiExit": "Exit",
+    "UiFileExists": "File exists",
+    "UiNo": "No",
+    "UiOverwrite": "Overwrite?",
+    "UiSSavePlaylist": "[s] Save playlist",
+    "UiSubGhzPlaylistCreator": "SubGhz Playlist Creator",
+    "UiWelcome": "Welcome!",
+    "UiYes": "Yes"
+  }
+}

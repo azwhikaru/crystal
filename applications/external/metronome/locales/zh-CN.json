@@ -1,0 +1,13 @@
+{
+  "language": "zh-CN",
+  "name": "中文",
+  "messages": {
+    "AppName": "节拍器",
+    "Slow": "减速",
+    "Fast": "加速",
+    "Stop": "停止",
+    "Play": "开始",
+    "Tap": "短按",
+    "Hold": "长按"
+  }
+}

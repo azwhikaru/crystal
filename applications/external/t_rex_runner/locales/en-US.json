@@ -1,0 +1,9 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "T-Rex Runner",
+    "GameOver": "Game Over",
+    "Score": "Score: %d"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Restaurant Pager",
+    "UiFirstPager": "First Pager",
+    "UiFirstStation": "First Station",
+    "UiGeneratingData": "Generating Data",
+    "UiLEDFX": "LED FX:",
+    "UiLastPager": "Last Pager",
+    "UiLastStation": "Last Station",
+    "UiOFF": "OFF",
+    "UiON": "ON",
+    "UiPager": "Pager: %lu",
+    "UiPagerType": "Pager Type:",
+    "UiSaveSettings": "Save Settings",
+    "UiSendData": "Send Data",
+    "UiSendingData": "Sending Data",
+    "UiSetFirstPager": "Set First Pager",
+    "UiSetFirstStation": "Set First Station",
+    "UiSetLastPager": "Set Last Pager",
+    "UiSetLastStation": "Set Last Station",
+    "UiSettings": "Settings",
+    "UiSignalRepeat": "Signal Repeat",
+    "UiStart": "Start",
+    "UiStation": "Station: %lu",
+    "UiTriggerTool": "Trigger Tool",
+    "UiVersion": "Version: %s"
+  }
+}

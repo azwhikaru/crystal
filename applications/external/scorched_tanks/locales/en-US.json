@@ -1,0 +1,11 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Scorched Tanks",
+    "Angle": "%u°",
+    "Power": "P:%u",
+    "Turn": "P%u",
+    "Wind": "W:%+d"
+  }
+}

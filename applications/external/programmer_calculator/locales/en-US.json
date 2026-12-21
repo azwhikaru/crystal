@@ -1,0 +1,22 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Programmer Calculator",
+    "Author": "Author",
+    "BinToDec": "BIN → DEC",
+    "BinToHex": "BIN → HEX",
+    "BinaryOnly": "Use 0 or 1",
+    "ByteRange": "Range: 0–255",
+    "Clear": "CLR",
+    "DecToBin": "DEC → BIN",
+    "DecToChar": "DEC → Char",
+    "DecToHex": "DEC → HEX",
+    "DecimalOnly": "Use digits 0–9",
+    "HexToBin": "HEX → BIN",
+    "HexToDec": "HEX → DEC",
+    "Invalid": "Invalid",
+    "PressM": "Press M",
+    "SelectMode": "Set mode"
+  }
+}

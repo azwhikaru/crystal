@@ -1,0 +1,13 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "喷气背包",
+    "Best": "纪录：%u m",
+    "Distance": "距离：%u m",
+    "NewBest": "刷新纪录",
+    "Result": "本局结束",
+    "RunCoins": "金币：%u",
+    "Total": "累计：%u"
+  }
+}

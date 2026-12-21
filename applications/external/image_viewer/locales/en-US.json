@@ -1,0 +1,10 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Image Viewer",
+    "FormatHint": "Use an uncompressed\n128 x 64 .bm file.",
+    "OK": "OK",
+    "OpenError": "Cannot open image"
+  }
+}

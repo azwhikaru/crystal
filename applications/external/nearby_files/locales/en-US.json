@@ -1,0 +1,20 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[NMEA] Nearby Files",
+    "UiAbout": "About",
+    "UiCalculatingDistances": "Calculating distances...",
+    "UiExit": "Exit",
+    "UiNoFilesFound": "No files found",
+    "UiNoGPSModule": "No GPS Module",
+    "UiPleaseConnectGPSModule": "Please connect GPS module",
+    "UiPressBackToExit": "Press Back to exit",
+    "UiRefreshList": "Refresh List",
+    "UiSatellites": "Satellites: %d",
+    "UiScanFailed": "Scan failed",
+    "UiV": "%s v%s",
+    "UiVListsSubGHzNFCAndRFID": "\u001b#%s v%s\n\nLists Sub-GHz, NFC and RFID files by distance from your location (GPS required).\n\nFiles must contain Lat: and Lon: entries. Momentum and RogueMaster can record these when GPS is enabled.\n\nSelect a file to open it in its app.\n\nAuthor: @Stichoza\n\nhttps://github.com/Stichoza/flipper-nearby-files",
+    "UiWaitingForGPS": "Waiting for GPS..."
+  }
+}

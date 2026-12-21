@@ -1,0 +1,21 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "Ammo": "弹量",
+    "AppName": "红外对战",
+    "Blue": "蓝队",
+    "GameOver": "游戏结束",
+    "Health": "生命",
+    "Left": "左键",
+    "Red": "红队",
+    "Reload": "按下键装填",
+    "Restart": "按确认键重开",
+    "Right": "右键",
+    "SelectTeam": "选择队伍",
+    "SourceHost": "github.com/RocketGod-git",
+    "SourceRepository": "Flipper-Zero-Laser-Tag",
+    "TeamBlue": "队伍：蓝队",
+    "TeamRed": "队伍：红队"
+  }
+}

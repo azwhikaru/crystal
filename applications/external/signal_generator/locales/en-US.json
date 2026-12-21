@@ -1,0 +1,29 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[GPIO] Signal Generator",
+    "Clock": "Clock Generator",
+    "ClockPin": "13 (TX)",
+    "Divider": "Divider",
+    "Frequency": "Freq.",
+    "FrequencyValue": "%7lu Hz",
+    "Pin": "GPIO Pin",
+    "PulseWidth": "Duty cycle",
+    "Pwm": "PWM Generator",
+    "Source100kHz": "~100 kHz",
+    "Source16MHz": "~16 MHz",
+    "Source1MHz": "~1 MHz",
+    "Source200kHz": "~200 kHz",
+    "Source24MHz": "~24 MHz",
+    "Source2MHz": "~2 MHz",
+    "Source32MHz": "~32 MHz",
+    "Source400kHz": "~400 kHz",
+    "Source48MHz": "~48 MHz",
+    "Source4MHz": "~4 MHz",
+    "Source800kHz": "~800 kHz",
+    "Source8MHz": "~8 MHz",
+    "SourceLowSpeed": "32768 Hz",
+    "SourceSystem": "64 MHz"
+  }
+}

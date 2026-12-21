@@ -1,0 +1,22 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "VGM 固件工具",
+    "BadFile": "文件无效\n或格式不支持",
+    "Cancel": "取消",
+    "Confirm": "确定",
+    "ConnectModule": "请连接\n游戏模块",
+    "Custom": "从文件安装固件",
+    "Disconnected": "模块已断开",
+    "DoneTitle": "游戏模块已更新",
+    "Install": "安装",
+    "InstallFailed": "安装失败",
+    "InstallQuestion": "安装\n%s？",
+    "Installing": "正在安装",
+    "Official": "安装官方固件",
+    "Retry": "重试",
+    "Rgb": "安装 RGB 固件",
+    "UnknownError": "未知错误"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "纸牌接龙",
+    "Finish": "长按确认键完成",
+    "Play": "开始",
+    "SolveTime": "完成用时",
+    "Title": "纸牌接龙",
+    "Win": "你赢了！"
+  }
+}

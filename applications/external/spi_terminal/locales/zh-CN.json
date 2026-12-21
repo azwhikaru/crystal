@@ -1,0 +1,11 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[SPI] 终端",
+    "UiAbout": "关于",
+    "UiConfig": "配置",
+    "UiPressOKForHelp": "按“确定”求救",
+    "UiRun": "运行"
+  }
+}

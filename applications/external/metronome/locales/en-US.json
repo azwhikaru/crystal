@@ -1,0 +1,13 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Metronome",
+    "Slow": "Slow",
+    "Fast": "Fast",
+    "Stop": "Stop",
+    "Play": "Play",
+    "Tap": "Tap",
+    "Hold": "Hold"
+  }
+}

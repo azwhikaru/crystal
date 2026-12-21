@@ -1,0 +1,33 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[GPIO] Sentry Safe",
+    "UiAVulnerability": "a vulnerability.",
+    "UiBLACKGND": " BLACK  <-->  GND  ",
+    "UiCodeWithANewOneUsing": "code with a new one, using",
+    "UiDone": "Done !",
+    "UiGREENC1": " GREEN  <-->  C1   ",
+    "UiHoldOKHelp": "Hold OK = Help",
+    "UiMasterLock": "- Master Lock",
+    "UiOpenSafesByOverwritting": "Open safes by overwritting",
+    "UiPPrimaryCode": "'P' = Primary code",
+    "UiPlaceWiresChoseCode": "Place wires, chose code,",
+    "UiPressOKItSOpen": "press OK, it's open !",
+    "UiPressOKSend": "Press OK = Send",
+    "UiQR": "__QR__",
+    "UiSENTRYSAFE": "SENTRY SAFE",
+    "UiSENTRYSAFEOPENER": "- [SENTRY SAFE OPENER] -",
+    "UiSSecondaryCode": "'S' = Secondary code",
+    "UiSending": "Sending...",
+    "UiSentrySafe": "- Sentry Safe",
+    "UiSetCodeTo00000ToDelete": "Set code to 00000 to delete",
+    "UiSupportedSafes": "Supported safes :",
+    "UiText": "",
+    "UiText_bd4fe56e": "+----------------+",
+    "UiThanksToArsLock": "Thanks to ArsLock",
+    "UiUseArrowsToSelectEdit": "Use arrows to select & edit",
+    "UiV20H4ckd4ddy": "v2.0 - @h4ckd4ddy",
+    "UiWIRING": "+-----[WIRING]-----+"
+  }
+}

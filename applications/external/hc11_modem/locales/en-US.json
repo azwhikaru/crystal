@@ -1,0 +1,26 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "HC-11 Modem",
+    "UiAbout": "About",
+    "UiConfiguration": "Configuration",
+    "UiCurrentlyOnlyTransmissions": "Only transmissions in",
+    "UiHC11Address": "HC-11 address",
+    "UiHC11Channel": "HC-11 channel",
+    "UiHC11Mode": "HC-11 mode",
+    "UiHC11Modem": "HC-11 modem",
+    "UiMode1FU1InReceptionOnly": "mode 1 (FU1) is RX only.",
+    "UiMode3FU3WorksReliably": "mode 3 (FU3) are reliable;",
+    "UiModem": "modem",
+    "UiSendDataToFromAHC11": "Send data to/from a HC-11",
+    "UiStart": "Start",
+    "UiStop": "Stop",
+    "UiTxPower": "TX power",
+    "UiUSBChannel": "USB channel",
+    "UiUSBPassthrough": "USB passthrough",
+    "UiV": "v",
+    "UiWARNING": "WARNING",
+    "UiWirelessRFUARTModule": "wireless RF UART module "
+  }
+}

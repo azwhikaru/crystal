@@ -1,0 +1,16 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "Geometry Flip",
+    "AddLevels": "Copy .gflvl files to",
+    "BackHint": "Back to menu",
+    "Complete": "Level complete!",
+    "GameOver": "Game Over",
+    "Level": "Level: %s",
+    "NoLevels": "No levels found",
+    "Progress": "Progress: %d%%",
+    "RestartHint": "OK to restart",
+    "Title": "Geometry Flip"
+  }
+}

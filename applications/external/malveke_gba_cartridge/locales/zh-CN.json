@@ -1,0 +1,24 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[GBA] 卡带",
+    "UiAndInsertGBA": "再插入 GBA",
+    "UiBootLogo": "启动图标",
+    "UiCartridge": "卡带",
+    "UiCartridgeInformation": "卡带信息",
+    "UiConnectMalveke": "连接 Malveke",
+    "UiGameCodeREV": "游戏代码/ REV",
+    "UiLoading": "正在加载…",
+    "UiNO": "否",
+    "UiNone": "无",
+    "UiOK": "确定",
+    "UiOk": "确定",
+    "UiParseError": "分析错误",
+    "UiROMChecksum": "ROM 校验和",
+    "UiROMSize": "ROM 大小",
+    "UiRefresh": "刷新…",
+    "UiSaveType": "保存类型",
+    "UiToTheFlipperAnd": "至 Flipper，"
+  }
+}

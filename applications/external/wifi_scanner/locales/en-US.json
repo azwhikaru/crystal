@@ -1,0 +1,19 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "[ESP] WiFi Scanner",
+    "UiAttachWiFiScannerModule": "Attach WiFi scanner module",
+    "UiCHNL": "CHNL: %d",
+    "UiENCR": "ENCR: %s",
+    "UiHiddenSSID": "(Hidden SSID)",
+    "UiInitializing": "Initializing...",
+    "UiL": "L",
+    "UiMonitorMode": "Monitor Mode",
+    "UiNA": "N/A",
+    "UiO": "O",
+    "UiRSSI": "RSSI: %d",
+    "UiScanning": "Scanning",
+    "UiSomethingWrong": "Something wrong"
+  }
+}

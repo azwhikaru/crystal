@@ -1,0 +1,12 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "四子连珠",
+    "Draw": "平局",
+    "Next": "下一局",
+    "Score": "%c：%u",
+    "Turn": "轮到 %c",
+    "Win": "玩家 %c 获胜"
+  }
+}

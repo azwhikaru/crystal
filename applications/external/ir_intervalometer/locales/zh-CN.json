@@ -1,0 +1,22 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "红外延时快门",
+    "BurstCount": "连拍张数",
+    "BurstDelay": "连拍间隔",
+    "Canon": "佳能 IR",
+    "Config": "设置",
+    "InitialDelay": "开始延时",
+    "Nikon": "尼康 IR",
+    "Pentax": "宾得 IR",
+    "ShotCount": "拍摄张数",
+    "ShotDelay": "拍摄间隔",
+    "ShotReadout": "张数：%d",
+    "Snap": "拍摄",
+    "Sony": "索尼 IR",
+    "Start": "开始",
+    "Stop": "停止",
+    "Trigger": "相机品牌"
+  }
+}

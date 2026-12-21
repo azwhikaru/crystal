@@ -1,0 +1,10 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[MAYHEM] 相机",
+    "UiU0RTX": "U0R - TX",
+    "UiU0TRX": "U0T - RX",
+    "UiWaitingESP32CAM": "等待 ESP32-CAM"
+  }
+}

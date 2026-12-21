@@ -1,0 +1,22 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "密钥复制器",
+    "Ui3DPrintingACopy": "3D 打印一个拷贝!",
+    "UiAKeyToEventually": "最终的密钥",
+    "UiBack": "返回",
+    "UiCheckOut": "检查出来",
+    "UiEnterName": "输入名称",
+    "UiHelp": "帮助",
+    "UiKeyCopierV15": "密钥复制器 v1.5",
+    "UiKeyMakerApp15AuthorTorron": "键盘制造商 App 1.5\n作者 : @ Torron\n\n为了测量你的钥匙:\n\n1.放入屏幕上.\n\n2. 使用轮廓对齐您的密钥。\n\n3. 调整出每根针的深度,直到相匹配为止。如果只用一眼看,就更容易了。\n\nGithub: github.com/zinonggli/凯科皮尔 \n\n特别感谢德里克·贾米森 斯凯莱通 App Template.",
+    "UiLoad": "加载",
+    "UiMeasure": "测距",
+    "UiSave": "保存",
+    "UiSelectKeyFormat": "选择密钥格式",
+    "UiTalkingSasquachS": "@Talking-Sasquach's ",
+    "UiVideoFromDecoding": "解码的视频",
+    "UiVideoInstruction": "视频指令"
+  }
+}

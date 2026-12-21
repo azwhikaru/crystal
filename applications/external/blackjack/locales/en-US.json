@@ -1,0 +1,28 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "Again": "Again",
+    "Animation": "Animation",
+    "AppName": "BlackJack",
+    "Bust": "Busted",
+    "DealerTurn": "Dealer plays",
+    "Double": "Double",
+    "GameOver": "Out of chips",
+    "Hand": "Hand: %u",
+    "Hit": "Hit",
+    "Lose": "You lost",
+    "MessageTime": "Popup time",
+    "Money": "$%lu",
+    "MoneyShort": "$%lu %c",
+    "RoundPrice": "Round bet",
+    "RoundStart": "New round",
+    "Settings": "Settings",
+    "Start": "Start",
+    "StartMoney": "Start chips",
+    "Stay": "Stand",
+    "Tie": "Draw",
+    "Title": "Blackjack",
+    "Win": "You win"
+  }
+}

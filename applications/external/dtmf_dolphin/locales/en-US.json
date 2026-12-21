@@ -1,0 +1,19 @@
+{
+  "language": "en-US",
+  "name": "English",
+  "messages": {
+    "AppName": "DTMF Dolphin",
+    "UiBluebox": "Bluebox",
+    "UiDetail": "Detail",
+    "UiDialer": "Dialer",
+    "UiDualToneF1HzF2Hz": "Dual Tone\nF1: %u Hz\nF2: %u Hz\n",
+    "UiGapsMs": "Gaps: %u ms\n",
+    "UiMisc": "Misc",
+    "UiPMs": "P: %u * %u ms\n",
+    "UiPlayingTones": "Playing Tones",
+    "UiRedboxCA": "Redbox (CA)",
+    "UiRedboxUK": "Redbox (UK)",
+    "UiRedboxUS": "Redbox (US)",
+    "UiSingleToneFHz": "Single Tone\nF: %u Hz\n"
+  }
+}

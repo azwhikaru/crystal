@@ -1,0 +1,28 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[A33] Flipper Blackhat",
+    "UiConnectWiFi": "连接 WiFi",
+    "UiDeauthBroadcast": "解除认证广播",
+    "UiEnableAP": "启用 AP",
+    "UiEvilPortal": "Evil Portal",
+    "UiGetIP": "获取 IP",
+    "UiGetParams": "获取参数",
+    "UiListNetworks": "列出网络",
+    "UiReboot": "重启",
+    "UiRunScript": "运行脚本",
+    "UiSSH": "SSH",
+    "UiScanForScripts": "扫描脚本",
+    "UiSetAPSSID": "设置 AP SSID",
+    "UiSetInetPassword": "设置网络密码",
+    "UiSetInetSSID": "设置网络 SSID",
+    "UiShell": "终端",
+    "UiStart": "启动",
+    "UiStartEvilTwin": "启动 Evil Twin",
+    "UiStartKismet": "启动 Kismet",
+    "UiStop": "停止",
+    "UiTestInternetPing": "测试网络 (ping)",
+    "UiWifiDeviceInfo": "WiFi 设备信息"
+  }
+}

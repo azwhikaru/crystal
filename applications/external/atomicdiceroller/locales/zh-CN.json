@@ -1,0 +1,12 @@
+{
+  "language": "zh-CN",
+  "name": "简体中文",
+  "messages": {
+    "AppName": "[J305] 原子骰子",
+    "CountsPerSecond": "%lu 次/秒",
+    "HashCrc32": "散列：CRC32",
+    "HashMd5": "散列：MD5",
+    "RangeBinary": "范围：0–1",
+    "RangeDice": "范围：1–6"
+  }
+}

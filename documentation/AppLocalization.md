@@ -234,7 +234,7 @@ the help instructions in a separate column. Its grid keeps compact
 tracker notation with a localized caption for the selected field.
 
 Use a text resource with a field-specific width for each caption.
-Chess uses Zpix for localized status and smaller ASCII for standard
+Chess uses FusionPixel12 for localized status and smaller ASCII for standard
 move notation in separate rows with a clear pixel gutter. Keep fixed
 quantities, units, and move notation readable at their maximum lengths.
 For settings, keep the shared 16-pixel rows and exercise selection
@@ -243,7 +243,7 @@ with both a label and its longest value.
 Count glyph advances before dividing a single row into fields. Include
 the actual unit glyph, signs, spaces, and the largest values the control
 can display. In the Scorched Tanks HUD, two digits and the degree sign
-need 24 pixels with Zpix. The four fields have separate widths and
+need 24 pixels with FusionPixel12. The four fields have separate widths and
 pixel gutters.
 
 ## Verify a release
@@ -251,7 +251,7 @@ pixel gutters.
 1. Build with the release SDK and launch the FAP in English and
    Simplified Chinese. Open the nested scenes and error states. Check
    labels from data and artwork along with direct GUI text. Reserve a
-   12-pixel line for Zpix. Check the first and last pixel rows of the
+   12-pixel line for FusionPixel12. Check the first and last pixel rows of the
    text, and leave at least two clear rows below an icon before drawing
    its caption. Measure the layout on the emulator's LCD at native size.
    Check the beginning and the end of a scrolling label, the initial

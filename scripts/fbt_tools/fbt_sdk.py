@@ -188,9 +188,9 @@ class SdkTreeBuilder:
         documentation = (root / "documentation/Localization.md").read_text(encoding="utf-8")
         documentation = documentation.replace(
             "../applications/examples/example_locale/", "example_locale/"
-        ).replace("../assets/fonts/Zpix-upstream-README.md", "Zpix-upstream-README.md")
+        ).replace("../assets/fonts/FusionPixel12-LICENSE.txt", "FusionPixel12-LICENSE.txt")
         (localization / "Localization.md").write_text(documentation, encoding="utf-8")
-        shutil.copy2(root / "assets/fonts/Zpix-upstream-README.md", localization)
+        shutil.copy2(root / "assets/fonts/FusionPixel12-LICENSE.txt", localization)
         export_system_default(root / "applications", localization / "system-en-US.json")
 
     def deploy_action(self):

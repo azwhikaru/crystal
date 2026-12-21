@@ -5,6 +5,7 @@
 #ifndef FURI_RAM_EXEC
 
 #include "locale_pack_i.h"
+#include <FreeRTOS.h>
 #include <core/thread_i.h>
 #include <storage/storage.h>
 #include <toolbox/path.h>
@@ -78,6 +79,15 @@ uint32_t locale_get_generation(void) {
     return __atomic_load_n(&locale_generation, __ATOMIC_RELAXED);
 }
 
+bool locale_heap_has_block(size_t size) {
+    if(!furi_kernel_is_running() || furi_kernel_is_irq_or_masked() || size > SIZE_MAX - 512u)
+        return false;
+    HeapStats_t stats;
+    vPortGetHeapStats(&stats);
+    return stats.xSizeOfLargestFreeBlockInBytes >= size &&
+           stats.xAvailableHeapSpaceInBytes >= size + 512u;
+}
+
 static bool locale_storage_available(void) {
     if(!furi_kernel_is_running() || furi_kernel_is_irq_or_masked() || !furi_thread_get_current() ||
        !furi_record_exists(RECORD_STORAGE))
@@ -87,7 +97,7 @@ static bool locale_storage_available(void) {
 }
 
 static uint32_t locale_get_snapshot(char tag[LOCALE_TAG_SIZE]) {
-    furi_check(tag);
+    if(!tag) return 0;
     FURI_CRITICAL_ENTER();
     if(locale_preferred[0]) {
         memcpy(tag, locale_preferred, LOCALE_TAG_SIZE);
@@ -126,7 +136,7 @@ static bool locale_save_preference(const char tag[LOCALE_TAG_SIZE], uint8_t rtc)
 }
 
 FuriPubSub* locale_get_language_pubsub(void) {
-    if(!locale_setting_lock) return NULL;
+    if(!locale_setting_lock || furi_kernel_is_irq_or_masked()) return NULL;
     furi_mutex_acquire(locale_setting_lock, FuriWaitForever);
     if(!locale_language_pubsub) locale_language_pubsub = furi_pubsub_alloc();
     FuriPubSub* pubsub = locale_language_pubsub;
@@ -135,6 +145,7 @@ FuriPubSub* locale_get_language_pubsub(void) {
 }
 
 bool locale_set_tag(const char* input) {
+    if(furi_kernel_is_irq_or_masked()) return false;
     char tag[LOCALE_TAG_SIZE] = {0};
     if(!locale_tag_normalize(input, tag)) return false;
     uint8_t rtc = LOCALE_RTC_EXTERNAL_A;
@@ -186,18 +197,33 @@ void locale_resources_init(void) {
     locale_setting_lock = furi_mutex_alloc(FuriMutexTypeNormal);
     uint8_t rtc = furi_hal_rtc_get_locale_language();
     if(rtc == LOCALE_RTC_EXTERNAL_A || rtc == LOCALE_RTC_EXTERNAL_B) {
+        uint8_t alt = rtc == LOCALE_RTC_EXTERNAL_A ? LOCALE_RTC_EXTERNAL_B : LOCALE_RTC_EXTERNAL_A;
         char tag[LOCALE_TAG_SIZE];
         char canonical[LOCALE_TAG_SIZE] = {0};
-        if(saved_struct_load(
-               locale_preference_path(rtc),
+        bool loaded = saved_struct_load(
+                          locale_preference_path(rtc),
+                          tag,
+                          sizeof(tag),
+                          LOCALE_PREFERENCE_MAGIC,
+                          LOCALE_PREFERENCE_VER) &&
+                      memchr(tag, 0, sizeof(tag)) && locale_tag_normalize(tag, canonical);
+        if(!loaded &&
+           saved_struct_load(
+               locale_preference_path(alt),
                tag,
                sizeof(tag),
                LOCALE_PREFERENCE_MAGIC,
                LOCALE_PREFERENCE_VER) &&
            memchr(tag, 0, sizeof(tag)) && locale_tag_normalize(tag, canonical)) {
+            furi_hal_rtc_set_locale_language(alt);
+            loaded = true;
+        }
+        if(loaded) {
             FURI_CRITICAL_ENTER();
             memcpy(locale_preferred, canonical, sizeof(locale_preferred));
             FURI_CRITICAL_EXIT();
+        } else {
+            furi_hal_rtc_set_locale_language(LocaleLanguageEnglish);
         }
     }
     Storage* storage = furi_record_open(RECORD_STORAGE);
@@ -213,7 +239,7 @@ static bool locale_visit_builtin(LocaleLanguageVisitor visitor, void* context) {
 }
 
 void locale_visit_languages(LocaleLanguageVisitor visitor, void* context) {
-    furi_check(visitor);
+    if(!visitor) return;
     if(!locale_visit_builtin(visitor, context)) return;
     char current[LOCALE_TAG_SIZE];
     locale_get_tag(current);
@@ -269,7 +295,7 @@ void locale_visit_languages(LocaleLanguageVisitor visitor, void* context) {
 }
 
 LocaleAppBinding* locale_app_attach(const char* elf_path) {
-    if(!locale_lock || !locale_storage_available()) return NULL;
+    if(!elf_path || !*elf_path || !locale_lock || !locale_storage_available()) return NULL;
     FuriString* basename = furi_string_alloc();
     path_extract_filename_no_ext(elf_path, basename);
     FuriString* root = furi_string_alloc_printf(
@@ -303,7 +329,7 @@ LocaleAppBinding* locale_app_attach(const char* elf_path) {
 }
 
 void locale_app_detach(LocaleAppBinding* binding) {
-    if(!binding) return;
+    if(!binding || !locale_lock) return;
     furi_mutex_acquire(locale_lock, FuriWaitForever);
     LocaleAppBinding** entry = &locale_apps;
     while(*entry && *entry != binding)
@@ -358,7 +384,14 @@ static bool locale_simplified_chinese(const char* tag) {
            strcmp(tag, "zh-Hans") == 0 || strncmp(tag, "zh-Hans-", 8) == 0;
 }
 
+bool locale_is_simplified_chinese(void) {
+    char tag[LOCALE_TAG_SIZE];
+    locale_get_snapshot(tag);
+    return strcmp(tag, LOCALE_CHINESE_TAG) == 0 || locale_simplified_chinese(tag);
+}
+
 uint8_t locale_app_tag_priority(const char* requested, const char* candidate) {
+    if(!requested || !candidate || !*candidate) return 0;
     if(strcmp(requested, candidate) == 0) return LOCALE_TAG_SIZE + 2;
 
     const size_t length = strlen(candidate);
@@ -376,7 +409,7 @@ static char* locale_read_external(
     const char* requested,
     char* buffer,
     size_t capacity) {
-    if(!locale_storage_available() || memmgr_get_free_heap() < 1024) return NULL;
+    if(!locale_storage_available() || !locale_heap_has_block(512u)) return NULL;
     FuriString* root = furi_string_alloc();
     char* result = NULL;
     if(locale_pack_root(resource.domain, root)) {
@@ -445,7 +478,7 @@ static LocaleCache* locale_cache_get(void) {
         return &locale_gui_cache->cache;
     }
     LocaleCache* cache = furi_thread_local_get(&locale_cache_key);
-    if(!cache && memmgr_get_free_heap() > sizeof(LocaleCache) + 1024) {
+    if(!cache && locale_heap_has_block(sizeof(LocaleCache) + 64u)) {
         cache = calloc(1, sizeof(LocaleCache));
         furi_thread_local_set(&locale_cache_key, cache, locale_cache_free);
     }
@@ -529,6 +562,7 @@ void locale_resources_init(void) {
 }
 
 void locale_get_tag(char tag[LOCALE_TAG_SIZE]) {
+    if(!tag) return;
     memset(tag, 0, LOCALE_TAG_SIZE);
     strcpy(tag, locale_get_language() == LocaleLanguageZhCn ? "zh-CN" : "en-US");
 }
@@ -550,6 +584,7 @@ FuriPubSub* locale_get_language_pubsub(void) {
 }
 
 void locale_visit_languages(LocaleLanguageVisitor visitor, void* context) {
+    if(!visitor) return;
     const LocaleLanguageInfo chinese = {.tag = "zh-CN", .name = "中文"};
     const LocaleLanguageInfo english = {.tag = "en-US", .name = "English"};
     if(visitor(&chinese, context)) visitor(&english, context);
@@ -573,8 +608,7 @@ const char* locale_resource_default(LocaleResource resource) {
 #endif
 
 bool locale_resource_read(LocaleResource resource, char* output, size_t capacity) {
-    furi_check(output);
-    if(!capacity) return false;
+    if(!output || !capacity) return false;
     const char* text = locale_resource_text(resource);
     size_t length = strlen(text) + 1;
     if(length > capacity) {

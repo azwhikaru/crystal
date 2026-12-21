@@ -45,10 +45,13 @@ def canonical_tag(tag):
         raise ValueError(f"Invalid language tag: {tag!r}")
     parts = tag.split("-")
     result = [parts[0].lower()]
+    extension = False
     for i, part in enumerate(parts[1:], 1):
-        if i <= 2 and len(part) == 4 and part.isalpha():
+        if len(part) == 1:
+            extension = True
+        if not extension and i <= 2 and len(part) == 4 and part.isalpha():
             result.append(part.title())
-        elif i <= 2 and len(part) == 2 and part.isalpha():
+        elif not extension and i <= 2 and len(part) == 2 and part.isalpha():
             result.append(part.upper())
         else:
             result.append(part.lower())

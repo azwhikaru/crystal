@@ -271,25 +271,25 @@ do not require a change to the system's message catalog.
 
 ## Font and Unicode
 
-Zpix v1.2.1 is the primary system font. The build embeds glyphs from the
+FusionPixel12 (derived from Fusion Pixel 12px Mono zh_Hans v2026.11.10, SIL OFL 1.1) is the primary system font. The build embeds glyphs from the
 default shipped languages and installs the original BDF and its index under
 `/ext/fonts/`. Additional glyphs are read on demand into a bounded cache.
-Zpix uses a 12-pixel line box with a 10-pixel ascent and a 2-pixel descent.
+FusionPixel12 uses a 12-pixel line box with a 10-pixel ascent and a 2-pixel descent.
 Its bitmaps are drawn one row per pixel, including when an app selects
-`FontCompact` to use Zpix with an active asset pack. Keep at least 12 pixels
+`FontCompact` to use FusionPixel12 with an active asset pack. Keep at least 12 pixels
 for the text itself, then allow space for frames, icons, and adjacent rows.
-Set the baseline using the selected font's ascent. See the [upstream font documentation](../assets/fonts/Zpix-upstream-README.md).
+Set the baseline using the selected font's ascent. See the [upstream font documentation](../assets/fonts/FusionPixel12-LICENSE.txt).
 
 The base firmware embeds the glyphs from its own default English and
-Chinese resource catalogs and a basic Latin repertoire. APP-only glyphs
-are available from the indexed original Zpix font on the SD card, which
+Chinese resource catalogs and printable ASCII (remaining glyphs load from the SD font). APP-only glyphs
+are available from the indexed indexed FusionPixel12 font on the SD card, which
 is also where native APP packages reside. The RAM updater retains a
 smaller independently generated subset. Built-in glyphs share metric records
 and omit padding bits between bitmap rows. Each glyph is decoded directly
 into the existing draw buffer. This limits flash consumption and keeps
 the core language selection available without an external font.
 
-If a language uses characters outside Zpix, an optional BDF fallback font
+If a language uses characters outside FusionPixel12, an optional BDF fallback font
 can be provided with the same small-screen metrics.
 
 ```sh
@@ -298,7 +298,7 @@ python3 scripts/locale_pack.py font \
 ```
 
 Copy the generated `fonts/` directory into `/ext/locales/`. The renderer first
-uses Zpix, then the selected language's fallback font and its parent tags.
+uses FusionPixel12, then the selected language's fallback font and its parent tags.
 A font named `und` supplies additional shared glyphs regardless of language.
 It reads glyphs by offset and never loads an entire BDF into RAM. Glyphs
 must fit the supported bitmap metrics (up to 24 pixels wide and 16 high,
@@ -330,7 +330,7 @@ large Unicode tables or entire language/font packs into the application heap.
    applications from the previous fork which looked up app-specific strings
    in the firmware's catalog need to be rebuilt with the new convention.
 3. Run the resource validator. It checks namespace ownership, missing keys,
-   printf and GUI formatting, Chinese spacing, built-in Zpix coverage and
+   printf and GUI formatting, Chinese spacing, built-in FusionPixel12 coverage and
    literals passed to known UI calls. It also follows simple assignments,
    indexed text tables, and formatted buffers within a source file. Review
    text supplied across files, application assets, and rendered layouts in
@@ -368,7 +368,7 @@ changes.
 | Native app build | `fap_locales` in the app manifest, FBT's app-asset builder and matching uFBT SDK |
 | Native app loading | `lib/flipper_application/` asset extraction and namespace registration |
 | GUI integration | Resource-aware controls in `applications/services/gui/` and the thread-owned resource cache |
-| Unicode rendering | `lib/toolbox/utf8.*`, GUI canvas and text layout, the Zpix generator and optional indexed font packs |
+| Unicode rendering | `lib/toolbox/utf8.*`, GUI canvas and text layout, the FusionPixel12 generator and optional indexed font packs |
 
 An upstream port can keep the resource keys, application namespaces, pack
 format and app API unchanged. Rebuild the SDK against that upstream, retest

@@ -137,7 +137,7 @@ Depends(
     sdk_header_tree,
     [
         File("#/documentation/Localization.md"),
-        File("#/assets/fonts/Zpix-upstream-README.md"),
+        File("#/assets/fonts/FusionPixel12-LICENSE.txt"),
         File("#/scripts/locale_pack.py"),
         File("#/scripts/locale_resources.py"),
         File("#/applications/examples/example_locale/application.fam"),

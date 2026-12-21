@@ -16,5 +16,8 @@ uint8_t locale_app_tag_priority(const char* requested, const char* candidate);
 
 void locale_resources_init(void);
 
+/** Check whether the active language tag is Simplified Chinese. */
+bool locale_is_simplified_chinese(void);
+
 /** Reserve a reusable text cache on the long-lived GUI thread at startup. */
 void locale_prepare_gui_cache(void);

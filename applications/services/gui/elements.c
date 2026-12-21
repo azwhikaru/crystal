@@ -1034,6 +1034,8 @@ bool gui_list_notice_input(GuiListNotice* notice, const InputEvent* event) {
 }
 
 void gui_list_draw_locked(Canvas* canvas, GuiListNotice* notice, const char* text) {
+    if(!text) text = "";
+    if(!notice->page) notice->page = 1;
     const int32_t margin = 4;
     const int32_t width = canvas_width(canvas) - 2 * margin;
     const int32_t height = canvas_height(canvas) - 2 * margin;

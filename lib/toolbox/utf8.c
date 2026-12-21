@@ -7,6 +7,7 @@ static bool utf8_is_continuation(uint8_t byte) {
 }
 
 uint32_t utf8_next(const char** cursor) {
+    if(!cursor || !*cursor) return 0;
     const uint8_t* start = (const uint8_t*)*cursor;
     uint8_t first = *start;
     if(first == 0) return 0;
@@ -48,7 +49,7 @@ uint32_t utf8_next(const char** cursor) {
 }
 
 const char* utf8_previous(const char* start, const char* end) {
-    if(end <= start) return start;
+    if(!start || !end || end <= start) return start;
 
     const char* candidate = end - 1;
     while(candidate > start && end - candidate < 4 && utf8_is_continuation((uint8_t)*candidate)) {

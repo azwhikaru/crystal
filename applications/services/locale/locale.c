@@ -13,12 +13,16 @@ LocaleLanguage locale_get_language(void) {
 }
 
 void locale_set_language(LocaleLanguage language) {
-    furi_check(language < LocaleLanguageCount);
+    if(language >= LocaleLanguageCount) return;
     locale_set_tag(language == LocaleLanguageZhCn ? "zh-CN" : "en-US");
 }
 
 const char* locale_text(LocaleText message) {
+#ifndef FURI_RAM_EXEC
+    if(message.zh_cn && locale_is_simplified_chinese()) return message.zh_cn;
+#else
     if(message.zh_cn && locale_get_language() == LocaleLanguageZhCn) return message.zh_cn;
+#endif
     return message.en ? message.en : "";
 }
 

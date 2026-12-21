@@ -21,6 +21,7 @@ typedef struct {
 } LocalePackHeader;
 
 bool locale_tag_normalize(const char* input, char output[LOCALE_TAG_SIZE]);
+bool locale_heap_has_block(size_t size);
 
 /** Open and validate a pack. The caller always closes the file. */
 bool locale_pack_open(File* file, const char* path, const char* tag, LocalePackHeader* header);

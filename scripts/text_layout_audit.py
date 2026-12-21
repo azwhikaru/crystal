@@ -1,4 +1,4 @@
-"""Measure known Zpix text placements and account for draws that need screen review."""
+"""Measure known FusionPixel12 text placements and account for draws that need screen review."""
 
 import re
 from collections import Counter
@@ -70,7 +70,7 @@ def measure_area(function, tokens, args):
 
 class TextLayoutAudit:
     def __init__(self, firmware, catalogs):
-        self.font = read_bdf(ROOT / "assets/fonts/Zpix.bdf")
+        self.font = read_bdf(ROOT / "assets/fonts/FusionPixel12.bdf")
         self.firmware = firmware
         self.app_catalogs = {catalog.directory.parent: catalog for catalog in catalogs
                              if catalog.scope == "app"}

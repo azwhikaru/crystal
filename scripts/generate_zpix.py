@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Index the original Zpix BDF and embed the glyphs needed without an SD card."""
+"""Index the FusionPixel12 BDF and embed the glyphs needed without an SD card."""
 
 import argparse
+from collections import Counter
 import shutil
 import struct
 from pathlib import Path
@@ -9,14 +10,8 @@ from pathlib import Path
 from locale_resources import CHINESE, DEFAULT_LANGUAGE, discover_catalogs
 
 INDEX_MAGIC = b"ZPX1"
-DEFAULT_METRICS = bytes((12, 11, 11, 0, 255))
+FONT_BASENAME = "FusionPixel12"
 INDEX_ENTRY = struct.Struct("<IBBBbb3x")
-EXTRA_CHARACTERS = (
-    "你好世界汉化汉字中文测试文件目录设置简体繁體日本語かなカナ"
-    "零一二三四五六七八九十年月日时分秒星期"
-)
-
-
 def read_bdf(path):
     """Return codepoint -> (bitmap offset, advance, width, height, x, y, bitmap)."""
     glyphs = {}
@@ -65,9 +60,6 @@ def read_bdf(path):
 def builtin_codepoints(catalog_dir, minimal, firmware_only=False):
     points = set(range(0x20, 0x7F))
     points.update((0x25A1, 0xFFFD))
-    if not minimal:
-        points.update(range(0xA0, 0x100))
-        points.update(map(ord, EXTRA_CHARACTERS))
     for catalog in discover_catalogs(catalog_dir):
         if firmware_only and catalog.scope != "firmware":
             continue
@@ -102,17 +94,61 @@ def pack_bitmap(width, height, bitmap):
     return (packed << (byte_count * 8 - bits)).to_bytes(byte_count, "big")
 
 
+def crop_glyph(advance, width, height, x, y, bitmap):
+    """Trim empty outer rows and columns while preserving rendered pixel positions."""
+    if not width or not height:
+        return advance, 0, 0, 0, 0, b""
+    row_bytes = (width + 7) // 8
+    rows = [
+        int.from_bytes(bitmap[row * row_bytes : (row + 1) * row_bytes], "big")
+        >> (row_bytes * 8 - width)
+        for row in range(height)
+    ]
+    top = 0
+    while top < height and rows[top] == 0:
+        top += 1
+    if top == height:
+        return advance, 0, 0, 0, 0, b""
+    bottom = 0
+    while bottom < height - top and rows[height - 1 - bottom] == 0:
+        bottom += 1
+    rows = rows[top : height - bottom]
+    new_height = len(rows)
+    mask = 0
+    for pixels in rows:
+        mask |= pixels
+    right = 0
+    while (mask & 1) == 0:
+        mask >>= 1
+        right += 1
+    new_width = mask.bit_length()
+    left = width - right - new_width
+    new_row_bytes = (new_width + 7) // 8
+    cropped = bytearray()
+    for pixels in rows:
+        cropped.extend(((pixels >> right) << (new_row_bytes * 8 - new_width)).to_bytes(new_row_bytes, "big"))
+    return advance, new_width, new_height, x + left, y + bottom, bytes(cropped)
+
+
 def write_builtin(path, glyphs, codepoints):
     codes = sorted(codepoints & glyphs.keys())
     missing = sorted(codepoints - glyphs.keys())
     if missing:
-        print("Zpix: missing glyphs:", " ".join(f"U+{value:04X}" for value in missing))
+        print(f"{FONT_BASENAME}: missing glyphs:", " ".join(f"U+{value:04X}" for value in missing))
+    cropped = {}
+    counts = Counter()
+    for code in codes:
+        _, advance, width, height, x, y, bitmap = glyphs[code]
+        entry = crop_glyph(advance, width, height, x, y, bitmap)
+        cropped[code] = entry
+        counts[struct.pack("<BBBbb", *entry[:5])] += 1
+    default_metrics = counts.most_common(1)[0][0] if counts else bytes((12, 0, 0, 0, 0))
     data = bytearray()
     offsets = []
     records = {}
-    metrics = {DEFAULT_METRICS: 0}
+    metrics = {default_metrics: 0}
     for code in codes:
-        _, advance, width, height, x, y, bitmap = glyphs[code]
+        advance, width, height, x, y, bitmap = cropped[code]
         metrics_record = struct.pack("<BBBbb", advance, width, height, x, y)
         metrics_index = metrics.setdefault(metrics_record, len(metrics))
         if metrics_index > 255:
@@ -140,7 +176,7 @@ def write_builtin(path, glyphs, codepoints):
         raise ValueError("The built-in glyph count exceeds its 16-bit index capacity")
 
     lines = [
-        "/* Generated from the original Zpix BDF. */",
+        "/* Generated from FusionPixel12 BDF. */",
         "#include <stdint.h>",
         "#include <stddef.h>",
         "#include <gui/zpix.h>",
@@ -190,8 +226,8 @@ def main():
     write_builtin(args.output_c, glyphs, builtin_codepoints(args.catalog_dir, args.minimal, args.firmware_only))
     if args.sd_directory:
         args.sd_directory.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(args.font, args.sd_directory / "Zpix.bdf")
-        write_index(args.sd_directory / "Zpix.idx", args.font, glyphs)
+        shutil.copyfile(args.font, args.sd_directory / f"{FONT_BASENAME}.bdf")
+        write_index(args.sd_directory / f"{FONT_BASENAME}.idx", args.font, glyphs)
 
 
 if __name__ == "__main__":

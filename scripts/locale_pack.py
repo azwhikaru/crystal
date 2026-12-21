@@ -101,6 +101,8 @@ def app_display_names(catalog):
         code = tag.encode("ascii")
         data.extend((len(code) + 1, len(encoded) + 1))
         data.extend(code + b"\0" + encoded + b"\0")
+    if len(data) > APP_NAMES_SECTION_MAX_BYTES:
+        raise ValueError(f"display names section exceeds {APP_NAMES_SECTION_MAX_BYTES} bytes")
     return bytes(data)
 
 

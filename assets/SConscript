@@ -76,7 +76,7 @@ proto_ver = assetsenv.ProtoVerBuilder(
 assetsenv.Depends(proto_ver, proto)
 assetsenv.Alias("proto_ver", proto_ver)
 
-# Zpix stays in its original BDF format on the SD card. The build also
+# FusionPixel12 stays in BDF format on the SD card. The build also
 # embeds the UI glyphs needed at boot and without a card.
 zpix_dir = assetsenv["ASSETS_SRC_DIR"].Dir("fonts")
 locale_root = assetsenv.Dir("#/applications")
@@ -86,7 +86,7 @@ locale_paths = sorted({
 })
 locale_sources = [assetsenv.File(str(path)) for path in locale_paths]
 zpix_sources = [
-    zpix_dir.File("Zpix.bdf"),
+    zpix_dir.File("FusionPixel12.bdf"),
     assetsenv.File("#/scripts/generate_zpix.py"),
     assetsenv.File("#/scripts/locale_resources.py"),
 ] + locale_sources
@@ -94,7 +94,7 @@ zpix_targets = [assetsenv["ASSETS_WORK_DIR"].File("zpix_data.c")]
 zpix_sd_args = "--minimal"
 if assetsenv["IS_BASE_FIRMWARE"]:
     zpix_sd_dir = assetsenv["ASSETS_WORK_DIR"].Dir("fonts")
-    zpix_targets += [zpix_sd_dir.File("Zpix.bdf"), zpix_sd_dir.File("Zpix.idx")]
+    zpix_targets += [zpix_sd_dir.File("FusionPixel12.bdf"), zpix_sd_dir.File("FusionPixel12.idx")]
     zpix_sd_args = "--firmware-only --sd-directory " + zpix_sd_dir.abspath
 zpix = assetsenv.Command(
     zpix_targets,

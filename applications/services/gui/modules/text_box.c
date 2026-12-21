@@ -152,6 +152,7 @@ static void text_box_seek_prev_paragraph(TextBoxModel* model) {
 }
 
 static void text_box_seek_prev_line(Canvas* canvas, TextBoxModel* model) {
+    if(text_box_start_of_text_reached(model)) return;
     int32_t start_text_offset = model->text_offset;
 
     text_box_seek_end_of_prev_line(model);
@@ -160,7 +161,7 @@ static void text_box_seek_prev_line(Canvas* canvas, TextBoxModel* model) {
     int32_t current_text_offset = model->text_offset;
     while(true) {
         text_box_seek_next_line(canvas, model);
-        if(model->text_offset == start_text_offset) {
+        if(model->text_offset >= start_text_offset || text_box_end_of_text_reached(model)) {
             break;
         }
         current_text_offset = model->text_offset;

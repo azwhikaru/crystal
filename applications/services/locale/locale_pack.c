@@ -34,11 +34,13 @@ static char locale_ascii_upper(char c) {
 }
 
 bool locale_tag_normalize(const char* input, char output[LOCALE_TAG_SIZE]) {
-    if(!input) return false;
+    if(!input || !output) return false;
     size_t length = strnlen(input, LOCALE_TAG_SIZE);
     if(length < 2 || length >= LOCALE_TAG_SIZE) return false;
+    char normalized[LOCALE_TAG_SIZE] = {0};
     size_t start = 0;
     size_t segment = 0;
+    bool extension = false;
     for(size_t i = 0; i <= length; i++) {
         if(input[i] != '-' && input[i] != '\0') continue;
         size_t count = i - start;
@@ -50,15 +52,18 @@ bool locale_tag_normalize(const char* input, char output[LOCALE_TAG_SIZE]) {
                 alpha = false;
             }
         }
+        if(segment > 0 && count == 1) extension = true;
         for(size_t j = start; j < i; j++) {
-            bool uppercase = segment > 0 && segment <= 2 && alpha &&
+            bool uppercase = !extension && segment > 0 && segment <= 2 && alpha &&
                              (count == 2 || (count == 4 && j == start));
-            output[j] = uppercase ? locale_ascii_upper(input[j]) : locale_ascii_lower(input[j]);
+            normalized[j] =
+                uppercase ? locale_ascii_upper(input[j]) : locale_ascii_lower(input[j]);
         }
-        output[i] = input[i];
+        normalized[i] = input[i];
         start = i + 1;
         segment++;
     }
+    memcpy(output, normalized, LOCALE_TAG_SIZE);
     return true;
 }
 
@@ -152,7 +157,8 @@ char* locale_pack_lookup(
     uint32_t id = resource.id;
     if(!id) return NULL;
     uint32_t index = id & (header->slots - 1);
-    for(size_t attempt = 0; attempt < LOCALE_MAX_PROBES; attempt++) {
+    const size_t limit = header->slots < LOCALE_MAX_PROBES ? header->slots : LOCALE_MAX_PROBES;
+    for(size_t attempt = 0; attempt < limit; attempt++) {
         LocalePackEntry entry;
         const uint32_t position = sizeof(*header) + index * sizeof(entry);
         if(!storage_file_seek(file, position, true) ||
@@ -166,7 +172,7 @@ char* locale_pack_lookup(
                !storage_file_seek(file, entry.offset, true))
                 return NULL;
             if(buffer && entry.length > capacity) return NULL;
-            if(!buffer && memmgr_get_free_heap() < (size_t)entry.length + 512u) return NULL;
+            if(!buffer && !locale_heap_has_block(entry.length)) return NULL;
             char* result = buffer ? buffer : malloc(entry.length);
             if(storage_file_read(file, result, entry.length) == entry.length &&
                result[entry.length - 1] == '\0' && strlen(result) == (size_t)entry.length - 1u &&

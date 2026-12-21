@@ -134,6 +134,28 @@ UI_TEXT_ARGUMENTS["button_panel_add_text_item_ref"] = (8,)
 
 
 # Text assembled by these writers may subsequently be passed to a GUI call.
+BORROWING_UI_APIS = {
+    "byte_input_set_header_text": (1,),
+    "text_input_set_header_text": (1,),
+    "menu_add_item": (1,),
+    "button_menu_add_item": (1,),
+    "button_menu_set_header": (1,),
+    "button_panel_add_label": (4,),
+    "popup_set_header": (1,),
+    "popup_set_text": (1,),
+    "text_box_set_text": (1,),
+    "dialog_message_set_header": (1,),
+    "dialog_message_set_text": (1,),
+    "dialog_message_set_buttons": (1, 2, 3),
+    "dialog_message_show_storage_error": (1,),
+}
+TEMPORARY_LOCALE_TEXT = {
+    "L10N",
+    "locale_resource_text",
+    "locale_resource_lookup",
+    "storage_error_get_text",
+}
+
 TEXT_WRITERS = {
     "snprintf": 2,
     "sprintf": 1,
@@ -365,6 +387,16 @@ def check_source(path, resources, errors, layout=None):
             name = text_name(tokens, args[arg])
             if name:
                 displayed.setdefault(name, function)
+            if function in BORROWING_UI_APIS and arg in BORROWING_UI_APIS[function]:
+                arg_tokens = tokens[slice(*args[arg])]
+                for pos, tok in enumerate(arg_tokens[:-1]):
+                    callee = tok.group()
+                    if callee in TEMPORARY_LOCALE_TEXT and arg_tokens[pos + 1].group() == "(":
+                        line = source.count("\n", 0, tok.start()) + 1
+                        errors.append(
+                            f"{relative}:{line}: temporary {callee}() passed to non-copying "
+                            f"{function}(); use *_ref or copy first"
+                        )
         writer_arg = TEXT_WRITERS.get(function)
         if writer_arg is not None and writer_arg < len(args):
             name = text_name(tokens, args[0])
@@ -446,7 +478,7 @@ def main():
     if errors and not catalogs:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    glyphs = read_bdf(ROOT / "assets/fonts/Zpix.bdf")
+    glyphs = read_bdf(ROOT / "assets/fonts/FusionPixel12.bdf")
     check_animation_captions(glyphs, errors)
     check_infrared_assets(errors)
     extra_missing = {}
@@ -457,7 +489,7 @@ def main():
                 if not missing:
                     continue
                 if tag in (DEFAULT_LANGUAGE, CHINESE):
-                    errors.append(f"{catalog.directory}/{tag}/{key}: characters missing from Zpix: {''.join(sorted(missing))}")
+                    errors.append(f"{catalog.directory}/{tag}/{key}: characters missing from FusionPixel12: {''.join(sorted(missing))}")
                 else:
                     extra_missing.setdefault(tag, set()).update(missing)
     for path in source_files(catalogs):

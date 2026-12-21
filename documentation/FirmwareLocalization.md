@@ -76,9 +76,9 @@ change-notification details.
   needs animation. For multiline dialogs, use a bounded text area and
   allow overflow to advance through complete pages. Shared locked-item
   and validation notices support Up and Down when a scrollbar is shown.
-  Press OK or Back to close a notice. Use `FontCompact` to select Zpix
+  Press OK or Back to close a notice. Use `FontCompact` to select FusionPixel12
   even when an asset pack supplies other fonts.
-  Give Zpix 12 pixels for the line plus any space needed around the text.
+  Give FusionPixel12 12 pixels for the line plus any space needed around the text.
   Standard settings and submenus use 16-pixel rows in every language.
   Check the first row, last visible row, and selection after scrolling.
   Leave at least two clear pixels beneath an icon before its caption.
@@ -141,7 +141,7 @@ python3 scripts/locale_pack.py translation --base /tmp/system-en-US.json \
 Reopen **Settings → System → Language** and select the language. Return to
 the launcher to check the translated Settings label and the English fallback
 for an omitted message. Reboot to check
-persistence. For characters outside Zpix, use the
+persistence. For characters outside FusionPixel12, use the
 [indexed BDF fallback workflow](Localization.md#font-and-unicode).
 
 ## Upgrade or port the fork

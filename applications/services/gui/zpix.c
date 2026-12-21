@@ -4,7 +4,7 @@
 #include <toolbox/utf8.h>
 #ifndef FURI_RAM_EXEC
 #include <storage/storage.h>
-#include <locale/locale_resource.h>
+#include <locale/locale_pack_i.h>
 #endif
 
 extern const ZpixPage zpix_builtin_pages[];
@@ -81,8 +81,8 @@ static bool zpix_builtin_lookup(uint32_t codepoint, ZpixGlyph* glyph) {
 #ifndef FURI_RAM_EXEC
 #define ZPIX_INDEX_SIZE        12u
 #define ZPIX_INDEX_HEADER_SIZE 12u
-#define ZPIX_PATH              EXT_PATH("fonts/Zpix.bdf")
-#define ZPIX_INDEX_PATH        EXT_PATH("fonts/Zpix.idx")
+#define ZPIX_PATH              EXT_PATH("fonts/FusionPixel12.bdf")
+#define ZPIX_INDEX_PATH        EXT_PATH("fonts/FusionPixel12.idx")
 #define ZPIX_FALLBACK_DIR      EXT_PATH("locales/fonts")
 
 static uint32_t zpix_read_u32(const uint8_t* bytes) {
@@ -196,7 +196,12 @@ static bool zpix_fallback_tag(File* file, const char* tag, uint32_t codepoint, Z
 }
 
 static bool zpix_sd_lookup(uint32_t codepoint, ZpixGlyph* glyph) {
-    if(codepoint > 0x10FFFF || !furi_record_exists(RECORD_STORAGE)) return false;
+    if(codepoint > 0x10FFFF || !furi_kernel_is_running() || furi_kernel_is_irq_or_masked() ||
+       !furi_thread_get_current() || !furi_record_exists(RECORD_STORAGE) ||
+       !locale_heap_has_block(512u))
+        return false;
+    const char* thread = furi_thread_get_name(furi_thread_get_current_id());
+    if(thread && strcmp(thread, "StorageSrv") == 0) return false;
     Storage* storage = furi_record_open(RECORD_STORAGE);
     bool success = false;
     if(storage_sd_status(storage) == FSE_OK) {
@@ -222,6 +227,7 @@ static bool zpix_sd_lookup(uint32_t codepoint, ZpixGlyph* glyph) {
 }
 
 static bool zpix_cached_lookup(ZpixFont* font, uint32_t codepoint, ZpixGlyph* glyph) {
+    if(!font || !codepoint) return false;
     uint32_t now = furi_get_tick();
     uint32_t generation = locale_get_generation();
     if(font->locale_generation != generation) {
@@ -255,6 +261,7 @@ static bool zpix_cached_lookup(ZpixFont* font, uint32_t codepoint, ZpixGlyph* gl
 #endif
 
 void zpix_get_glyph(ZpixFont* font, uint32_t codepoint, ZpixGlyph* glyph) {
+    if(!glyph) return;
     bool found = zpix_builtin_lookup(codepoint, glyph);
 #ifndef FURI_RAM_EXEC
     if(!found) found = zpix_cached_lookup(font, codepoint, glyph);
@@ -266,10 +273,10 @@ void zpix_get_glyph(ZpixFont* font, uint32_t codepoint, ZpixGlyph* glyph) {
         furi_check(zpix_builtin_lookup('?', glyph));
     }
 
-    // Keep non-ASCII glyphs inside their layout cell. Several Zpix records
-    // have a negative bearing or an advance shorter than their bitmap.
-    if(codepoint >= 0x80 && glyph->width) {
+    // Keep glyphs inside their layout cell even for malformed SD fallback BDFs.
+    if(glyph->width) {
         glyph->x_offset = MAX(0, glyph->x_offset);
-        glyph->advance = MAX(glyph->advance, glyph->x_offset + glyph->width);
+        const uint8_t min_advance = (uint8_t)MIN(255, (int)glyph->x_offset + (int)glyph->width);
+        glyph->advance = MAX(glyph->advance, min_advance);
     }
 }

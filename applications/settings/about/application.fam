@@ -10,7 +10,7 @@ App(
         "dialogs",
     ],
     flags=["InsomniaSafe"],
-    stack_size=1 * 1024,
+    stack_size=2 * 1024,
     order=1000,
     fap_category="assets",
     fap_libs=["assets"],

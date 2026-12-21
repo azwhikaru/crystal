@@ -369,13 +369,16 @@ static char* locale_read_pack(
     const char* tag,
     char* buffer,
     size_t capacity) {
+    if(!locale_heap_has_block(sizeof(LocalePackHeader))) return NULL;
+    LocalePackHeader* header = malloc(sizeof(LocalePackHeader));
+    if(!header) return NULL;
     furi_string_printf(path, "%s/%s" LOCALE_PACK_SUFFIX, furi_string_get_cstr(root), tag);
-    LocalePackHeader header;
     char* message = NULL;
-    if(locale_pack_open(file, furi_string_get_cstr(path), tag, &header) &&
-       header.domain == resource.domain)
-        message = locale_pack_lookup(file, &header, resource, buffer, capacity);
+    if(locale_pack_open(file, furi_string_get_cstr(path), tag, header) &&
+       header->domain == resource.domain)
+        message = locale_pack_lookup(file, header, resource, buffer, capacity);
     storage_file_close(file);
+    free(header);
     return message;
 }
 

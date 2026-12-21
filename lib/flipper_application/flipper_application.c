@@ -300,8 +300,14 @@ FuriThread* flipper_application_alloc_thread(FlipperApplication* app, const char
     }
 
     const FlipperApplicationManifest* manifest = flipper_application_get_manifest(app);
-    app->thread = furi_thread_alloc_ex(
-        manifest->name, manifest->stack_size, flipper_application_thread, app);
+    size_t stack_size = manifest->stack_size;
+#ifndef FURI_RAM_EXEC
+    if(app->locale_binding && stack_size < 2048u) {
+        stack_size = 2048u;
+    }
+#endif
+    app->thread =
+        furi_thread_alloc_ex(manifest->name, stack_size, flipper_application_thread, app);
 
     return app->thread;
 }

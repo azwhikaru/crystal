@@ -179,10 +179,12 @@ Use `elements_button_bounded()` with SDK 87.6 or later when a row has
 multiple soft keys. Include the directional icon and frame in each width
 budget. Give neighboring buttons disjoint regions.
 
-The GUI timer handles views and viewports. A screen using
+The GUI timer handles standard views and viewports that request automatic
+scrolling. Some controls, including the main menu and file browser,
+pass their own scroll position to the same renderer. A screen using
 `gui_direct_draw_acquire()` has its own drawing loop and must redraw
-for scrolling to advance. A standard viewport can participate in
-the shared timer.
+to advance its text. A standard viewport can participate in the shared
+timer.
 
 Older SDKs expose `elements_scrollable_text_line()` and its centered
 variant. Pass `ELEMENTS_TEXT_SCROLL_AUTO` to enable the same scrolling

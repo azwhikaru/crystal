@@ -384,7 +384,10 @@ builds. External apps retain their own logging levels.
 
 The default firmware catalog uses flash and does not require a resident heap
 index. A FAP's language packs increase its SD package size while the
-non-loadable section stays out of its execution memory. The lookup index
+non-loadable section stays out of its execution memory. The loader reads fast
+ELF relocations through a 128-byte buffer. This leaves the relocation
+tables on the card while it allocates RAM for the app's code and data.
+The FAP/FAL binary format is unchanged. The lookup index
 uses a deliberately sparse hash table, trading inexpensive SD storage for
 bounded random lookup without an in-RAM index.
 

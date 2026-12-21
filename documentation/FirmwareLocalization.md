@@ -83,6 +83,10 @@ change-notification details.
   Check the first row, last visible row, and selection after scrolling.
   Leave at least two clear pixels beneath an icon before its caption.
   Check these gaps against an unscaled screenshot from the emulator.
+- Use `elements_button_bounded()` for custom rows with multiple soft keys.
+  Budget the label, icon, and frame together and leave a gap between
+  adjacent buttons. Any text that exceeds the budget scrolls through
+  complete glyphs.
 - Give text next to artwork its own column. Measure across that column
   after reserving the picture, the gutter and the screen margin. Use a
   separate baseline for each status line. Test the first and last

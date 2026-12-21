@@ -78,7 +78,7 @@ static void dialog_ex_view_draw_callback(Canvas* canvas, void* _model) {
                              *gui_localized_text_get(&model->center_text) ||
                              *gui_localized_text_get(&model->right_text);
     int32_t bottom = canvas_height(canvas);
-    if(has_buttons) bottom -= MAX(12u, canvas_current_font_height(canvas) + 1) + 1;
+    if(has_buttons) bottom -= MAX(12u, canvas_current_font_height(canvas) + 2) + 1;
 
     canvas_set_font(canvas, model->header_font);
     const char* header = gui_localized_text_get(&model->header.text);

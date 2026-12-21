@@ -679,7 +679,10 @@ int32_t gui_srv(void* p) {
 
     while(1) {
         // Only visible text that needs scrolling requests periodic redraws.
-        uint32_t timeout = gui->text_scrolling ? furi_ms_to_ticks(ELEMENTS_TEXT_SCROLL_PERIOD_MS) :
+        uint32_t scroll_period_ms = momentum_settings.scroll_marquee ?
+                                        ELEMENTS_TEXT_SCROLL_MARQUEE_PERIOD_MS :
+                                        ELEMENTS_TEXT_SCROLL_PERIOD_MS;
+        uint32_t timeout = gui->text_scrolling ? furi_ms_to_ticks(scroll_period_ms) :
                                                  FuriWaitForever;
         uint32_t flags = furi_thread_flags_wait(GUI_THREAD_FLAG_ALL, FuriFlagWaitAny, timeout);
         if(flags == FuriFlagErrorTimeout) flags = GUI_THREAD_FLAG_DRAW;

@@ -172,11 +172,12 @@ void elements_button_bounded(Canvas* canvas, const char* text, Align alignment, 
 
     const size_t text_width = MIN(canvas_string_width(canvas, text), width - body_margin - edges);
     const int32_t body_width = text_width + body_margin;
-    const int32_t height = MAX(12u, canvas_current_font_height(canvas) + 1);
+    const int32_t descender = MAX(2u, canvas_current_font_descender(canvas));
+    const int32_t height = MAX(12u, canvas_current_font_height(canvas) + 2);
     const int32_t y = canvas_height(canvas);
     const int32_t right_edge = canvas_width(canvas) - body_width;
     const int32_t x = center ? right_edge / 2 : (right ? right_edge : 0);
-    const int32_t baseline = y - MAX(2u, canvas_current_font_descender(canvas));
+    const int32_t baseline = y - descender - 1;
 
     canvas_draw_box(canvas, x, y - height, body_width, height);
     for(int32_t edge = 0; edge < 3; edge++) {
@@ -191,7 +192,8 @@ void elements_button_bounded(Canvas* canvas, const char* text, Align alignment, 
 
     canvas_invert_color(canvas);
     const int32_t icon_x = right ? x + body_width - padding - icon->width : x + padding;
-    canvas_draw_icon(canvas, icon_x, baseline - icon->height, icon);
+    const int32_t icon_y = y - height + (height - (int32_t)icon->height + 1) / 2;
+    canvas_draw_icon(canvas, icon_x, icon_y, icon);
     elements_draw_scroll_text(
         canvas,
         x + padding + (right ? 0 : icon_space),
@@ -216,13 +218,14 @@ void elements_button_up(Canvas* canvas, const char* str) {
 
     const Icon* icon = &I_ButtonUp_7x4;
 
-    const size_t button_height = MAX(12u, canvas_current_font_height(canvas) + 1);
-    const size_t vertical_offset = MAX(2u, canvas_current_font_descender(canvas));
+    const size_t button_height = MAX(12u, canvas_current_font_height(canvas) + 2);
+    const size_t vertical_offset = MAX(2u, canvas_current_font_descender(canvas)) + 1;
     const size_t horizontal_offset = 3;
     const size_t string_width = canvas_string_width(canvas, str);
     const int32_t icon_h_offset = 3;
     const int32_t icon_width_with_offset = icon_get_width(icon) + icon_h_offset;
-    const int32_t icon_v_offset = icon_get_height(icon) + (int32_t)vertical_offset;
+    const int32_t icon_v_offset =
+        (int32_t)button_height - ((int32_t)button_height - (int32_t)icon_get_height(icon)) / 2;
     const size_t button_width = string_width + horizontal_offset * 2 + icon_width_with_offset;
 
     const int32_t x = 0;
@@ -248,13 +251,14 @@ void elements_button_down(Canvas* canvas, const char* str) {
 
     const Icon* icon = &I_ButtonDown_7x4;
 
-    const size_t button_height = MAX(12u, canvas_current_font_height(canvas) + 1);
-    const size_t vertical_offset = MAX(2u, canvas_current_font_descender(canvas));
+    const size_t button_height = MAX(12u, canvas_current_font_height(canvas) + 2);
+    const size_t vertical_offset = MAX(2u, canvas_current_font_descender(canvas)) + 1;
     const size_t horizontal_offset = 3;
     const size_t string_width = canvas_string_width(canvas, str);
     const int32_t icon_h_offset = 3;
     const int32_t icon_width_with_offset = icon_get_width(icon) + icon_h_offset;
-    const int32_t icon_v_offset = icon_get_height(icon) + vertical_offset + 1;
+    const int32_t icon_v_offset =
+        (int32_t)button_height - ((int32_t)button_height - (int32_t)icon_get_height(icon)) / 2;
     const size_t button_width = string_width + horizontal_offset * 2 + icon_width_with_offset;
 
     const int32_t x = canvas_width(canvas);
@@ -731,6 +735,44 @@ void elements_string_fit_width(Canvas* canvas, FuriString* string, size_t width)
     furi_string_cat(string, L10N(CommonEllipsis));
 }
 
+static void elements_draw_span_clipped(
+    Canvas* canvas,
+    int32_t draw_x,
+    int32_t y,
+    int32_t clip_x,
+    size_t width,
+    const char* text,
+    const char* end) {
+    const int32_t clip_right = clip_x + (int32_t)width;
+    const int32_t abs_x0 = MAX(0, clip_x + (int32_t)canvas->offset_x);
+    const int32_t abs_x1 =
+        MIN((int32_t)u8g2_GetDisplayWidth(&canvas->fb), clip_right + (int32_t)canvas->offset_x);
+    if(abs_x0 >= abs_x1) return;
+
+    const u8g2_uint_t old_x0 = canvas->fb.clip_x0;
+    const u8g2_uint_t old_y0 = canvas->fb.clip_y0;
+    const u8g2_uint_t old_x1 = canvas->fb.clip_x1;
+    const u8g2_uint_t old_y1 = canvas->fb.clip_y1;
+    u8g2_SetClipWindow(
+        &canvas->fb,
+        (u8g2_uint_t)abs_x0,
+        old_y0,
+        (u8g2_uint_t)abs_x1,
+        old_y1);
+
+    int32_t cursor_x = draw_x;
+    while(text < end && cursor_x < clip_right) {
+        uint32_t codepoint = utf8_next(&text);
+        size_t advance = canvas_codepoint_width(canvas, codepoint);
+        if(cursor_x + (int32_t)advance > clip_x) {
+            canvas_draw_codepoint(canvas, cursor_x, y, codepoint);
+        }
+        cursor_x += (int32_t)advance;
+    }
+
+    u8g2_SetClipWindow(&canvas->fb, old_x0, old_y0, old_x1, old_y1);
+}
+
 void elements_draw_scroll_text(
     Canvas* canvas,
     int32_t x,
@@ -740,16 +782,48 @@ void elements_draw_scroll_text(
     const char* text,
     size_t scroll) {
     if(!width || !text || !*text) return;
-    if(canvas_string_width(canvas, text) <= width) {
+    const size_t text_px = canvas_string_width(canvas, text);
+    if(text_px <= width) {
         canvas_draw_str_aligned(canvas, x, y, horizontal, AlignBottom, text);
         return;
     }
 
     if(horizontal == AlignCenter) x -= width / 2;
     if(horizontal == AlignRight) x -= width;
-    if(scroll == ELEMENTS_TEXT_SCROLL_AUTO) scroll = elements_text_scroll_step(canvas);
 
     const char* end = text + strlen(text);
+    if(momentum_settings.scroll_marquee) {
+        const size_t cycle_px = text_px + ELEMENTS_TEXT_SCROLL_MARQUEE_GAP_PX;
+        size_t px_offset = 0;
+        if(scroll == ELEMENTS_TEXT_SCROLL_AUTO) {
+            canvas->text_scrolling = true;
+            const size_t ticks = (furi_get_tick() - canvas->text_scroll_started) /
+                                 furi_ms_to_ticks(ELEMENTS_TEXT_SCROLL_MARQUEE_PERIOD_MS);
+            const size_t pos = ticks % (ELEMENTS_TEXT_SCROLL_MARQUEE_HOLD + cycle_px);
+            if(pos > ELEMENTS_TEXT_SCROLL_MARQUEE_HOLD) {
+                px_offset = pos - ELEMENTS_TEXT_SCROLL_MARQUEE_HOLD;
+            }
+        } else if(scroll > 0) {
+            const size_t step_px = 4;
+            const size_t hold = 3;
+            const size_t cycle_steps = (cycle_px + step_px - 1) / step_px;
+            const size_t pos = scroll % (hold + cycle_steps);
+            if(pos > hold) {
+                px_offset = (pos - hold) * step_px;
+            }
+        }
+
+        const int32_t first_x = x - (int32_t)px_offset;
+        elements_draw_span_clipped(canvas, first_x, y, x, width, text, end);
+        const int32_t second_x = first_x + (int32_t)cycle_px;
+        if(second_x < x + (int32_t)width) {
+            elements_draw_span_clipped(canvas, second_x, y, x, width, text, end);
+        }
+        return;
+    }
+
+    if(scroll == ELEMENTS_TEXT_SCROLL_AUTO) scroll = elements_text_scroll_step(canvas);
+
     const size_t hold = 3;
     if(scroll >= hold) {
         const char* suffix = end;
@@ -766,11 +840,9 @@ void elements_draw_scroll_text(
         size_t distance = 0;
         for(const char* cursor = text; cursor < suffix; distance++)
             utf8_next(&cursor);
-        const bool bounce = momentum_settings.scroll_marquee;
-        size_t step = scroll % (distance + 2 * hold + (bounce ? distance : 0));
+        size_t step = scroll % (distance + 2 * hold);
         step -= MIN(step, hold);
         size_t skip = MIN(step, distance);
-        if(bounce && step > distance + hold) skip -= step - distance - hold;
         while(skip-- && text < end)
             utf8_next(&text);
     }

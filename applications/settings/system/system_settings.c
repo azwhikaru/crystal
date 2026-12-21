@@ -4,10 +4,12 @@
 #include <locale/locale.h>
 #include <dialogs/dialogs.h>
 #include <locale/locale_strings.h>
+#include <momentum/settings.h>
 
 enum VarItemListIndex {
     VarItemListIndexLanguage,
     VarItemListIndexHandOrient,
+    VarItemListIndexTextScroll,
     VarItemListIndexUnits,
     VarItemListIndexTimeFormat,
     VarItemListIndexDateFormat,
@@ -199,6 +201,18 @@ static void hand_orient_changed(VariableItem* item) {
     } else {
         furi_hal_rtc_reset_flag(FuriHalRtcFlagHandOrient);
     }
+}
+
+const LocaleResource text_scroll_mode[] = {
+    L10N_REF(SystemScrollStandard),
+    L10N_REF(SystemScrollLed),
+};
+
+static void text_scroll_changed(VariableItem* item) {
+    uint8_t index = variable_item_get_current_value_index(item);
+    variable_item_set_current_value_ref(item, text_scroll_mode[index]);
+    momentum_settings.scroll_marquee = (index != 0);
+    momentum_settings_save();
 }
 
 const LocaleResource sleep_method[] = {
@@ -437,6 +451,16 @@ SystemSettings* system_settings_alloc(void) {
     value_index = furi_hal_rtc_is_flag_set(FuriHalRtcFlagHandOrient) ? 1 : 0;
     variable_item_set_current_value_index(item, value_index);
     variable_item_set_current_value_ref(item, hand_mode[value_index]);
+
+    item = variable_item_list_add_ref(
+        app->var_item_list,
+        L10N_REF(SystemTextScroll),
+        COUNT_OF(text_scroll_mode),
+        text_scroll_changed,
+        app);
+    value_index = momentum_settings.scroll_marquee ? 1 : 0;
+    variable_item_set_current_value_index(item, value_index);
+    variable_item_set_current_value_ref(item, text_scroll_mode[value_index]);
 
     item = variable_item_list_add_ref(app->var_item_list, L10N_REF(SystemUnits),
         COUNT_OF(measurement_units_text),

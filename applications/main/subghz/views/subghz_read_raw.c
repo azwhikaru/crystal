@@ -289,10 +289,10 @@ static void subghz_read_raw_draw(Canvas* canvas, SubGhzReadRAWModel* model) {
         break;
     case SubGhzReadRAWStatusLoadKeyIDLE:
         if(!model->raw_send_only) {
-            elements_button_left(canvas, L10N(SubghzNew));
-            elements_button_right(canvas, L10N(CommonMore));
+            elements_button_bounded(canvas, L10N(SubghzNew), AlignLeft, 41);
+            elements_button_bounded(canvas, L10N(CommonMore), AlignRight, 41);
         }
-        elements_button_center(canvas, L10N(CommonSend));
+        elements_button_bounded(canvas, L10N(CommonSend), AlignCenter, 42);
         break;
 
     case SubGhzReadRAWStatusTX:
@@ -304,8 +304,8 @@ static void subghz_read_raw_draw(Canvas* canvas, SubGhzReadRAWModel* model) {
         break;
 
     case SubGhzReadRAWStatusStart:
-        elements_button_left(canvas, L10N(CommonConfig));
-        elements_button_center(canvas, L10N(SubghzREC));
+        elements_button_bounded(canvas, L10N(CommonConfig), AlignLeft, 50);
+        elements_button_bounded(canvas, L10N(SubghzREC), AlignCenter, 42);
         break;
 
     default:

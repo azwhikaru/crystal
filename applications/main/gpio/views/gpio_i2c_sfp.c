@@ -34,8 +34,8 @@ static void gpio_i2c_sfp_draw_line(
     int32_t x,
     int32_t baseline,
     size_t width) {
-    elements_string_fit_width(canvas, line, width);
-    canvas_draw_str(canvas, x, baseline, furi_string_get_cstr(line));
+    elements_draw_fitted_text(
+        canvas, x, baseline, AlignLeft, AlignBottom, width, furi_string_get_cstr(line));
 }
 
 static void gpio_i2c_sfp_draw_callback(Canvas* canvas, void* _model) {

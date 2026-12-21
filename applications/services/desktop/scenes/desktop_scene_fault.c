@@ -19,12 +19,12 @@ void desktop_scene_fault_on_enter(void* context) {
         popup,
         L10N_REF(DesktopFlipperCrashedAndWasRebooted),
         64,
-        14 + STATUS_BAR_Y_SHIFT,
+        4 + STATUS_BAR_Y_SHIFT,
         AlignCenter,
-        AlignCenter);
+        AlignTop);
 
     char* message = (char*)furi_hal_rtc_get_fault_data();
-    popup_set_text(popup, message, 64, 37 + STATUS_BAR_Y_SHIFT, AlignCenter, AlignCenter);
+    popup_set_text(popup, message, 64, 33 + STATUS_BAR_Y_SHIFT, AlignCenter, AlignTop);
     popup_set_callback(popup, desktop_scene_fault_callback);
 
     view_dispatcher_switch_to_view(desktop->view_dispatcher, DesktopViewIdPopup);

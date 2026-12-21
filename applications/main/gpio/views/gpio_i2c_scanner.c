@@ -26,24 +26,19 @@ static void gpio_i2c_scanner_draw_callback(Canvas* canvas, void* _model) {
     elements_button_center(canvas, L10N(GpioStartScan));
     canvas_draw_line(canvas, 2, 13, 125, 13);
 
-    furi_string_set_str(line, L10N(GpioScanTitle));
-    elements_string_fit_width(canvas, line, 66);
-    canvas_draw_str(canvas, 2, 11, furi_string_get_cstr(line));
+    elements_draw_fitted_text(canvas, 2, 11, AlignLeft, AlignBottom, 66, L10N(GpioScanTitle));
     furi_string_printf(line, L10N(GpioScanDeviceCount), model->items);
-    elements_string_fit_width(canvas, line, 56);
-    canvas_draw_str_aligned(
-        canvas, 126, 11, AlignRight, AlignBottom, furi_string_get_cstr(line));
+    elements_draw_fitted_text(
+        canvas, 126, 11, AlignRight, AlignBottom, 56, furi_string_get_cstr(line));
 
     furi_string_printf(line, "%s %u", L10N(GpioSDA), 15u);
-    elements_string_fit_width(canvas, line, 43);
-    canvas_draw_str(canvas, 3, 25, furi_string_get_cstr(line));
+    elements_draw_fitted_text(
+        canvas, 3, 25, AlignLeft, AlignBottom, 43, furi_string_get_cstr(line));
     furi_string_printf(line, "%s %u", L10N(GpioSCL), 16u);
-    elements_string_fit_width(canvas, line, 43);
-    canvas_draw_str(canvas, 3, 39, furi_string_get_cstr(line));
+    elements_draw_fitted_text(
+        canvas, 3, 39, AlignLeft, AlignBottom, 43, furi_string_get_cstr(line));
 
-    furi_string_set_str(line, L10N(GpioScanAddresses));
-    elements_string_fit_width(canvas, line, 76);
-    canvas_draw_str(canvas, 49, 25, furi_string_get_cstr(line));
+    elements_draw_fitted_text(canvas, 49, 25, AlignLeft, AlignBottom, 76, L10N(GpioScanAddresses));
 
     canvas_set_font(canvas, FontBatteryPercent);
     const size_t shown = MIN(model->items, 9u);

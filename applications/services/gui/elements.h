@@ -251,6 +251,22 @@ void elements_bubble_str(
  */
 void elements_string_fit_width(Canvas* canvas, FuriString* string, size_t width);
 
+/** Draw a UTF-8 line inside a region measured in pixels.
+ *
+ * The alignment sets how x anchors the region. AlignBottom uses y as the
+ * baseline. AlignTop and AlignCenter place the line using the active font
+ * ascent. Overflow scrolls through complete characters using the GUI refresh
+ * timer. The call borrows text only for the duration of drawing.
+ */
+void elements_draw_fitted_text(
+    Canvas* canvas,
+    int32_t x,
+    int32_t y,
+    Align horizontal,
+    Align vertical,
+    size_t width,
+    const char* text);
+
 /** Draw scrollable text line
  *
  * @param      canvas    The canvas

@@ -16,16 +16,6 @@ void elements_draw_scroll_text(
     const char* text,
     size_t scroll);
 
-/** Draw a single aligned line and animate it when it exceeds its width. */
-void elements_draw_fitted_text(
-    Canvas* canvas,
-    int32_t x,
-    int32_t y,
-    Align horizontal,
-    Align vertical,
-    size_t width,
-    const char* text);
-
 /** Draw a bottom soft key while reserving its icon and tapered edges. */
 void elements_button_bounded(Canvas* canvas, const char* text, Align alignment, size_t width);
 

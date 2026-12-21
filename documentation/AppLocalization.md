@@ -163,13 +163,22 @@ generated `files/locales/` directory goes into the package.
 
 Pass the complete UTF-8 label to menus and widgets so the shared controls
 can reveal overflow. Focus a list item to read the rest of a long label.
-With custom rendering, reserve space for icons and pass the remaining
-pixel width to `elements_scrollable_text_line()` or its centered variant.
-Use `ELEMENTS_TEXT_SCROLL_AUTO` for automatic scrolling in a GUI view.
-The legacy ellipsis argument is retained in the SDK signature. Check
-SDK exports before calling a firmware-internal drawing helper from a FAP.
-Use a reusable `FuriString` for several immediate draw calls when a busy
-view repeatedly formats small values.
+Use `elements_draw_fitted_text()` with SDK 87.5 or later for a
+custom single-line label. Reserve a pixel rectangle for the label
+after allocating space for icons, neighboring fields, and scrollbars.
+The helper consumes UTF-8 text during the call and scrolls overflow on
+the shared GUI timer. It requires no temporary string allocation.
+
+```c
+canvas_set_font(canvas, FontSecondary);
+elements_draw_fitted_text(canvas, 4, 3, AlignLeft, AlignTop, 78, L10N(Title));
+elements_draw_fitted_text(canvas, 124, 3, AlignRight, AlignTop, 36, value);
+```
+
+Older SDKs expose `elements_scrollable_text_line()` and its centered
+variant. Pass `ELEMENTS_TEXT_SCROLL_AUTO` to enable the same scrolling
+behavior. Reuse a `FuriString` for those APIs when drawing formatted
+values. The ellipsis argument is reserved for compatibility.
 
 Keep names embedded in artwork and data tables in the app's catalog.
 The Resistance Calculator draws its readout labels and color names around

@@ -6,9 +6,9 @@
 | --- | --- |
 | Firmware branch | fork/momentum-mntm-012 |
 | Momentum base | mntm-012 at e1784e741 |
-| Emulator release | mntm-012-i18n-ui-r30 at 7c2a94eb4 |
+| Emulator release | mntm-012-i18n-ui-r31 at e4e73c3e3 |
 | Target and SDK | F7, API 87.4 |
-| Momentum Apps | 0555ee41704cc473dfc38f9c5fe0c354f29a33e4 on fork/i18n-mntm-012 |
+| Momentum Apps | f306299f8067bf9b9392e16a6440023b9a7bcc37 on fork/i18n-mntm-012 |
 | Momentum Apps base | 85b0cdb4e7dec08d16db6ceea3ec3fc5078bedb4 |
 
 The work began on Official 1.5.1 and was ported to Momentum. The private
@@ -38,6 +38,11 @@ Quadrastic uses localized text for its menus, credits, and results.
 Heap Defence renders a translated title over its result animation.
 Arkanoid gives its score a dedicated area and updates ball movement
 independently of drawing. Game of Life fills the field before its first draw.
+Release r31 adds Yatzee and IconEdit. Yatzee presents score categories on a
+dedicated list. IconEdit fits its drawing commands, help, dimensions, and
+export dialogs within the LCD. The browser reads translated names packaged
+with all 59 localized Momentum FAPs before loading their code.
+The compact built-in Zpix records preserve the original glyph metrics and pixels.
 
 ## Build and open in FlipperEmu
 
@@ -46,15 +51,15 @@ For a fresh checkout, use the
 In the firmware checkout, build the tag with its pinned submodules.
 
 ```sh
-git switch --detach mntm-012-i18n-ui-r30
+git switch --detach mntm-012-i18n-ui-r31
 python3 scripts/check_locale.py
 FBT_NO_SYNC=1 ./fbt -j8 DEBUG=0 COMPACT=1 updater_package sdk_tree
 python3 scripts/audit_release_locales.py \
-  dist/f7-C/flipper-z-f7-update-mntm-012-i18n-ui-r30.tgz /tmp/app-locales-r30.json
+  dist/f7-C/flipper-z-f7-update-mntm-012-i18n-ui-r31.tgz /tmp/app-locales-r31.json
 ```
 
 The Windows release is in
-`C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r30`.
+`C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r31`.
 It contains the full DFU, update archive, SDK, 64 MiB FAT32 `sd.img`,
 and `SHA256SUMS.txt`. The clean image was verified against all
 2,152 files in the update resources and booted with its matching DFU.
@@ -64,18 +69,18 @@ the Windows Flipper workspace.
 
 ```powershell
 $emu = (Resolve-Path '.\FlipperZeroEmu-Windows-0.2.0-x64').Path
-$release = (Resolve-Path '.\dist\f7-C\emu-mntm-012-i18n-ui-r30').Path
+$release = (Resolve-Path '.\dist\f7-C\emu-mntm-012-i18n-ui-r31').Path
 $device = 'i18n-handoff'
 New-Item -ItemType Directory -Path "$emu\devices\$device" -ErrorAction Stop
 Copy-Item -LiteralPath "$release\sd.img" -Destination "$emu\devices\$device\sd.img"
-& "$emu\FlipperEmu.cmd" -d $device run -f "$release\flipper-z-f7-full-mntm-012-i18n-ui-r30.dfu"
+& "$emu\FlipperEmu.cmd" -d $device run -f "$release\flipper-z-f7-full-mntm-012-i18n-ui-r31.dfu"
 ```
 
 For an existing profile, back up flash and the card, stage the changed
 release files on a copy of its card, and verify the booted commit and
-card mount. The default profile runs r30 with its existing 512 MiB card.
-The staged update verified 25 changed release files and preserved 2,389
-other files byte-for-byte. The installed Quadrastic title and play hint
+card mount. The default profile runs r31 with its existing 512 MiB card.
+The staged update verified 85 changed release files and preserved 2,336
+other files byte-for-byte. The installed Yatzee title and button guide
 displayed Simplified Chinese.
 See `verification/default-firmware.txt`, `verification/default-sd-sync.txt`,
 `verification/default-backup-path.txt`, and `verification/default-screen.txt`
@@ -114,7 +119,7 @@ font pipeline, cache, and upstream integration.
 
 The archive contains 258 FAPs and 116 FALs. The audit matched the packages
 to their manifests and verified their declared locale packs. A total of
-57 of 234 Momentum Apps FAPs ship Simplified Chinese. Arkanoid, Game of
+59 of 234 Momentum Apps FAPs ship Simplified Chinese. Arkanoid, Game of
 Life, Paint, Pong, and WAV Player have reviewed language-neutral controls.
 The remaining packages still need translation or evidence for their text
 and interaction states.
@@ -128,19 +133,30 @@ paddle boundaries, and a normal exit. Game of Life reaches successive
 visible generations. A disposable Quadrastic fixture verified the result
 screen at a score of 4,294,967,295. The fixture is absent from the release.
 
-The inventory contains 69 packages with bilingual evidence and 75 with
+On r31, the production Yatzee package was exercised through its help,
+dice, roll limit, category selection, and score record. The production
+IconEdit package was exercised through its tabs, drawing tools, duplicate
+frame, frame rate, help, credits, dimensions, and PNG export confirmation.
+The launcher displayed a translated package name and the original name
+of an older package in the same list. Physical USB receipt and unusual
+input files still need coverage.
+
+The inventory contains 70 packages with bilingual evidence and 75 with
 interaction evidence for the states listed in the table. It carries
-78 packages with byte-matched evidence from the preceding release. The
-shared renderer and both SD font assets are unchanged from r29.
+24 packages with byte-matched evidence from the preceding release.
+It also retains in-app evidence for 56 packages whose ELF code and existing
+catalog entries match r30 after the display-name update. Both SD font files
+match r30. The built-in table was decoded and compared with Zpix for all
+699 firmware glyphs and 292 updater glyphs.
 
 Use `verification/package-inventory.tsv` for package hashes, states,
 and links to current and earlier evidence. Native LCD captures and logs are
 under `verification/expanded-ui`. Replay scripts are under
-`verification/harness`. The source audit lists 6,096 text candidates
+`verification/harness`. The source audit lists 6,071 text candidates
 and 258 potential placement issues. A source candidate requires review
 in the relevant UI context.
 
-The build and audit are under `build/l10n_work/r30`. Air Labyrinth's
+The build and audit are under `build/l10n_work/r31`. Air Labyrinth's
 motion sensor and physical HC-SR04 readings still need hardware coverage.
 The Momentum baseline's manifest validator skips the upstream
 `.cli_gui` and `.f0_mtp` app IDs. The release inventory covers the

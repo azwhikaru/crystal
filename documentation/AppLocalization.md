@@ -194,10 +194,19 @@ fixture that mixes fonts and includes characters with descenders. Keep
 paragraph breaks in the catalog and let the widget measure line breaks.
 
 When upstream stores a label in a bitmap, keep the artwork and draw the
-localized label in its own region. Solitaire renders its title and
-finish prompt over the card buffer. Map packaged names to stable
-resources and display custom filenames as entered. Give a selected
-filename time to scroll from its first glyph through its final glyph.
+localized label in its own region. Minesweeper covers two title
+rectangles shared by every animation frame before drawing the resource.
+Check every frame for artwork under those rectangles. Map packaged
+names to stable resources and display custom filenames as entered.
+Give a selected filename time to scroll from its first glyph through
+its final glyph.
+
+Use a text resource with a field-specific width for each caption.
+Chess uses Zpix for localized status and smaller ASCII for standard
+move notation in separate rows with a clear pixel gutter. Keep fixed
+quantities, units, and move notation readable at their maximum lengths.
+For settings, keep the shared 16-pixel rows and exercise selection
+with both a label and its longest value.
 
 Count glyph advances before dividing a single row into fields. Include
 the actual unit glyph, signs, spaces, and the largest values the control

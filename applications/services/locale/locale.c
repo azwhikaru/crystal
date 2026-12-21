@@ -73,6 +73,7 @@ LocaleResource locale_app_ref(const char* name) {
         L10N_REF(AppNamesFindMy),
         L10N_REF(AppNamesExpansionModules),
         L10N_REF(AppNamesClockAlarm),
+        L10N_REF(AppNamesInput),
         L10N_REF(AppNamesAbout),
         L10N_REF(CommonApps),
         L10N_REF(CommonSettings),

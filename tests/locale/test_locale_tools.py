@@ -108,5 +108,22 @@ class LocaleToolsTest(unittest.TestCase):
                 self.assertEqual(errors, [])
 
 
+    def test_settings_apps_mapped_in_locale_app_ref(self):
+        import json
+        import re
+        en = json.loads(
+            (REPO_ROOT / "applications/services/locale/locales/en-US.json").read_text(encoding="utf-8")
+        )["messages"]
+        lc = (REPO_ROOT / "applications/services/locale/locale.c").read_text(encoding="utf-8")
+        block = lc[lc.index("locale_app_ref") : lc.index("locale_app_text")]
+        mapped = {en[k] for k in re.findall(r"L10N_REF\(([A-Za-z0-9_]+)\)", block) if k in en}
+        for fam in sorted((REPO_ROOT / "applications/settings").rglob("application.fam")):
+            txt = fam.read_text(encoding="utf-8", errors="replace")
+            if "FlipperAppType.SETTINGS" not in txt:
+                continue
+            m = re.search(r'name\s*=\s*"([^"]+)"', txt)
+            self.assertIsNotNone(m, f"Missing name in {fam}")
+            self.assertIn(m.group(1), mapped, f"Settings app {m.group(1)!r} ({fam}) not mapped in locale_app_ref()")
+
 if __name__ == "__main__":
     unittest.main()

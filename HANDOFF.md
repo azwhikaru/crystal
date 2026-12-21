@@ -1,6 +1,45 @@
 # Momentum localization handoff
 
-**Current checkpoint** · 2026-12-21 · `mntm-012-i18n-ui-r39b`
+**Current checkpoint** · 2026-12-21 · `mntm-012-i18n-ui-r40`
+
+## r40 release (FusionPixel12 & localization hardening)
+
+| Item | Pin |
+| --- | --- |
+| Firmware | `aee19e7947e2d95f863abaff1e0e91a52ea33bf0` (built from `8e844d84` + working tree committed here) |
+| Momentum Apps | `ace01d1e473fdc4c87bf9c47296543e09126c6ad` (unchanged) |
+| Target and SDK | F7, API 87.7 |
+| Debian WSL artifacts | `dist/f7-C` (`*-mntm-012-i18n-ui-r40.*`) |
+| Windows emulator artifacts | `C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r40` |
+
+This checkpoint replaces the proprietary, metric-anomalous `Zpix.bdf` with the
+cleaned SIL OFL 1.1 / MIT `FusionPixel12.bdf` (derived from Fusion Pixel 12px
+Mono `zh_hans` v2026.11.10; 37,935 glyphs; strict 12×12 cell with ascent 10,
+descent 2, `x_offset >= 0`; 6 out-of-bounds glyphs removed; `U+2212` added as an
+alias copy of `U+002D`). Built-in glyph packing adds lossless tight-bbox
+cropping, auto modal `DEFAULT_METRICS`, and trims unused `0xA0..0xFF` and
+`EXTRA_CHARACTERS` from flash (all 37,935 glyphs remain on SD).
+
+Hardening fixes cover `locale_pack`, `locale_resource`, `locale.c`, `zpix.c`,
+`utf8.c`, `text_box.c`, `elements.c`, `scripts/locale_resources.py`,
+`scripts/locale_pack.py`, and a new `BORROWING_UI_APIS` static guard in
+`scripts/check_locale.py`.
+
+### Sizes and automated verification
+
+- `firmware.bin`: 879,236 / 880,640 bytes (1,404 B free; +1,064 B vs r39b)
+- `firmware.dfu`: 879,545 / 880,640 bytes (1,095 B free under C2 radio boundary; vs r39b's 31 B)
+- `updater.bin`: 129,237 / 131,072 bytes (1,835 B free; -44 B vs r39b)
+- 64 MiB FAT32 `sd.img`: 2,155 release files verified byte-for-byte, 28,343 KiB free
+- Python tooling unit tests (BCP 47 singleton casing, `.fapnames` > 8192 B, cyclic include, duplicate JSON key, format/style mismatch, probe doubling): passed
+- Host C unit tests (Cygwin GCC 12.4.0 `-Wall -Wextra -Werror -fstack-protector-strong`; ASan/UBSan libs unavailable on Cygwin): 245 assertions + 3 dual-slot boot recovery modes + 15 C-vs-Python format signature parity vectors passed
+- `scripts/check_locale.py`: 584 firmware resources, 300 independent catalogs, `BORROWING_UI_APIS` guard (4/4 synthetic self-test): passed
+- `scripts/audit_release_locales.py` (baseline `r39b` `layout-final.json`): 259 FAPs, 116 FALs, 235 external FAPs (230 with `zh-CN` pack), 0 candidates, 0 `edge_overflow`, 0 `exceeds_area`
+- FlipperEmu disposable profile (`r40-verify-disposable`, cleaned after test; `default` left untouched on `r39b`): booted cleanly with zero `[CRASH]`, SD mounted (FAT32 64,000 KiB total / 28,160 KiB free). Native 128×64 screenshots verified `FusionPixel12` in `zh-CN` (System Settings, Sub-GHz RAW menu, GPIO menu), `en-US` (Sub-GHz RAW menu, `example_locale.fap`), `fr-FR` (`example_locale.fap`: `Langues`, `Bonjour !`, `Fallback label`, `Langue : fr-FR`), Fault A (corrupted `/ext/locales/fr-FR.l10n` handled gracefully with zero crash in both `example_locale` and Archive Info `Back`), and Fault B (deleted `/ext/apps_assets/example_locale/locales/en-US.l10n` auto-restored on relaunch). Note: `11-archive-info-fr.png` stayed on `Browser` due to button timing, so the French `Retour` system button remains verified from `r39b`; `09`/`09b` captured `<English>` before the language row updated visually, though `10-example-fr.png` confirmed `fr-FR` activation.
+
+## r39b release (prior default installation)
+
+**Prior checkpoint** · 2026-12-21 · `mntm-012-i18n-ui-r39b`
 
 ## r39b release
 

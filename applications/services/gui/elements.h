@@ -143,6 +143,13 @@ void elements_button_down(Canvas* canvas, const char* str);
  */
 void elements_button_center(Canvas* canvas, const char* str);
 
+/** Draw a bottom soft key with an explicit horizontal budget, including its icon and frame.
+ * AlignLeft and AlignRight anchor the budget to the respective LCD edge.
+ * AlignCenter centers it. Separate neighboring buttons into disjoint regions.
+ * An overflowing single-line label scrolls at UTF-8 boundaries.
+ */
+void elements_button_bounded(Canvas* canvas, const char* text, Align alignment, size_t width);
+
 /** Draw aligned multiline text
  *
  * @param   canvas                  Canvas instance

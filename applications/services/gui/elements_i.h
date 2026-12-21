@@ -17,7 +17,6 @@ void elements_draw_scroll_text(
     size_t scroll);
 
 /** Draw a bottom soft key while reserving its icon and tapered edges. */
-void elements_button_bounded(Canvas* canvas, const char* text, Align alignment, size_t width);
 
 /** Draw aligned lines through the last complete row before bottom, exclusive. */
 void elements_multiline_text_bounded(

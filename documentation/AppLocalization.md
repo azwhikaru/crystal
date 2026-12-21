@@ -175,6 +175,15 @@ elements_draw_fitted_text(canvas, 4, 3, AlignLeft, AlignTop, 78, L10N(Title));
 elements_draw_fitted_text(canvas, 124, 3, AlignRight, AlignTop, 36, value);
 ```
 
+Use `elements_button_bounded()` with SDK 87.6 or later when a row has
+multiple soft keys. Include the directional icon and frame in each width
+budget. Give neighboring buttons disjoint regions.
+
+The GUI timer handles views and viewports. A screen using
+`gui_direct_draw_acquire()` has its own drawing loop and must redraw
+for scrolling to advance. A standard viewport can participate in
+the shared timer.
+
 Older SDKs expose `elements_scrollable_text_line()` and its centered
 variant. Pass `ELEMENTS_TEXT_SCROLL_AUTO` to enable the same scrolling
 behavior. Reuse a `FuriString` for those APIs when drawing formatted

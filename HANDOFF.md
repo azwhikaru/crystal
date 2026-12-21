@@ -1,3 +1,46 @@
+# Flipper Momentum Localization Handoff (`r41` — `5dd7bd9c`)
+
+## Current Release & Git State
+- **Branch**: `fork/momentum-mntm-012` (local only, no remote; never push)
+- **Main Commit / Tag**: `5dd7bd9c` (local tag `mntm-012-i18n-ui-r41`), API **`87.8`**
+- **Submodule (`applications/external`)**: `17c72b42` on `fork/i18n-mntm-012`
+- **Legacy font naming cleanup**: Zero legacy font references remain in either main repo or submodule. Internal files renamed to `unicode_font.{h,c}` and `scripts/generate_unicode_font.py`; compact sorted binary-search SD index uses **`UFN2`** magic (`606,972 B`, 37,935 glyphs).
+
+## Key `r41` Optimizations & Budgets
+- **Flash headroom**:
+  - `firmware.dfu`: **`877,705 / 880,640 B`** (**+2,935 B free**, up from +151 B; **+2,784 B reclaimed**)
+  - `firmware.bin`: **`877,396 / 880,640 B`** (**+3,244 B free**)
+  - `updater.bin`: **`127,557 / 131,072 B`** (**+3,515 B free**, up from +1,811 B; **+1,704 B reclaimed**)
+  - Achieved by removing dead `u8g2_font_haxrcorp4089_tr` (`-956 B`) and compressing built-in glyphs with **Block-of-8 + 4-bit Row-XOR canonical Huffman** (`592` firmware glyphs, `40` metrics, `74` blocks, `7,277 B` stream; pixel-for-pixel verified).
+- **Font engine (`applications/services/gui/unicode_font.c`)**:
+  - Upgraded glyph cache to **16-slot LRU** + per-generation `missing_fonts` negative bitmask.
+  - Compact sorted **`UFN2`** binary-search index (`FusionPixel12.idx`: `606,972 B` vs ~2.30 MiB flat table).
+- **Generality & safety APIs (API `87.8`)**:
+  - CLDR plural helper: `LocalePluralCategory`, `locale_plural_category()`, `locale_resource_plural()`, `locale_resource_plural_ex()`.
+  - Safe order-independent placeholder formatter: `locale_format()` (`{0}..{9}`, `{{`/`}}`) with C-vs-Python `format_signature` parity.
+  - Explicit `@warning` lifetime docstrings on all 8 non-copying GUI setter headers.
+- **Permanent test suite (`tests/locale/run_tests.py`)**:
+  - `scripts/check_locale.py`: 584 firmware resources, 300 independent catalogs PASS.
+  - `tests/locale/test_locale_tools.py`: 5/5 PASS.
+  - Host C (`test_locale_host.c`): **3,848 assertions PASS** (incl. all 592 compressed built-in glyphs pixel-for-pixel), 0 leaks, 0 open handles.
+  - Dual-slot boot recovery: 3/3 PASS.
+  - C-vs-Python `format_signature` parity: 25/25 PASS.
+- **WSL `ccache 4.11.2`**: installed user-space at `~/.local/bin/ccache` (4.0 GB cap, 5,044/5,045 cacheable calls = 99.98%).
+
+## Release Audit & Emulator Installation
+- `scripts/audit_release_locales.py`: 259 FAPs, 116 FALs, 235 external FAPs (230 with `zh-CN`), 0 candidates, 0 errors.
+- Staged release: `C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r41\` (64 MiB `sd.img`: 33,939 KiB free, 2,153 files verified byte-for-byte).
+- FlipperEmu `default` upgraded from `r39b` (`868fea34`, API `87.7`) to **`r41` (`5dd7bd9c`, API `87.8`)**:
+  - 378 changed release files synced, **2,061 user files preserved byte-for-byte**, obsolete legacy `/fonts/` BDF/IDX pair removed, FAT32 FSInfo `483,876 KiB` free.
+  - Verified `info device`, `FAT32`, `FusionPixel12.idx = 606,972 B`, Sub-GHz RAW Chinese UI (`读取` / `读取原始信号` / `已保存` / `手动添加`), Fault B auto-restore, 0 `[CRASH]`.
+  - Cleanly stopped — double-click `Start-FlipperZeroEmu.cmd` to launch immediately.
+
+## Workspace Cleanup
+- WSL: removed stale build dirs, `dist/f7-D`, old backup tar/sha256, and stale artifacts (~5 GB apparent).
+- Windows: kept ONLY `FlipperZeroEmu-Windows-0.2.0-x64\`, `dist\f7-C\emu-mntm-012-i18n-ui-r41\`, `devices\default\` (active runtime files only), and `HANDOFF.md` (**10.17 GB** physical disk reclaimed on `C:`).
+
+---
+
 # Momentum localization handoff
 
 **Current checkpoint** · 2026-12-21 · `mntm-012-i18n-ui-r40`

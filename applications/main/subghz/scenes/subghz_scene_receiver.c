@@ -61,22 +61,9 @@ static void subghz_scene_receiver_update_statusbar(void* context) {
         FuriString* modulation_str = furi_string_alloc();
 
 #ifdef SUBGHZ_EXT_PRESET_NAME
-        if(subghz_history_get_last_index(subghz->history) > 0) {
-            subghz_txrx_get_frequency_and_modulation(
-                subghz->txrx, frequency_str, modulation_str, false);
-        } else {
-            FuriString* temp_str = furi_string_alloc();
-
-            subghz_txrx_get_frequency_and_modulation(subghz->txrx, frequency_str, temp_str, true);
-            furi_string_printf(
-                modulation_str,
-                "%s        Mod: %s",
-                (subghz_txrx_radio_device_get(subghz->txrx) == SubGhzRadioDeviceTypeInternal) ?
-                    "Int" :
-                    "Ext",
-                furi_string_get_cstr(temp_str));
-            furi_string_free(temp_str);
-        }
+        const bool long_preset = subghz_history_get_last_index(subghz->history) == 0;
+        subghz_txrx_get_frequency_and_modulation(
+            subghz->txrx, frequency_str, modulation_str, long_preset);
 #else
         subghz_txrx_get_frequency_and_modulation(
             subghz->txrx, frequency_str, modulation_str, false);

@@ -294,7 +294,10 @@ static void subghz_view_receiver_draw_readout(
         canvas_set_color(canvas, ColorWhite);
         canvas_draw_box(canvas, 52, 0, 76, 12);
         canvas_set_color(canvas, ColorBlack);
-        elements_draw_fitted_text(canvas, 126, 0, AlignRight, AlignTop, 72, preset);
+        const char* radio = model->device_type == SubGhzRadioDeviceTypeInternal ? L10N(SubghzI) :
+                                                                                 L10N(SubghzE);
+        elements_draw_fitted_text(canvas, 54, 0, AlignLeft, AlignTop, 24, radio);
+        elements_draw_fitted_text(canvas, 126, 0, AlignRight, AlignTop, 45, preset);
     } else {
         furi_string_printf(readout, "%s %s", frequency, preset);
     }
@@ -314,7 +317,7 @@ void subghz_view_receiver_draw(Canvas* canvas, SubGhzViewReceiverModel* model) {
     canvas_set_font(canvas, FontSecondary);
 
     if(model->mode == SubGhzViewReceiverModeLive) {
-        elements_button_bounded(canvas, L10N(CommonConfig), AlignLeft, 50);
+        elements_button_bounded(canvas, L10N(SubghzSetup), AlignLeft, 48);
     } else {
         canvas_draw_line(canvas, 2, 52, 125, 52);
         elements_draw_fitted_text(

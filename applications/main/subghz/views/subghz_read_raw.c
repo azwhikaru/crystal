@@ -304,7 +304,7 @@ static void subghz_read_raw_draw(Canvas* canvas, SubGhzReadRAWModel* model) {
         break;
 
     case SubGhzReadRAWStatusStart:
-        elements_button_bounded(canvas, L10N(CommonConfig), AlignLeft, 50);
+        elements_button_bounded(canvas, L10N(SubghzSetup), AlignLeft, 45);
         elements_button_bounded(canvas, L10N(SubghzREC), AlignCenter, 42);
         break;
 

@@ -8,11 +8,13 @@
 
 #define TAG "Elf"
 
-#define ELF_NAME_BUFFER_LEN        32
-#define SECTION_OFFSET(e, n)       ((e)->section_table + (n) * sizeof(Elf32_Shdr))
-#define IS_FLAGS_SET(v, m)         (((v) & (m)) == (m))
-#define RESOLVER_THREAD_YIELD_STEP 30
-#define FAST_RELOCATION_VERSION    1
+#define ELF_NAME_BUFFER_LEN         32
+#define SECTION_OFFSET(e, n)        ((e)->section_table + (n) * sizeof(Elf32_Shdr))
+#define IS_FLAGS_SET(v, m)          (((v) & (m)) == (m))
+#define RESOLVER_THREAD_YIELD_STEP  30
+#define FAST_RELOCATION_VERSION     1
+#define FAST_RELOCATION_HEADER_SIZE 5
+#define FAST_RELOCATION_BUFFER_SIZE 128
 
 // #define ELF_DEBUG_LOG 1
 
@@ -82,7 +84,8 @@ static ELFSection* elf_file_get_or_put_section(ELFFile* elf, const char* name) {
                 .size = 0,
                 .rel_count = 0,
                 .rel_offset = 0,
-                .fast_rel = NULL,
+                .fast_rel_offset = 0,
+                .fast_rel_size = 0,
             });
         section_p = elf_file_get_section(elf, name);
     }
@@ -599,22 +602,18 @@ static SectionTypeInfo elf_preload_section(
         return info;
     }
 
-    // Load fast rel section
+    // Keep relocation tables on the card to avoid allocating them alongside
+    // the code and data they describe.
     if(str_prefix(name, ".fast.rel")) {
-        name = name + strlen(".fast.rel");
-        ELFSection* section_p = elf_file_get_or_put_section(elf, name);
-        section_p->fast_rel = malloc(sizeof(ELFSection));
-
-        info.type = SectionTypeFastRelData;
-        info.result = elf_load_section_data(elf, section_p->fast_rel, section_header);
-
-        if(info.result != ELFLoadSectionResultSuccess) {
-            FURI_LOG_E(TAG, "Error loading section '%s'", name);
-        } else {
-            FURI_LOG_D(TAG, "Loaded fast rel section for '%s'", name);
+        if(section_header->sh_size < FAST_RELOCATION_HEADER_SIZE) {
+            return (SectionTypeInfo){
+                .type = SectionTypeFastRelData, .result = ELFLoadSectionResultError};
         }
-
-        return info;
+        ELFSection* section = elf_file_get_or_put_section(elf, name + strlen(".fast.rel"));
+        section->fast_rel_offset = section_header->sh_offset;
+        section->fast_rel_size = section_header->sh_size;
+        return (SectionTypeInfo){
+            .type = SectionTypeFastRelData, .result = ELFLoadSectionResultSuccess};
     }
 
     // Load symbol table
@@ -685,96 +684,89 @@ static bool elf_file_find_string_by_hash(ELFFile* elf, uint32_t hash, FuriString
     return result;
 }
 
-static bool elf_relocate_fast(ELFFile* elf, ELFSection* s) {
-    UNUSED(elf);
-    const uint8_t* start = s->fast_rel->data;
-    const uint8_t version = *start;
-    bool no_errors = true;
+typedef struct {
+    File* file;
+    size_t remaining;
+    size_t position;
+    size_t length;
+    uint8_t buffer[FAST_RELOCATION_BUFFER_SIZE];
+} ELFFastRelocationReader;
 
-    if(version != FAST_RELOCATION_VERSION) {
-        FURI_LOG_E(TAG, "Unsupported fast relocation version %d", version);
+static bool
+    elf_read_fast_relocation(ELFFastRelocationReader* reader, size_t width, uint32_t* value) {
+    *value = 0;
+    for(size_t i = 0; i < width; i++) {
+        if(reader->position == reader->length) {
+            size_t count = MIN(reader->remaining, sizeof(reader->buffer));
+            if(!count || storage_file_read(reader->file, reader->buffer, count) != count) {
+                return false;
+            }
+            reader->position = 0;
+            reader->length = count;
+            reader->remaining -= count;
+        }
+        *value |= (uint32_t)reader->buffer[reader->position++] << (i * 8);
+    }
+    return true;
+}
+
+static bool elf_relocate_fast(ELFFile* elf, ELFSection* section) {
+    if(!storage_file_seek(elf->fd, section->fast_rel_offset, true)) return false;
+    ELFFastRelocationReader reader = {.file = elf->fd, .remaining = section->fast_rel_size};
+    uint32_t version;
+    uint32_t records;
+    if(!elf_read_fast_relocation(&reader, 1, &version) || version != FAST_RELOCATION_VERSION ||
+       !elf_read_fast_relocation(&reader, 4, &records)) {
         return false;
     }
-    start += 1;
 
-    const uint32_t records_count = *((uint32_t*)start);
-    start += 4;
-    FURI_LOG_D(TAG, "Fast relocation records count: %ld", records_count);
-
-    for(uint32_t i = 0; i < records_count; i++) {
-        bool is_section = (*start & (0x1 << 7)) ? true : false;
-        uint8_t type = *start & 0x7F;
-        start += 1;
-        uint32_t hash_or_section_index = *((uint32_t*)start);
-        start += 4;
-
-        uint32_t section_value = ELF_INVALID_ADDRESS;
-        if(is_section) {
-            section_value = *((uint32_t*)start);
-            start += 4;
+    for(uint32_t i = 0; i < records; i++) {
+        uint32_t flags;
+        uint32_t index;
+        uint32_t section_value = 0;
+        uint32_t offsets;
+        if(!elf_read_fast_relocation(&reader, 1, &flags) ||
+           !elf_read_fast_relocation(&reader, 4, &index) ||
+           ((flags & 0x80) && !elf_read_fast_relocation(&reader, 4, &section_value)) ||
+           !elf_read_fast_relocation(&reader, 4, &offsets)) {
+            return false;
         }
 
-        const uint32_t offsets_count = *((uint32_t*)start);
-        start += 4;
-
-        FURI_LOG_D(
-            TAG,
-            "Fast relocation record %ld: is_section=%d, type=%d, hash_or_section_index=%lX, offsets_count=%ld",
-            i,
-            is_section,
-            type,
-            hash_or_section_index,
-            offsets_count);
-
-        Elf32_Addr address = 0;
-        if(is_section) {
-            ELFSection* symSec = elf_section_of(elf, hash_or_section_index);
-            if(symSec) {
-                address = ((Elf32_Addr)symSec->data) + section_value;
-            }
+        Elf32_Addr address;
+        if(flags & 0x80) {
+            ELFSection* target = elf_section_of(elf, index);
+            if(!target) return false;
+            address = (Elf32_Addr)target->data + section_value;
         } else {
-            address = elf_address_of_by_hash(elf, hash_or_section_index);
+            address = elf_address_of_by_hash(elf, index);
+            if(address == ELF_INVALID_ADDRESS) {
+                FuriString* name = furi_string_alloc();
+                elf_file_find_string_by_hash(elf, index, name);
+                FURI_LOG_E(TAG, "Missing import %08lX %s", index, furi_string_get_cstr(name));
+                furi_string_free(name);
+                return false;
+            }
         }
 
-        if(address == ELF_INVALID_ADDRESS) {
-            FuriString* symbol_name = furi_string_alloc();
-            if(elf_file_find_string_by_hash(elf, hash_or_section_index, symbol_name)) {
-                FURI_LOG_E(
-                    TAG,
-                    "Failed to resolve address for symbol %s (hash %lX)",
-                    furi_string_get_cstr(symbol_name),
-                    hash_or_section_index);
-            } else {
-                FURI_LOG_E(
-                    TAG,
-                    "Failed to resolve address for hash %lX (string not found)",
-                    hash_or_section_index);
-            }
-            furi_string_free(symbol_name);
-
-            no_errors = false;
-            start += 3 * offsets_count;
-        } else {
-            for(uint32_t j = 0; j < offsets_count; j++) {
-                uint32_t offset = *((uint32_t*)start) & 0x00FFFFFF;
-                start += 3;
-                Elf32_Addr relAddr = ((Elf32_Addr)s->data) + offset;
-                elf_relocate_symbol(elf, relAddr, type, address);
+        for(uint32_t j = 0; j < offsets; j++) {
+            uint32_t offset;
+            if(!elf_read_fast_relocation(&reader, 3, &offset) || offset > section->size ||
+               section->size - offset < sizeof(Elf32_Addr) ||
+               !elf_relocate_symbol(
+                   elf, (Elf32_Addr)section->data + offset, flags & 0x7F, address)) {
+                return false;
             }
         }
     }
-
-    aligned_free(s->fast_rel->data);
-    free(s->fast_rel);
-    s->fast_rel = NULL;
-
-    return no_errors;
+    return true;
 }
 
 static bool elf_relocate_section(ELFFile* elf, ELFSection* section) {
-    if(section->fast_rel) {
+    if(section->fast_rel_size) {
         FURI_LOG_D(TAG, "Fast relocating section");
-        return elf_relocate_fast(elf, section);
+        const bool result = elf_relocate_fast(elf, section);
+        if(!result) FURI_LOG_E(TAG, "Failed to apply fast relocations");
+        return result;
     } else if(section->rel_count) {
         FURI_LOG_D(TAG, "Relocating section");
         return elf_relocate(elf, section);
@@ -831,10 +823,6 @@ void elf_file_free(ELFFile* elf) {
             ELFSectionDict_next(it)) {
             const ELFSectionDict_itref_t* itref = ELFSectionDict_cref(it);
             aligned_free(itref->value.data);
-            if(itref->value.fast_rel) {
-                aligned_free(itref->value.fast_rel->data);
-                free(itref->value.fast_rel);
-            }
             free((void*)itref->key);
         }
 

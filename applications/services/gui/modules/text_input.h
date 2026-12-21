@@ -93,6 +93,8 @@ void* text_input_get_validator_callback_context(TextInput* text_input);
  *
  * @param      text_input  TextInput instance
  * @param      text        text to be shown
+ * @warning    Stores the raw pointer without copying. Do not pass borrowed
+ *             L10N()/locale_resource_text() pointers; use text_input_set_header_text_ref().
  */
 void text_input_set_header_text(TextInput* text_input, const char* text);
 

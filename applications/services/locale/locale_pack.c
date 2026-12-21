@@ -145,6 +145,26 @@ static uint32_t locale_format_signature(const char* text) {
         }
         cursor++;
     }
+    uint16_t slot_mask = 0;
+    for(cursor = text; *cursor != '\0';) {
+        if((cursor[0] == '{' && cursor[1] == '{') || (cursor[0] == '}' && cursor[1] == '}')) {
+            cursor += 2;
+        } else if(
+            cursor[0] == '{' && cursor[1] >= '0' && cursor[1] <= '9' && cursor[2] == '}') {
+            slot_mask |= (uint16_t)(1u << (cursor[1] - '0'));
+            cursor += 3;
+        } else {
+            cursor++;
+        }
+    }
+    if(slot_mask) {
+        const uint8_t buf[3] = {
+            '{',
+            (uint8_t)(slot_mask & 0xFFu),
+            (uint8_t)(slot_mask >> 8),
+        };
+        signature = crc32_calc_buffer(signature, buf, sizeof(buf));
+    }
     return signature;
 }
 

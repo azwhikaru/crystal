@@ -110,7 +110,11 @@ namespace. The same resource key may have different values in different apps.
 The source and translated format strings must preserve printf conversion
 specifiers in the same order, including lengths, flags and widths, along with
 GUI escape markers. This keeps format arguments valid for every translation.
-Use separate resource keys when the grammar requires a different template.
+For messages where translations need to reorder arguments safely, use
+`locale_format()` with order-independent `{0}`..`{9}` placeholders (and `{{` /
+`}}` for literal braces); the format signature tracks the placeholder set
+independently of order. For grammatical plurals, use `locale_plural_category()`,
+`locale_resource_plural()`, or `locale_resource_plural_ex()`.
 Keep menu labels concise for the 128 × 64 display. Chinese text uses spaces
 between adjacent Chinese and Latin text or numbers when they are mixed.
 Loader names, file formats, command tokens, protocol identifiers, JavaScript
@@ -368,7 +372,7 @@ changes.
 | Native app build | `fap_locales` in the app manifest, FBT's app-asset builder and matching uFBT SDK |
 | Native app loading | `lib/flipper_application/` asset extraction and namespace registration |
 | GUI integration | Resource-aware controls in `applications/services/gui/` and the thread-owned resource cache |
-| Unicode rendering | `lib/toolbox/utf8.*`, GUI canvas and text layout, the FusionPixel12 generator and optional indexed font packs |
+| Unicode rendering | `lib/toolbox/utf8.*`, GUI canvas and text layout, the FusionPixel12 generator, compact sorted `UFN2` font indexes, 16-slot LRU and missing-font caches, and optional fallback font packs |
 
 An upstream port can keep the resource keys, application namespaces, pack
 format and app API unchanged. Rebuild the SDK against that upstream, retest

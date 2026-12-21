@@ -55,6 +55,8 @@ void text_box_reset(TextBox* text_box);
  *
  * @param      text_box  TextBox instance
  * @param      text      text to set
+ * @warning    Stores the raw pointer without copying. Do not pass borrowed
+ *             L10N()/locale_resource_text() pointers; use text_box_set_text_ref().
  */
 void text_box_set_text(TextBox* text_box, const char* text);
 

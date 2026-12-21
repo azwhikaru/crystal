@@ -231,7 +231,7 @@ void button_panel_add_text_item_ref(
     LocaleResource label,
     ButtonItemCallback callback,
     void* callback_context) {
-    furi_check(width > 4 && height >= ZPIX_LINE_HEIGHT + 2);
+    furi_check(width > 4 && height >= UNICODE_FONT_LINE_HEIGHT + 2);
     ButtonItem item = {
         .index = index,
         .callback = callback,
@@ -297,7 +297,7 @@ static void button_panel_view_draw_callback(Canvas* canvas, void* _model) {
                 }
                 uint16_t baseline = py + (height - canvas_current_font_height(canvas)) / 2 +
                                     canvas_current_font_ascent(canvas);
-                // Zpix advances past the trailing blank column.
+                // The Unicode font advances past the trailing blank column.
                 button_panel_draw_centered(canvas, px + 1, baseline, width - 1, button_item->label);
                 canvas_set_color(canvas, ColorBlack);
             } else {

@@ -5,7 +5,7 @@ from collections import Counter
 from functools import lru_cache
 
 from check_locale import FORMAT, ROOT, STYLE, argument_spans, string_groups
-from generate_zpix import read_bdf
+from generate_unicode_font import read_bdf
 from locale_resources import DEFAULT_LANGUAGE
 
 # Calls with a fixed-size area or a literal drawing anchor. Indexes refer to

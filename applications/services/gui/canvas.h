@@ -28,7 +28,7 @@ typedef enum {
     FontKeyboard,
     FontBigNumbers,
     FontBatteryPercent,
-    /** Zpix even when the active asset pack supplies its own fonts. */
+    /** Built-in Unicode font even when the active asset pack supplies its own fonts. */
     FontCompact,
 
     // Keep last for fonts number calculation

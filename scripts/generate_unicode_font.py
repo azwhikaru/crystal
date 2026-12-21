@@ -9,9 +9,9 @@ from pathlib import Path
 
 from locale_resources import CHINESE, DEFAULT_LANGUAGE, discover_catalogs
 
-INDEX_MAGIC = b"ZPX1"
+INDEX_MAGIC = b"UFN2"
 FONT_BASENAME = "FusionPixel12"
-INDEX_ENTRY = struct.Struct("<IBBBbb3x")
+INDEX_ENTRY = struct.Struct("<IIBBBbb3x")
 def read_bdf(path):
     """Return codepoint -> (bitmap offset, advance, width, height, x, y, bitmap)."""
     glyphs = {}
@@ -179,23 +179,23 @@ def write_builtin(path, glyphs, codepoints):
         "/* Generated from FusionPixel12 BDF. */",
         "#include <stdint.h>",
         "#include <stddef.h>",
-        "#include <gui/zpix.h>",
-        "const ZpixPage zpix_builtin_pages[] = {",
+        "#include <gui/unicode_font.h>",
+        "const UnicodeFontPage unicode_font_builtin_pages[] = {",
         *[f"    {{0x{page:X}, {end}}}," for page, end in pages.items()],
         "};",
-        "const uint8_t zpix_builtin_codes[] = {",
+        "const uint8_t unicode_font_builtin_codes[] = {",
         *array_lines((f"0x{code & 0xFF:02X}" for code in codes)),
         "};",
-        "const uint16_t zpix_builtin_offsets[] = {",
+        "const uint16_t unicode_font_builtin_offsets[] = {",
         *array_lines(map(str, offsets)),
         "};",
-        "const uint8_t zpix_builtin_metrics[] = {",
+        "const uint8_t unicode_font_builtin_metrics[] = {",
         *array_lines((f"0x{byte:02X}" for record in metrics for byte in record)),
         "};",
-        "const uint8_t zpix_builtin_data[] = {",
+        "const uint8_t unicode_font_builtin_data[] = {",
         *array_lines((f"0x{byte:02X}" for byte in data)),
         "};",
-        f"const size_t zpix_builtin_page_count = {len(pages)};",
+        f"const size_t unicode_font_builtin_page_count = {len(pages)};",
         "",
     ]
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -203,13 +203,16 @@ def write_builtin(path, glyphs, codepoints):
 
 
 def write_index(path, font, glyphs):
-    count = max(glyphs) + 1
-    data = bytearray(count * INDEX_ENTRY.size)
-    for code, (offset, advance, width, height, x, y, _) in glyphs.items():
-        INDEX_ENTRY.pack_into(data, code * INDEX_ENTRY.size, offset, advance, width, height, x, y)
+    codes = sorted(glyphs)
+    data = bytearray(len(codes) * INDEX_ENTRY.size)
+    for idx, code in enumerate(codes):
+        offset, advance, width, height, x, y, _ = glyphs[code]
+        INDEX_ENTRY.pack_into(
+            data, idx * INDEX_ENTRY.size, code, offset, advance, width, height, x, y
+        )
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("wb") as index:
-        index.write(struct.pack("<4sII", INDEX_MAGIC, font.stat().st_size, count))
+        index.write(struct.pack("<4sII", INDEX_MAGIC, font.stat().st_size, len(codes)))
         index.write(data)
 
 

@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "locale_text.h"
 #include <core/pubsub.h>
+#include <core/string.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -106,6 +107,45 @@ void locale_visit_languages(LocaleLanguageVisitor visitor, void* context);
  * for unknown names. The underlying loader identity is unchanged.
  */
 LocaleResource locale_app_ref(const char* name);
+
+/** CLDR plural categories supported by locale_plural_category(). */
+typedef enum {
+    LocalePluralZero = 0,
+    LocalePluralOne,
+    LocalePluralTwo,
+    LocalePluralFew,
+    LocalePluralMany,
+    LocalePluralOther,
+    LocalePluralCount,
+} LocalePluralCategory;
+
+/** Return the CLDR plural category for count in the active language. */
+LocalePluralCategory locale_plural_category(uint32_t count);
+
+/** Select between singular (one) and fallback (other) plural resources. */
+static inline LocaleResource
+    locale_resource_plural(uint32_t count, LocaleResource one, LocaleResource other) {
+    return locale_plural_category(count) == LocalePluralOne ? one : other;
+}
+
+/** Select a plural resource from a full CLDR category table, falling back to Other. */
+static inline LocaleResource locale_resource_plural_ex(
+    uint32_t count,
+    const LocaleResource forms[LocalePluralCount]) {
+    LocalePluralCategory cat = locale_plural_category(count);
+    if(cat < LocalePluralCount && locale_resource_valid(forms[cat])) return forms[cat];
+    return forms[LocalePluralOther];
+}
+
+/** Format a localized template using order-independent {0}..{9} placeholders
+ * and escaped {{ / }} braces. Unknown or out-of-range placeholders are kept
+ * verbatim. Safe to reorder placeholders freely across translations.
+ */
+void locale_format(
+    FuriString* output,
+    LocaleResource tmpl,
+    size_t arg_count,
+    const char* const* args);
 
 #ifdef __cplusplus
 }

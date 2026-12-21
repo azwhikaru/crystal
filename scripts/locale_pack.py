@@ -155,7 +155,7 @@ def export_system_default(root, output):
 
 
 def write_fallback_font(source, language, output):
-    from generate_zpix import read_bdf, write_index
+    from generate_unicode_font import read_bdf, write_index
 
     tag = canonical_tag(language)
     font_dir = output / "fonts"

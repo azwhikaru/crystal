@@ -55,6 +55,8 @@ void button_menu_reset(ButtonMenu* button_menu);
  * @param      callback_context  The callback context
  *
  * @return     pointer to just-created item
+ * @warning    Stores the raw pointer without copying. Do not pass borrowed
+ *             L10N()/locale_resource_text() pointers; use button_menu_add_item_ref().
  */
 ButtonMenuItem* button_menu_add_item(
     ButtonMenu* button_menu,

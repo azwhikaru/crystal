@@ -6,7 +6,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from generate_zpix import read_bdf
+from generate_unicode_font import read_bdf
 from locale_resources import (
     CHINESE,
     C_STRING,

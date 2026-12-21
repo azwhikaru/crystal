@@ -12,7 +12,7 @@
 | Debian WSL artifacts | `dist/f7-C` (`*-mntm-012-i18n-ui-r40.*`) |
 | Windows emulator artifacts | `C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r40` |
 
-This checkpoint replaces the proprietary, metric-anomalous `Zpix.bdf` with the
+This checkpoint replaces the previous proprietary, metric-anomalous BDF with the
 cleaned SIL OFL 1.1 / MIT `FusionPixel12.bdf` (derived from Fusion Pixel 12px
 Mono `zh_hans` v2026.11.10; 37,935 glyphs; strict 12×12 cell with ascent 10,
 descent 2, `x_offset >= 0`; 6 out-of-bounds glyphs removed; `U+2212` added as an
@@ -20,7 +20,7 @@ alias copy of `U+002D`). Built-in glyph packing adds lossless tight-bbox
 cropping, auto modal `DEFAULT_METRICS`, and trims unused `0xA0..0xFF` and
 `EXTRA_CHARACTERS` from flash (all 37,935 glyphs remain on SD).
 
-Hardening fixes cover `locale_pack`, `locale_resource`, `locale.c`, `zpix.c`,
+Hardening fixes cover `locale_pack`, `locale_resource`, `locale.c`, `unicode_font.c`,
 `utf8.c`, `text_box.c`, `elements.c`, `scripts/locale_resources.py`,
 `scripts/locale_pack.py`, and a new `BORROWING_UI_APIS` static guard in
 `scripts/check_locale.py`.

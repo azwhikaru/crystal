@@ -6,7 +6,7 @@
 #pragma once
 
 #include "canvas.h"
-#include "zpix.h"
+#include "unicode_font.h"
 #include <u8g2.h>
 #include <toolbox/compress.h>
 #include <m-array.h>
@@ -40,8 +40,8 @@ ALGO_DEF(CanvasCallbackPairArray, CanvasCallbackPairArray_t);
  */
 struct Canvas {
     u8g2_t fb;
-    ZpixFont zpix;
-    bool use_zpix;
+    UnicodeFont unicode_font;
+    bool use_unicode_font;
     bool text_scrolling;
     uint32_t text_scroll_started;
     CanvasDirection font_direction;

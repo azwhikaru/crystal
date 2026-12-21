@@ -618,3 +618,75 @@ bool locale_resource_read(LocaleResource resource, char* output, size_t capacity
     memcpy(output, text, length);
     return true;
 }
+
+LocalePluralCategory locale_plural_category(uint32_t count) {
+    char tag[LOCALE_TAG_SIZE];
+    locale_get_tag(tag);
+    uint8_t rule = 0;
+    if(tag[0] && tag[1] && (!tag[2] || tag[2] == '-')) {
+        const char c0 = (char)(tag[0] | 0x20);
+        const char c1 = (char)(tag[1] | 0x20);
+        static const char rules[] =
+            "zh\1ja\1ko\1vi\1th\1id\1ms\1tr\1"
+            "fr\2pt\2hi\2"
+            "ru\3uk\3sr\3hr\3bs\3"
+            "pl\4cs\5sk\5ar\6";
+        for(size_t i = 0; i + 2u < sizeof(rules) - 1u; i += 3u) {
+            if(rules[i] == c0 && rules[i + 1u] == c1) {
+                rule = (uint8_t)rules[i + 2u];
+                break;
+            }
+        }
+    }
+    const uint32_t m10 = count % 10u;
+    const uint32_t m100 = count % 100u;
+    const bool few_slavic = (m10 >= 2u && m10 <= 4u && (m100 < 12u || m100 > 14u));
+    switch(rule) {
+    case 1:
+        return LocalePluralOther;
+    case 2:
+        return count <= 1u ? LocalePluralOne : LocalePluralOther;
+    case 3:
+        if(m10 == 1u && m100 != 11u) return LocalePluralOne;
+        return few_slavic ? LocalePluralFew : LocalePluralMany;
+    case 4:
+        if(count == 1u) return LocalePluralOne;
+        return few_slavic ? LocalePluralFew : LocalePluralMany;
+    case 5:
+        if(count == 1u) return LocalePluralOne;
+        return (count >= 2u && count <= 4u) ? LocalePluralFew : LocalePluralOther;
+    case 6:
+        if(count <= 2u) return (LocalePluralCategory)count;
+        if(m100 >= 3u && m100 <= 10u) return LocalePluralFew;
+        return (m100 >= 11u) ? LocalePluralMany : LocalePluralOther;
+    default:
+        return count == 1u ? LocalePluralOne : LocalePluralOther;
+    }
+}
+
+void locale_format(
+    FuriString* output,
+    LocaleResource tmpl,
+    size_t arg_count,
+    const char* const* args) {
+    if(!output) return;
+    furi_string_reset(output);
+    const char* text = locale_resource_text(tmpl);
+    if(!text) return;
+    for(size_t i = 0; text[i] != '\0';) {
+        const char c = text[i];
+        if((c == '{' || c == '}') && text[i + 1] == c) {
+            furi_string_push_back(output, c);
+            i += 2;
+        } else if(c == '{' && text[i + 1] >= '0' && text[i + 1] <= '9' && text[i + 2] == '}') {
+            const size_t idx = (size_t)(text[i + 1] - '0');
+            const char lit[4] = {'{', text[i + 1], '}', '\0'};
+            furi_string_cat_str(
+                output, (args && idx < arg_count && args[idx]) ? args[idx] : lit);
+            i += 3;
+        } else {
+            furi_string_push_back(output, c);
+            i++;
+        }
+    }
+}

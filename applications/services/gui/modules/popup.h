@@ -66,6 +66,8 @@ void popup_set_context(Popup* popup, void* context);
  * @param      y           y position
  * @param      horizontal  horizontal alignment
  * @param      vertical    vertical alignment
+ * @warning    Stores the raw pointer without copying. Do not pass borrowed
+ *             L10N()/locale_resource_text() pointers; use popup_set_header_ref().
  */
 void popup_set_header(
     Popup* popup,
@@ -94,6 +96,8 @@ void popup_set_header_ref(
  * @param      y           y position
  * @param      horizontal  horizontal alignment
  * @param      vertical    vertical alignment
+ * @warning    Stores the raw pointer without copying. Do not pass borrowed
+ *             L10N()/locale_resource_text() pointers; use popup_set_text_ref().
  */
 void popup_set_text(
     Popup* popup,

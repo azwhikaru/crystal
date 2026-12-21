@@ -107,6 +107,8 @@ void dialog_message_free(DialogMessage* message);
  * @param y y position
  * @param horizontal horizontal alignment
  * @param vertical vertical alignment
+ * @warning Stores the raw pointer without copying. Do not pass borrowed
+ *          L10N()/locale_resource_text() pointers; use dialog_message_set_text_ref().
  */
 void dialog_message_set_text(
     DialogMessage* message,
@@ -133,6 +135,8 @@ void dialog_message_set_text_ref(
  * @param y y position
  * @param horizontal horizontal alignment
  * @param vertical vertical alignment
+ * @warning Stores the raw pointer without copying. Do not pass borrowed
+ *          L10N()/locale_resource_text() pointers; use dialog_message_set_header_ref().
  */
 void dialog_message_set_header(
     DialogMessage* message,
@@ -166,6 +170,8 @@ void dialog_message_set_icon(DialogMessage* message, const Icon* icon, uint8_t x
  * @param left left button text, can be NULL if you don't want to display the left button
  * @param center center button text, can be NULL if you don't want to display the center button
  * @param right right button text, can be NULL if you don't want to display the right button
+ * @warning Stores the raw pointers without copying. Do not pass borrowed
+ *          L10N()/locale_resource_text() pointers; use dialog_message_set_buttons_ref().
  */
 void dialog_message_set_buttons(
     DialogMessage* message,

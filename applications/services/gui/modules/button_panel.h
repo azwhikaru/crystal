@@ -107,6 +107,8 @@ View* button_panel_get_view(ButtonPanel* button_panel);
  * @param      y             y-coordinate to place label
  * @param      font          font to write label with
  * @param      label_str     string label to write
+ * @warning    Stores the raw pointer without copying. Do not pass borrowed
+ *             L10N()/locale_resource_text() pointers; use button_panel_add_label_ref().
  */
 void button_panel_add_label(
     ButtonPanel* button_panel,

@@ -181,12 +181,12 @@ if env["IS_BASE_FIRMWARE"]:
         _EXTRA_DIST=[
             fwenv["DOLPHIN_EXTERNAL_OUT_DIR"],
             fwenv["ASSET_PACKS_OUT_DIR"],
-            fwenv["ZPIX_EXTERNAL_OUT_DIR"],
+            fwenv["UNICODE_FONT_EXTERNAL_OUT_DIR"],
         ] + fwenv["LOCALE_EXTERNAL_OUT_DIRS"],
     )
     fwenv.Depends(
         manifest,
-        fwenv["ZPIX_EXTERNAL_FILES"]
+        fwenv["UNICODE_FONT_EXTERNAL_FILES"]
         + fwenv["LOCALE_EXTERNAL_FILES"]
         + fw_extapps.locale_app_validators,
     )

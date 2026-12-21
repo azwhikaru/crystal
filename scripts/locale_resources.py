@@ -111,8 +111,29 @@ def check_ids(keys, context):
         identifiers[identifier] = key
 
 
+def indexed_placeholder_mask(text):
+    """Return a bitmask of order-independent {0}..{9} placeholders, skipping {{ / }}."""
+    mask = 0
+    index = 0
+    length = len(text)
+    while index < length:
+        if index + 1 < length and text[index : index + 2] in ("{{", "}}"):
+            index += 2
+        elif (
+            index + 2 < length
+            and text[index] == "{"
+            and "0" <= text[index + 1] <= "9"
+            and text[index + 2] == "}"
+        ):
+            mask |= 1 << (ord(text[index + 1]) - ord("0"))
+            index += 3
+        else:
+            index += 1
+    return mask
+
+
 def format_signature(text):
-    """Sign printf tokens, literal percent markers and GUI escape commands."""
+    """Sign printf tokens, literal percent markers, GUI escape commands and {0}..{9} slots."""
     checksum = 0
     position = 0
     while True:
@@ -125,6 +146,12 @@ def format_signature(text):
         position += len(token)
     for match in STYLE.finditer(text):
         checksum = zlib.crc32(match.group().encode("ascii") + b"\0", checksum)
+    slot_mask = indexed_placeholder_mask(text)
+    if slot_mask:
+        checksum = zlib.crc32(
+            bytes([ord("{"), slot_mask & 0xFF, slot_mask >> 8]),
+            checksum,
+        )
     return checksum & 0xFFFFFFFF
 
 
@@ -136,6 +163,8 @@ def validate_translation(default, translations, context):
             raise ValueError(f"{context}: {key}: printf conversions differ")
         if STYLE.findall(default[key]) != STYLE.findall(value):
             raise ValueError(f"{context}: {key}: GUI style markers differ")
+        if indexed_placeholder_mask(default[key]) != indexed_placeholder_mask(value):
+            raise ValueError(f"{context}: {key}: indexed placeholders differ")
         if format_signature(default[key]) != format_signature(value):
             raise ValueError(f"{context}: {key}: format signature differs")
 

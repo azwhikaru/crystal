@@ -78,34 +78,34 @@ assetsenv.Alias("proto_ver", proto_ver)
 
 # FusionPixel12 stays in BDF format on the SD card. The build also
 # embeds the UI glyphs needed at boot and without a card.
-zpix_dir = assetsenv["ASSETS_SRC_DIR"].Dir("fonts")
+unicode_font_dir = assetsenv["ASSETS_SRC_DIR"].Dir("fonts")
 locale_root = assetsenv.Dir("#/applications")
 locale_paths = sorted({
     path for config in Path(locale_root.abspath).rglob("locales/catalog.json")
     for path in catalog_sources(config.parent)
 })
 locale_sources = [assetsenv.File(str(path)) for path in locale_paths]
-zpix_sources = [
-    zpix_dir.File("FusionPixel12.bdf"),
-    assetsenv.File("#/scripts/generate_zpix.py"),
+unicode_font_sources = [
+    unicode_font_dir.File("FusionPixel12.bdf"),
+    assetsenv.File("#/scripts/generate_unicode_font.py"),
     assetsenv.File("#/scripts/locale_resources.py"),
 ] + locale_sources
-zpix_targets = [assetsenv["ASSETS_WORK_DIR"].File("zpix_data.c")]
-zpix_sd_args = "--minimal"
+unicode_font_targets = [assetsenv["ASSETS_WORK_DIR"].File("unicode_font_data.c")]
+unicode_font_sd_args = "--minimal"
 if assetsenv["IS_BASE_FIRMWARE"]:
-    zpix_sd_dir = assetsenv["ASSETS_WORK_DIR"].Dir("fonts")
-    zpix_targets += [zpix_sd_dir.File("FusionPixel12.bdf"), zpix_sd_dir.File("FusionPixel12.idx")]
-    zpix_sd_args = "--firmware-only --sd-directory " + zpix_sd_dir.abspath
-zpix = assetsenv.Command(
-    zpix_targets,
-    zpix_sources,
+    unicode_font_sd_dir = assetsenv["ASSETS_WORK_DIR"].Dir("fonts")
+    unicode_font_targets += [unicode_font_sd_dir.File("FusionPixel12.bdf"), unicode_font_sd_dir.File("FusionPixel12.idx")]
+    unicode_font_sd_args = "--firmware-only --sd-directory " + unicode_font_sd_dir.abspath
+unicode_font = assetsenv.Command(
+    unicode_font_targets,
+    unicode_font_sources,
     "${PYTHON3} ${SOURCES[1]} --font ${SOURCES[0]} --catalog-dir "
     + locale_root.abspath
     + " --output-c ${TARGETS[0]} "
-    + zpix_sd_args,
+    + unicode_font_sd_args,
 )
 if assetsenv["IS_BASE_FIRMWARE"]:
-    env.Replace(ZPIX_EXTERNAL_OUT_DIR=zpix_sd_dir, ZPIX_EXTERNAL_FILES=zpix[1:])
+    env.Replace(UNICODE_FONT_EXTERNAL_OUT_DIR=unicode_font_sd_dir, UNICODE_FONT_EXTERNAL_FILES=unicode_font[1:])
 
 # Firmware messages and the RAM updater use generated resources from the
 # same source catalogs. The updater linker retains only referenced literals.
@@ -151,7 +151,7 @@ if assetsenv["IS_BASE_FIRMWARE"]:
         env.Replace(LOCALE_EXTERNAL_OUT_DIRS=[], LOCALE_EXTERNAL_FILES=[])
 
 # Gather everything into a static lib
-assets_parts = (icons, proto, dolphin_blocking, dolphin_internal, proto_ver, zpix[0]) + tuple(locale_catalog)
+assets_parts = (icons, proto, dolphin_blocking, dolphin_internal, proto_ver, unicode_font[0]) + tuple(locale_catalog)
 env.Replace(FW_ASSETS_HEADERS=assets_parts)
 
 assetslib = assetsenv.Library("fw${FW_LIB_NAME}", assets_parts)

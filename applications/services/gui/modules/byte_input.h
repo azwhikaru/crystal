@@ -62,6 +62,8 @@ void byte_input_set_result_callback(
  *
  * @param      byte_input  byte input instance
  * @param      text        text to be shown
+ * @warning    Stores the raw pointer without copying. Do not pass borrowed
+ *             L10N()/locale_resource_text() pointers; use byte_input_set_header_text_ref().
  */
 void byte_input_set_header_text(ByteInput* byte_input, const char* text);
 

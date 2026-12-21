@@ -11,29 +11,29 @@
 
 const CanvasFontParameters canvas_font_params[FontTotalNumber] = {
     [FontPrimary] =
-        {.leading_default = ZPIX_LINE_HEIGHT,
-         .leading_min = ZPIX_LINE_HEIGHT,
-         .height = ZPIX_ASCENT,
-         .descender = ZPIX_DESCENT},
+        {.leading_default = UNICODE_FONT_LINE_HEIGHT,
+         .leading_min = UNICODE_FONT_LINE_HEIGHT,
+         .height = UNICODE_FONT_ASCENT,
+         .descender = UNICODE_FONT_DESCENT},
     [FontSecondary] =
-        {.leading_default = ZPIX_LINE_HEIGHT,
-         .leading_min = ZPIX_LINE_HEIGHT,
-         .height = ZPIX_ASCENT,
-         .descender = ZPIX_DESCENT},
+        {.leading_default = UNICODE_FONT_LINE_HEIGHT,
+         .leading_min = UNICODE_FONT_LINE_HEIGHT,
+         .height = UNICODE_FONT_ASCENT,
+         .descender = UNICODE_FONT_DESCENT},
     [FontKeyboard] = {.leading_default = 11, .leading_min = 9, .height = 7, .descender = 2},
     [FontBigNumbers] = {.leading_default = 18, .leading_min = 16, .height = 15, .descender = 0},
     [FontBatteryPercent] = {.leading_default = 11, .leading_min = 9, .height = 6, .descender = 0},
     [FontCompact] =
-        {.leading_default = ZPIX_LINE_HEIGHT,
-         .leading_min = ZPIX_LINE_HEIGHT,
-         .height = ZPIX_ASCENT,
-         .descender = ZPIX_DESCENT},
+        {.leading_default = UNICODE_FONT_LINE_HEIGHT,
+         .leading_min = UNICODE_FONT_LINE_HEIGHT,
+         .height = UNICODE_FONT_ASCENT,
+         .descender = UNICODE_FONT_DESCENT},
 };
 
 Canvas* canvas_init(void) {
     Canvas* canvas = malloc(sizeof(Canvas));
-    memset(&canvas->zpix, 0, sizeof(canvas->zpix));
-    canvas->use_zpix = false;
+    memset(&canvas->unicode_font, 0, sizeof(canvas->unicode_font));
+    canvas->use_unicode_font = false;
     canvas->text_scrolling = false;
     canvas->text_scroll_started = furi_get_tick();
     canvas->font_direction = CanvasDirectionLeftToRight;
@@ -140,7 +140,7 @@ size_t canvas_height(const Canvas* canvas) {
 
 size_t canvas_current_font_height(const Canvas* canvas) {
     furi_check(canvas);
-    if(canvas->use_zpix) return ZPIX_LINE_HEIGHT;
+    if(canvas->use_unicode_font) return UNICODE_FONT_LINE_HEIGHT;
     size_t font_height = u8g2_GetMaxCharHeight(&canvas->fb);
 
     if(canvas->fb.font == u8g2_font_haxrcorp4089_tr) {
@@ -152,19 +152,19 @@ size_t canvas_current_font_height(const Canvas* canvas) {
 
 size_t canvas_current_font_width(const Canvas* canvas) {
     furi_check(canvas);
-    if(canvas->use_zpix) return ZPIX_MAX_WIDTH;
+    if(canvas->use_unicode_font) return UNICODE_FONT_MAX_WIDTH;
     return u8g2_GetMaxCharWidth(&canvas->fb);
 }
 
 size_t canvas_current_font_ascent(const Canvas* canvas) {
     furi_check(canvas);
-    if(canvas->use_zpix) return ZPIX_ASCENT;
+    if(canvas->use_unicode_font) return UNICODE_FONT_ASCENT;
     return MAX(0, u8g2_GetAscent(&canvas->fb));
 }
 
 size_t canvas_current_font_descender(const Canvas* canvas) {
     furi_check(canvas);
-    if(canvas->use_zpix) return ZPIX_DESCENT;
+    if(canvas->use_unicode_font) return UNICODE_FONT_DESCENT;
     return MAX(0, -u8g2_GetDescent(&canvas->fb));
 }
 
@@ -218,15 +218,15 @@ void canvas_invert_color(Canvas* canvas) {
 void canvas_set_font(Canvas* canvas, Font font) {
     furi_check(canvas);
     u8g2_SetFontMode(&canvas->fb, 1);
-    canvas->use_zpix = font == FontPrimary || font == FontSecondary || font == FontCompact;
-    // Default fonts are Zpix. An explicitly selected Momentum asset pack may
+    canvas->use_unicode_font = font == FontPrimary || font == FontSecondary || font == FontCompact;
+    // Default fonts use the built-in Unicode font. An explicitly selected Momentum asset pack may
     // still provide a different native font with Unicode fallback.
     if(font != FontCompact && asset_packs && asset_packs->fonts[font]) {
-        canvas->use_zpix = false;
+        canvas->use_unicode_font = false;
         u8g2_SetFont(&canvas->fb, asset_packs->fonts[font]);
         return;
     }
-    if(canvas->use_zpix || font == FontKeyboard) {
+    if(canvas->use_unicode_font || font == FontKeyboard) {
         u8g2_SetFont(&canvas->fb, u8g2_font_profont11_mr);
     } else if(font == FontBigNumbers) {
         u8g2_SetFont(&canvas->fb, u8g2_font_profont22_tn);
@@ -239,7 +239,7 @@ void canvas_set_font(Canvas* canvas, Font font) {
 
 void canvas_set_custom_u8g2_font(Canvas* canvas, const uint8_t* font) {
     furi_check(canvas);
-    canvas->use_zpix = false;
+    canvas->use_unicode_font = false;
     u8g2_SetFontMode(&canvas->fb, 1);
     u8g2_SetFont(&canvas->fb, font);
 }
@@ -272,20 +272,20 @@ static void canvas_transform_text(
     }
 }
 
-static size_t canvas_zpix_draw(Canvas* canvas, int32_t x, int32_t y, uint32_t codepoint) {
-    ZpixGlyph glyph;
-    zpix_get_glyph(&canvas->zpix, codepoint, &glyph);
+static size_t canvas_unicode_font_draw(Canvas* canvas, int32_t x, int32_t y, uint32_t codepoint) {
+    UnicodeGlyph glyph;
+    unicode_font_get_glyph(&canvas->unicode_font, codepoint, &glyph);
     const size_t row_bytes = (glyph.width + 7) / 8;
-    const int32_t ascent = CLAMP((int32_t)canvas_current_font_ascent(canvas), ZPIX_ASCENT, 1);
-    const int32_t descender = MIN((int32_t)canvas_current_font_descender(canvas), ZPIX_DESCENT);
+    const int32_t ascent = CLAMP((int32_t)canvas_current_font_ascent(canvas), UNICODE_FONT_ASCENT, 1);
+    const int32_t descender = MIN((int32_t)canvas_current_font_descender(canvas), UNICODE_FONT_DESCENT);
     const int32_t height = MIN(glyph.height, ascent + descender);
-    // A few Zpix glyphs extend above the advertised ascent. Shift the whole
+    // A few Unicode font glyphs extend above the advertised ascent. Shift the whole
     // bitmap into the line so the upper strokes keep their original rows.
     const int32_t top = CLAMP(-glyph.height - glyph.y_offset, descender - height, -ascent);
     for(int32_t row = 0, source = 0; row < height; row++) {
         const int32_t end = (row + 1) * glyph.height / height;
         const uint8_t* bits = glyph.bitmap + source * row_bytes;
-        uint8_t merged[(ZPIX_MAX_WIDTH + 7) / 8];
+        uint8_t merged[(UNICODE_FONT_MAX_WIDTH + 7) / 8];
         // Only a smaller native u8g2 font needs several source rows in one
         // output row. Merge before drawing so pixels also work with XOR.
         if(end > source + 1) {
@@ -313,7 +313,7 @@ static size_t canvas_zpix_draw(Canvas* canvas, int32_t x, int32_t y, uint32_t co
 }
 
 static size_t canvas_u8g2_width(Canvas* canvas, uint32_t codepoint) {
-    if(canvas->use_zpix || codepoint > UINT16_MAX) return 0;
+    if(canvas->use_unicode_font || codepoint > UINT16_MAX) return 0;
     int8_t width = u8g2_GetGlyphWidth(&canvas->fb, (uint16_t)codepoint);
     return width > 0 ? (size_t)width : 0;
 }
@@ -326,7 +326,7 @@ static size_t
         return native_width;
     }
     if(codepoint < 0x20) return 0;
-    return canvas_zpix_draw(canvas, x, y, codepoint);
+    return canvas_unicode_font_draw(canvas, x, y, codepoint);
 }
 
 static bool canvas_is_ascii(const char* str) {
@@ -341,7 +341,7 @@ void canvas_draw_str(Canvas* canvas, int32_t x, int32_t y, const char* str) {
     if(!str) return;
     x += canvas->offset_x;
     y += canvas->offset_y;
-    if(!canvas->use_zpix && canvas_is_ascii(str)) {
+    if(!canvas->use_unicode_font && canvas_is_ascii(str)) {
         u8g2_DrawUTF8(&canvas->fb, x, y, str);
         return;
     }
@@ -396,7 +396,7 @@ void canvas_draw_str_aligned(
 uint16_t canvas_string_width(Canvas* canvas, const char* str) {
     furi_check(canvas);
     if(!str) return 0;
-    if(!canvas->use_zpix && canvas_is_ascii(str)) return u8g2_GetUTF8Width(&canvas->fb, str);
+    if(!canvas->use_unicode_font && canvas_is_ascii(str)) return u8g2_GetUTF8Width(&canvas->fb, str);
 
     uint32_t width = 0;
     while(*str && width < UINT16_MAX) {
@@ -409,8 +409,8 @@ size_t canvas_codepoint_width(Canvas* canvas, uint32_t codepoint) {
     furi_check(canvas);
     size_t native_width = canvas_u8g2_width(canvas, codepoint);
     if(native_width || codepoint < 0x20) return native_width;
-    ZpixGlyph glyph;
-    zpix_get_glyph(&canvas->zpix, codepoint, &glyph);
+    UnicodeGlyph glyph;
+    unicode_font_get_glyph(&canvas->unicode_font, codepoint, &glyph);
     return glyph.advance;
 }
 

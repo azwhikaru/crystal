@@ -46,6 +46,8 @@ View* menu_get_view(Menu* menu);
  * @param      index     menu item index
  * @param      callback  MenuItemCallback instance
  * @param      context   pointer to context
+ * @warning    Stores the raw pointer without copying. Do not pass borrowed
+ *             L10N()/locale_resource_text() pointers; use menu_add_item_ref().
  */
 void menu_add_item(
     Menu* menu,

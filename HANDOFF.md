@@ -1,15 +1,15 @@
-# Flipper Momentum Localization Handoff (`r41` — `5dd7bd9c`)
+# Flipper Momentum Localization Handoff (`r41` — `31f3e624`)
 
 ## Current Release & Git State
 - **Branch**: `fork/momentum-mntm-012` (local only, no remote; never push)
-- **Main Commit / Tag**: `5dd7bd9c` (local tag `mntm-012-i18n-ui-r41`), API **`87.8`**
+- **Main Commit / Tag**: `31f3e624` (local tag `mntm-012-i18n-ui-r41`), API **`87.8`**
 - **Submodule (`applications/external`)**: `17c72b42` on `fork/i18n-mntm-012`
 - **Legacy font naming cleanup**: Zero legacy font references remain in either main repo or submodule. Internal files renamed to `unicode_font.{h,c}` and `scripts/generate_unicode_font.py`; compact sorted binary-search SD index uses **`UFN2`** magic (`606,972 B`, 37,935 glyphs).
 
 ## Key `r41` Optimizations & Budgets
 - **Flash headroom**:
-  - `firmware.dfu`: **`877,705 / 880,640 B`** (**+2,935 B free**, up from +151 B; **+2,784 B reclaimed**)
-  - `firmware.bin`: **`877,396 / 880,640 B`** (**+3,244 B free**)
+  - `firmware.dfu`: **`877,729 / 880,640 B`** (**+2,911 B free**, up from +151 B; **+2,760 B reclaimed**)
+  - `firmware.bin`: **`877,420 / 880,640 B`** (**+3,220 B free**)
   - `updater.bin`: **`127,557 / 131,072 B`** (**+3,515 B free**, up from +1,811 B; **+1,704 B reclaimed**)
   - Achieved by removing dead `u8g2_font_haxrcorp4089_tr` (`-956 B`) and compressing built-in glyphs with **Block-of-8 + 4-bit Row-XOR canonical Huffman** (`592` firmware glyphs, `40` metrics, `74` blocks, `7,277 B` stream; pixel-for-pixel verified).
 - **Font engine (`applications/services/gui/unicode_font.c`)**:
@@ -20,8 +20,8 @@
   - Safe order-independent placeholder formatter: `locale_format()` (`{0}..{9}`, `{{`/`}}`) with C-vs-Python `format_signature` parity.
   - Explicit `@warning` lifetime docstrings on all 8 non-copying GUI setter headers.
 - **Permanent test suite (`tests/locale/run_tests.py`)**:
-  - `scripts/check_locale.py`: 584 firmware resources, 300 independent catalogs PASS.
-  - `tests/locale/test_locale_tools.py`: 5/5 PASS.
+  - `scripts/check_locale.py`: 585 firmware resources, 300 independent catalogs PASS.
+  - `tests/locale/test_locale_tools.py`: 6/6 PASS (incl. `test_settings_apps_mapped_in_locale_app_ref`).
   - Host C (`test_locale_host.c`): **3,848 assertions PASS** (incl. all 592 compressed built-in glyphs pixel-for-pixel), 0 leaks, 0 open handles.
   - Dual-slot boot recovery: 3/3 PASS.
   - C-vs-Python `format_signature` parity: 25/25 PASS.
@@ -30,7 +30,7 @@
 ## Release Audit & Emulator Installation
 - `scripts/audit_release_locales.py`: 259 FAPs, 116 FALs, 235 external FAPs (230 with `zh-CN`), 0 candidates, 0 errors.
 - Staged release: `C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r41\` (64 MiB `sd.img`: 33,939 KiB free, 2,153 files verified byte-for-byte).
-- FlipperEmu `default` upgraded from `r39b` (`868fea34`, API `87.7`) to **`r41` (`5dd7bd9c`, API `87.8`)**:
+- FlipperEmu `default` upgraded from `r39b` (`868fea34`, API `87.7`) to **`r41` (`31f3e624`, API `87.8`)**, incl. `AppNamesInput` (`Input` -> `输入`):
   - 378 changed release files synced, **2,061 user files preserved byte-for-byte**, obsolete legacy `/fonts/` BDF/IDX pair removed, FAT32 FSInfo `483,876 KiB` free.
   - Verified `info device`, `FAT32`, `FusionPixel12.idx = 606,972 B`, Sub-GHz RAW Chinese UI (`读取` / `读取原始信号` / `已保存` / `手动添加`), Fault B auto-restore, 0 `[CRASH]`.
   - Cleanly stopped — double-click `Start-FlipperZeroEmu.cmd` to launch immediately.
@@ -76,7 +76,7 @@ Hardening fixes cover `locale_pack`, `locale_resource`, `locale.c`, `unicode_fon
 - 64 MiB FAT32 `sd.img`: 2,155 release files verified byte-for-byte, 28,343 KiB free
 - Python tooling unit tests (BCP 47 singleton casing, `.fapnames` > 8192 B, cyclic include, duplicate JSON key, format/style mismatch, probe doubling): passed
 - Host C unit tests (Cygwin GCC 12.4.0 `-Wall -Wextra -Werror -fstack-protector-strong`; ASan/UBSan libs unavailable on Cygwin): 245 assertions + 3 dual-slot boot recovery modes + 15 C-vs-Python format signature parity vectors passed
-- `scripts/check_locale.py`: 584 firmware resources, 300 independent catalogs, `BORROWING_UI_APIS` guard (4/4 synthetic self-test): passed
+- `scripts/check_locale.py`: 585 firmware resources, 300 independent catalogs, `BORROWING_UI_APIS` guard (4/4 synthetic self-test): passed
 - `scripts/audit_release_locales.py` (baseline `r39b` `layout-final.json`): 259 FAPs, 116 FALs, 235 external FAPs (230 with `zh-CN` pack), 0 candidates, 0 `edge_overflow`, 0 `exceeds_area`
 - FlipperEmu disposable profile (`r40-verify-disposable`, cleaned after test; `default` left untouched on `r39b`): booted cleanly with zero `[CRASH]`, SD mounted (FAT32 64,000 KiB total / 28,160 KiB free). Native 128×64 screenshots verified `FusionPixel12` in `zh-CN` (System Settings, Sub-GHz RAW menu, GPIO menu), `en-US` (Sub-GHz RAW menu, `example_locale.fap`), `fr-FR` (`example_locale.fap`: `Langues`, `Bonjour !`, `Fallback label`, `Langue : fr-FR`), Fault A (corrupted `/ext/locales/fr-FR.l10n` handled gracefully with zero crash in both `example_locale` and Archive Info `Back`), and Fault B (deleted `/ext/apps_assets/example_locale/locales/en-US.l10n` auto-restored on relaunch). Note: `11-archive-info-fr.png` stayed on `Browser` due to button timing, so the French `Retour` system button remains verified from `r39b`; `09`/`09b` captured `<English>` before the language row updated visually, though `10-example-fr.png` confirmed `fr-FR` activation.
 

@@ -6,9 +6,9 @@
 | --- | --- |
 | Firmware branch | fork/momentum-mntm-012 |
 | Momentum base | mntm-012 at e1784e741 |
-| Emulator release | mntm-012-i18n-ui-r31 at e4e73c3e3 |
+| Emulator release | mntm-012-i18n-ui-r32 at bec078bb9 |
 | Target and SDK | F7, API 87.4 |
-| Momentum Apps | f306299f8067bf9b9392e16a6440023b9a7bcc37 on fork/i18n-mntm-012 |
+| Momentum Apps | 17a02c1c472f377e0dbf0663bab35fe56cb54639 on fork/i18n-mntm-012 |
 | Momentum Apps base | 85b0cdb4e7dec08d16db6ceea3ec3fc5078bedb4 |
 
 The work began on Official 1.5.1 and was ported to Momentum. The private
@@ -43,6 +43,10 @@ dedicated list. IconEdit fits its drawing commands, help, dimensions, and
 export dialogs within the LCD. The browser reads translated names packaged
 with all 59 localized Momentum FAPs before loading their code.
 The compact built-in Zpix records preserve the original glyph metrics and pixels.
+Release r32 adds package-owned locales and display names to Blackjack,
+Video Poker, Tanks, and Air Arkanoid. The card games separate captions
+from card artwork. Tanks reserves its status column and result panel.
+Air Arkanoid renders its title, options, and sensor message as text.
 
 ## Build and open in FlipperEmu
 
@@ -51,15 +55,15 @@ For a fresh checkout, use the
 In the firmware checkout, build the tag with its pinned submodules.
 
 ```sh
-git switch --detach mntm-012-i18n-ui-r31
+git switch --detach mntm-012-i18n-ui-r32
 python3 scripts/check_locale.py
 FBT_NO_SYNC=1 ./fbt -j8 DEBUG=0 COMPACT=1 updater_package sdk_tree
 python3 scripts/audit_release_locales.py \
-  dist/f7-C/flipper-z-f7-update-mntm-012-i18n-ui-r31.tgz /tmp/app-locales-r31.json
+  dist/f7-C/flipper-z-f7-update-mntm-012-i18n-ui-r32.tgz /tmp/app-locales-r32.json
 ```
 
 The Windows release is in
-`C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r31`.
+`C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r32`.
 It contains the full DFU, update archive, SDK, 64 MiB FAT32 `sd.img`,
 and `SHA256SUMS.txt`. The clean image was verified against all
 2,152 files in the update resources and booted with its matching DFU.
@@ -69,19 +73,19 @@ the Windows Flipper workspace.
 
 ```powershell
 $emu = (Resolve-Path '.\FlipperZeroEmu-Windows-0.2.0-x64').Path
-$release = (Resolve-Path '.\dist\f7-C\emu-mntm-012-i18n-ui-r31').Path
+$release = (Resolve-Path '.\dist\f7-C\emu-mntm-012-i18n-ui-r32').Path
 $device = 'i18n-handoff'
 New-Item -ItemType Directory -Path "$emu\devices\$device" -ErrorAction Stop
 Copy-Item -LiteralPath "$release\sd.img" -Destination "$emu\devices\$device\sd.img"
-& "$emu\FlipperEmu.cmd" -d $device run -f "$release\flipper-z-f7-full-mntm-012-i18n-ui-r31.dfu"
+& "$emu\FlipperEmu.cmd" -d $device run -f "$release\flipper-z-f7-full-mntm-012-i18n-ui-r32.dfu"
 ```
 
 For an existing profile, back up flash and the card, stage the changed
 release files on a copy of its card, and verify the booted commit and
-card mount. The default profile runs r31 with its existing 512 MiB card.
-The staged update verified 85 changed release files and preserved 2,336
-other files byte-for-byte. The installed Yatzee title and button guide
-displayed Simplified Chinese.
+card mount. The default profile runs r32 with its existing 512 MiB card.
+The staged update verified 24 changed release files and preserved 2,400
+other files byte-for-byte. The installed Blackjack title and settings
+control displayed Simplified Chinese.
 See `verification/default-firmware.txt`, `verification/default-sd-sync.txt`,
 `verification/default-backup-path.txt`, and `verification/default-screen.txt`
 in the Windows release.
@@ -119,7 +123,7 @@ font pipeline, cache, and upstream integration.
 
 The archive contains 258 FAPs and 116 FALs. The audit matched the packages
 to their manifests and verified their declared locale packs. A total of
-59 of 234 Momentum Apps FAPs ship Simplified Chinese. Arkanoid, Game of
+63 of 234 Momentum Apps FAPs ship Simplified Chinese. Arkanoid, Game of
 Life, Paint, Pong, and WAV Player have reviewed language-neutral controls.
 The remaining packages still need translation or evidence for their text
 and interaction states.
@@ -141,23 +145,29 @@ The launcher displayed a translated package name and the original name
 of an older package in the same list. Physical USB receipt and unusual
 input files still need coverage.
 
-The inventory contains 70 packages with bilingual evidence and 75 with
-interaction evidence for the states listed in the table. It carries
-24 packages with byte-matched evidence from the preceding release.
-It also retains in-app evidence for 56 packages whose ELF code and existing
-catalog entries match r30 after the display-name update. Both SD font files
-match r30. The built-in table was decoded and compared with Zpix for all
-699 firmware glyphs and 292 updater glyphs.
+On r32, both languages were checked from the release card. Blackjack
+covers the title, settings, action selector, and dealer notice. Video Poker
+covers the bet, held cards, outcome, and next bet. Tanks covers the mode
+selector and single-player status column. Air Arkanoid covers the title,
+settings, absent-sensor message, and playfield.
+
+The inventory lists 71 packages with bilingual evidence and 79 with
+interaction evidence for the observed states. It retains evidence for 79
+byte-matched packages from the preceding release. The shared renderer and
+both SD font files are unchanged from r31. The r31 font comparison covered
+all 699 built-in firmware glyphs and 292 built-in updater glyphs.
 
 Use `verification/package-inventory.tsv` for package hashes, states,
 and links to current and earlier evidence. Native LCD captures and logs are
 under `verification/expanded-ui`. Replay scripts are under
-`verification/harness`. The source audit lists 6,071 text candidates
+`verification/harness`. The source audit lists 6,014 text candidates
 and 258 potential placement issues. A source candidate requires review
 in the relevant UI context.
 
-The build and audit are under `build/l10n_work/r31`. Air Labyrinth's
-motion sensor and physical HC-SR04 readings still need hardware coverage.
+The build and audit are under `build/l10n_work/r32`. Air Labyrinth's
+motion sensor, Tanks co-op, and physical HC-SR04 readings still need hardware
+coverage. The prior preview profiles were moved into the r31 verification
+archive with their screenshots and logs preserved.
 The Momentum baseline's manifest validator skips the upstream
 `.cli_gui` and `.f0_mtp` app IDs. The release inventory covers the
 packages included on the SD card.

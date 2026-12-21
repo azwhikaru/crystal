@@ -1,17 +1,24 @@
-# Flipper Momentum Localization Handoff (`r41` — `4c0b49c2`)
+# Flipper Momentum Localization Handoff (`r41` — `25d589a08`)
 
 ## Current Release & Git State
 - **Branch**: `fork/momentum-mntm-012` (local only, no remote; never push)
-- **Main Commit / Tag**: `4c0b49c2f` (local tag `mntm-012-i18n-ui-r41`), API **`87.8`**
+- **Main Commit / Tag**: `25d589a08` (local tag `mntm-012-i18n-ui-r41`), API **`87.8`**
 - **Submodule (`applications/external`)**: `17c72b42` on `fork/i18n-mntm-012`
 - **Legacy font naming cleanup**: Zero legacy font references remain in either main repo or submodule. Internal files use `unicode_font.{h,c}` and `scripts/generate_unicode_font.py`; compact sorted binary-search SD index uses **`UFN2`** magic (`606,972 B`, 37,935 glyphs).
 
 ## Key `r41` Optimizations & Fixes
 - **Flash headroom**:
-  - `firmware.dfu`: **`877,793 / 880,640 B`** (**+2,847 B free**)
-  - `firmware.bin`: **`877,484 / 880,640 B`** (**+3,156 B free**)
-  - `updater.bin`: **`127,561 / 131,072 B`** (**+3,511 B free**)
+  - `firmware.dfu`: **`878,081 / 880,640 B`** (**+2,559 B free**)
+  - `firmware.bin`: **`877,772 / 880,640 B`** (**+2,868 B free**)
+  - `updater.bin`: **`127,577 / 131,072 B`** (**+3,495 B free**)
   - Achieved by removing dead `u8g2_font_haxrcorp4089_tr` (`-956 B`) and compressing built-in glyphs with **Block-of-8 + 4-bit Row-XOR canonical Huffman** (`592` firmware glyphs, `40` metrics, `74` blocks, `7,277 B` stream; pixel-for-pixel verified).
+- **Soft-key button padding & icon centering (`25d589a08`)**:
+  - `applications/services/gui/elements.c`: raised `elements_button_bounded()`, `elements_button_up()`, and `elements_button_down()` height to `MAX(12u, font_height + 2)` (`14 px` for FusionPixel12), lifted baseline by 1 px (`y - MAX(2u, descender) - 1`) to preserve 1 px bottom black margin and 2 px top margin, and vertically centered icons within the button box.
+  - `applications/services/gui/modules/dialog_ex.c`: matched button clearance to `MAX(12u, font_height + 2) + 1`.
+- **Selectable Text Scroll style (`Standard` / `LED Loop`) (`25d589a08`)**:
+  - `applications/settings/system/system_settings.c` + `applications/settings/system/locales/{en-US,zh-CN}.json`: added `Text Scroll` (`文本滚动`) right under Hand Orientation (`标准` / `LED 循环`), bound directly to `momentum_settings.scroll_marquee` + `momentum_settings_save()`.
+  - `applications/main/momentum_app/locales/{en-US,zh-CN}.json`: aligned `MomentumAppMarquee` to `"LED Loop"` / `"LED 循环"` so `设置 -> 系统` and `Momentum -> 界面 -> 常规` stay 100% synced without ABI bump.
+  - `applications/services/gui/elements_i.h`, `gui.c`, `elements.c`: implemented `elements_draw_span_clipped()` with `u8g2_SetClipWindow()` strictly clipped to `[x, x + width)` and smooth pixel-stepped continuous LED-loop marquee (`50 ms` redraw period, `20`-tick / `1.0 s` head hold, `18 px` loop gap) for both `ELEMENTS_TEXT_SCROLL_AUTO` and caller-driven `scroll` counters (`file_browser`, `menu`, `button_menu`), while keeping `Standard` mode glyph-stepped.
 - **Localized FAP stack overflow & Settings -> About crash fix (`4c0b49c2f`)**:
   - `applications/services/locale/locale_resource.c`: `locale_read_pack()` now heap-allocates `LocalePackHeader` (104 B, guarded by `locale_heap_has_block`) instead of keeping it on the caller thread stack.
   - `lib/flipper_application/flipper_application.c`: `flipper_application_alloc_thread()` enforces a minimum **`2048 B`** stack whenever `app->locale_binding != NULL` (protecting all 1 KiB localized FAPs against SD pack lookup MPU faults).
@@ -37,10 +44,14 @@
 
 ## Release Audit & Emulator Installation
 - `scripts/audit_release_locales.py`: 259 FAPs, 116 FALs, 235 external FAPs (230 with `zh-CN`), 0 candidates, 0 errors.
-- Staged release: `C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r41\` (64 MiB `sd.img`: 2,153 files verified, `SHA256SUMS.txt` updated for `4c0b49c2f`).
-- FlipperEmu `default` running **`r41` (`4c0b49c2`, API `87.8`)**:
-  - Clean 512 MiB FAT32 `sd.img` preserving **all 2,461 files (incl. 2,061 user files)** with updated `/apps/assets/{about,passport}.fap` and `/Manifest`.
-  - E2E verified (`verification/r41-about-passport-verify.log`): `info device` (`mntm-012-i18n-ui-r41` / `4c0b49c2` / `dirty: false` / API `87.8`), `FAT32`, `FusionPixel12.idx = 606,972 B`, About navigated across all pages (`about-p1.png`, `about-p2-hw.png`, `about-p3-fw.png`) with zero crash, Passport (`passport-zh.png`) rendered cleanly with zero barcode/border overlap, `0 [CRASH]`.
+- Staged release: `C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r41\` (64 MiB `sd.img`: 2,153 files verified, `SHA256SUMS.txt` updated for `25d589a08`).
+- FlipperEmu `default` running **`r41` (`25d589a0`, API `87.8`)**:
+  - Clean 512 MiB FAT32 `sd.img` preserving **all 2,464 files (incl. all user files)** with all 2,153 updated release resources overlaid (`/apps/assets/{system_settings,momentum_app,about,passport}.fap`, locale packs, `/Manifest`).
+  - E2E verified (`verification/r41-btn-scroll-verify.log`, `verification/r41-led-scroll-verify.log`, `verification/r41-auto-scroll-verify.log`):
+    - `info device` (`mntm-012-i18n-ui-r41` / `25d589a0` / `dirty: false` / API `87.8`), `0 [CRASH]`.
+    - Soft-key padding & centered icons verified on `btn-about-p2.png` (`上一页`/`下一页`) and `btn-badusb.png` (`停止`/`暂停`).
+    - Settings persistence & cross-menu sync verified on `sys-scroll-standard.png` (`标准`), `sys-scroll-led.png` (`LED 循环`), `sys-scroll-persisted.png` (persisted after reboot), and `mntm-sync-led.png` (`Momentum -> 界面 -> 常规`).
+    - Continuous clipped LED-loop marquee with head hold verified across sequential frames for both caller-driven `file_browser` (`led-fb-f1..f4.png` on `Install_qFlipper_gnome`) and auto-driven `variable_item_list` (`led-auto-f1..f4.png` on `设置 PIN 后开机锁定`), with zero pixel bleed onto icons or arrows.
   - Cleanly stopped — double-click `Start-FlipperZeroEmu.cmd` to launch immediately.
 
 ## Workspace Cleanup

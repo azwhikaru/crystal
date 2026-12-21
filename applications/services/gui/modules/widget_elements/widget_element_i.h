@@ -95,6 +95,12 @@ WidgetElement* widget_element_text_box_create_ref(
     bool paginate);
 
 /** Create button element */
+/** Determine the soft-key positions occupied by a widget. */
+uint8_t widget_element_button_mask(const WidgetElement* element);
+
+/** Draw one soft key within the space reserved for its position. */
+void widget_element_button_draw_bounded(Canvas* canvas, WidgetElement* element, size_t width);
+
 WidgetElement* widget_element_button_create(
     GuiButtonType button_type,
     const char* text,

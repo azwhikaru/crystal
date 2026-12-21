@@ -24,7 +24,7 @@
     "FindmyNRFConnectTxt": "nRF Connect (.txt)",
     "FindmyOpenHaystackKeys": "OpenHaystack (.keys)",
     "FindmyPingIntervalDs": "Ping Interval: %ds",
-    "FindmyPressToRunInBackground": "Press <- to run in background",
+    "FindmyPressToRunInBackground": "Left: run in background",
     "FindmyRegisterTag": "Register Tag",
     "FindmyRegisterTagManually": "Register Tag Manually",
     "FindmySamsungSmartTag": "Samsung SmartTag",

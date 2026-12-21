@@ -19,16 +19,8 @@ void lfrfid_scene_raw_info_on_enter(void* context) {
             L10N_REF(LfrfidInsertAnSDCardToUseThis));
 
     } else {
-        widget_add_text_box_element_ref(
-            widget,
-            0,
-            0,
-            128,
-            64,
-            AlignLeft,
-            AlignTop,
-            L10N_REF(LfrfidRAWRFIDDataReader1HoldCard),
-            false);
+        widget_add_text_scroll_element_ref(
+            widget, 0, 0, 128, 50, L10N_REF(LfrfidRAWRFIDDataReader1HoldCard));
 
         widget_add_button_element_ref(
             widget, GuiButtonTypeCenter, L10N_REF(CommonOK), lfrfid_widget_callback, app);

@@ -23,7 +23,8 @@ static void lfrfid_view_read_draw_callback(Canvas* canvas, void* _model) {
     canvas_set_font(canvas, FontPrimary);
 
     if(model->read_mode == LfRfidReadAsk) {
-        canvas_draw_str(canvas, 70, 16, L10N(LfrfidReading12));
+        elements_draw_fitted_text(
+            canvas, 70, 16, AlignLeft, AlignBottom, 58, L10N(LfrfidReading12));
 
         canvas_draw_str(canvas, 77, 29, L10N(LfrfidASK));
         canvas_draw_icon(canvas, 70, 22, &I_ButtonRight_4x7);
@@ -32,7 +33,8 @@ static void lfrfid_view_read_draw_callback(Canvas* canvas, void* _model) {
         canvas_set_font(canvas, FontSecondary);
         canvas_draw_str(canvas, 77, 43, L10N(LfrfidPSK));
     } else if(model->read_mode == LfRfidReadPsk) {
-        canvas_draw_str(canvas, 70, 16, L10N(LfrfidReading22));
+        elements_draw_fitted_text(
+            canvas, 70, 16, AlignLeft, AlignBottom, 58, L10N(LfrfidReading22));
 
         canvas_draw_str(canvas, 77, 43, L10N(LfrfidPSK));
         canvas_draw_icon(canvas, 70, 36, &I_ButtonRight_4x7);
@@ -41,7 +43,7 @@ static void lfrfid_view_read_draw_callback(Canvas* canvas, void* _model) {
         canvas_set_font(canvas, FontSecondary);
         canvas_draw_str(canvas, 77, 29, L10N(LfrfidASK));
     } else {
-        canvas_draw_str(canvas, 72, 16, L10N(CommonReading));
+        elements_draw_fitted_text(canvas, 72, 16, AlignLeft, AlignBottom, 56, L10N(CommonReading));
 
         if(model->read_mode == LfRfidReadAskOnly) {
             canvas_draw_str(canvas, 77, 35, L10N(LfrfidASK));
@@ -52,7 +54,8 @@ static void lfrfid_view_read_draw_callback(Canvas* canvas, void* _model) {
     }
 
     canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 61, 56, L10N(LfrfidDonTMoveCard));
+    elements_draw_fitted_text(
+        canvas, 61, 56, AlignLeft, AlignBottom, 67, L10N(LfrfidDonTMoveCard));
 }
 
 void lfrfid_view_read_enter(void* context) {

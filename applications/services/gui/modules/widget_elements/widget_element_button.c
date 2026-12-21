@@ -9,21 +9,24 @@ typedef struct {
     void* context;
 } GuiButtonModel;
 
-static void gui_button_draw(Canvas* canvas, WidgetElement* element) {
-    furi_assert(canvas);
-    furi_assert(element);
+void widget_element_button_draw_bounded(Canvas* canvas, WidgetElement* element, size_t width) {
     GuiButtonModel* model = element->model;
-
     canvas_set_color(canvas, ColorBlack);
     canvas_set_font(canvas, FontSecondary);
+    const Align alignment = model->button_type == GuiButtonTypeLeft  ? AlignLeft :
+                            model->button_type == GuiButtonTypeRight ? AlignRight :
+                                                                       AlignCenter;
+    elements_button_bounded(canvas, gui_localized_text_get(&model->text), alignment, width);
+}
 
-    if(model->button_type == GuiButtonTypeLeft) {
-        elements_button_left(canvas, gui_localized_text_get(&model->text));
-    } else if(model->button_type == GuiButtonTypeRight) {
-        elements_button_right(canvas, gui_localized_text_get(&model->text));
-    } else if(model->button_type == GuiButtonTypeCenter) {
-        elements_button_center(canvas, gui_localized_text_get(&model->text));
-    }
+static void gui_button_draw(Canvas* canvas, WidgetElement* element) {
+    widget_element_button_draw_bounded(canvas, element, canvas_width(canvas));
+}
+
+uint8_t widget_element_button_mask(const WidgetElement* element) {
+    if(element->draw != gui_button_draw) return 0;
+    const GuiButtonModel* model = element->model;
+    return 1U << model->button_type;
 }
 
 static bool gui_button_input(InputEvent* event, WidgetElement* element) {

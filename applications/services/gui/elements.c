@@ -785,9 +785,15 @@ void elements_draw_fitted_text(
     Align vertical,
     size_t width,
     const char* text) {
+    const int32_t right = canvas_width(canvas) - x;
+    if(x < 0 || right < 0) return;
+    size_t available = right;
+    if(horizontal == AlignRight) available = x;
+    if(horizontal == AlignCenter) available = 2 * MIN(x, right);
     if(vertical == AlignTop) y += canvas_current_font_ascent(canvas);
     if(vertical == AlignCenter) y += canvas_current_font_ascent(canvas) / 2;
-    elements_draw_scroll_text(canvas, x, y, horizontal, width, text, ELEMENTS_TEXT_SCROLL_AUTO);
+    elements_draw_scroll_text(
+        canvas, x, y, horizontal, MIN(width, available), text, ELEMENTS_TEXT_SCROLL_AUTO);
 }
 
 void elements_scrollable_text_line(

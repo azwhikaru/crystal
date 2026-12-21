@@ -33,12 +33,12 @@ static void gpio_i2c_scanner_draw_callback(Canvas* canvas, void* _model) {
 
     furi_string_printf(line, "%s %u", L10N(GpioSDA), 15u);
     elements_draw_fitted_text(
-        canvas, 3, 25, AlignLeft, AlignBottom, 43, furi_string_get_cstr(line));
+        canvas, 3, 26, AlignLeft, AlignBottom, 43, furi_string_get_cstr(line));
     furi_string_printf(line, "%s %u", L10N(GpioSCL), 16u);
     elements_draw_fitted_text(
-        canvas, 3, 39, AlignLeft, AlignBottom, 43, furi_string_get_cstr(line));
+        canvas, 3, 40, AlignLeft, AlignBottom, 43, furi_string_get_cstr(line));
 
-    elements_draw_fitted_text(canvas, 49, 25, AlignLeft, AlignBottom, 76, L10N(GpioScanAddresses));
+    elements_draw_fitted_text(canvas, 49, 26, AlignLeft, AlignBottom, 76, L10N(GpioScanAddresses));
 
     canvas_set_font(canvas, FontBatteryPercent);
     const size_t shown = MIN(model->items, 9u);
@@ -48,7 +48,7 @@ static void gpio_i2c_scanner_draw_callback(Canvas* canvas, void* _model) {
             furi_string_cat_printf(
                 line, item == index ? "0x%02X" : " 0x%02X", model->responding_address[item]);
         }
-        canvas_draw_str(canvas, 49, 32 + 8 * (index / 3), furi_string_get_cstr(line));
+        canvas_draw_str(canvas, 49, 33 + 8 * (index / 3), furi_string_get_cstr(line));
     }
     furi_string_free(line);
 }

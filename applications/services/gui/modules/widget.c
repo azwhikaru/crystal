@@ -18,15 +18,25 @@ static void gui_widget_view_draw_callback(Canvas* canvas, void* _model) {
     GuiWidgetModel* model = _model;
     canvas_clear(canvas);
 
-    // Draw all elements
+    // Reserve enough horizontal space for every occupied soft-key position.
     ElementArray_it_t it;
-    ElementArray_it(it, model->element);
-    while(!ElementArray_end_p(it)) {
+    uint8_t buttons = 0;
+    for(ElementArray_it(it, model->element); !ElementArray_end_p(it); ElementArray_next(it)) {
+        buttons |= widget_element_button_mask(*ElementArray_ref(it));
+    }
+
+    size_t button_width = canvas_width(canvas);
+    if(buttons & (buttons - 1U)) {
+        button_width /= (buttons & (1U << GuiButtonTypeCenter)) ? 3 : 2;
+    }
+
+    for(ElementArray_it(it, model->element); !ElementArray_end_p(it); ElementArray_next(it)) {
         WidgetElement* element = *ElementArray_ref(it);
-        if(element->draw != NULL) {
+        if(widget_element_button_mask(element)) {
+            widget_element_button_draw_bounded(canvas, element, button_width);
+        } else if(element->draw) {
             element->draw(canvas, element);
         }
-        ElementArray_next(it);
     }
 }
 

@@ -1,24 +1,24 @@
-# Flipper Momentum Localization Handoff (`r41` — `0facdab4b`)
+# Flipper Momentum Localization Handoff (`r41` — `7cba4dd16`)
 
 ## Current Release & Git State
 - **Branch**: `fork/momentum-mntm-012` (local only, no remote; never push)
-- **Main Commit / Tag**: `0facdab4b` (local tag `mntm-012-i18n-ui-r41`), API **`87.8`**
+- **Main Commit / Tag**: `7cba4dd16` (local tag `mntm-012-i18n-ui-r41`), API **`87.8`**
 - **Submodule (`applications/external`)**: `17c72b42` on `fork/i18n-mntm-012`
 - **Legacy font naming cleanup**: Zero legacy font references remain in either main repo or submodule. Internal files use `unicode_font.{h,c}` and `scripts/generate_unicode_font.py`; compact sorted binary-search SD index uses **`UFN2`** magic (`606,972 B`, 37,935 glyphs).
 
 ## Key `r41` Optimizations & Fixes
 - **Flash headroom**:
-  - `firmware.dfu`: **`878,241 / 880,640 B`** (**+2,399 B free**)
-  - `firmware.bin`: **`877,932 / 880,640 B`** (**+2,708 B free**)
-  - `updater.bin`: **`127,609 / 131,072 B`** (**+3,463 B free**)
+  - `firmware.dfu`: **`878,265 / 880,640 B`** (**+2,375 B free**)
+  - `firmware.bin`: **`877,956 / 880,640 B`** (**+2,684 B free**)
+  - `updater.bin`: **`127,625 / 131,072 B`** (**+3,447 B free**)
   - Achieved by removing dead `u8g2_font_haxrcorp4089_tr` (`-956 B`) and compressing built-in glyphs with **Block-of-8 + 4-bit Row-XOR canonical Huffman** (`592` firmware glyphs, `40` metrics, `74` blocks, `7,277 B` stream; pixel-for-pixel verified).
+- **Native u8g2 font `AlignCenter` & battery indicator fix (`7cba4dd16`)**:
+  - `applications/services/gui/canvas.c` (`canvas_draw_str_aligned`) & `applications/services/gui/elements.c` (`elements_multiline_text_bounded`, `elements_draw_fitted_text`): restricted the `AlignCenter` descender shift `(ascent - descender) / 2` strictly to `canvas->use_unicode_font`, restoring upstream `ascent / 2` for native u8g2 fonts (`FontBatteryPercent`, `FontBigNumbers`, `FontKeyboard`, asset-pack fonts). This eliminates the 1 px upward shift that caused battery percentage digits to punch through the top border of the status bar battery icon, and restores natural centering for `FontBigNumbers` without per-view workarounds (reverted temporary `+1` offsets in `clock_settings_module.c` and `date_time_input.c`).
 - **Text Scroll naming & single entry (`e9a3d6e96`)**:
   - Renamed scroll options in `applications/settings/system/locales/{en-US,zh-CN}.json` to **`Standard` / `Loop`** (`标准` / `循环`).
   - Removed the duplicate Text Scroll entry from `applications/main/momentum_app/scenes/momentum_app_scene_interface_general.c` and cleaned unused keys `MomentumAppMarquee`, `MomentumAppStandard`, `MomentumAppTextScroll` from `applications/main/momentum_app/locales/{en-US,zh-CN}.json`. **Settings -> System -> Text Scroll** (`设置 -> 系统 -> 文本滚动`) is now the single canonical entry point.
-- **Global vertical centering & container border clearance (`e9a3d6e96`, `042d9f725`, `0facdab4b`)**:
-  - `applications/services/gui/canvas.c` (`canvas_draw_str_aligned`) & `applications/services/gui/elements.c` (`elements_draw_fitted_text`, `elements_multiline_text_bounded`): `AlignCenter` now uses `(ascent - descender) / 2` so glyphs with descenders sit optically centered inside frames/boxes instead of being pushed down 1 px.
-  - `applications/settings/clock_settings/views/clock_settings_module.c`: expanded `日期` (`ROW_1_H = 15`) and `闹钟` (`ROW_2_H = 15`) blocks (`ROW_0_Y=4, ROW_0_H=18`, `ROW_1_Y=26`, `ROW_2_Y=45`), realigned labels/dots/colons, and optically centered `FontBigNumbers` (`+1` on center `y`).
-  - `applications/services/gui/modules/date_time_input.c`: matched `FontBigNumbers` `+1` center offset for consistent digit clearance.
+- **Global vertical centering & container border clearance (`e9a3d6e96`, `042d9f725`, `0facdab4b`, `7cba4dd16`)**:
+  - `applications/settings/clock_settings/views/clock_settings_module.c`: expanded `日期` (`ROW_1_H = 15`) and `闹钟` (`ROW_2_H = 15`) blocks (`ROW_0_Y=4, ROW_0_H=18`, `ROW_1_Y=26`, `ROW_2_Y=45`), realigned labels/dots/colons.
   - `applications/services/gui/modules/file_browser.c`: upgraded to `LIST_ITEMS = 4u`, `FRAME_HEIGHT = 15`, `Y_OFFSET = 2`, 14 px highlight box (`icon +2`, `baseline +11`) so `_`/`g`/`q` descenders and CJK have clean dark margin above and below.
   - `applications/main/archive/views/archive_browser_view.{h,c}`: `MENU_ITEMS = 4u`, 13 px highlight box (`+12` rounded corners, `icon 17+i*12`, `baseline 25+i*12`); context menu popup shifted to `y = 1`, `menu_height = (visible + 1)*row_height + 3`; status bar tab & clipboard `rframe`s set to `y = -1, h = 15` with baseline `10` (1 px top & bottom orange margin plus 1 px gap above the list); localized sentinel `"/app:search/Search for files"` via `ArchiveSearchFiles` (`"Search for files"` / `"搜索文件"`).
   - `applications/services/gui/modules/button_menu.c`: lifted button label baseline to `y + 1 + ascent`.
@@ -54,12 +54,12 @@
 
 ## Release Audit & Emulator Installation
 - `scripts/audit_release_locales.py`: 259 FAPs, 116 FALs, 235 external FAPs (230 with `zh-CN`), 0 candidates, 0 errors.
-- Staged release: `C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r41\` (64 MiB `sd.img`: 2,153 files verified, `SHA256SUMS.txt` updated for `0facdab4b`).
-- FlipperEmu `default` running **`r41` (`0facdab4`, API `87.8`)**:
+- Staged release: `C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r41\` (64 MiB `sd.img`: 2,153 files verified, `SHA256SUMS.txt` updated for `7cba4dd16`).
+- FlipperEmu `default` running **`r41` (`7cba4dd1`, API `87.8`)**:
   - Clean 512 MiB FAT32 `sd.img` preserving **all 2,473 files (incl. all user files)** with all 2,153 updated release resources overlaid.
   - E2E verified (`verification/r42-verify.log`):
-    - `info device` (`mntm-012-i18n-ui-r41` / `0facdab4` / `dirty: false` / API `87.8`), `0 [CRASH]`.
-    - Visually verified across `r42-clock-row0.png`, `r42-clock-date-edit.png`, `r42-clock-alarm-edit.png`, `r42-sys-scroll-loop.png` (`循环`), `r42-sys-scroll-std.png` (`标准`), `r42-mntm-general-single.png` (duplicate removed), `r42-fb-padded.png` (BadUSB 4-row padding), `r42-btn-about-p2.png`, `r42-archive-menu.png` (`搜索` / `搜索文件`), `r42-archive-ctx.png`, `r42-archive-padded.png`, and `r42-lock-popup.png` (`键盘锁` / `PIN 码锁` / `PIN 锁+关机`).
+    - `info device` (`mntm-012-i18n-ui-r41` / `7cba4dd1` / `dirty: false` / API `87.8`), `0 [CRASH]`.
+    - Visually & pixel-verified across `r42-desktop-battery.png` (unbroken top battery border row `02`, digits cleanly centered at rows `03..08`), `r42-battery-info.png`, `r42-clock-date-edit.png`, `r42-clock-alarm-edit.png`, `r42-sys-scroll-loop.png`, `r42-sys-scroll-std.png`, `r42-mntm-general-single.png`, `r42-fb-padded.png`, `r42-btn-about-p2.png`, `r42-archive-menu.png`, `r42-archive-ctx.png`, `r42-archive-padded.png`, and `r42-lock-popup.png`.
   - Cleanly stopped (0 running emulator processes) — double-click `Start-FlipperZeroEmu.cmd` to launch immediately.
 
 ## Workspace Cleanup

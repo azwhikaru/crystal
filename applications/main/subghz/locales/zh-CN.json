@@ -177,7 +177,7 @@
     "SubghzRSSID": "信号降",
     "SubghzRSSIThreshold": "RSSI 阈值：",
     "SubghzRadioSettings": "无线设置",
-    "SubghzReceiverUnlock": "按返回键\n解锁",
+    "SubghzReceiverUnlock": "返回键\n按三次",
     "SubghzReadRAW": "读取原始信号",
     "SubghzRegionInformation": "地区信息",
     "SubghzRegionNA": "地区：未知\n",

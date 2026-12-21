@@ -110,6 +110,16 @@ furi_string_printf(summary, L10N(FilesFound), (unsigned)count);
   and queue a refresh on the app's event loop. Read the current tag when
   handling the event and unsubscribe on exit.
 
+Use `L10N_VERBATIM("...")` for a reviewed language-independent
+identifier, filename or structural symbol that has to remain a compile-time
+constant. The macro retains the original bytes. Do not use it for prose
+that should follow the system language.
+
+The text-box control also supports `text_box_set_text_ref()` (SDK 87.7)
+for retained resource text and resets its wrapping on a language change.
+Custom renderers can use `canvas_current_font_ascent()` (SDK 87.7) to
+reserve space for the complete glyph above the baseline.
+
 ## Build and ship the resources
 
 ### FAP

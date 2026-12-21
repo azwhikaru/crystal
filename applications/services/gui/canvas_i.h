@@ -55,7 +55,6 @@ struct Canvas {
     FuriMutex* mutex;
 };
 
-size_t canvas_current_font_ascent(const Canvas* canvas);
 size_t canvas_current_font_descender(const Canvas* canvas);
 
 /** Allocate memory and initialize canvas

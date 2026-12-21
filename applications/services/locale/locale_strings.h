@@ -32,3 +32,9 @@
 #else
 #define L10N(key) locale_resource_lookup(LOCALE_RESOURCE_DOMAIN, L10N_ID_##key, L10N_SIG_##key)
 #endif
+
+/** A language-independent identifier or structural label. The literal stays
+ * available at compile time for protocol data, filenames and fixed symbols.
+ * Use a catalog resource for user-facing prose.
+ */
+#define L10N_VERBATIM(text) text

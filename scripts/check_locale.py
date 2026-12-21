@@ -70,6 +70,7 @@ UI_TEXT_ARGUMENTS = {
     "number_input_set_header_text": (1,),
     "byte_input_set_header_text": (1,),
     "text_box_set_text": (1,),
+    "text_box_set_text_ref": (1,),
     "widget_add_string_element": (6,),
     "widget_add_string_multiline_element": (6,),
     "widget_add_text_box_element": (7,),
@@ -228,8 +229,15 @@ def string_groups(tokens, begin, end):
         next_index = index + 1
         while next_index < end and tokens[next_index].lastgroup == "string":
             next_index += 1
-        value = "".join(decode_c_string(token.group()) for token in tokens[index:next_index])
-        yield tokens[index].start(), value
+        # Explicit, reviewed language-independent data can remain a constant
+        # (for example a protocol identifier or a fixed file name).
+        if not (
+            index >= 2 and tokens[index - 2].group() == "L10N_VERBATIM"
+            and tokens[index - 1].group() == "("
+            and next_index < len(tokens) and tokens[next_index].group() == ")"
+        ):
+            value = "".join(decode_c_string(token.group()) for token in tokens[index:next_index])
+            yield tokens[index].start(), value
         index = next_index
 
 

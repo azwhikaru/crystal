@@ -123,6 +123,9 @@ size_t canvas_height(const Canvas* canvas);
  */
 size_t canvas_current_font_height(const Canvas* canvas);
 
+/** Get the current font's height above the text baseline, in pixels. */
+size_t canvas_current_font_ascent(const Canvas* canvas);
+
 /** Get current font width
  *
  * @param      canvas  Canvas instance

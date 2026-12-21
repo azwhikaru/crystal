@@ -23,6 +23,8 @@ typedef struct {
     TextBoxFont font;
     TextBoxFocus focus;
     const char* text;
+    LocaleResource text_resource;
+    uint32_t text_generation;
 
     int32_t scroll_pos;
     int32_t scroll_num;
@@ -248,9 +250,16 @@ static void text_box_prepare_model(Canvas* canvas, TextBoxModel* model) {
 static void text_box_view_draw_callback(Canvas* canvas, void* _model) {
     TextBoxModel* model = _model;
 
-    if(!model->text) {
-        return;
+    const bool localized = locale_resource_valid(model->text_resource);
+    if(localized) {
+        uint32_t generation = locale_get_generation();
+        if(model->text_generation != generation) {
+            model->text_generation = generation;
+            model->formatted = false;
+        }
+        model->text = locale_resource_text(model->text_resource);
     }
+    if(!model->text) return;
 
     canvas_clear(canvas);
     if(model->font == TextBoxFontText) {
@@ -271,6 +280,7 @@ static void text_box_view_draw_callback(Canvas* canvas, void* _model) {
         text_box_update_text_on_screen(canvas, model);
     }
     elements_multiline_text(canvas, 3, 11, furi_string_get_cstr(model->text_on_screen));
+    if(localized) model->text = NULL;
 }
 
 TextBox* text_box_alloc(void) {
@@ -286,6 +296,8 @@ TextBox* text_box_alloc(void) {
         TextBoxModel * model,
         {
             model->text = NULL;
+            model->text_resource = (LocaleResource){0};
+            model->text_generation = 0;
             model->text_on_screen = furi_string_alloc();
             model->text_line = furi_string_alloc();
             model->formatted = false;
@@ -324,6 +336,8 @@ void text_box_reset(TextBox* text_box) {
         TextBoxModel * model,
         {
             model->text = NULL;
+            model->text_resource = (LocaleResource){0};
+            model->text_generation = 0;
             model->font = TextBoxFontText;
             model->focus = TextBoxFocusStart;
             furi_string_reset(model->text_line);
@@ -347,6 +361,22 @@ void text_box_set_text(TextBox* text_box, const char* text) {
         TextBoxModel * model,
         {
             model->text = text;
+            model->text_resource = (LocaleResource){0};
+            model->formatted = false;
+        },
+        true);
+}
+
+void text_box_set_text_ref(TextBox* text_box, LocaleResource text) {
+    furi_check(text_box);
+    furi_check(locale_resource_valid(text));
+
+    with_view_model(
+        text_box->view,
+        TextBoxModel * model,
+        {
+            model->text = NULL;
+            model->text_resource = text;
             model->formatted = false;
         },
         true);
@@ -355,7 +385,16 @@ void text_box_set_text(TextBox* text_box, const char* text) {
 void text_box_set_font(TextBox* text_box, TextBoxFont font) {
     furi_check(text_box);
 
-    with_view_model(text_box->view, TextBoxModel * model, { model->font = font; }, true);
+    with_view_model(
+        text_box->view,
+        TextBoxModel * model,
+        {
+            if(model->font != font) {
+                model->font = font;
+                model->formatted = false;
+            }
+        },
+        true);
 }
 
 void text_box_set_focus(TextBox* text_box, TextBoxFocus focus) {

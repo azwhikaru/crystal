@@ -6,6 +6,7 @@
 #pragma once
 
 #include <gui/view.h>
+#include <locale/locale_resource.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -56,6 +57,9 @@ void text_box_reset(TextBox* text_box);
  * @param      text      text to set
  */
 void text_box_set_text(TextBox* text_box, const char* text);
+
+/** Store a locale reference and reformat the text when the language changes. */
+void text_box_set_text_ref(TextBox* text_box, LocaleResource text);
 
 /** Set TextBox font
  *

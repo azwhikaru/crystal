@@ -34,13 +34,13 @@ typedef enum {
          EditStateNone)
 
 #define ROW_0_Y (4)
-#define ROW_0_H (20)
+#define ROW_0_H (18)
 
-#define ROW_1_Y (30)
-#define ROW_1_H (12)
+#define ROW_1_Y (26)
+#define ROW_1_H (15)
 
-#define ROW_2_Y (48)
-#define ROW_2_H (12)
+#define ROW_2_Y (45)
+#define ROW_2_H (15)
 
 #define ROW_COUNT    3
 #define COLUMN_COUNT 3
@@ -86,7 +86,7 @@ static void
     char buffer[64];
 
     canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 0, ROW_0_Y + 15, L10N(ClockSettingsTime));
+    canvas_draw_str(canvas, 0, ROW_0_Y + 13, L10N(ClockSettingsTime));
 
     snprintf(buffer, sizeof(buffer), "%02u", model->current.hour);
     clock_settings_module_draw_block(
@@ -110,17 +110,17 @@ static void
     char buffer[64];
 
     canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 0, ROW_1_Y + 9, L10N(ClockSettingsDate));
+    canvas_draw_str(canvas, 0, ROW_1_Y + 11, L10N(ClockSettingsDate));
     // Day
     snprintf(buffer, sizeof(buffer), "%02u", model->current.day);
     clock_settings_module_draw_block(
         canvas, 44, ROW_1_Y, 17, ROW_1_H, FontPrimary, get_state(model, 1, 0), buffer);
-    canvas_draw_box(canvas, 71 - 6, ROW_1_Y + ROW_1_H - 4, 2, 2);
+    canvas_draw_box(canvas, 71 - 6, ROW_1_Y + ROW_1_H - 5, 2, 2);
     // Month
     snprintf(buffer, sizeof(buffer), "%02u", model->current.month);
     clock_settings_module_draw_block(
         canvas, 71, ROW_1_Y, 17, ROW_1_H, FontPrimary, get_state(model, 1, 1), buffer);
-    canvas_draw_box(canvas, 98 - 6, ROW_1_Y + ROW_1_H - 4, 2, 2);
+    canvas_draw_box(canvas, 98 - 6, ROW_1_Y + ROW_1_H - 5, 2, 2);
     // Year
     snprintf(buffer, sizeof(buffer), "%04u", model->current.year);
     clock_settings_module_draw_block(
@@ -132,13 +132,13 @@ static void
     char buffer[64];
 
     canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 0, ROW_2_Y + 9, L10N(ClockSettingsAlarm));
+    canvas_draw_str(canvas, 0, ROW_2_Y + 11, L10N(ClockSettingsAlarm));
 
     snprintf(buffer, sizeof(buffer), "%02u", model->alarm.hour);
     clock_settings_module_draw_block(
         canvas, 58, ROW_2_Y, 17, ROW_2_H, FontPrimary, get_state(model, 2, 0), buffer);
-    canvas_draw_box(canvas, 81 - 4, ROW_2_Y + ROW_2_H - 4, 2, 2);
-    canvas_draw_box(canvas, 81 - 4, ROW_2_Y + ROW_2_H - 4 - 4, 2, 2);
+    canvas_draw_box(canvas, 81 - 4, ROW_2_Y + ROW_2_H - 6, 2, 2);
+    canvas_draw_box(canvas, 81 - 4, ROW_2_Y + ROW_2_H - 10, 2, 2);
 
     snprintf(buffer, sizeof(buffer), "%02u", model->alarm.minute);
     clock_settings_module_draw_block(

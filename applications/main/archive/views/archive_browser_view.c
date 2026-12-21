@@ -202,27 +202,27 @@ static void render_item_menu(Canvas* canvas, ArchiveBrowserViewModel* model) {
     const size_t visible = MIN(size_menu, 4u);
     const size_t first = model->menu_idx < visible ? 0 : model->menu_idx + 1 - visible;
     const int32_t row_height = 12;
-    const int32_t menu_height = (visible + 1) * row_height + 2;
+    const int32_t menu_height = (visible + 1) * row_height + 3;
     canvas_set_font(canvas, FontCompact);
 
     canvas_set_color(canvas, ColorWhite);
-    canvas_draw_rbox(canvas, 56, 2, 72, menu_height, 3);
+    canvas_draw_rbox(canvas, 56, 1, 72, menu_height, 3);
     canvas_set_color(canvas, ColorBlack);
-    canvas_draw_rframe(canvas, 56, 2, 72, menu_height, 3);
+    canvas_draw_rframe(canvas, 56, 1, 72, menu_height, 3);
 
     elements_draw_fitted_text(
         canvas,
         92,
-        13,
+        12,
         AlignCenter,
         AlignBottom,
         54,
         model->menu_manage ? L10N(ArchiveManage) : L10N(ArchiveActions));
     if(model->menu_can_switch) {
         if(model->menu_manage) {
-            canvas_draw_icon(canvas, 59, 5, &I_ButtonLeft_4x7);
+            canvas_draw_icon(canvas, 59, 4, &I_ButtonLeft_4x7);
         } else {
-            canvas_draw_icon(canvas, 121, 5, &I_ButtonRight_4x7);
+            canvas_draw_icon(canvas, 121, 4, &I_ButtonRight_4x7);
         }
     }
     for(size_t row = 0; row < visible; row++) {
@@ -231,17 +231,17 @@ static void render_item_menu(Canvas* canvas, ArchiveBrowserViewModel* model) {
         elements_draw_scroll_text(
             canvas,
             68,
-            13 + y,
+            12 + y,
             AlignLeft,
             56,
             locale_resource_text(current->label),
             first + row == model->menu_idx ? ELEMENTS_TEXT_SCROLL_AUTO : 0);
         if(first + row == model->menu_idx)
-            canvas_draw_icon(canvas, 59, 5 + y, &I_ButtonRight_4x7);
+            canvas_draw_icon(canvas, 59, 4 + y, &I_ButtonRight_4x7);
     }
 
     if(size_menu > visible)
-        elements_scrollbar_pos(canvas, 127, 15, visible * row_height - 2, model->menu_idx, size_menu);
+        elements_scrollbar_pos(canvas, 127, 14, visible * row_height - 2, model->menu_idx, size_menu);
 }
 
 static void archive_draw_frame(Canvas* canvas, uint16_t idx, bool scrollbar, bool moving) {
@@ -253,16 +253,16 @@ static void archive_draw_frame(Canvas* canvas, uint16_t idx, bool scrollbar, boo
         0 + x_offset,
         15 + idx * FRAME_HEIGHT,
         (scrollbar ? 122 : 127) - x_offset,
-        FRAME_HEIGHT);
+        FRAME_HEIGHT + 1);
 
     canvas_set_color(canvas, ColorWhite);
     canvas_draw_dot(canvas, 0 + x_offset, 15 + idx * FRAME_HEIGHT);
     canvas_draw_dot(canvas, 1 + x_offset, 15 + idx * FRAME_HEIGHT);
     canvas_draw_dot(canvas, 0 + x_offset, (15 + idx * FRAME_HEIGHT) + 1);
 
-    canvas_draw_dot(canvas, 0 + x_offset, (15 + idx * FRAME_HEIGHT) + 11);
+    canvas_draw_dot(canvas, 0 + x_offset, (15 + idx * FRAME_HEIGHT) + 12);
     canvas_draw_dot(canvas, scrollbar ? 121 : 126, 15 + idx * FRAME_HEIGHT);
-    canvas_draw_dot(canvas, scrollbar ? 121 : 126, (15 + idx * FRAME_HEIGHT) + 11);
+    canvas_draw_dot(canvas, scrollbar ? 121 : 126, (15 + idx * FRAME_HEIGHT) + 12);
 }
 
 static void archive_draw_loading(Canvas* canvas, ArchiveBrowserViewModel* model) {
@@ -331,15 +331,15 @@ static void draw_list_item(
     }
 
     if(custom_icon_data) {
-        canvas_draw_bitmap(canvas, 2 + x_offset, 16 + i * FRAME_HEIGHT, 11, 10, custom_icon_data);
+        canvas_draw_bitmap(canvas, 2 + x_offset, 17 + i * FRAME_HEIGHT, 11, 10, custom_icon_data);
     } else {
-        canvas_draw_icon(canvas, 2 + x_offset, 16 + i * FRAME_HEIGHT, ArchiveItemIcons[file_type]);
+        canvas_draw_icon(canvas, 2 + x_offset, 17 + i * FRAME_HEIGHT, ArchiveItemIcons[file_type]);
     }
 
     elements_scrollable_text_line(
         canvas,
         15 + x_offset,
-        24 + i * FRAME_HEIGHT,
+        25 + i * FRAME_HEIGHT,
         ((scrollbar ? MAX_LEN_PX - 6 : MAX_LEN_PX) - x_offset),
         str_buf,
         scroll_counter,

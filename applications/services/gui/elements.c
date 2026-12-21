@@ -413,7 +413,7 @@ void elements_multiline_text_bounded(
     if(vertical == AlignTop) {
         baseline += ascent;
     } else if(vertical == AlignCenter) {
-        baseline += (ascent - line_height * (int32_t)(lines - 1)) / 2;
+        baseline += (ascent - descender - line_height * (int32_t)(lines - 1)) / 2;
     } else {
         baseline -= line_height * (int32_t)(lines - 1);
     }
@@ -863,7 +863,10 @@ void elements_draw_fitted_text(
     if(horizontal == AlignRight) available = x;
     if(horizontal == AlignCenter) available = 2 * MIN(x, right);
     if(vertical == AlignTop) y += canvas_current_font_ascent(canvas);
-    if(vertical == AlignCenter) y += canvas_current_font_ascent(canvas) / 2;
+    if(vertical == AlignCenter)
+        y += ((int32_t)canvas_current_font_ascent(canvas) -
+              (int32_t)canvas_current_font_descender(canvas)) /
+             2;
     elements_draw_scroll_text(
         canvas, x, y, horizontal, MIN(width, available), text, ELEMENTS_TEXT_SCROLL_AUTO);
 }

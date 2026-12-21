@@ -59,7 +59,7 @@ static void button_menu_draw_button(
         canvas_draw_rframe(canvas, 0, y, ITEM_WIDTH, ITEM_HEIGHT, 5);
     }
 
-    const int32_t baseline = y + 2 + canvas_current_font_ascent(canvas);
+    const int32_t baseline = y + 1 + canvas_current_font_ascent(canvas);
     elements_draw_scroll_text(
         canvas,
         ITEM_WIDTH / 2,

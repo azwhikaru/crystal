@@ -370,6 +370,7 @@ void canvas_draw_str_aligned(
     }
 
     int32_t ascent = canvas_current_font_ascent(canvas);
+    int32_t descender = canvas_current_font_descender(canvas);
     switch(vertical) {
     case AlignTop:
         y += ascent;
@@ -377,7 +378,7 @@ void canvas_draw_str_aligned(
     case AlignBottom:
         break;
     case AlignCenter:
-        y += ascent / 2;
+        y += (ascent - descender) / 2;
         break;
     default:
         furi_crash();

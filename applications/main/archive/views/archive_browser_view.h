@@ -18,7 +18,7 @@
 #define MAX_LEN_PX   110
 #define MAX_NAME_LEN 254
 #define FRAME_HEIGHT 12
-#define MENU_ITEMS   5u
+#define MENU_ITEMS   4u
 #define MOVE_OFFSET  5u
 
 typedef enum {

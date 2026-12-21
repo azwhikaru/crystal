@@ -16,10 +16,10 @@
 #include <m-array.h>
 #include <momentum/momentum.h>
 
-#define LIST_ITEMS   5u
+#define LIST_ITEMS   4u
 #define MAX_LEN_PX   110
-#define FRAME_HEIGHT 12
-#define Y_OFFSET     3
+#define FRAME_HEIGHT 15
+#define Y_OFFSET     2
 
 #define ITEM_LIST_LEN_MAX 50
 
@@ -547,17 +547,17 @@ static void browser_long_load_cb(void* context) {
 static void browser_draw_frame(Canvas* canvas, uint16_t idx, bool scrollbar) {
     canvas_set_color(canvas, ColorBlack);
     canvas_draw_box(
-        canvas, 0, Y_OFFSET + idx * FRAME_HEIGHT, (scrollbar ? 122 : 127), FRAME_HEIGHT);
+        canvas, 0, Y_OFFSET + idx * FRAME_HEIGHT, (scrollbar ? 122 : 127), FRAME_HEIGHT - 1);
 
     canvas_set_color(canvas, ColorWhite);
     canvas_draw_dot(canvas, 0, Y_OFFSET + idx * FRAME_HEIGHT);
     canvas_draw_dot(canvas, 1, Y_OFFSET + idx * FRAME_HEIGHT);
     canvas_draw_dot(canvas, 0, (Y_OFFSET + idx * FRAME_HEIGHT) + 1);
 
-    canvas_draw_dot(canvas, 0, (Y_OFFSET + idx * FRAME_HEIGHT) + (FRAME_HEIGHT - 1));
+    canvas_draw_dot(canvas, 0, (Y_OFFSET + idx * FRAME_HEIGHT) + (FRAME_HEIGHT - 2));
     canvas_draw_dot(canvas, scrollbar ? 121 : 126, Y_OFFSET + idx * FRAME_HEIGHT);
     canvas_draw_dot(
-        canvas, scrollbar ? 121 : 126, (Y_OFFSET + idx * FRAME_HEIGHT) + (FRAME_HEIGHT - 1));
+        canvas, scrollbar ? 121 : 126, (Y_OFFSET + idx * FRAME_HEIGHT) + (FRAME_HEIGHT - 2));
 }
 
 static void browser_draw_loading(Canvas* canvas, FileBrowserModel* model) {
@@ -620,17 +620,17 @@ static void browser_draw_list(Canvas* canvas, FileBrowserModel* model) {
         if(custom_icon_data) { //-V547
             // Currently only 10*10 icons are supported
             canvas_draw_bitmap(
-                canvas, 2, Y_OFFSET + 1 + i * FRAME_HEIGHT, 10, 10, custom_icon_data);
+                canvas, 2, Y_OFFSET + 2 + i * FRAME_HEIGHT, 10, 10, custom_icon_data);
         } else if((item_type == BrowserItemTypeFile) && (model->file_icon)) {
-            canvas_draw_icon(canvas, 2, Y_OFFSET + 1 + i * FRAME_HEIGHT, model->file_icon);
+            canvas_draw_icon(canvas, 2, Y_OFFSET + 2 + i * FRAME_HEIGHT, model->file_icon);
         } else if(BrowserItemIcons[item_type] != NULL) {
             canvas_draw_icon(
-                canvas, 2, Y_OFFSET + 1 + i * FRAME_HEIGHT, BrowserItemIcons[item_type]);
+                canvas, 2, Y_OFFSET + 2 + i * FRAME_HEIGHT, BrowserItemIcons[item_type]);
         }
         elements_scrollable_text_line(
             canvas,
             15,
-            Y_OFFSET + 10 + i * FRAME_HEIGHT,
+            Y_OFFSET + 11 + i * FRAME_HEIGHT,
             (show_scrollbar ? MAX_LEN_PX - 6 : MAX_LEN_PX),
             filename,
             scroll_counter,

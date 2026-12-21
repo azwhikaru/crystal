@@ -1,65 +1,73 @@
-# Flipper Momentum Localization Handoff (`r41` — `7cba4dd16`)
+# Flipper Momentum Localization Handoff (`r41` — `5c7e6428a`)
 
 ## Current Release & Git State
 - **Branch**: `fork/momentum-mntm-012` (local only, no remote; never push)
-- **Main Commit / Tag**: `7cba4dd16` (local tag `mntm-012-i18n-ui-r41`), API **`87.8`**
+- **Main Commit / Tag**: `5c7e6428a` (local tag `mntm-012-i18n-ui-r41`), API **`87.8`**
 - **Submodule (`applications/external`)**: `17c72b42` on `fork/i18n-mntm-012`
 - **Legacy font naming cleanup**: Zero legacy font references remain in either main repo or submodule. Internal files use `unicode_font.{h,c}` and `scripts/generate_unicode_font.py`; compact sorted binary-search SD index uses **`UFN2`** magic (`606,972 B`, 37,935 glyphs).
 
+## 标准压缩与构建规范（长期执行）
+1. **干净工作树构建**：先本地 commit 再从干净工作树构建，确保产物 `dirty: false`（`Git Commit: <hash> (0)`），可精确复现。
+2. **固定构建命令**：
+   `FBT_NO_SYNC=1 ./fbt -j$(nproc) DEBUG=0 COMPACT=1 DIST_SUFFIX=<tag> UPDATE_VERSION_STRING=<tag> updater_package`
+3. **主固件（`IS_BASE_FIRMWARE`）**：启用 `-Oz` + `-flto -ffat-lto-objects` + 链接 `-flto=auto -flto-partition=1to1 -Oz`。
+4. **更新器（`FURI_RAM_EXEC`）**：仅启用 `-Oz`，**不启用 `-flto`**（避免与 `--wrap=snprintf`/`vsnprintf` 链接冲突），并在 `#ifdef FURI_RAM_EXEC` 下剥离未使用的原生 u8g2 字体与解码路径。
+5. **数据压缩与瘦身**：
+   - 固件内置词库 `locale_catalog` 使用 **Block-16 规范 Unicode 字符哈夫曼压缩**（在 `test_locale_host.c` 中做全量逐字节往返校验）。
+   - 内置 `FusionPixel12` 字形使用 **Block-of-8 4-bit 行 XOR 规范哈夫曼压缩**。
+   - 定期清理已确认零引用的固件死词条（保留 `DesktopBubble*` 动态引用及 `unit_tests`）。
+6. **体积与 ABI 门禁**：每次构建必须核验 `firmware.dfu <= 880,640 B`、`updater.bin <= 131,072 B`、API 版本保持 `87.8`。
+
 ## Key `r41` Optimizations & Fixes
-- **Flash headroom**:
-  - `firmware.dfu`: **`878,265 / 880,640 B`** (**+2,375 B free**)
-  - `firmware.bin`: **`877,956 / 880,640 B`** (**+2,684 B free**)
-  - `updater.bin`: **`127,625 / 131,072 B`** (**+3,447 B free**)
-  - Achieved by removing dead `u8g2_font_haxrcorp4089_tr` (`-956 B`) and compressing built-in glyphs with **Block-of-8 + 4-bit Row-XOR canonical Huffman** (`592` firmware glyphs, `40` metrics, `74` blocks, `7,277 B` stream; pixel-for-pixel verified).
+- **Flash headroom & size reduction (`24ebf91b9`, `5c7e6428a`, combined `-12,356 B`)**:
+  - `firmware.dfu`: `878,265 B` -> **`870,281 / 880,640 B`** (**-7,984 B**, **+10,359 B free**)
+  - `firmware.bin`: `877,956 B` -> **`869,972 / 880,640 B`** (**-7,984 B**, **+10,668 B free**)
+  - `updater.bin`: `127,625 B` -> **`123,253 / 131,072 B`** (**-4,372 B**, **+7,819 B free**)
+  - `locale_catalog` compressed from `20,456 B` -> **`11,949 B`** (**-8,507 B**, Block-16 canonical Unicode-char Huffman, `523` IDs, `569` symbols, `max_len=13`, `33` blocks, `8,625 B` stream, `2,048 B` static `.bss` ring with critical-section copy + stack helper for `locale_app_ref`).
+  - Removed **63 unique verified dead firmware locale keys** (64 entries across `subghz`, `locale`, `updater`; preserved `DesktopBubble*` and `unit_tests`), shrinking built-in `FusionPixel12` from `592` -> **`580` glyphs** (`7,277 B` -> **`7,114 B`** Huffman stream).
+  - Stripped unused native u8g2 fonts/decoder under `#ifdef FURI_RAM_EXEC` in `canvas.c` and enabled `-Oz` (without `-flto`) on `updater` in `site_scons/firmwareopts.scons` & `firmware.scons`.
+  - Earlier removed dead `u8g2_font_haxrcorp4089_tr` (`-956 B`).
+- **Battery Info UI fixes (`24ebf91b9`)**:
+  - `applications/settings/power_settings_app/views/battery_info.c`: raised stat boxes (`y = 28`, `height = 22`) so `y = 50..63` is clear for the `14 px` bottom buttons; switched to `FontSecondary` before `elements_button_left()`/`elements_button_right()` & width checks (fixing squished 7 px Chinese button labels) and restored `FontBatteryPercent` for uptime (`y = 60`).
+  - `applications/settings/power_settings_app/locales/{en-US,zh-CN}.json`: tightened `PowerSettingsAppLuLuVLumA` to `"%lu.%luV %lumA"` so `"5.0V 480mA"` fits cleanly inside the 67 px speech bubble without scrolling/clipping.
 - **Native u8g2 font `AlignCenter` & battery indicator fix (`7cba4dd16`)**:
-  - `applications/services/gui/canvas.c` (`canvas_draw_str_aligned`) & `applications/services/gui/elements.c` (`elements_multiline_text_bounded`, `elements_draw_fitted_text`): restricted the `AlignCenter` descender shift `(ascent - descender) / 2` strictly to `canvas->use_unicode_font`, restoring upstream `ascent / 2` for native u8g2 fonts (`FontBatteryPercent`, `FontBigNumbers`, `FontKeyboard`, asset-pack fonts). This eliminates the 1 px upward shift that caused battery percentage digits to punch through the top border of the status bar battery icon, and restores natural centering for `FontBigNumbers` without per-view workarounds (reverted temporary `+1` offsets in `clock_settings_module.c` and `date_time_input.c`).
+  - `applications/services/gui/canvas.c` (`canvas_draw_str_aligned`) & `applications/services/gui/elements.c` (`elements_multiline_text_bounded`, `elements_draw_fitted_text`): restricted the `AlignCenter` descender shift `(ascent - descender) / 2` strictly to `canvas->use_unicode_font`, restoring upstream `ascent / 2` for native u8g2 fonts (`FontBatteryPercent`, `FontBigNumbers`, `FontKeyboard`, asset-pack fonts). Eliminates the 1 px upward shift in the status bar battery icon and restores natural centering for `FontBigNumbers` without per-view workarounds.
 - **Text Scroll naming & single entry (`e9a3d6e96`)**:
   - Renamed scroll options in `applications/settings/system/locales/{en-US,zh-CN}.json` to **`Standard` / `Loop`** (`标准` / `循环`).
-  - Removed the duplicate Text Scroll entry from `applications/main/momentum_app/scenes/momentum_app_scene_interface_general.c` and cleaned unused keys `MomentumAppMarquee`, `MomentumAppStandard`, `MomentumAppTextScroll` from `applications/main/momentum_app/locales/{en-US,zh-CN}.json`. **Settings -> System -> Text Scroll** (`设置 -> 系统 -> 文本滚动`) is now the single canonical entry point.
+  - Removed the duplicate Text Scroll entry from `Momentum -> Interface -> General` and cleaned unused keys `MomentumAppMarquee`, `MomentumAppStandard`, `MomentumAppTextScroll`. **Settings -> System -> Text Scroll** (`设置 -> 系统 -> 文本滚动`) is now the single canonical entry point.
 - **Global vertical centering & container border clearance (`e9a3d6e96`, `042d9f725`, `0facdab4b`, `7cba4dd16`)**:
-  - `applications/settings/clock_settings/views/clock_settings_module.c`: expanded `日期` (`ROW_1_H = 15`) and `闹钟` (`ROW_2_H = 15`) blocks (`ROW_0_Y=4, ROW_0_H=18`, `ROW_1_Y=26`, `ROW_2_Y=45`), realigned labels/dots/colons.
-  - `applications/services/gui/modules/file_browser.c`: upgraded to `LIST_ITEMS = 4u`, `FRAME_HEIGHT = 15`, `Y_OFFSET = 2`, 14 px highlight box (`icon +2`, `baseline +11`) so `_`/`g`/`q` descenders and CJK have clean dark margin above and below.
-  - `applications/main/archive/views/archive_browser_view.{h,c}`: `MENU_ITEMS = 4u`, 13 px highlight box (`+12` rounded corners, `icon 17+i*12`, `baseline 25+i*12`); context menu popup shifted to `y = 1`, `menu_height = (visible + 1)*row_height + 3`; status bar tab & clipboard `rframe`s set to `y = -1, h = 15` with baseline `10` (1 px top & bottom orange margin plus 1 px gap above the list); localized sentinel `"/app:search/Search for files"` via `ArchiveSearchFiles` (`"Search for files"` / `"搜索文件"`).
-  - `applications/services/gui/modules/button_menu.c`: lifted button label baseline to `y + 1 + ascent`.
-  - `applications/services/desktop/views/desktop_view_lock_menu.c` & `applications/services/locale/locales/zh-CN.json`: shifted popup labels to `y = 15, 31, 47`, widened popup frame to `88 px` (inner selection frame `80 px`), switched labels to `elements_draw_fitted_text(..., 74, ...)`, and tightened `LocalePINLockOFF` to `"PIN 锁+关机"` (preserving CJK-Latin spacing).
+  - `clock_settings_module.c`: expanded `日期` (`ROW_1_H = 15`) and `闹钟` (`ROW_2_H = 15`) blocks (`ROW_0_Y=4/H=18`, `ROW_1_Y=26`, `ROW_2_Y=45`).
+  - `file_browser.c`: upgraded to `LIST_ITEMS = 4u`, `FRAME_HEIGHT = 15`, `Y_OFFSET = 2`, 14 px highlight box (`icon +2`, `baseline +11`).
+  - `archive_browser_view.{h,c}`: `MENU_ITEMS = 4u`, 13 px highlight box; context menu popup shifted to `y = 1`, `menu_height = (visible + 1)*row_height + 3`; status bar tab & clipboard `rframe`s set to `y = -1, h = 15` with baseline `10`; localized sentinel `"/app:search/Search for files"` via `ArchiveSearchFiles` (`"Search for files"` / `"搜索文件"`).
+  - `button_menu.c`: lifted button label baseline to `y + 1 + ascent`.
+  - `desktop_view_lock_menu.c` & `locale/locales/zh-CN.json`: popup labels at `y = 15, 31, 47`, widened popup frame to `88 px` (selection frame `80 px`), `elements_draw_fitted_text(..., 74, ...)`, and tightened `LocalePINLockOFF` to `"PIN 锁+关机"`.
 - **Soft-key button padding & icon centering (`25d589a08`)**:
-  - `applications/services/gui/elements.c`: raised `elements_button_bounded()`, `elements_button_up()`, and `elements_button_down()` height to `MAX(12u, font_height + 2)` (`14 px` for FusionPixel12), lifted baseline by 1 px (`y - MAX(2u, descender) - 1`), and vertically centered icons within the button box.
-  - `applications/services/gui/modules/dialog_ex.c`: matched button clearance to `MAX(12u, font_height + 2) + 1`.
+  - `elements.c` & `dialog_ex.c`: `MAX(12u, font_height + 2)` (`14 px`) button height, lifted baseline, vertically centered icons.
 - **Selectable Text Scroll style (`Standard` / `Loop`) (`25d589a08`, `e9a3d6e96`)**:
-  - `applications/settings/system/system_settings.c`: `Text Scroll` (`文本滚动`) right under Hand Orientation (`标准` / `循环`), bound directly to `momentum_settings.scroll_marquee` + `momentum_settings_save()`.
-  - `applications/services/gui/elements_i.h`, `gui.c`, `elements.c`: implemented `elements_draw_span_clipped()` with `u8g2_SetClipWindow()` strictly clipped to `[x, x + width)` and smooth pixel-stepped continuous marquee (`50 ms` redraw period, `20`-tick / `1.0 s` head hold, `18 px` loop gap).
+  - `system_settings.c`: `Text Scroll` (`文本滚动`) bound to `momentum_settings.scroll_marquee` + `momentum_settings_save()`.
+  - `elements_i.h`, `gui.c`, `elements.c`: `elements_draw_span_clipped()` with `u8g2_SetClipWindow()` strictly clipped to `[x, x + width)` (`50 ms` redraw period, `20`-tick / `1.0 s` head hold, `18 px` loop gap).
 - **Localized FAP stack overflow & Settings -> About crash fix (`4c0b49c2f`)**:
-  - `applications/services/locale/locale_resource.c`: `locale_read_pack()` heap-allocates `LocalePackHeader` (104 B, guarded by `locale_heap_has_block`).
-  - `lib/flipper_application/flipper_application.c`: `flipper_application_alloc_thread()` enforces minimum **`2048 B`** stack whenever `app->locale_binding != NULL`.
-  - `applications/settings/about/application.fam`: raised `stack_size` to `2 * 1024`.
-- **Passport barcode overlap fix (`4c0b49c2f`)**:
-  - `applications/settings/dolphin_passport/passport.c`: clears decorative barcode area (`x=99..119, y=27..35`) before rendering line 3 (`等级：1`) and tightens line widths to `63 / 61 / 60 / 63`.
-- **Input app name localization (`31f3e624`)**:
-  - Added `AppNamesInput` (`Input` -> `输入`) plus regression test `test_settings_apps_mapped_in_locale_app_ref`.
-- **Font engine (`applications/services/gui/unicode_font.c`)**:
-  - 16-slot LRU glyph cache + per-generation `missing_fonts` negative bitmask.
-  - Compact sorted **`UFN2`** binary-search index (`FusionPixel12.idx`: `606,972 B`).
-- **Generality & safety APIs (API `87.8`)**:
-  - CLDR plural helper: `LocalePluralCategory`, `locale_plural_category()`, `locale_resource_plural()`, `locale_resource_plural_ex()`.
-  - Safe order-independent placeholder formatter: `locale_format()` (`{0}..{9}`, `{{`/`}}`) with C-vs-Python `format_signature` parity.
-  - Explicit `@warning` lifetime docstrings on all 8 non-copying GUI setter headers.
+  - `locale_read_pack()` heap-allocates `LocalePackHeader` (104 B); `flipper_application_alloc_thread()` enforces minimum **`2048 B`** stack whenever `app->locale_binding != NULL`; `about/application.fam` raised to `2 * 1024`.
+- **Passport barcode overlap fix (`4c0b49c2f`)** & **Input app name localization (`31f3e624`)**.
+- **Font engine (`unicode_font.c`)**: 16-slot LRU glyph cache, negative bitmask, compact sorted **`UFN2`** binary-search index (`606,972 B`).
+- **Generality & safety APIs (API `87.8`)**: CLDR plural helper (`locale_plural_category()`, `locale_resource_plural()`, `locale_resource_plural_ex()`), order-independent `locale_format()` (`{0}..{9}`, `{{`/`}}`), and `@warning` lifetime docstrings on all 8 non-copying GUI setters.
 - **Permanent test suite (`tests/locale/run_tests.py`)**:
-  - `scripts/check_locale.py`: **586** firmware resources, **300** independent catalogs PASS.
+  - `scripts/check_locale.py`: **523** firmware resources, **300** independent catalogs PASS.
   - `tests/locale/test_locale_tools.py`: **6/6 PASS**.
-  - Host C (`test_locale_host.c`): **3,848 assertions PASS**, 0 leaks, 0 open handles.
+  - Host C (`test_locale_host.c`): **10,054 assertions PASS** (incl. exhaustive 3-pass catalog round-trip & ring wraparound + all 580 built-in glyphs pixel-for-pixel), 0 leaks, 0 open handles.
   - Dual-slot boot recovery: **3/3 PASS**.
   - C-vs-Python `format_signature` parity: **25/25 PASS**.
 - **WSL `ccache 4.11.2`**: installed user-space at `~/.local/bin/ccache` (4.0 GB cap, 99.97% cacheable).
 
 ## Release Audit & Emulator Installation
-- `scripts/audit_release_locales.py`: 259 FAPs, 116 FALs, 235 external FAPs (230 with `zh-CN`), 0 candidates, 0 errors.
-- Staged release: `C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r41\` (64 MiB `sd.img`: 2,153 files verified, `SHA256SUMS.txt` updated for `7cba4dd16`).
-- FlipperEmu `default` running **`r41` (`7cba4dd1`, API `87.8`)**:
+- `scripts/audit_release_locales.py`: **259** FAPs, **116** FALs, **235** external FAPs (**230** with `zh-CN`), **0** candidates, **0** errors.
+- Staged release: `C:\Users\Eris\Downloads\Flipper\dist\f7-C\emu-mntm-012-i18n-ui-r41\` (64 MiB `sd.img`: 2,153 files verified, `SHA256SUMS.txt` updated for `5c7e6428a`).
+- FlipperEmu `default` running **`r41` (`5c7e6428`, API `87.8`)**:
   - Clean 512 MiB FAT32 `sd.img` preserving **all 2,473 files (incl. all user files)** with all 2,153 updated release resources overlaid.
   - E2E verified (`verification/r42-verify.log`):
-    - `info device` (`mntm-012-i18n-ui-r41` / `7cba4dd1` / `dirty: false` / API `87.8`), `0 [CRASH]`.
-    - Visually & pixel-verified across `r42-desktop-battery.png` (unbroken top battery border row `02`, digits cleanly centered at rows `03..08`), `r42-battery-info.png`, `r42-clock-date-edit.png`, `r42-clock-alarm-edit.png`, `r42-sys-scroll-loop.png`, `r42-sys-scroll-std.png`, `r42-mntm-general-single.png`, `r42-fb-padded.png`, `r42-btn-about-p2.png`, `r42-archive-menu.png`, `r42-archive-ctx.png`, `r42-archive-padded.png`, and `r42-lock-popup.png`.
+    - `info device` (`mntm-012-i18n-ui-r41` / `5c7e6428` / `dirty: false` / API `87.8`), `0 [CRASH]`.
+    - `free` heap: `136,528 / 187,616 B` free (min `136,168 B`, max block `136,272 B`, pool free `384 B`).
+    - Visually verified across `r42-battery-info.png` (`5.0V 480mA` + full-height `返回`/`继续` buttons), `r42-desktop-battery.png` (unbroken top battery border), `r42-sys-en.png` (live `zh-CN -> en-US -> zh-CN` toggle), `r42-subghz.png` (compressed core Sub-GHz strings), `r42-passport.png`, `r42-clock-date-edit.png`, `r42-clock-alarm-edit.png`, `r42-sys-scroll-loop.png`, `r42-sys-scroll-std.png`, `r42-mntm-general-single.png`, `r42-fb-padded.png`, `r42-btn-about-p2.png`, `r42-archive-menu.png`, `r42-archive-ctx.png`, `r42-archive-padded.png`, and `r42-lock-popup.png`.
   - Cleanly stopped (0 running emulator processes) — double-click `Start-FlipperZeroEmu.cmd` to launch immediately.
 
 ## Workspace Cleanup

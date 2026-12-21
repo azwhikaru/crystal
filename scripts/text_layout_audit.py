@@ -95,7 +95,11 @@ class TextLayoutAudit:
             glyphs = [self.font.get(ord(char)) for char in line]
             if None in glyphs:
                 return None
-            advances.append([glyph[1] for glyph in glyphs])
+            advances.append([
+                max(glyph[1], max(0, glyph[4]) + glyph[2])
+                if ord(character) >= 0x80 and glyph[2] else glyph[1]
+                for character, glyph in zip(line, glyphs)
+            ])
 
         lines = 0
         for line in advances:

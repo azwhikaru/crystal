@@ -255,13 +255,21 @@ static bool zpix_cached_lookup(ZpixFont* font, uint32_t codepoint, ZpixGlyph* gl
 #endif
 
 void zpix_get_glyph(ZpixFont* font, uint32_t codepoint, ZpixGlyph* glyph) {
-    if(zpix_builtin_lookup(codepoint, glyph)) return;
+    bool found = zpix_builtin_lookup(codepoint, glyph);
 #ifndef FURI_RAM_EXEC
-    if(zpix_cached_lookup(font, codepoint, glyph)) return;
+    if(!found) found = zpix_cached_lookup(font, codepoint, glyph);
 #else
     UNUSED(font);
 #endif
-    if(zpix_builtin_lookup(UTF8_REPLACEMENT_CHARACTER, glyph)) return;
-    if(zpix_builtin_lookup(0x25A1, glyph)) return;
-    furi_check(zpix_builtin_lookup('?', glyph));
+    if(!found && !zpix_builtin_lookup(UTF8_REPLACEMENT_CHARACTER, glyph) &&
+       !zpix_builtin_lookup(0x25A1, glyph)) {
+        furi_check(zpix_builtin_lookup('?', glyph));
+    }
+
+    // Keep non-ASCII glyphs inside their layout cell. Several Zpix records
+    // have a negative bearing or an advance shorter than their bitmap.
+    if(codepoint >= 0x80 && glyph->width) {
+        glyph->x_offset = MAX(0, glyph->x_offset);
+        glyph->advance = MAX(glyph->advance, glyph->x_offset + glyph->width);
+    }
 }

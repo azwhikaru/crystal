@@ -172,11 +172,14 @@ void desktop_lock_menu_draw_callback(Canvas* canvas, void* model) {
             canvas_draw_overlay(canvas);
         }
         canvas_set_font(canvas, FontSecondary);
-        elements_bold_rounded_frame(canvas, 24, 4, 80, 56);
-        canvas_draw_str_aligned(canvas, 64, 15, AlignCenter, AlignCenter, L10N(LocaleKeypadLock));
-        canvas_draw_str_aligned(canvas, 64, 31, AlignCenter, AlignCenter, L10N(LocalePINCodeLock));
-        canvas_draw_str_aligned(canvas, 64, 47, AlignCenter, AlignCenter, L10N(LocalePINLockOFF));
-        elements_frame(canvas, 28, 8 + m->lock_popup_index * 16, 72, 15);
+        elements_bold_rounded_frame(canvas, 20, 4, 88, 56);
+        elements_draw_fitted_text(
+            canvas, 64, 15, AlignCenter, AlignCenter, 74, L10N(LocaleKeypadLock));
+        elements_draw_fitted_text(
+            canvas, 64, 31, AlignCenter, AlignCenter, 74, L10N(LocalePINCodeLock));
+        elements_draw_fitted_text(
+            canvas, 64, 47, AlignCenter, AlignCenter, 74, L10N(LocalePINLockOFF));
+        elements_frame(canvas, 24, 8 + m->lock_popup_index * 16, 80, 15);
     }
 }
 

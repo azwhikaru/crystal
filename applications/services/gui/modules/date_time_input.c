@@ -79,13 +79,7 @@ static inline void date_time_input_draw_block(
     }
 
     canvas_set_font(canvas, font);
-    canvas_draw_str_aligned(
-        canvas,
-        x + w / 2,
-        y + h / 2 + (font == FontBigNumbers ? 1 : 0),
-        AlignCenter,
-        AlignCenter,
-        text);
+    canvas_draw_str_aligned(canvas, x + w / 2, y + h / 2, AlignCenter, AlignCenter, text);
     if(state != EditStateNone) {
         canvas_set_color(canvas, ColorBlack);
     }
@@ -109,13 +103,7 @@ static inline void date_time_input_draw_text(
     }
 
     canvas_set_font(canvas, font);
-    canvas_draw_str_aligned(
-        canvas,
-        x + w / 2,
-        y + h / 2 + (font == FontBigNumbers ? 1 : 0),
-        AlignCenter,
-        AlignCenter,
-        text);
+    canvas_draw_str_aligned(canvas, x + w / 2, y + h / 2, AlignCenter, AlignCenter, text);
     if(state != EditStateNone) {
         canvas_set_color(canvas, ColorBlack);
     }

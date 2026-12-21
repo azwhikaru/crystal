@@ -370,7 +370,7 @@ void canvas_draw_str_aligned(
     }
 
     int32_t ascent = canvas_current_font_ascent(canvas);
-    int32_t descender = canvas_current_font_descender(canvas);
+    int32_t descender = canvas->use_unicode_font ? canvas_current_font_descender(canvas) : 0;
     switch(vertical) {
     case AlignTop:
         y += ascent;

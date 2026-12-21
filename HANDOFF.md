@@ -2,9 +2,10 @@
 
 **Checkpoint date** · 2026-12-21
 
-Work on full application localization and layout coverage is paused. The
-latest staged emulator release is `r37a`. The FlipperEmu `default` profile
-was last verified on `r34` with its existing 512 MiB card.
+The remaining bundled-app localization batch has been committed and built as
+`mntm-012-i18n-ui-r38`. Further emulator verification was stopped at the
+user's request. The standalone release pair is available, and the existing
+`default` emulator profile was left on its previous installation.
 
 ## Source and release pins
 
@@ -13,159 +14,174 @@ was last verified on `r34` with its existing 512 MiB card.
 | Source checkout | Debian WSL, `/home/azwhikaru/flipper` |
 | Firmware branch | `fork/momentum-mntm-012` |
 | Momentum base | `mntm-012` at `e1784e7418d8b074e971983ceb6fef0f37e52ae4` |
-| Staged firmware | `mntm-012-i18n-ui-r37a` at `a1d847e98949c7196f7e7dfdf385a7eeeff18193` |
-| Target and SDK | F7, API 87.6 |
-| Momentum Apps | `applications/external` at `6f441d9a781e8d81477f29cb3972d38b58824313` on `fork/i18n-mntm-012` |
+| Released tag | `mntm-012-i18n-ui-r38` at `8f5792f0b42c19bde956bc0b672db8a14678382d` |
+| Target and SDK | F7, API 87.7 |
+| Momentum Apps | `applications/external` at `bcc43e6f41980f801591f1b501ab3e8ade4f3236` on `fork/i18n-mntm-012` |
 | Momentum Apps base | `85b0cdb4e7dec08d16db6ceea3ec3fc5078bedb4` |
-| Apps history bundle | `patches/momentum-apps-i18n.bundle` |
+| Apps history bundle | `patches/momentum-apps-i18n.bundle` (bundle verification passed) |
+| Previous staged release | `mntm-012-i18n-ui-r37a` |
 | Last verified default profile | `r34`, firmware `9223f5ae`, API 87.4 |
 
-The fork began on Official 1.5.1 and was ported to Momentum. Commit locally
-and keep the firmware checkout without a remote. Update the Apps bundle
-and the firmware submodule pin together when advancing the App commits.
+The fork began on Official 1.5.1 and was ported to Momentum. The main checkout
+has no Git remote. Keep local commits and update the Apps bundle and firmware
+submodule pin together. No push was performed.
 
-## Staged emulator artifacts
+The latest source commits are `6f932f727` (retained text and font metrics),
+`63f1af164` (GUI layout and soft keys), `8f5792f0b` (app catalog integration),
+and Apps commit `bcc43e6`.
 
-In the Windows workspace at `C:\Users\Eris\Downloads\Flipper`, find
-`r37a` under `dist/f7-C/emu-mntm-012-i18n-ui-r37a`.
+## Release artifacts
 
-| File | Use |
+Windows workspace: `C:\Users\Eris\Downloads\Flipper`.
+Release directory: `dist/f7-C/emu-mntm-012-i18n-ui-r38`.
+
+| File | Purpose |
 | --- | --- |
-| `flipper-z-f7-full-mntm-012-i18n-ui-r37a.dfu` | Firmware for FlipperEmu 0.2.0 x64 |
+| `flipper-z-f7-full-mntm-012-i18n-ui-r38.dfu` | Firmware for FlipperEmu 0.2.0 x64 |
 | `sd.img` | Matching 64 MiB FAT32 SD image |
-| `flipper-z-f7-update-mntm-012-i18n-ui-r37a.tgz` | Update archive and release resources |
-| `flipper-z-f7-sdk-mntm-012-i18n-ui-r37a.zip` | SDK for the release packages |
-| `SHA256SUMS.txt` | SHA-256 digests for the four artifacts |
+| `flipper-z-f7-update-mntm-012-i18n-ui-r38.tgz` | Update archive with release resources |
+| `flipper-z-f7-sdk-mntm-012-i18n-ui-r38.zip` | SDK for the release packages |
+| `SHA256SUMS.txt` | SHA-256 digests of the four artifacts |
 
-All four digests matched during handoff. A standalone FlipperEmu profile
-booted the tagged firmware and mounted the card. The SD comparison verified
-all 2,153 release files byte for byte. See `verification/standalone-firmware.txt`,
-`verification/standalone-sd-info.txt`, and `verification/standalone-card.txt`.
+Firmware size is 880,052 / 880,640 bytes (588 bytes of headroom before the
+radio region). Updater size is 129,277 / 131,072 bytes. Preserve these limits
+when adding firmware features.
 
-The default profile's prior installation evidence is in
-`dist/f7-C/emu-mntm-012-i18n-ui-r34/verification/default-*.txt`. Use a
-fresh profile name when opening the staged pair. This example runs from the
-Windows workspace.
+The standalone profile `i18n-ui-r38-standalone-8f5792f0` booted the clean
+tagged release and mounted the card. All 2,153 release files were compared
+byte for byte against the card. Use a fresh profile for any subsequent test.
 
 ```powershell
 $emu = (Resolve-Path '.\FlipperZeroEmu-Windows-0.2.0-x64').Path
-$release = (Resolve-Path '.\dist\f7-C\emu-mntm-012-i18n-ui-r37a').Path
-$device = 'i18n-r37a-handoff'
-New-Item -ItemType Directory -Path "$emu\devices\$device" -ErrorAction Stop
-Copy-Item -LiteralPath "$release\sd.img" -Destination "$emu\devices\$device\sd.img" -ErrorAction Stop
-& "$emu\FlipperEmu.cmd" -d $device run -f "$release\flipper-z-f7-full-mntm-012-i18n-ui-r37a.dfu"
+$release = (Resolve-Path '.\dist\f7-C\emu-mntm-012-i18n-ui-r38').Path
+$device = 'i18n-r38-handoff'
+New-Item -ItemType Directory "$emu\devices\$device" -ErrorAction Stop
+Copy-Item -LiteralPath "$release\sd.img" -Destination "$emu\devices\$device\sd.img"
+& "$emu\FlipperEmu.cmd" -d $device run -f "$release\flipper-z-f7-full-mntm-012-i18n-ui-r38.dfu"
 ```
 
-To reproduce the build, use the pinned firmware tag and app submodule in
-a clean checkout. Follow the Apps bundle restore steps in the app guide
-before running FBT.
+## Completed localization work
+
+- The release includes 259 FAPs and 116 FALs. Of 235 Momentum Apps FAPs,
+  230 carry a Simplified Chinese catalog. The remaining five (Arkanoid,
+  Flipper Pong, Game of Life, Paint, WAV Player) have earlier language-neutral
+  source reviews. The latest batch added catalogs for the previously pending
+  124 FAPs.
+- The catalog checker passed for 580 firmware resources and 299 independent
+  catalogs. App resources are stored in the owning package, including
+  independent or host-shared native plugin catalogs.
+- The batch added reference-aware text boxes, public font ascent measurement,
+  bounded custom rendering and widget soft keys, UTF-8-safe layout changes,
+  and localized custom menus and display models. Serialized identifiers,
+  paths and protocol values retain their original representation.
+- The GPIO I2C scanner baseline was adjusted to restore the missing blank
+  LCD row. The LFRFID raw help and FindMy layout were also adjusted.
+- The release archive audit recorded no package errors and no static
+  `edge_overflow` or `exceeds_area` findings. There are 198 wrapped labels and
+  several runtime-dependent measurements. Four literal labels remain in the
+  optional debug unit-test runner at
+  `applications/debug/unit_tests/test_runner.c`. Keep these in the next
+  source-review batch.
+- The extraction and Chinese translation were assisted by an offline
+  English-to-Chinese model, with glossary reuse and manual corrections.
+  A complete human review of terminology and every app state remains open.
+  External accessory output, user files and graphical game assets may
+  legitimately contain language-independent or externally supplied text.
+
+## Verification recorded before the stop
+
+The tagged release build, catalog check, archive audit and standalone boot
+completed. The Windows release's `verification/` directory contains
+`release-build-r38.log`, `catalog-check.log`, `audit-r38.log`,
+`layout-final.json`, the standalone card and firmware results, and native
+LCD captures.
+
+The completed quick replays include four passing case runs:
+
+- `gpio_system` in English and Simplified Chinese, including the previously
+  failing scanner row assertion and the SFP screen.
+- `subghz_raw` in English and Simplified Chinese.
+
+The completed quick entry sweep also records successful entry and exit for
+Chief Cooker, HC-11 Modem and Longwave Clock in both languages. See
+`verification/expanded-ui/r38-quick-core-{en,zh}/run.txt` and
+`verification/expanded-ui/r38-quick-entry2-{en,zh}/entry-results.json`.
+The first entry-sweep attempt had a harness import error, corrected in
+`r38_entry_sweep.py`. Entry screenshots do not establish complete bilingual
+coverage of every screen.
+
+The broader suite was not run for r38. The older r37a release recorded 85
+passes in 86 runs. Its historical reports and the previous handoff remain
+available at the r37a release and commit `5cff68588`.
+
+## Localization contract and upstream porting
+
+The English project guides are
+`documentation/Localization.md`, `documentation/FirmwareLocalization.md`
+and `documentation/AppLocalization.md`.
+
+Firmware resources use flash English and Simplified Chinese catalogs.
+Additional BCP 47 languages can be installed as system packs. Each native
+app or independent plugin declares `fap_locales` in its manifest and ships
+its own locale assets with English fallback. The selected system language
+is shared, and the app resolves messages through the language fallback chain.
+Embedded plugins may share their host catalog through `fal_locale_parent`.
+Component catalogs can be included without changing resource IDs.
+
+Keep `L10N_REF` in persistent UI models and use `L10N` for immediate
+formatting and drawing. Pack lookups use a bounded six-entry cache of up
+to 3 KiB per participating thread. The loader reads fast relocations through
+a 128-byte buffer. Optional indexed BDF fonts extend glyph coverage.
+The current framework requires further renderer work for right-to-left
+layout, contextual shaping and grapheme-aware editing, and applications
+still choose plural forms and locale-specific formats.
+
+For an upstream update, port the locale service, build/loader hooks, Unicode
+font and storage adapters, and shared controls. Reapply the app-owned catalogs
+against the new Apps pin. Keep app IDs, message keys and saved data stable.
+Build with the updated target SDK, run the catalog and package audit, and
+replay both languages and an additional installed language.
+
+## Resume work and verification when requested
+
+1. Run the remaining interaction and entry tests against the exact r38
+   release pair in separate disposable emulator profiles. The full batch
+   launcher is prepared but has not been run:
+   `verification/harness/run_r38_batch.ps1 -Commit 8f5792f0 -Parallel 6`.
+   It takes the pending FAP list from the r37a inventory and uses the
+   existing r36/r37 interaction tests and the new r38 entry sweep.
+   Record launch errors, actual localized glyph evidence, exit behavior,
+   hardware-dependent states, and any clipped screens. Carry old evidence
+   forward only where package and relevant font comparisons justify it.
+2. Review the remaining debug literals, runtime geometry and translated
+   terminology in a subsequent batch. The scratch working data, initial
+   migration reports and offline translation corrections are retained in
+   `build/l10n_work/r38`. The final static layout JSON is in the release
+   verification directory.
+3. Test the existing `example_locale.fap` with a French system pack and
+   English fallback. The generated fixture is
+   `build/l10n_work/r38/fr-FR.l10n`; the FAP is under
+   `build/f7-firmware-C/.extapps/`. A new third-language replay has not been
+   completed for r38.
+4. The existing 512 MiB `default` profile was not updated during this
+   checkpoint. After the successor is accepted, adapt the prior
+   `install_r37a.ps1` and `sync_release_card.py` procedures for r38.
+   Verify the live profile revision, back up flash and card, stage the
+   release delta on a card copy while preserving unrelated files, and
+   confirm the new boot, SD mount and localized RAW screen. The older
+   script's fixed modified-app list must be expanded for this batch.
+
+To reproduce or audit the release, use the tagged firmware and its pinned
+Apps revision. Restore the Apps bundle through the app guide before a fresh
+build.
 
 ```sh
-git switch --detach mntm-012-i18n-ui-r37a
+git switch --detach mntm-012-i18n-ui-r38
 python3 scripts/check_locale.py
-FBT_NO_SYNC=1 ./fbt -j8 DEBUG=0 COMPACT=1 updater_package sdk_tree
+FBT_NO_SYNC=1 ./fbt -k -j12 DEBUG=0 COMPACT=1 \
+  DIST_SUFFIX=mntm-012-i18n-ui-r38 UPDATE_VERSION_STRING=mntm-012-i18n-ui-r38 \
+  updater_package sdk_tree fap_example_locale fap_example_plugins
 python3 scripts/audit_release_locales.py \
-  dist/f7-C/flipper-z-f7-update-mntm-012-i18n-ui-r37a.tgz /tmp/app-locales-r37a.json
+  dist/f7-C/flipper-z-f7-update-mntm-012-i18n-ui-r38.tgz /tmp/app-locales-r38.json
 ```
 
-## Localization design and porting
-
-The English guides are in the WSL source checkout.
-
-- System and updater resources, SD language packs, and layout checks in
-  `documentation/FirmwareLocalization.md`.
-- The package contract for FAPs and FALs and the Momentum Apps bundle restore
-  procedure in `documentation/AppLocalization.md`.
-- The locale API, UTF-8 and Zpix rendering, RAM use, and upstream integration
-  in `documentation/Localization.md`.
-
-Firmware English and Simplified Chinese are linked into flash. Additional
-firmware language packs use BCP 47 tags under `/ext/locales/`. Each app or
-independent plugin declares `fap_locales` in its manifest and ships its own
-catalogs. The installed package follows the system language, with per-message
-fallback through parent tags to its English catalog. Keep app IDs, resource
-keys, and saved data formats stable. Store `L10N_REF` in retained UI models
-and resolve `L10N` at the point of use.
-
-Flash catalogs need no heap index. SD lookups use a six-entry cache with
-up to 3 KiB of text per participating thread, with reusable storage in the
-GUI task. Packaged app text stays in non-loadable assets. The loader reads
-fast relocations through a 128-byte buffer. These choices save RAM at the
-cost of more SD I/O on cache misses and at app launch. Languages outside
-Zpix's glyph coverage can supply a BDF fallback. Right-to-left layout,
-contextual shaping, and grapheme-aware editing require renderer work.
-Apps handle plural selection and locale-specific formatting.
-
-Standard views can use the GUI timer for UTF-8 scrolling. The launcher and
-file browser feed their own counters to the same renderer. Custom fields
-can use `elements_draw_fitted_text()` and soft keys can use
-`elements_button_bounded()`. Direct-draw screens own their redraw loop.
-Preserve the original 16-pixel settings rows, put spaces between Chinese
-and Latin text, and verify glyph clearance and the end of scrolling on
-the native 128 × 64 LCD.
-
-For an upstream upgrade, port the locale service, build and loader hooks,
-Unicode font and storage adapters, and shared UI controls. Reapply the
-app-owned catalog changes against the new Apps pin. Build the firmware
-and packages with the target SDK, check the catalogs, audit the update
-archive, and replay English, Simplified Chinese, and an additional language
-with fallback. The package contract and catalogs are reusable across
-baselines. Integration effort depends on upstream changes in the loader,
-SDK, storage, and drawing code.
-
-## Verification and open work
-
-- The catalog check recorded 580 firmware resources and 174 independent
-  catalogs. The release archive contains 259 FAPs and 116 FALs. Of the 235
-  Momentum Apps FAPs, 106 ship a Simplified Chinese pack. Five other FAPs
-  had earlier language-neutral reviews. Reconcile those results and the
-  other packages against the current release inventory.
-- The final `r37a` emulator logs record 85 passes in 86 case runs across
-  English and Simplified Chinese. These cover sampled states. The Sub-GHz
-  RAW replay passed in both languages, including the long preset label.
-  uPython ran a local arithmetic script, returned from the picker, and
-  passed exit checks. An example FAL loaded and ran. The batch also
-  localized infrared remote artwork labels and addressed the oscilloscope
-  About-screen stack overflow and MTP illustration overlap.
-- The outstanding failed replay is `gpio_system [zh]`. The assertion
-  expected LCD row 15 to be blank. Inspect the native
-  `gpio_system-scanner.png` and the assertion in
-  `verification/expanded-ui/r37a-final-core-zh/run.txt` before deciding
-  whether the layout or the assertion needs to change.
-- The source audit reports 5,375 text candidates and 241 potential
-  placement issues, with 218 `edge_overflow` and 23 `exceeds_area` flags.
-  Review the flags in the relevant screen. The release inventory and
-  unexercised states, including physical accessory flows, remain open.
-
-The staged release has the native captures and logs under
-`verification/expanded-ui/r37a-final-*` and the replay scripts under
-`verification/harness/`. The `verification/` directory also holds
-`catalog-check.log`, `release-build-r37a.log`, `audit-r37a.log`, and
-`layout-final.json`, copied from `build/l10n_work/r37` in WSL. Earlier
-release inventories and the r34 handoff at `c5e19bfcc` retain the
-historical evidence.
-
-## Resume when requested
-
-Resolve the GPIO finding and generate the release inventory from the
-`r35` baseline. Run the inventory command in WSL.
-
-```sh
-cd ~/flipper
-releases=/mnt/c/Users/Eris/Downloads/Flipper/dist/f7-C
-prior="$releases/emu-mntm-012-i18n-ui-r35"
-current="$releases/emu-mntm-012-i18n-ui-r37a"
-python3 "$current/verification/harness/r37a_coverage.py" "$PWD" "$prior" "$current"
-```
-
-Carry earlier results forward only where package and font comparisons
-support them. Batch the remaining app catalogs and pixel layout fixes.
-Build and replay both languages against the same release pair. Record
-hardware-dependent states separately.
-
-Install the accepted successor into `default` after checking the live
-installed revision and the preconditions of `verification/harness/install_r37a.ps1`
-or its successor. Back up flash and the existing card, stage the delta on
-a copy of that card, verify preservation of unrelated files, and check
-the booted commit, SD mount, and localized RAW screen. Existing preview
-profiles and backups remain available for the next session.

@@ -276,17 +276,49 @@ static void subghz_view_rssi_draw(Canvas* canvas, SubGhzViewReceiverModel* model
     }
 }
 
+static void subghz_view_receiver_draw_readout(
+    Canvas* canvas, SubGhzViewReceiverModel* model, FuriString* readout) {
+    const bool live = model->mode == SubGhzViewReceiverModeLive;
+    const bool idle = live && model->history_item == 0;
+    const char* frequency = furi_string_get_cstr(model->frequency_str);
+    const char* preset = furi_string_get_cstr(model->preset_str);
+    const char* status = furi_string_get_cstr(model->history_stat_str);
+    const int32_t left = 52;
+    const int32_t right = *status ? 114 : 127;
+    const int32_t status_width = MIN(canvas_string_width(canvas, status), 26);
+    // Leave enough room for the entire frequency when the count uses its widest format.
+    const int32_t readout_width = right - left - (status_width ? status_width + 2 : 0);
+
+    if(idle) {
+        furi_string_printf(readout, "%s %s", frequency, L10N(SubghzMHz));
+        canvas_set_color(canvas, ColorWhite);
+        canvas_draw_box(canvas, 52, 0, 76, 12);
+        canvas_set_color(canvas, ColorBlack);
+        elements_draw_fitted_text(canvas, 126, 0, AlignRight, AlignTop, 72, preset);
+    } else {
+        furi_string_printf(readout, "%s %s", frequency, preset);
+    }
+    elements_draw_fitted_text(
+        canvas, left, 53, AlignLeft, AlignTop, readout_width, furi_string_get_cstr(readout));
+
+    if(*status) {
+        elements_draw_fitted_text(canvas, right, 53, AlignRight, AlignTop, status_width, status);
+        canvas_draw_icon(
+            canvas, 117, 54, model->show_sats ? &I_Sats_6x9 : &I_sub1_10px);
+    }
+}
+
 void subghz_view_receiver_draw(Canvas* canvas, SubGhzViewReceiverModel* model) {
     canvas_clear(canvas);
     canvas_set_color(canvas, ColorBlack);
     canvas_set_font(canvas, FontSecondary);
 
     if(model->mode == SubGhzViewReceiverModeLive) {
-        elements_button_left(canvas, L10N(CommonConfig));
-        //canvas_draw_line(canvas, 46, 51, 125, 51);
+        elements_button_bounded(canvas, L10N(CommonConfig), AlignLeft, 50);
     } else {
         canvas_draw_line(canvas, 2, 52, 125, 52);
-        canvas_draw_str(canvas, 3, 62, furi_string_get_cstr(model->progress_str));
+        elements_draw_fitted_text(
+            canvas, 3, 53, AlignLeft, AlignTop, 46, furi_string_get_cstr(model->progress_str));
     }
 
     bool scrollbar = model->history_item > 4;
@@ -322,53 +354,41 @@ void subghz_view_receiver_draw(Canvas* canvas, SubGhzViewReceiverModel* model) {
             } else {
                 canvas_set_color(canvas, ColorBlack);
             }
-            elements_string_fit_width(canvas, str_buff, scrollbar ? MAX_LEN_PX - 7 : MAX_LEN_PX);
             canvas_draw_icon(canvas, 4, 2 + i * FRAME_HEIGHT, ReceiverItemIcons[item_menu->type]);
-            canvas_draw_str(canvas, 15, 9 + i * FRAME_HEIGHT, furi_string_get_cstr(str_buff));
+            elements_scrollable_text_line(
+                canvas,
+                15,
+                i * FRAME_HEIGHT + 10,
+                scrollbar ? MAX_LEN_PX - 7 : MAX_LEN_PX,
+                str_buff,
+                model->idx == idx ? ELEMENTS_TEXT_SCROLL_AUTO : 0,
+                false);
             furi_string_reset(str_buff);
         }
         if(scrollbar) {
             elements_scrollbar_pos(canvas, 128, 0, 49, model->idx, model->history_item);
         }
     }
-    furi_string_free(str_buff);
-
     canvas_set_color(canvas, ColorBlack);
 
     if(model->history_item == 0) {
-        if(model->mode == SubGhzViewReceiverModeLive) {
-            canvas_draw_icon(
-                canvas,
-                0,
-                0,
-                (model->device_type == SubGhzRadioDeviceTypeInternal) ? &I_Scanning_123x52 :
-                                                                        &I_Fishing_123x52);
-            canvas_set_font(canvas, FontPrimary);
-            if(model->repeater_state != SubGhzRepeaterStateOff) {
-                canvas_draw_str(canvas, 59, 46, L10N(SubghzRepeater2));
-            } else if(model->hopping_enabled) {
-                canvas_draw_str(canvas, 59, 46, L10N(SubghzHopperScan));
-            } else {
-                canvas_draw_str(canvas, 59, 46, L10N(SubghzFixedScan));
-            }
-            //canvas_draw_line(canvas, 46, 51, 125, 51);
-            canvas_set_font(canvas, FontSecondary);
+        const bool live = model->mode == SubGhzViewReceiverModeLive;
+        canvas_draw_icon(
+            canvas,
+            0,
+            0,
+            model->device_type == SubGhzRadioDeviceTypeInternal ? &I_Scanning_123x52 :
+                                                                 &I_Fishing_123x52);
+        const char* mode = !live ? L10N(SubghzDecoding) :
+                           model->repeater_state != SubGhzRepeaterStateOff ? L10N(SubghzRepeater2) :
+                           model->hopping_enabled ? L10N(SubghzHopperScan) : L10N(SubghzFixedScan);
+        canvas_set_color(canvas, ColorWhite);
+        canvas_draw_box(canvas, 54, 36, 74, 13);
+        canvas_set_color(canvas, ColorBlack);
+        elements_draw_fitted_text(canvas, 127, 36, AlignRight, AlignTop, 72, mode);
 
-            if(model->bin_raw_enabled) {
-                const uint8_t vertical_offset = 17;
-                const uint8_t horizontal_offset = 118;
-                canvas_draw_icon(canvas, horizontal_offset, vertical_offset, &I_Cos_9x7);
-            }
-        } else {
-            canvas_draw_icon(
-                canvas,
-                0,
-                0,
-                (model->device_type == SubGhzRadioDeviceTypeInternal) ? &I_Scanning_123x52 :
-                                                                        &I_Fishing_123x52);
-            canvas_set_font(canvas, FontPrimary);
-            canvas_draw_str(canvas, 63, 46, L10N(SubghzDecoding));
-            canvas_set_font(canvas, FontSecondary);
+        if(live && model->bin_raw_enabled) {
+            canvas_draw_icon(canvas, 118, 17, &I_Cos_9x7);
         }
     }
 
@@ -377,98 +397,27 @@ void subghz_view_receiver_draw(Canvas* canvas, SubGhzViewReceiverModel* model) {
     }
     switch(model->bar_show) {
     case SubGhzViewReceiverBarShowLock:
-        canvas_draw_icon(canvas, 64, 55, &I_Lock_7x8);
-        canvas_draw_str(canvas, 74, 62, L10N(CommonLocked));
+    case SubGhzViewReceiverBarShowUnlock: {
+        const bool locked = model->bar_show == SubGhzViewReceiverBarShowLock;
+        canvas_draw_icon(canvas, 53, 55, locked ? &I_Lock_7x8 : &I_Unlock_7x8);
+        const char* label = locked ? L10N(CommonLocked) : L10N(CommonUnlocked);
+        elements_draw_fitted_text(canvas, 65, 53, AlignLeft, AlignTop, 62, label);
         break;
-    case SubGhzViewReceiverBarShowToUnlockPress:
-        canvas_draw_str(canvas, 44, 62, furi_string_get_cstr(model->frequency_str));
-#ifdef SUBGHZ_EXT_PRESET_NAME
-        if(model->history_item == 0 && model->mode == SubGhzViewReceiverModeLive) {
-            canvas_draw_str(
-                canvas,
-                44 + canvas_string_width(canvas, furi_string_get_cstr(model->frequency_str)) + 1,
-                62,
-                L10N(SubghzMHz));
-            const char* str = furi_string_get_cstr(model->preset_str);
-            const uint8_t vertical_offset = 7;
-            const uint8_t horizontal_offset = 3;
-            const uint8_t string_width = canvas_string_width(canvas, str);
-            canvas_draw_str(
-                canvas,
-                canvas_width(canvas) - (string_width + horizontal_offset),
-                vertical_offset,
-                str);
-        } else {
-            canvas_draw_str(canvas, 79, 62, furi_string_get_cstr(model->preset_str));
-        }
-#else
-        canvas_draw_str(canvas, 79, 62, furi_string_get_cstr(model->preset_str));
-#endif
-        if(!furi_string_empty(model->history_stat_str)) {
-            canvas_draw_str_aligned(
-                canvas,
-                114,
-                62,
-                AlignRight,
-                AlignBottom,
-                furi_string_get_cstr(model->history_stat_str));
-            if(model->show_sats) {
-                canvas_draw_icon(canvas, 118, 54, &I_Sats_6x9);
-            } else {
-                canvas_draw_icon(canvas, 116, 53, &I_sub1_10px);
-            }
-        }
-        canvas_set_font(canvas, FontSecondary);
-        elements_bold_rounded_frame(canvas, 14, 8, 99, 48);
-        elements_multiline_text(canvas, 65, 26, L10N(CommonToUnlockPress));
-        canvas_draw_icon(canvas, 65, 42, &I_Pin_back_arrow_10x8);
-        canvas_draw_icon(canvas, 80, 42, &I_Pin_back_arrow_10x8);
-        canvas_draw_icon(canvas, 95, 42, &I_Pin_back_arrow_10x8);
-        canvas_draw_icon(canvas, 16, 13, &I_WarningDolphin_45x42);
-        canvas_draw_dot(canvas, 17, 61);
-        break;
-    case SubGhzViewReceiverBarShowUnlock:
-        canvas_draw_icon(canvas, 64, 55, &I_Unlock_7x8);
-        canvas_draw_str(canvas, 74, 62, L10N(CommonUnlocked));
-        break;
-    default: {
-        const char* frequency_str = furi_string_get_cstr(model->frequency_str);
-        canvas_draw_str(canvas, 44, 62, frequency_str);
-#ifdef SUBGHZ_EXT_PRESET_NAME
-        if(model->history_item == 0 && model->mode == SubGhzViewReceiverModeLive) {
-            canvas_draw_str(
-                canvas, 44 + canvas_string_width(canvas, frequency_str) + 1, 62, L10N(SubghzMHz));
-            const char* str = furi_string_get_cstr(model->preset_str);
-            const uint8_t vertical_offset = 7;
-            const uint8_t horizontal_offset = 3;
-            const uint8_t string_width = canvas_string_width(canvas, str);
-            canvas_draw_str(
-                canvas,
-                canvas_width(canvas) - (string_width + horizontal_offset),
-                vertical_offset,
-                str);
-        } else {
-            canvas_draw_str(canvas, 79, 62, furi_string_get_cstr(model->preset_str));
-        }
-#else
-        canvas_draw_str(canvas, 79, 62, furi_string_get_cstr(model->preset_str));
-#endif
-        if(!furi_string_empty(model->history_stat_str)) {
-            canvas_draw_str_aligned(
-                canvas,
-                114,
-                62,
-                AlignRight,
-                AlignBottom,
-                furi_string_get_cstr(model->history_stat_str));
-            if(model->show_sats) {
-                canvas_draw_icon(canvas, 118, 54, &I_Sats_6x9);
-            } else {
-                canvas_draw_icon(canvas, 116, 53, &I_sub1_10px);
-            }
-        }
-    } break;
     }
+    default:
+        subghz_view_receiver_draw_readout(canvas, model, str_buff);
+        if(model->bar_show == SubGhzViewReceiverBarShowToUnlockPress) {
+            elements_bold_rounded_frame(canvas, 12, 7, 103, 49);
+            canvas_draw_icon(canvas, 14, 11, &I_WarningDolphin_45x42);
+            elements_text_box(
+                canvas, 62, 11, 51, 27, AlignCenter, AlignCenter, L10N(SubghzReceiverUnlock), true);
+            canvas_draw_icon(canvas, 64, 42, &I_Pin_back_arrow_10x8);
+            canvas_draw_icon(canvas, 80, 42, &I_Pin_back_arrow_10x8);
+            canvas_draw_icon(canvas, 96, 42, &I_Pin_back_arrow_10x8);
+        }
+        break;
+    }
+    furi_string_free(str_buff);
 }
 
 static void subghz_view_receiver_timer_callback(void* context) {

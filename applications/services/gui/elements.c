@@ -173,7 +173,7 @@ void elements_button_bounded(Canvas* canvas, const char* text, Align alignment, 
     const size_t text_width = MIN(canvas_string_width(canvas, text), width - body_margin - edges);
     const int32_t body_width = text_width + body_margin;
     const int32_t descender = MAX(2u, canvas_current_font_descender(canvas));
-    const int32_t height = MAX(12u, canvas_current_font_height(canvas) + 2);
+    const int32_t height = MAX(12u, canvas_current_font_height(canvas) + 1);
     const int32_t y = canvas_height(canvas);
     const int32_t right_edge = canvas_width(canvas) - body_width;
     const int32_t x = center ? right_edge / 2 : (right ? right_edge : 0);

@@ -90,9 +90,9 @@ static DialogMessageButton about_screen_cert_china_0(DialogsApp* dialogs, Dialog
 static DialogMessageButton about_screen_cert_china_1(DialogsApp* dialogs, DialogMessage* message) {
     DialogMessageButton result;
 
-    dialog_message_set_icon(message, &I_CertificationChina1_124x47, 3, 3);
+    dialog_message_set_icon(message, &I_CertificationChina1_124x47, 3, 2);
     dialog_message_set_text(
-        message, furi_hal_version_get_srrc_id(), 55, 11, AlignLeft, AlignBottom);
+        message, furi_hal_version_get_srrc_id(), 55, 10, AlignLeft, AlignBottom);
     result = dialog_message_show(dialogs, message);
 
     return result;
@@ -124,6 +124,9 @@ static DialogMessageButton about_screen_hw_version(DialogsApp* dialogs, DialogMe
     buffer = furi_string_alloc();
     const char* my_name = furi_hal_version_get_name_ptr();
 
+    FuriString* header =
+        furi_string_alloc_printf(L10N(AboutHardwareInfo), my_name ? my_name : L10N(CommonUnknown));
+
     furi_string_cat_printf(
         buffer,
         L10N(AboutDFDBDCDSS),
@@ -132,8 +135,7 @@ static DialogMessageButton about_screen_hw_version(DialogsApp* dialogs, DialogMe
         furi_hal_version_get_hw_body(),
         furi_hal_version_get_hw_connect(),
         furi_hal_version_get_hw_region_name(),
-        furi_hal_region_get_name(),
-        my_name ? my_name : L10N(CommonUnknown));
+        furi_hal_region_get_name());
 
     furi_string_cat_printf(buffer, "%s", L10N(AboutSerialNumber));
     const uint8_t* uid = furi_hal_version_uid();
@@ -141,9 +143,10 @@ static DialogMessageButton about_screen_hw_version(DialogsApp* dialogs, DialogMe
         furi_string_cat_printf(buffer, "%02X", uid[i]);
     }
 
-    dialog_message_set_header_ref(message, L10N_REF(AboutHardwareInfo), 0, 0, AlignLeft, AlignTop);
-    dialog_message_set_text(message, furi_string_get_cstr(buffer), 0, 13, AlignLeft, AlignTop);
+    dialog_message_set_header(message, furi_string_get_cstr(header), 0, 0, AlignLeft, AlignTop);
+    dialog_message_set_text(message, furi_string_get_cstr(buffer), 0, 14, AlignLeft, AlignTop);
     result = dialog_message_show(dialogs, message);
+    furi_string_free(header);
     furi_string_free(buffer);
 
     return result;
@@ -159,6 +162,9 @@ static DialogMessageButton about_screen_fw_version(DialogsApp* dialogs, DialogMe
     c2_ver = ble_glue_get_c2_info();
 #endif
 
+    FuriString* header = furi_string_alloc_printf(
+        L10N(AboutFirmwareInfo), ver ? version_get_builddate(ver) : L10N(AboutNone));
+
     if(!ver) { //-V1051
         furi_string_cat_printf(buffer, "%s", L10N(AboutNoInfo));
     } else {
@@ -166,9 +172,8 @@ static DialogMessageButton about_screen_fw_version(DialogsApp* dialogs, DialogMe
         furi_hal_info_get_api_version(&api_major, &api_minor);
         furi_string_cat_printf(
             buffer,
-            "%s [%s]\n%s%s [%d.%d] %s\n[%d] ",
+            "%s\n%s%s [%d.%d] %s\n[%d] ",
             version_get_version(ver),
-            version_get_builddate(ver),
             version_get_dirty_flag(ver) ? "[!] " : "",
             version_get_githash(ver),
             api_major,
@@ -184,9 +189,10 @@ static DialogMessageButton about_screen_fw_version(DialogsApp* dialogs, DialogMe
         }
     }
 
-    dialog_message_set_header_ref(message, L10N_REF(AboutFirmwareInfo), 0, 0, AlignLeft, AlignTop);
-    dialog_message_set_text(message, furi_string_get_cstr(buffer), 0, 13, AlignLeft, AlignTop);
+    dialog_message_set_header(message, furi_string_get_cstr(header), 0, 0, AlignLeft, AlignTop);
+    dialog_message_set_text(message, furi_string_get_cstr(buffer), 0, 14, AlignLeft, AlignTop);
     result = dialog_message_show(dialogs, message);
+    furi_string_free(header);
     furi_string_free(buffer);
 
     return result;

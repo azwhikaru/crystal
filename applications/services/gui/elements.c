@@ -402,8 +402,21 @@ void elements_multiline_text_bounded(
     furi_check(canvas);
     furi_check(text);
 
-    const size_t width = elements_line_width(canvas, horizontal, x);
+    if(horizontal == AlignLeft && x == 0 && canvas_width(canvas) >= 16) x = 2;
+    if(horizontal == AlignRight && x >= (int32_t)canvas_width(canvas) &&
+       canvas_width(canvas) >= 16) {
+        x = (int32_t)canvas_width(canvas) - 2;
+    }
+    size_t width = elements_line_width(canvas, horizontal, x);
+    if(horizontal == AlignLeft && x + (int32_t)width >= (int32_t)canvas_width(canvas) &&
+       width > 2) {
+        width -= 1;
+    }
     if(!width || !*text) return;
+    if(canvas_height(canvas) > 16) {
+        const int32_t max_bottom = (int32_t)canvas_height(canvas) - 1;
+        if(bottom > max_bottom) bottom = max_bottom;
+    }
 
     const size_t lines = elements_wrapped_line_count(canvas, text, width);
     const int32_t line_height = canvas_current_font_height(canvas);
@@ -858,9 +871,17 @@ void elements_draw_fitted_text(
     Align vertical,
     size_t width,
     const char* text) {
+    if(horizontal == AlignLeft && x == 0 && width > 3) {
+        x = 2;
+        width -= 2;
+    }
+    if(horizontal == AlignRight && x >= (int32_t)canvas_width(canvas) &&
+       canvas_width(canvas) >= 16) {
+        x = (int32_t)canvas_width(canvas) - 2;
+    }
     const int32_t right = canvas_width(canvas) - x;
     if(x < 0 || right < 0) return;
-    size_t available = right;
+    size_t available = right > 1 ? right - 1 : right;
     if(horizontal == AlignRight) available = x;
     if(horizontal == AlignCenter) available = 2 * MIN(x, right);
     const int32_t ascent = (int32_t)canvas_current_font_ascent(canvas);
@@ -868,7 +889,10 @@ void elements_draw_fitted_text(
         canvas->use_unicode_font ? (int32_t)canvas_current_font_descender(canvas) : 0;
     if(vertical == AlignTop) y += ascent;
     if(vertical == AlignCenter) y += (ascent - descender) / 2;
-    const int32_t max_y = (int32_t)canvas_height(canvas) - descender;
+    const int32_t max_y = (canvas->use_unicode_font &&
+                           canvas_height(canvas) > (size_t)(ascent + descender + 1)) ?
+                              ((int32_t)canvas_height(canvas) - descender - 1) :
+                              ((int32_t)canvas_height(canvas) - descender);
     if(y >= 0 && max_y >= ascent) {
         y = CLAMP(y, max_y, ascent);
     }
@@ -1029,6 +1053,21 @@ void elements_text_box(
     }
     if(x + (int32_t)width > canvas_w) width = (size_t)(canvas_w - x);
     if(y + (int32_t)height > canvas_h) height = (size_t)(canvas_h - y);
+    if(x == 0 && width >= 6) {
+        if(width >= (size_t)canvas_w) {
+            x = 2;
+            width -= 4;
+        } else if(horizontal == AlignLeft) {
+            x = 2;
+            width -= 2;
+        }
+    }
+    if(horizontal == AlignRight && x + (int32_t)width >= canvas_w && width >= 4) {
+        width -= 2;
+    }
+    if(y + (int32_t)height >= canvas_h && height > 12) {
+        height -= 1;
+    }
     if(!width || !height) return;
 
     const ElementTextStyle initial = {.font = FontSecondary};

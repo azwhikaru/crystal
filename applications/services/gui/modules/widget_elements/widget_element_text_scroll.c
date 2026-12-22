@@ -88,8 +88,9 @@ static void widget_element_text_scroll_fill_lines(
     WidgetElement* element,
     uint8_t eff_height) {
     WidgetElementTextScrollModel* model = element->model;
-    const int32_t max_w =
-        (int32_t)canvas_width(canvas) - (int32_t)model->x - WIDGET_ELEMENT_TEXT_SCROLL_BAR_OFFSET;
+    const uint8_t draw_x = (model->x == 0) ? 2 : model->x;
+    const int32_t max_w = (int32_t)canvas_width(canvas) - (int32_t)draw_x -
+                          WIDGET_ELEMENT_TEXT_SCROLL_BAR_OFFSET - 1;
     if(max_w > 0 && model->width > (uint8_t)max_w) {
         model->width = (uint8_t)max_w;
     }
@@ -163,6 +164,7 @@ static void widget_element_text_scroll_draw_impl(
     }
     int32_t eff_h = model->height;
     if(model->y + eff_h > canvas_h) eff_h = canvas_h - model->y;
+    if(model->y + eff_h >= canvas_h && eff_h > 12) eff_h -= 1;
     if(model->y < bottom && model->y + eff_h > bottom) eff_h = bottom - model->y;
     const uint8_t bounded_height = eff_h > 0 ? (uint8_t)eff_h : 0;
 
@@ -183,8 +185,9 @@ static void widget_element_text_scroll_draw_impl(
         widget_element_text_scroll_update_total(canvas, model, bounded_height);
     }
 
+    const uint8_t draw_x = (model->x == 0) ? 2 : model->x;
     uint8_t y = model->y;
-    uint8_t x = model->x;
+    uint8_t x = draw_x;
     uint16_t curr_line = 0;
     if(TextScrollLineArray_size(model->line_array)) {
         TextScrollLineArray_it_t it;
@@ -196,11 +199,11 @@ static void widget_element_text_scroll_draw_impl(
             if(y + params->height + params->descender > model->y + bounded_height) break;
             canvas_set_font(canvas, line->font);
             if(line->horizontal == AlignLeft) {
-                x = model->x;
+                x = draw_x;
             } else if(line->horizontal == AlignCenter) {
-                x = model->x + model->width / 2;
+                x = draw_x + model->width / 2;
             } else if(line->horizontal == AlignRight) {
-                x = model->x + model->width;
+                x = draw_x + model->width;
             }
             canvas_draw_str_aligned(
                 canvas, x, y, line->horizontal, AlignTop, furi_string_get_cstr(line->text));
@@ -210,7 +213,7 @@ static void widget_element_text_scroll_draw_impl(
         if(model->scroll_pos_total > 1) {
             elements_scrollbar_pos(
                 canvas,
-                model->x + model->width + WIDGET_ELEMENT_TEXT_SCROLL_BAR_OFFSET,
+                draw_x + model->width + WIDGET_ELEMENT_TEXT_SCROLL_BAR_OFFSET,
                 model->y,
                 bounded_height,
                 model->scroll_pos_current,

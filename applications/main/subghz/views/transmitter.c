@@ -133,7 +133,7 @@ void subghz_view_transmitter_draw(Canvas* canvas, SubGhzViewTransmitterModel* mo
 
     elements_multiline_text_bounded(
         canvas,
-        0,
+        2,
         0,
         AlignLeft,
         AlignTop,

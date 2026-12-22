@@ -23,7 +23,7 @@ static void findmy_main_draw_callback(Canvas* canvas, void* _model) {
     canvas_set_bitmap_mode(canvas, true);
     canvas_set_font(canvas, FontCompact);
 
-    elements_draw_fitted_text(canvas, 4, 11, AlignLeft, AlignBottom, 120, L10N(FindMyTitle));
+    elements_draw_fitted_text(canvas, 4, 10, AlignLeft, AlignBottom, 120, L10N(FindMyTitle));
 
     const char* network_text = "";
     switch(model->type) {
@@ -42,10 +42,15 @@ static void findmy_main_draw_callback(Canvas* canvas, void* _model) {
 
     if(model->show_mac == false) {
         canvas_set_font(canvas, FontCompact);
-        elements_draw_fitted_text(canvas, 4, 31, AlignLeft, AlignBottom, 110, network_text);
-        canvas_draw_icon(canvas, 118, 22, &I_Lock_7x8);
+        elements_draw_fitted_text(
+            canvas, 4, 22, AlignLeft, AlignBottom, 120, L10N(FindmyPressToRunInBackground));
+        elements_draw_fitted_text(canvas, 4, 34, AlignLeft, AlignBottom, 110, network_text);
+        canvas_draw_icon(canvas, 118, 26, &I_Lock_7x8);
     } else if(model->show_mac == true) {
         canvas_set_font(canvas, FontCompact);
+        elements_draw_fitted_text(canvas, 4, 22, AlignLeft, AlignBottom, 110, network_text);
+        canvas_draw_icon(canvas, 118, 14, &I_Lock_7x8);
+        canvas_set_font(canvas, FontBatteryPercent);
         char mac_str[23];
         snprintf(
             mac_str,
@@ -57,33 +62,28 @@ static void findmy_main_draw_callback(Canvas* canvas, void* _model) {
             model->mac[3],
             model->mac[4],
             model->mac[5]);
-        elements_draw_fitted_text(canvas, 4, 40, AlignLeft, AlignBottom, 120, mac_str);
-        elements_draw_fitted_text(canvas, 4, 30, AlignLeft, AlignBottom, 110, network_text);
-        canvas_draw_icon(canvas, 118, 22, &I_Lock_7x8);
+        elements_draw_fitted_text(canvas, 4, 33, AlignLeft, AlignBottom, 120, mac_str);
     }
     canvas_set_font(canvas, FontCompact);
     if(model->active) {
         elements_draw_fitted_text(
-            canvas, 4, 49, AlignLeft, AlignBottom, 72, L10N(FindmyBroadcastActive));
-        canvas_draw_icon(canvas, 78, 41, &I_Ok_btn_9x9);
+            canvas, 4, 46, AlignLeft, AlignBottom, 72, L10N(FindmyBroadcastActive));
+        canvas_draw_icon(canvas, 78, 38, &I_Ok_btn_9x9);
     } else {
         elements_draw_fitted_text(
-            canvas, 4, 49, AlignLeft, AlignBottom, 82, L10N(FindmyBroadcastInactive));
+            canvas, 4, 46, AlignLeft, AlignBottom, 82, L10N(FindmyBroadcastInactive));
     }
-    canvas_set_font(canvas, FontCompact);
-    elements_draw_fitted_text(
-        canvas, 4, 21, AlignLeft, AlignBottom, 120, L10N(FindmyPressToRunInBackground));
     canvas_set_font(canvas, FontCompact);
     char interval_str[40];
     snprintf(interval_str, sizeof(interval_str), L10N(FindmyPingIntervalDs), model->interval);
-    elements_draw_fitted_text(canvas, 4, 62, AlignLeft, AlignBottom, 89, interval_str);
+    elements_draw_fitted_text(canvas, 4, 61, AlignLeft, AlignBottom, 89, interval_str);
 
     canvas_set_font(canvas, FontCompact);
-    elements_draw_fitted_text(canvas, 100, 61, AlignLeft, AlignBottom, 27, L10N(CommonConfig));
-    canvas_draw_line(canvas, 100, 51, 127, 51);
-    canvas_draw_line(canvas, 97, 53, 97, 63);
-    canvas_draw_line(canvas, 97, 53, 99, 51);
-    canvas_draw_line(canvas, 3, 52, 87, 52);
+    elements_draw_fitted_text(canvas, 100, 61, AlignLeft, AlignBottom, 26, L10N(CommonConfig));
+    canvas_draw_line(canvas, 100, 50, 127, 50);
+    canvas_draw_line(canvas, 97, 52, 97, 63);
+    canvas_draw_line(canvas, 97, 52, 99, 50);
+    canvas_draw_line(canvas, 3, 50, 87, 50);
 }
 
 static bool findmy_main_input_callback(InputEvent* event, void* context) {

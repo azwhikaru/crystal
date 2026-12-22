@@ -84,7 +84,7 @@ void subghz_scene_receiver_info_draw_widget(SubGhz* subghz) {
                 furi_string_get_cstr(modulation_str));
         }
         widget_add_text_scroll_element(
-            subghz->widget, 0, 0, 128, 50, furi_string_get_cstr(display));
+            subghz->widget, 2, 0, 126, 50, furi_string_get_cstr(display));
         furi_string_free(display);
 
         if(subghz->gps) {

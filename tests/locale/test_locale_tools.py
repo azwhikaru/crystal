@@ -300,6 +300,158 @@ class LocaleToolsTest(unittest.TestCase):
         self.assertIn("widget_element_text_box_draw_bounded", widget_c)
         self.assertIn("widget_element_text_scroll_draw_bounded", widget_c)
 
+    def test_no_text_touching_dividers_or_edges(self):
+        import re
+
+        def strip_comments(code):
+            code = re.sub(r"/\*.*?\*/", lambda m: "\n" * m.group(0).count("\n"), code, flags=re.S)
+            return re.sub(r"//[^\n]*", "", code)
+
+        def to_int(s):
+            s = s.strip()
+            return int(re.sub(r"[uUlL]+$", "", s)) if re.fullmatch(r"-?\d+[uUlL]*", s) else None
+
+        # Exact FusionPixel12 extents across all 37,935 glyphs:
+        # top = baseline - 9, bot = baseline + 1 (0 glyphs reach +2).
+        def text_rows(y, av):
+            if av == "AlignTop":
+                return y + 1, y + 11
+            return y - 9, y + 1
+
+        def parse_calls(code, func_names):
+            pat = re.compile(r"\b(" + "|".join(func_names) + r")\s*\(")
+            out = []
+            for m in pat.finditer(code):
+                fn, s = m.group(1), m.end()
+                d, i, ins = 1, s, None
+                while i < len(code) and d > 0:
+                    c = code[i]
+                    if ins:
+                        if c == "\\" and i + 1 < len(code):
+                            i += 2
+                            continue
+                        if c == ins:
+                            ins = None
+                    else:
+                        if c in ('"', "'"):
+                            ins = c
+                        elif c == "(":
+                            d += 1
+                        elif c == ")":
+                            d -= 1
+                    i += 1
+                astr = code[s : i - 1]
+                args, cur, dd, s2, j = [], [], 0, None, 0
+                while j < len(astr):
+                    c = astr[j]
+                    if s2:
+                        cur.append(c)
+                        if c == "\\" and j + 1 < len(astr):
+                            cur.append(astr[j + 1])
+                            j += 2
+                            continue
+                        if c == s2:
+                            s2 = None
+                    else:
+                        if c in ('"', "'"):
+                            s2 = c
+                            cur.append(c)
+                        elif c in "([{":
+                            dd += 1
+                            cur.append(c)
+                        elif c in ")]}":
+                            dd -= 1
+                            cur.append(c)
+                        elif c == "," and dd == 0:
+                            args.append("".join(cur).strip())
+                            cur = []
+                        else:
+                            cur.append(c)
+                    j += 1
+                if cur:
+                    args.append("".join(cur).strip())
+                out.append((code.count("\n", 0, m.start()) + 1, fn, args))
+            return out
+
+        skip_hlines = {
+            "applications/main/archive/views/archive_browser_view.c",
+            "applications/services/gui/elements.c",
+            "applications/services/gui/canvas.c",
+        }
+        funcs = [
+            "canvas_draw_line",
+            "canvas_draw_str",
+            "canvas_draw_str_aligned",
+            "elements_draw_fitted_text",
+        ]
+        offenders = []
+        for scope in (
+            "applications/main",
+            "applications/settings",
+            "applications/services",
+            "applications/system",
+        ):
+            for path in sorted((REPO_ROOT / scope).rglob("*.c")):
+                rel = str(path.relative_to(REPO_ROOT))
+                if "/tests/" in rel or "/unit_tests/" in rel:
+                    continue
+                code = strip_comments(path.read_text(encoding="utf-8", errors="ignore"))
+                for m in re.finditer(
+                    r"canvas_draw_str_aligned\([^,]+,\s*12[78]\s*,[^,]+,\s*AlignRight", code
+                ):
+                    ln = code.count("\n", 0, m.start()) + 1
+                    offenders.append(f"right_edge {rel}:{ln}")
+                if rel in skip_hlines:
+                    continue
+                calls = parse_calls(code, funcs)
+                hlines = []
+                texts = []
+                for ln, fn, args in calls:
+                    if fn == "canvas_draw_line" and len(args) >= 5:
+                        x1, y1, x2, y2 = (
+                            to_int(args[1]),
+                            to_int(args[2]),
+                            to_int(args[3]),
+                            to_int(args[4]),
+                        )
+                        if y1 is not None and y1 == y2 and x1 is not None and x2 is not None:
+                            hlines.append((ln, y1, min(x1, x2), max(x1, x2)))
+                    elif fn == "canvas_draw_str" and len(args) >= 3:
+                        y = to_int(args[2])
+                        if y is not None:
+                            texts.append((ln, fn, to_int(args[1]), y, "Base"))
+                    elif fn in ("canvas_draw_str_aligned", "elements_draw_fitted_text") and len(args) >= 5:
+                        y, av = to_int(args[2]), args[4]
+                        if y is not None and av in ("AlignTop", "AlignBottom"):
+                            texts.append((ln, fn, to_int(args[1]), y, av))
+                for hln, hy, hx0, hx1 in hlines:
+                    for tln, tfn, tx, ty, tav in texts:
+                        if abs(tln - hln) > 45:
+                            continue
+                        lo, hi = min(tln, hln), max(tln, hln)
+                        between = "\n".join(code.splitlines()[lo:hi])
+                        if "case " in between:
+                            continue
+                        if tx is not None and (tx > hx1 + 1):
+                            continue
+                        top, bot = text_rows(ty, tav)
+                        if top - 1 <= hy <= bot + 1:
+                            offenders.append(
+                                f"line_touch {rel}: line@{hln}(y={hy},x={hx0}..{hx1}) vs {tfn}@{tln}(y={ty},{tav},rows={top}..{bot})"
+                            )
+
+        self.assertEqual(offenders, [], "Text touching dividers or edges:\n" + "\n".join(offenders))
+
+        # Verify systemic inset guards in elements.c and widget_element_text_scroll.c
+        elements_c = (REPO_ROOT / "applications/services/gui/elements.c").read_text(encoding="utf-8")
+        self.assertIn("if(horizontal == AlignLeft && x == 0 && canvas_width(canvas) >= 16) x = 2;", elements_c)
+        self.assertIn("if(horizontal == AlignLeft && x == 0 && width > 3) {", elements_c)
+        self.assertIn("((int32_t)canvas_height(canvas) - descender - 1)", elements_c)
+        scroll_c = (
+            REPO_ROOT / "applications/services/gui/modules/widget_elements/widget_element_text_scroll.c"
+        ).read_text(encoding="utf-8")
+        self.assertIn("const uint8_t draw_x = (model->x == 0) ? 2 : model->x;", scroll_c)
+
 
 if __name__ == "__main__":
     unittest.main()

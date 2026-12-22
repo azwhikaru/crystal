@@ -86,7 +86,7 @@ static void
     char buffer[64];
 
     canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 0, ROW_0_Y + 13, L10N(ClockSettingsTime));
+    canvas_draw_str(canvas, 2, ROW_0_Y + 13, L10N(ClockSettingsTime));
 
     snprintf(buffer, sizeof(buffer), "%02u", model->current.hour);
     clock_settings_module_draw_block(
@@ -110,7 +110,7 @@ static void
     char buffer[64];
 
     canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 0, ROW_1_Y + 11, L10N(ClockSettingsDate));
+    canvas_draw_str(canvas, 2, ROW_1_Y + 11, L10N(ClockSettingsDate));
     // Day
     snprintf(buffer, sizeof(buffer), "%02u", model->current.day);
     clock_settings_module_draw_block(
@@ -132,7 +132,7 @@ static void
     char buffer[64];
 
     canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 0, ROW_2_Y + 11, L10N(ClockSettingsAlarm));
+    canvas_draw_str(canvas, 2, ROW_2_Y + 11, L10N(ClockSettingsAlarm));
 
     snprintf(buffer, sizeof(buffer), "%02u", model->alarm.hour);
     clock_settings_module_draw_block(

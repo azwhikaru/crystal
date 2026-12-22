@@ -79,29 +79,29 @@ static void bad_usb_draw_callback(Canvas* canvas, void* _model) {
     if(state == BadUsbStateNotConnected) {
         canvas_draw_icon(canvas, 4, 26, &I_Clock_18x18);
         canvas_set_font(canvas, FontPrimary);
-        canvas_draw_str_aligned(canvas, 127, 31, AlignRight, AlignBottom, L10N(BadUsbConnect));
-        canvas_draw_str_aligned(canvas, 127, 43, AlignRight, AlignBottom, L10N(BadUsbToDevice));
+        canvas_draw_str_aligned(canvas, 126, 31, AlignRight, AlignBottom, L10N(BadUsbConnect));
+        canvas_draw_str_aligned(canvas, 126, 43, AlignRight, AlignBottom, L10N(BadUsbToDevice));
     } else if(state == BadUsbStateWillRun) {
         canvas_draw_icon(canvas, 4, 26, &I_Clock_18x18);
         canvas_set_font(canvas, FontPrimary);
-        canvas_draw_str_aligned(canvas, 127, 31, AlignRight, AlignBottom, L10N(BadUsbWillRun));
-        canvas_draw_str_aligned(canvas, 127, 43, AlignRight, AlignBottom, L10N(BadUsbOnConnect));
+        canvas_draw_str_aligned(canvas, 126, 31, AlignRight, AlignBottom, L10N(BadUsbWillRun));
+        canvas_draw_str_aligned(canvas, 126, 43, AlignRight, AlignBottom, L10N(BadUsbOnConnect));
     } else if(state == BadUsbStateFileError) {
         canvas_draw_icon(canvas, 4, 26, &I_Error_18x18);
         canvas_set_font(canvas, FontPrimary);
-        canvas_draw_str_aligned(canvas, 127, 31, AlignRight, AlignBottom, L10N(BadUsbFile));
-        canvas_draw_str_aligned(canvas, 127, 43, AlignRight, AlignBottom, L10N(BadUsbERROR));
+        canvas_draw_str_aligned(canvas, 126, 31, AlignRight, AlignBottom, L10N(BadUsbFile));
+        canvas_draw_str_aligned(canvas, 126, 43, AlignRight, AlignBottom, L10N(BadUsbERROR));
     } else if(state == BadUsbStateScriptError) {
         canvas_draw_icon(canvas, 4, 26, &I_Error_18x18);
         furi_string_printf(disp_str, L10N(BadUsbLineZu), model->state.error_line);
         canvas_draw_str_aligned(
-            canvas, 127, 47, AlignRight, AlignBottom, furi_string_get_cstr(disp_str));
+            canvas, 126, 47, AlignRight, AlignBottom, furi_string_get_cstr(disp_str));
         furi_string_set_str(disp_str, model->state.error);
-        elements_string_fit_width(canvas, disp_str, canvas_width(canvas));
+        elements_string_fit_width(canvas, disp_str, canvas_width(canvas) - 4);
         canvas_draw_str_aligned(
-            canvas, 127, 60, AlignRight, AlignBottom, furi_string_get_cstr(disp_str));
+            canvas, 126, 60, AlignRight, AlignBottom, furi_string_get_cstr(disp_str));
         canvas_set_font(canvas, FontPrimary);
-        canvas_draw_str_aligned(canvas, 127, 34, AlignRight, AlignBottom, L10N(BadUsbERROR_f079aa));
+        canvas_draw_str_aligned(canvas, 126, 34, AlignRight, AlignBottom, L10N(BadUsbERROR_f079aa));
     } else if(state == BadUsbStateIdle) {
         canvas_draw_icon(canvas, 4, 26, &I_Smile_18x18);
         furi_string_printf(disp_str, "0/%zu", model->state.line_nb);

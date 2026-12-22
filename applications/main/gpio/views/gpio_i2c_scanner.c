@@ -26,10 +26,10 @@ static void gpio_i2c_scanner_draw_callback(Canvas* canvas, void* _model) {
     elements_button_center(canvas, L10N(GpioStartScan));
     canvas_draw_line(canvas, 2, 13, 125, 13);
 
-    elements_draw_fitted_text(canvas, 2, 11, AlignLeft, AlignBottom, 66, L10N(GpioScanTitle));
+    elements_draw_fitted_text(canvas, 2, 10, AlignLeft, AlignBottom, 66, L10N(GpioScanTitle));
     furi_string_printf(line, L10N(GpioScanDeviceCount), model->items);
     elements_draw_fitted_text(
-        canvas, 126, 11, AlignRight, AlignBottom, 56, furi_string_get_cstr(line));
+        canvas, 126, 10, AlignRight, AlignBottom, 56, furi_string_get_cstr(line));
 
     furi_string_printf(line, "%s %u", L10N(GpioSDA), 15u);
     elements_draw_fitted_text(

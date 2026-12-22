@@ -5,9 +5,7 @@
 size_t elements_line_width(Canvas* canvas, Align alignment, int32_t x);
 
 #define ELEMENTS_TEXT_SCROLL_PERIOD_MS         600
-#define ELEMENTS_TEXT_SCROLL_MARQUEE_PERIOD_MS 180
-#define ELEMENTS_TEXT_SCROLL_MARQUEE_HOLD      8
-#define ELEMENTS_TEXT_SCROLL_MARQUEE_GAP_PX    18
+#define ELEMENTS_TEXT_SCROLL_MARQUEE_GAP_CHARS 3
 #define ELEMENTS_TEXT_PAGE_PERIOD_MS           3000
 
 /** Draw a single line, advancing only through complete UTF-8 glyphs. */

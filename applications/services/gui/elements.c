@@ -755,44 +755,6 @@ void elements_string_fit_width(Canvas* canvas, FuriString* string, size_t width)
     furi_string_cat(string, L10N(CommonEllipsis));
 }
 
-static void elements_draw_span_clipped(
-    Canvas* canvas,
-    int32_t draw_x,
-    int32_t y,
-    int32_t clip_x,
-    size_t width,
-    const char* text,
-    const char* end) {
-    const int32_t clip_right = clip_x + (int32_t)width;
-    const int32_t abs_x0 = MAX(0, clip_x + (int32_t)canvas->offset_x);
-    const int32_t abs_x1 =
-        MIN((int32_t)u8g2_GetDisplayWidth(&canvas->fb), clip_right + (int32_t)canvas->offset_x);
-    if(abs_x0 >= abs_x1) return;
-
-    const u8g2_uint_t old_x0 = canvas->fb.clip_x0;
-    const u8g2_uint_t old_y0 = canvas->fb.clip_y0;
-    const u8g2_uint_t old_x1 = canvas->fb.clip_x1;
-    const u8g2_uint_t old_y1 = canvas->fb.clip_y1;
-    u8g2_SetClipWindow(
-        &canvas->fb,
-        (u8g2_uint_t)abs_x0,
-        old_y0,
-        (u8g2_uint_t)abs_x1,
-        old_y1);
-
-    int32_t cursor_x = draw_x;
-    while(text < end && cursor_x < clip_right) {
-        uint32_t codepoint = utf8_next(&text);
-        size_t advance = canvas_codepoint_width(canvas, codepoint);
-        if(cursor_x + (int32_t)advance > clip_x) {
-            canvas_draw_codepoint(canvas, cursor_x, y, codepoint);
-        }
-        cursor_x += (int32_t)advance;
-    }
-
-    u8g2_SetClipWindow(&canvas->fb, old_x0, old_y0, old_x1, old_y1);
-}
-
 void elements_draw_scroll_text(
     Canvas* canvas,
     int32_t x,
@@ -802,8 +764,7 @@ void elements_draw_scroll_text(
     const char* text,
     size_t scroll) {
     if(!width || !text || !*text) return;
-    const size_t text_px = canvas_string_width(canvas, text);
-    if(text_px <= width) {
+    if(canvas_string_width(canvas, text) <= width) {
         canvas_draw_str_aligned(canvas, x, y, horizontal, AlignBottom, text);
         return;
     }
@@ -812,36 +773,6 @@ void elements_draw_scroll_text(
     if(horizontal == AlignRight) x -= width;
 
     const char* end = text + strlen(text);
-    if(momentum_settings.scroll_marquee) {
-        const size_t cycle_px = text_px + ELEMENTS_TEXT_SCROLL_MARQUEE_GAP_PX;
-        size_t px_offset = 0;
-        if(scroll == ELEMENTS_TEXT_SCROLL_AUTO) {
-            canvas->text_scrolling = true;
-            const size_t ticks = (furi_get_tick() - canvas->text_scroll_started) /
-                                 furi_ms_to_ticks(ELEMENTS_TEXT_SCROLL_MARQUEE_PERIOD_MS);
-            const size_t pos = ticks % (ELEMENTS_TEXT_SCROLL_MARQUEE_HOLD + cycle_px);
-            if(pos > ELEMENTS_TEXT_SCROLL_MARQUEE_HOLD) {
-                px_offset = pos - ELEMENTS_TEXT_SCROLL_MARQUEE_HOLD;
-            }
-        } else if(scroll > 0) {
-            const size_t step_px = 2;
-            const size_t hold = 3;
-            const size_t cycle_steps = (cycle_px + step_px - 1) / step_px;
-            const size_t pos = scroll % (hold + cycle_steps);
-            if(pos > hold) {
-                px_offset = (pos - hold) * step_px;
-            }
-        }
-
-        const int32_t first_x = x - (int32_t)px_offset;
-        elements_draw_span_clipped(canvas, first_x, y, x, width, text, end);
-        const int32_t second_x = first_x + (int32_t)cycle_px;
-        if(second_x < x + (int32_t)width) {
-            elements_draw_span_clipped(canvas, second_x, y, x, width, text, end);
-        }
-        return;
-    }
-
     size_t hold = 2;
     if(scroll == ELEMENTS_TEXT_SCROLL_AUTO) {
         scroll = elements_text_scroll_step(canvas);
@@ -849,6 +780,53 @@ void elements_draw_scroll_text(
         scroll /= 2;
         hold = 1;
     }
+
+    if(momentum_settings.scroll_marquee) {
+        size_t offset = 0;
+        size_t glyph_count = 0;
+        if(scroll > hold) {
+            for(const char* cursor = text; cursor < end; glyph_count++)
+                utf8_next(&cursor);
+            const size_t cycle = glyph_count + ELEMENTS_TEXT_SCROLL_MARQUEE_GAP_CHARS;
+            const size_t pos = scroll % (hold + cycle);
+            if(pos > hold) offset = pos - hold;
+        }
+        if(offset == 0) {
+            elements_draw_span(canvas, x, y, text, end, width);
+            return;
+        }
+
+        const size_t gap_slot_px = MAX(canvas_codepoint_width(canvas, ' '), 6u);
+        int32_t cursor_x = x;
+        size_t remaining = width;
+
+        if(offset < glyph_count) {
+            const char* cursor = text;
+            for(size_t i = 0; i < offset && cursor < end; i++)
+                utf8_next(&cursor);
+            while(cursor < end) {
+                uint32_t codepoint = utf8_next(&cursor);
+                size_t advance = canvas_codepoint_width(canvas, codepoint);
+                if(advance > remaining) return;
+                canvas_draw_codepoint(canvas, cursor_x, y, codepoint);
+                cursor_x += (int32_t)advance;
+                remaining -= advance;
+            }
+        }
+
+        const size_t gap_slots =
+            offset < glyph_count ?
+                ELEMENTS_TEXT_SCROLL_MARQUEE_GAP_CHARS :
+                (glyph_count + ELEMENTS_TEXT_SCROLL_MARQUEE_GAP_CHARS - offset);
+        const size_t gap_px = gap_slots * gap_slot_px;
+        if(gap_px >= remaining) return;
+        cursor_x += (int32_t)gap_px;
+        remaining -= gap_px;
+
+        elements_draw_span(canvas, cursor_x, y, text, end, remaining);
+        return;
+    }
+
     if(scroll >= hold) {
         const char* suffix = end;
         size_t remaining = width;

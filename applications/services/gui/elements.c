@@ -330,6 +330,12 @@ static size_t elements_text_scroll_step(Canvas* canvas) {
            furi_ms_to_ticks(ELEMENTS_TEXT_SCROLL_PERIOD_MS);
 }
 
+static size_t elements_text_page_step(Canvas* canvas) {
+    canvas->text_scrolling = true;
+    return (furi_get_tick() - canvas->text_scroll_started) /
+           furi_ms_to_ticks(ELEMENTS_TEXT_PAGE_PERIOD_MS);
+}
+
 // Keep words together when a space is available. CJK and over-wide words wrap by glyph.
 const char* elements_wrap_line(Canvas* canvas, const char* text, size_t width, const char** end) {
     const char* next = text + elements_get_max_bytes_to_fit(canvas, text, width);
@@ -437,7 +443,7 @@ void elements_multiline_text_bounded(
     size_t rows = 1 + (bottom - baseline - descender) / line_height;
     if(vertical == AlignBottom && y >= ascent) rows = MIN(rows, 1u + (y - ascent) / line_height);
     const size_t pages = (lines + rows - 1) / rows;
-    const size_t page = pages > 1 ? (elements_text_scroll_step(canvas) / 12) % pages : 0;
+    const size_t page = pages > 1 ? elements_text_page_step(canvas) % pages : 0;
     elements_draw_wrapped_rows(canvas, x, baseline, horizontal, width, page * rows, rows, text);
 }
 
@@ -593,7 +599,7 @@ void elements_bubble_str(
     size_t max_lines = (bottom - top - 4) / font_height;
     const size_t total = elements_wrapped_line_count(canvas, text, text_width);
     const size_t pages = (total + max_lines - 1) / max_lines;
-    const size_t first = pages > 1 ? (elements_text_scroll_step(canvas) / 12) % pages * max_lines :
+    const size_t first = pages > 1 ? elements_text_page_step(canvas) % pages * max_lines :
                                      0;
     const size_t lines = MIN(max_lines, total - first);
     size_t longest = 4;
@@ -818,7 +824,7 @@ void elements_draw_scroll_text(
                 px_offset = pos - ELEMENTS_TEXT_SCROLL_MARQUEE_HOLD;
             }
         } else if(scroll > 0) {
-            const size_t step_px = 4;
+            const size_t step_px = 2;
             const size_t hold = 3;
             const size_t cycle_steps = (cycle_px + step_px - 1) / step_px;
             const size_t pos = scroll % (hold + cycle_steps);
@@ -836,9 +842,13 @@ void elements_draw_scroll_text(
         return;
     }
 
-    if(scroll == ELEMENTS_TEXT_SCROLL_AUTO) scroll = elements_text_scroll_step(canvas);
-
-    const size_t hold = 3;
+    size_t hold = 2;
+    if(scroll == ELEMENTS_TEXT_SCROLL_AUTO) {
+        scroll = elements_text_scroll_step(canvas);
+    } else {
+        scroll /= 2;
+        hold = 1;
+    }
     if(scroll >= hold) {
         const char* suffix = end;
         size_t remaining = width;
@@ -1077,7 +1087,7 @@ void elements_text_box(
     const char* next =
         elements_layout_text_box_page(canvas, &page, text, width, height, &next_style);
     if(paginate && next > text && *next) {
-        size_t turn = elements_text_scroll_step(canvas) / 12;
+        size_t turn = elements_text_page_step(canvas);
         if(turn) {
             size_t pages = 1;
             while(*next) {

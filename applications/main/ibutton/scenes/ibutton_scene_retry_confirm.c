@@ -28,11 +28,11 @@ void ibutton_scene_retry_confirm_on_enter(void* context) {
         ibutton_scene_retry_confirm_widget_callback,
         ibutton);
     widget_add_string_element_ref(
-        widget, 64, 19, AlignCenter, AlignBottom, FontPrimary, L10N_REF(CommonRetryReading));
+        widget, 64, 16, AlignCenter, AlignBottom, FontPrimary, L10N_REF(CommonRetryReading));
     widget_add_string_element_ref(
         widget,
         64,
-        29,
+        33,
         AlignCenter,
         AlignBottom,
         FontSecondary,

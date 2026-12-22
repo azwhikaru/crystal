@@ -4,7 +4,7 @@
   "messages": {
     "Common5VOnGPIO": "GPIO 5V 供电",
     "CommonConfig": "配置",
-    "CommonConnectionIsActive": "连接仍在使用！",
+    "CommonConnectionIsActive": "连接使用中！",
     "CommonDisconnectFromPCOrPhoneToUse": "请断开电脑\n或手机连接后\n使用此功能。",
     "CommonExit": "退出",
     "CommonNone": "无",

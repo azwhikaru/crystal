@@ -20,7 +20,7 @@ void nfc_magic_scene_check_on_enter(void* context) {
     NfcMagicApp* instance = context;
 
     popup_set_icon(instance->popup, 0, 8, &I_NFC_manual_60x50);
-    popup_set_text_ref(instance->popup, L10N_REF(UiApplyCardToTheBack), 128, 32, AlignRight, AlignCenter);
+    popup_set_text_ref(instance->popup, L10N_REF(UiApplyCardToTheBack), 64, 32, AlignLeft, AlignCenter);
 
     nfc_magic_app_blink_start(instance);
 

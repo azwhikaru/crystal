@@ -106,8 +106,8 @@ NfcCommand saflip_scene_read_card_poller_callback(NfcGenericEvent event, void* c
 
         case MfClassicPollerEventTypeFail:
             popup_reset(app->popup);
-            popup_set_header_ref(app->popup, L10N_REF(UiFailedToRead), 64, 2, AlignCenter, AlignTop);
-            popup_set_icon(app->popup, 21, 13, &I_dolph_cry_49x54);
+            popup_set_header_ref(app->popup, L10N_REF(UiFailedToRead), 64, 0, AlignCenter, AlignTop);
+            popup_set_icon(app->popup, 21, 14, &I_dolph_cry_49x54);
             popup_set_timeout(app->popup, 1000);
             popup_enable_timeout(app->popup);
             popup_set_callback(app->popup, saflip_scene_read_card_popup_callback);
@@ -117,8 +117,8 @@ NfcCommand saflip_scene_read_card_poller_callback(NfcGenericEvent event, void* c
 
         case MfClassicPollerEventTypeCardLost:
             popup_reset(app->popup);
-            popup_set_header_ref(app->popup, L10N_REF(UiLostCard), 64, 2, AlignCenter, AlignTop);
-            popup_set_icon(app->popup, 21, 13, &I_dolph_cry_49x54);
+            popup_set_header_ref(app->popup, L10N_REF(UiLostCard), 64, 0, AlignCenter, AlignTop);
+            popup_set_icon(app->popup, 21, 14, &I_dolph_cry_49x54);
             popup_set_timeout(app->popup, 1000);
             popup_enable_timeout(app->popup);
             popup_set_callback(app->popup, saflip_scene_read_card_popup_callback);
@@ -168,9 +168,9 @@ bool saflip_scene_read_card_on_event(void* context, SceneManagerEvent event) {
                 scene_manager_next_scene(app->scene_manager, SaflipSceneInfo);
             } else {
                 popup_reset(app->popup);
-                popup_set_header_ref(app->popup, L10N_REF(UiInvalidCard), 64, 2, AlignCenter, AlignTop);
-                popup_set_text_ref(app->popup, L10N_REF(UiFailedToParseData), 78, 16, AlignLeft, AlignTop);
-                popup_set_icon(app->popup, 21, 13, &I_dolph_cry_49x54);
+                popup_set_header_ref(app->popup, L10N_REF(UiInvalidCard), 92, 1, AlignCenter, AlignTop);
+                popup_set_text_ref(app->popup, L10N_REF(UiFailedToParseData), 64, 18, AlignLeft, AlignTop);
+                popup_set_icon(app->popup, 10, 10, &I_dolph_cry_49x54);
                 popup_set_timeout(app->popup, 1500);
                 popup_enable_timeout(app->popup);
                 popup_set_callback(app->popup, saflip_scene_read_card_popup_callback);

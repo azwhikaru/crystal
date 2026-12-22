@@ -19,7 +19,7 @@ void u2f_scene_error_on_enter(void* context) {
         widget_add_string_multiline_element_ref(
             app->widget,
             81,
-            4,
+            1,
             AlignCenter,
             AlignTop,
             FontSecondary,

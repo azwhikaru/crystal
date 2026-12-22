@@ -44,12 +44,12 @@ int32_t loader_menu_storage_settings(void* context) {
         view_holder_set_back_callback(
             view_holder, loader_menu_storage_settings_back, furi_thread_get_current());
 
-        dialog_ex_set_header_ref(dialog_ex, L10N_REF(LoaderUpdateNeeded), 64, 0, AlignCenter, AlignTop);
+        dialog_ex_set_header_ref(dialog_ex, L10N_REF(LoaderUpdateNeeded), 42, 0, AlignCenter, AlignTop);
         dialog_ex_set_text_ref(
             dialog_ex,
             L10N_REF(LocaleReinstallFirmwareToRunThisApp),
             3,
-            17,
+            13,
             AlignLeft,
             AlignTop);
         dialog_ex_set_icon(dialog_ex, 83, 11, &I_WarningDolphinFlip_45x42);

@@ -13,8 +13,8 @@ void picopass_scene_nr_mac_saved_on_enter(void* context) {
 
     // Setup view
     Popup* popup = picopass->popup;
-    popup_set_icon(popup, 36, 5, &I_DolphinDone_80x58);
-    popup_set_header_ref(popup, L10N_REF(UiNRMACSaved), 13, 22, AlignLeft, AlignBottom);
+    popup_set_icon(popup, 50, 6, &I_DolphinDone_80x58);
+    popup_set_header_ref(popup, L10N_REF(UiNRMACSaved), 2, 26, AlignLeft, AlignBottom);
     popup_set_timeout(popup, 1500);
     popup_set_context(popup, picopass);
     popup_set_callback(popup, picopass_scene_nr_mac_saved_popup_callback);

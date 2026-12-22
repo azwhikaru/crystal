@@ -13,7 +13,7 @@ void ibutton_scene_write_success_on_enter(void* context) {
 
     popup_set_icon(popup, 0, 9, &I_iButtonDolphinVerySuccess_92x55);
     popup_set_text_ref(
-        popup, L10N_REF(IbuttonSuccessfullyWritten), 40, 12, AlignLeft, AlignBottom);
+        popup, L10N_REF(IbuttonSuccessfullyWritten), 44, 11, AlignLeft, AlignBottom);
 
     popup_set_callback(popup, ibutton_scene_write_success_popup_callback);
     popup_set_context(popup, ibutton);

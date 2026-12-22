@@ -130,9 +130,9 @@ static void key_read_popup_set_state(ESubGhzChatState* state, KeyReadPopupState 
         nfc_worker_stop(state->nfc_worker);
 
         popup_reset(state->nfc_popup);
-        popup_set_header_ref(state->nfc_popup, L10N_REF(UiFailure), 64, 2, AlignCenter, AlignTop);
-        popup_set_text_ref(state->nfc_popup, L10N_REF(UiFailedToReadKey), 78, 16, AlignLeft, AlignTop);
-        popup_set_icon(state->nfc_popup, 21, 13, &I_dolph_cry_49x54);
+        popup_set_header_ref(state->nfc_popup, L10N_REF(UiFailure), 92, 2, AlignCenter, AlignTop);
+        popup_set_text_ref(state->nfc_popup, L10N_REF(UiFailedToReadKey), 64, 18, AlignLeft, AlignTop);
+        popup_set_icon(state->nfc_popup, 10, 10, &I_dolph_cry_49x54);
 
         popup_set_timeout(state->nfc_popup, KEY_READ_POPUP_MS);
         popup_set_context(state->nfc_popup, state);
@@ -144,8 +144,8 @@ static void key_read_popup_set_state(ESubGhzChatState* state, KeyReadPopupState 
         nfc_worker_stop(state->nfc_worker);
 
         popup_reset(state->nfc_popup);
-        popup_set_header_ref(state->nfc_popup, L10N_REF(UiKeyRead), 13, 22, AlignLeft, AlignBottom);
-        popup_set_icon(state->nfc_popup, 36, 5, &I_DolphinDone_80x58);
+        popup_set_header_ref(state->nfc_popup, L10N_REF(UiKeyRead), 2, 18, AlignLeft, AlignBottom);
+        popup_set_icon(state->nfc_popup, 48, 6, &I_DolphinDone_80x58);
 
         popup_set_timeout(state->nfc_popup, KEY_READ_POPUP_MS);
         popup_set_context(state->nfc_popup, state);

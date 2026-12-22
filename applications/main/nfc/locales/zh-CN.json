@@ -265,7 +265,7 @@
     "NfcNotAllSectorsWereWrittenCorrectly2": "部分扇区\n写入失败",
     "NfcNot_557f25": "未",
     "NfcNowRunMfkey32ToExtractKeys": "运行 Mfkey32\n提取密钥",
-    "NfcNowUseMfkey32ToExtractKeysR": "使用 Mfkey32 提取密钥\nr.flipper.net/nfc-tools",
+    "NfcNowUseMfkey32ToExtractKeysR": "使用 Mfkey32 提取密钥\n请扫码获取工具",
     "NfcNumLuMaxLu": "数量 %lu 最大 %lu\n",
     "NfcOriginalFileRestored": "原始数据\n已恢复",
     "NfcPMm": "\nPMm:\n",

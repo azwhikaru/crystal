@@ -7,9 +7,9 @@ void xremote_scene_wip_on_enter(void* context) {
     Popup* popup = app->popup;
 
     //popup_set_icon(popup, 0, 2, &I_DolphinMafia_115x62);
-    popup_set_header_ref(popup, L10N_REF(UiSubGhzComingSoon), 10, 19, AlignLeft, AlignBottom);
-    popup_set_text_ref(popup, L10N_REF(UiCheckBackLater), 10, 29, AlignLeft, AlignBottom);
-    popup_set_text_ref(popup, L10N_REF(UiPressBackLong), 10, 39, AlignLeft, AlignBottom);
+    popup_set_header_ref(popup, L10N_REF(UiSubGhzComingSoon), 10, 16, AlignLeft, AlignBottom);
+    popup_set_text_ref(popup, L10N_REF(UiCheckBackLater), 10, 32, AlignLeft, AlignBottom);
+    popup_set_text_ref(popup, L10N_REF(UiPressBackLong), 10, 48, AlignLeft, AlignBottom);
 
     popup_set_callback(popup, xremote_popup_closed_callback);
     popup_set_context(popup, context);

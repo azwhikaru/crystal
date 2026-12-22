@@ -11,8 +11,8 @@ static void lfrfid_rpc_start_emulation(LfRfid* app) {
 
     lfrfid_text_store_set(app, L10N(InfraredEmulatingS), furi_string_get_cstr(app->file_name));
 
-    popup_set_header_ref(popup, L10N_REF(LfrfidLFRFID), 89, 42, AlignCenter, AlignBottom);
-    popup_set_text(popup, app->text_store, 89, 44, AlignCenter, AlignTop);
+    popup_set_header_ref(popup, L10N_REF(LfrfidLFRFID), 94, 44, AlignCenter, AlignBottom);
+    popup_set_text(popup, app->text_store, 94, 47, AlignCenter, AlignTop);
     popup_set_icon(popup, 0, 12, &I_RFIDDolphinSend_97x61);
 
     view_dispatcher_switch_to_view(app->view_dispatcher, LfRfidViewPopup);

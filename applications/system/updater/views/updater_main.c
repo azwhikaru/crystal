@@ -105,7 +105,7 @@ static void updater_main_draw_callback(Canvas* canvas, void* _model) {
             canvas, 67, 62, AlignLeft, AlignBottom, 60, L10N(UpdaterHoldToCancel));
     } else {
         canvas_set_font(canvas, FontSecondary);
-        canvas_draw_str_aligned(canvas, 82, 3, AlignCenter, AlignTop, L10N(UpdaterInstalling));
+        canvas_draw_str_aligned(canvas, 82, 1, AlignCenter, AlignTop, L10N(UpdaterInstalling));
         elements_multiline_text_aligned(
             canvas, 64, 50, AlignCenter, AlignTop, furi_string_get_cstr(model->status));
         canvas_draw_icon(canvas, 4, 5, &I_Updating_32x40);

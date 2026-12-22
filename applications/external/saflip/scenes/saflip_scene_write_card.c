@@ -73,8 +73,8 @@ NfcCommand saflip_scene_write_card_poller_callback(NfcGenericEvent event, void* 
         case MfClassicPollerEventTypeFail:
         case MfClassicPollerEventTypeCardLost:
             popup_reset(app->popup);
-            popup_set_header_ref(app->popup, L10N_REF(UiLostCard), 64, 2, AlignCenter, AlignTop);
-            popup_set_icon(app->popup, 21, 13, &I_dolph_cry_49x54);
+            popup_set_header_ref(app->popup, L10N_REF(UiLostCard), 64, 0, AlignCenter, AlignTop);
+            popup_set_icon(app->popup, 21, 14, &I_dolph_cry_49x54);
             popup_set_timeout(app->popup, 1000);
             popup_enable_timeout(app->popup);
             popup_set_callback(app->popup, saflip_scene_write_card_popup_callback);

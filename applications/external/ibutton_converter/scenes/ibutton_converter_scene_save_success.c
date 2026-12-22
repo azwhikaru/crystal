@@ -15,7 +15,7 @@ void ibutton_converter_scene_save_success_on_enter(void* context) {
     dolphin_deed(DolphinDeedIbuttonAdd);
 
     popup_set_icon(popup, 0, 9, &I_DolphinSuccess_91x55);
-    popup_set_header_ref(popup, L10N_REF(UiSaved), 63, 19, AlignLeft, AlignBottom);
+    popup_set_header_ref(popup, L10N_REF(UiSaved), 78, 16, AlignLeft, AlignBottom);
     popup_set_callback(popup, ibutton_converter_scene_save_success_popup_callback);
     popup_set_context(popup, ibutton_converter);
     popup_set_timeout(popup, 1500);

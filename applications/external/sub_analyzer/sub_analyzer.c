@@ -620,8 +620,8 @@ static void sub_analyzer_show_about(SubAnalyzerApp* app) {
 }
 
 static void sub_analyzer_show_intro_popup(SubAnalyzerApp* app) {
-    popup_set_header_ref(app->popup, L10N_REF(UiSubAnalyzer), 64, 10, AlignCenter, AlignTop);
-    popup_set_text_ref(app->popup, L10N_REF(UiRocketGodBetaskynetCom), 64, 20, AlignCenter, AlignTop);
+    popup_set_header_ref(app->popup, L10N_REF(UiSubAnalyzer), 64, 6, AlignCenter, AlignTop);
+    popup_set_text_ref(app->popup, L10N_REF(UiRocketGodBetaskynetCom), 64, 24, AlignCenter, AlignTop);
     popup_set_callback(app->popup, sub_analyzer_popup_callback);
     popup_set_context(app->popup, app);
     popup_set_timeout(app->popup, 1500);

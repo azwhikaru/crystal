@@ -49,7 +49,7 @@ void nfc_scene_mf_classic_mfkey_complete_on_enter(void* context) {
     } else {
         widget_add_string_multiline_element_ref(
             instance->widget,
-            60,
+            54,
             16,
             AlignLeft,
             AlignTop,

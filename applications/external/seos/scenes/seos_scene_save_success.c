@@ -13,8 +13,8 @@ void seos_scene_save_success_on_enter(void* context) {
 
     // Setup view
     Popup* popup = seos->popup;
-    popup_set_icon(popup, 36, 5, &I_DolphinDone_80x58);
-    popup_set_header_ref(popup, L10N_REF(UiSaved_d23acd71), 13, 22, AlignLeft, AlignBottom);
+    popup_set_icon(popup, 52, 6, &I_DolphinDone_80x58);
+    popup_set_header_ref(popup, L10N_REF(UiSaved_d23acd71), 2, 16, AlignLeft, AlignBottom);
     popup_set_timeout(popup, 1500);
     popup_set_context(popup, seos);
     popup_set_callback(popup, seos_scene_save_success_popup_callback);

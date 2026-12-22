@@ -12,7 +12,7 @@ void lfrfid_scene_clear_t5577_confirm_on_enter(void* context) {
     widget_add_string_multiline_element_ref(
         widget,
         64,
-        45,
+        48,
         AlignCenter,
         AlignBottom,
         FontSecondary,

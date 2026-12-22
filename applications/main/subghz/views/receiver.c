@@ -5,6 +5,7 @@
 #include "types.h"
 #include <input/input.h>
 #include <gui/elements_i.h>
+#include <momentum/settings.h>
 #include <assets_icons.h>
 #include <m-array.h>
 
@@ -254,6 +255,10 @@ void subghz_view_receiver_set_radio_device_type(
 
 static void subghz_view_receiver_draw_frame(Canvas* canvas, uint16_t idx, bool scrollbar) {
     canvas_set_color(canvas, ColorBlack);
+    if(momentum_settings.lcd_anti_ghost) {
+        canvas_draw_box(canvas, 0, idx * FRAME_HEIGHT + 1, 2, FRAME_HEIGHT - 2);
+        return;
+    }
     canvas_draw_box(canvas, 0, 0 + idx * FRAME_HEIGHT, scrollbar ? 122 : 127, FRAME_HEIGHT);
 
     canvas_set_color(canvas, ColorWhite);

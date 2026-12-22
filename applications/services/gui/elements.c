@@ -755,6 +755,39 @@ void elements_string_fit_width(Canvas* canvas, FuriString* string, size_t width)
     furi_string_cat(string, L10N(CommonEllipsis));
 }
 
+void elements_draw_selection_box(
+    Canvas* canvas,
+    int32_t x,
+    int32_t y,
+    size_t w,
+    size_t h,
+    bool accent) {
+    canvas_set_color(canvas, ColorBlack);
+    if(momentum_settings.lcd_anti_ghost) {
+        canvas_draw_rframe(canvas, x, y, w, h, 1);
+        if(accent && h > 4) {
+            canvas_draw_line(canvas, x + 1, y + 2, x + 1, y + (int32_t)h - 3);
+        }
+    } else {
+        elements_slightly_rounded_box(canvas, x, y, w, h);
+        canvas_set_color(canvas, ColorWhite);
+    }
+}
+
+static const char* elements_next_scroll_page(Canvas* canvas, const char* text, const char* end, size_t width) {
+    size_t used = 0;
+    const char* cursor = text;
+    while(cursor < end) {
+        const char* prev = cursor;
+        uint32_t codepoint = utf8_next(&cursor);
+        size_t advance = canvas_codepoint_width(canvas, codepoint);
+        if(prev > text && used + advance > width) return prev;
+        used += advance;
+        if(used >= width) break;
+    }
+    return cursor;
+}
+
 void elements_draw_scroll_text(
     Canvas* canvas,
     int32_t x,
@@ -773,6 +806,36 @@ void elements_draw_scroll_text(
     if(horizontal == AlignRight) x -= width;
 
     const char* end = text + strlen(text);
+    if(momentum_settings.text_scroll_mode == TextScrollPaged) {
+        size_t pages = 0;
+        const char* scan = text;
+        while(scan < end) {
+            const char* next = elements_next_scroll_page(canvas, scan, end, width);
+            if(next <= scan) break;
+            scan = next;
+            pages++;
+        }
+        size_t page = 0;
+        if(pages > 1) {
+            if(scroll == ELEMENTS_TEXT_SCROLL_AUTO) {
+                canvas->text_scrolling = true;
+                page = ((furi_get_tick() - canvas->text_scroll_started) /
+                        furi_ms_to_ticks(ELEMENTS_TEXT_SCROLL_PAGE_MS)) %
+                       pages;
+            } else if(scroll > 0) {
+                page = (scroll / 6) % pages;
+            }
+        }
+        const char* cursor = text;
+        while(page-- && cursor < end) {
+            const char* next = elements_next_scroll_page(canvas, cursor, end, width);
+            if(next <= cursor) break;
+            cursor = next;
+        }
+        elements_draw_span(canvas, x, y, cursor, end, width);
+        return;
+    }
+
     size_t hold = 2;
     if(scroll == ELEMENTS_TEXT_SCROLL_AUTO) {
         scroll = elements_text_scroll_step(canvas);
@@ -781,7 +844,7 @@ void elements_draw_scroll_text(
         hold = 1;
     }
 
-    if(momentum_settings.scroll_marquee) {
+    if(momentum_settings.text_scroll_mode == TextScrollLoop) {
         size_t offset = 0;
         size_t glyph_count = 0;
         if(scroll > hold) {

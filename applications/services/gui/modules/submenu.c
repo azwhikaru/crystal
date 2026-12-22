@@ -4,6 +4,7 @@
 
 #include <assets_icons.h>
 #include <gui/elements_i.h>
+#include <momentum/settings.h>
 #include <furi.h>
 #include <m-array.h>
 
@@ -131,14 +132,13 @@ static void submenu_view_draw_callback(Canvas* canvas, void* _model) {
             uint8_t item_y = layout.top + item_position * GUI_LIST_ROW_HEIGHT;
             const bool selected = position == model->position;
             if(selected) {
-                canvas_set_color(canvas, ColorBlack);
-                elements_slightly_rounded_box(
+                elements_draw_selection_box(
                     canvas,
                     0,
                     item_y + 1,
                     item_width,
-                    14);
-                canvas_set_color(canvas, ColorWhite);
+                    momentum_settings.lcd_anti_ghost ? 15 : 14,
+                    true);
             } else {
                 canvas_set_color(canvas, ColorBlack);
             }

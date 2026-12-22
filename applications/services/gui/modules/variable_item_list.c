@@ -3,6 +3,7 @@
 #include "list_layout_i.h"
 #include <locale/locale_strings.h>
 #include <gui/elements_i.h>
+#include <momentum/settings.h>
 #include <gui/canvas.h>
 #include <furi.h>
 #include <assets_icons.h>
@@ -93,9 +94,13 @@ static void variable_item_list_draw_callback(Canvas* canvas, void* _model) {
             const bool selected = position == model->position;
             const size_t scroll = selected ? ELEMENTS_TEXT_SCROLL_AUTO : 0;
             if(selected) {
-                canvas_set_color(canvas, ColorBlack);
-                elements_slightly_rounded_box(canvas, 0, item_y + 1, item_width, 14);
-                canvas_set_color(canvas, ColorWhite);
+                elements_draw_selection_box(
+                    canvas,
+                    0,
+                    item_y + 1,
+                    item_width,
+                    momentum_settings.lcd_anti_ghost ? 15 : 14,
+                    true);
             } else {
                 canvas_set_color(canvas, ColorBlack);
             }

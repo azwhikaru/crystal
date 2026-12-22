@@ -7,6 +7,7 @@
 #include <stdint.h>
 
 #include <momentum/asset_packs_i.h>
+#include <momentum/settings.h>
 
 typedef void (*OneShotInteractCallback)(void*);
 
@@ -121,7 +122,10 @@ void one_shot_view_start_animation(OneShotView* view, const Icon* icon) {
     model->icon = asset_packs_swap_icon(icon);
     model->block_input = true;
     view_commit_model(view->view, true);
-    furi_timer_start(view->update_timer, 1000 / model->icon->frame_rate);
+    uint8_t fps = model->icon->frame_rate;
+    if(fps == 0) fps = 1;
+    if(momentum_settings.lcd_anti_ghost && fps > 3) fps = 3;
+    furi_timer_start(view->update_timer, 1000 / fps);
 }
 
 View* one_shot_view_get_view(OneShotView* view) {

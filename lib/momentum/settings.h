@@ -63,6 +63,13 @@ typedef enum {
     BrowserPathModeCount,
 } BrowserPathMode;
 
+typedef enum {
+    TextScrollStandard,
+    TextScrollLoop,
+    TextScrollPaged,
+    TextScrollModeCount,
+} TextScrollMode;
+
 typedef struct {
     char asset_pack[ASSET_PACKS_NAME_LEN];
     uint32_t anim_speed;
@@ -104,6 +111,8 @@ typedef struct {
     FuriHalVersionColor spoof_color;
     ScreenFrameColor rpc_color_fg;
     ScreenFrameColor rpc_color_bg;
+    TextScrollMode text_scroll_mode;
+    bool lcd_anti_ghost;
 } MomentumSettings;
 
 void momentum_settings_save(void);

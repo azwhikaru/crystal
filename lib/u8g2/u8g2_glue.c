@@ -1,9 +1,15 @@
 #include "u8g2_glue.h"
 
 #include <furi_hal.h>
+#include <string.h>
 
 #define CONTRAST_ERC 32
 #define CONTRAST_MGG 28
+
+#ifndef FURI_RAM_EXEC
+static uint8_t st756x_shadow[8][128];
+static uint8_t st756x_shadow_valid = 0;
+#endif
 
 uint8_t u8g2_gpio_and_delay_stm32(u8x8_t* u8x8, uint8_t msg, uint8_t arg_int, void* arg_ptr) {
     UNUSED(u8x8);
@@ -135,19 +141,25 @@ uint8_t u8x8_d_st756x_common(u8x8_t* u8x8, uint8_t msg, uint8_t arg_int, void* a
     uint8_t* ptr;
 
     switch(msg) {
-    case U8X8_MSG_DISPLAY_DRAW_TILE:
+    case U8X8_MSG_DISPLAY_DRAW_TILE: {
+        const uint8_t page = ((u8x8_tile_t*)arg_ptr)->y_pos;
+        const uint8_t col_start = ((u8x8_tile_t*)arg_ptr)->x_pos * 8;
+        c = ((u8x8_tile_t*)arg_ptr)->cnt * 8;
+        ptr = ((u8x8_tile_t*)arg_ptr)->tile_ptr;
+#ifndef FURI_RAM_EXEC
+        const bool full_page = (arg_int == 1 && page < 8 && col_start == 0 && c == 128);
+        if(full_page && (st756x_shadow_valid & (1u << page)) &&
+           memcmp(st756x_shadow[page], ptr, 128) == 0) {
+            break;
+        }
+#endif
         u8x8_cad_StartTransfer(u8x8);
 
-        x = ((u8x8_tile_t*)arg_ptr)->x_pos;
-        x *= 8;
-        x += u8x8->x_offset;
+        x = col_start + u8x8->x_offset;
         u8x8_cad_SendCmd(u8x8, 0x010 | (x >> 4));
         u8x8_cad_SendCmd(u8x8, 0x000 | (x & 15));
-        u8x8_cad_SendCmd(u8x8, 0x0b0 | (((u8x8_tile_t*)arg_ptr)->y_pos));
+        u8x8_cad_SendCmd(u8x8, 0x0b0 | page);
 
-        c = ((u8x8_tile_t*)arg_ptr)->cnt;
-        c *= 8;
-        ptr = ((u8x8_tile_t*)arg_ptr)->tile_ptr;
         /* 
                 The following if condition checks the hardware limits of the st7565 
                 controller: It is not allowed to write beyond the display limits.
@@ -165,12 +177,25 @@ uint8_t u8x8_d_st756x_common(u8x8_t* u8x8, uint8_t msg, uint8_t arg_int, void* a
         } while(arg_int > 0);
 
         u8x8_cad_EndTransfer(u8x8);
+#ifndef FURI_RAM_EXEC
+        if(full_page) {
+            memcpy(st756x_shadow[page], ptr, 128);
+            st756x_shadow_valid |= (uint8_t)(1u << page);
+        } else if(page < 8) {
+            st756x_shadow_valid &= (uint8_t)~(1u << page);
+        }
+#endif
         break;
+    }
     case U8X8_MSG_DISPLAY_SET_POWER_SAVE:
-        if(arg_int == 0)
+        if(arg_int == 0) {
+#ifndef FURI_RAM_EXEC
+            st756x_shadow_valid = 0;
+#endif
             u8x8_cad_SendSequence(u8x8, u8x8_d_st756x_powersave0_seq);
-        else
+        } else {
             u8x8_cad_SendSequence(u8x8, u8x8_d_st756x_powersave1_seq);
+        }
         break;
 #ifdef U8X8_WITH_SET_CONTRAST
     case U8X8_MSG_DISPLAY_SET_CONTRAST:
@@ -187,6 +212,9 @@ uint8_t u8x8_d_st756x_common(u8x8_t* u8x8, uint8_t msg, uint8_t arg_int, void* a
 }
 
 void u8x8_d_st756x_init(u8x8_t* u8x8, uint8_t contrast, uint8_t regulation_ratio, bool bias) {
+#ifndef FURI_RAM_EXEC
+    st756x_shadow_valid = 0;
+#endif
     contrast = contrast & 0b00111111;
     regulation_ratio = regulation_ratio & 0b111;
 
@@ -253,6 +281,9 @@ uint8_t u8x8_d_st756x_flipper(u8x8_t* u8x8, uint8_t msg, uint8_t arg_int, void* 
             }
             break;
         case U8X8_MSG_DISPLAY_SET_FLIP_MODE:
+#ifndef FURI_RAM_EXEC
+            st756x_shadow_valid = 0;
+#endif
             if(arg_int == 0) {
                 u8x8_cad_SendSequence(u8x8, u8x8_d_st756x_flip1_seq);
                 u8x8->x_offset = u8x8->display_info->default_x_offset;

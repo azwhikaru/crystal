@@ -3,6 +3,7 @@
 #include "bubble_animation_view.h"
 
 #include <furi_hal.h>
+#include <momentum/settings.h>
 #include <furi.h>
 #include <gui/canvas.h>
 #include <gui/elements.h>
@@ -192,6 +193,12 @@ static void bubble_animation_activate(BubbleAnimationView* view, bool force) {
     }
 }
 
+static uint32_t bubble_animation_frame_period_ms(uint8_t frame_rate) {
+    if(frame_rate == 0) frame_rate = 1;
+    if(momentum_settings.lcd_anti_ghost && frame_rate > 2) frame_rate = 2;
+    return 1000 / frame_rate;
+}
+
 static void bubble_animation_activate_right_now(BubbleAnimationView* view) {
     furi_assert(view);
 
@@ -206,7 +213,7 @@ static void bubble_animation_activate_right_now(BubbleAnimationView* view) {
     view_commit_model(view->view, true);
 
     if(frame_rate) {
-        furi_timer_start(view->timer, 1000 / frame_rate);
+        furi_timer_start(view->timer, bubble_animation_frame_period_ms(frame_rate));
     }
 }
 
@@ -311,7 +318,7 @@ static void bubble_animation_enter(void* context) {
     view_commit_model(view->view, false);
 
     if(frame_rate) {
-        furi_timer_start(view->timer, 1000 / frame_rate);
+        furi_timer_start(view->timer, bubble_animation_frame_period_ms(frame_rate));
     }
 }
 
@@ -386,7 +393,7 @@ void bubble_animation_view_set_animation(
     model->active_cycle = 0;
     view_commit_model(view->view, true);
 
-    furi_timer_start(view->timer, 1000 / new_animation->icon_animation.frame_rate);
+    furi_timer_start(view->timer, bubble_animation_frame_period_ms(new_animation->icon_animation.frame_rate));
 }
 
 void bubble_animation_freeze(BubbleAnimationView* view) {
@@ -412,7 +419,7 @@ void bubble_animation_unfreeze(BubbleAnimationView* view) {
     frame_rate = model->current->icon_animation.frame_rate;
     view_commit_model(view->view, true);
 
-    furi_timer_start(view->timer, 1000 / frame_rate);
+    furi_timer_start(view->timer, bubble_animation_frame_period_ms(frame_rate));
     bubble_animation_activate(view, false);
 }
 

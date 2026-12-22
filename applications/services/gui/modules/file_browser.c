@@ -2,7 +2,8 @@
 #include "file_browser.h"
 #include "file_browser_worker.h"
 
-#include <gui/elements.h>
+#include <gui/elements_i.h>
+#include <momentum/settings.h>
 #include <assets_icons.h>
 #include <toolbox/path.h>
 
@@ -545,19 +546,23 @@ static void browser_long_load_cb(void* context) {
 }
 
 static void browser_draw_frame(Canvas* canvas, uint16_t idx, bool scrollbar) {
+    const int32_t y = Y_OFFSET + idx * FRAME_HEIGHT;
+    const size_t w = scrollbar ? 122 : 127;
+    if(momentum_settings.lcd_anti_ghost) {
+        elements_draw_selection_box(canvas, 0, y, w, FRAME_HEIGHT, false);
+        return;
+    }
     canvas_set_color(canvas, ColorBlack);
-    canvas_draw_box(
-        canvas, 0, Y_OFFSET + idx * FRAME_HEIGHT, (scrollbar ? 122 : 127), FRAME_HEIGHT - 1);
+    canvas_draw_box(canvas, 0, y, w, FRAME_HEIGHT - 1);
 
     canvas_set_color(canvas, ColorWhite);
-    canvas_draw_dot(canvas, 0, Y_OFFSET + idx * FRAME_HEIGHT);
-    canvas_draw_dot(canvas, 1, Y_OFFSET + idx * FRAME_HEIGHT);
-    canvas_draw_dot(canvas, 0, (Y_OFFSET + idx * FRAME_HEIGHT) + 1);
+    canvas_draw_dot(canvas, 0, y);
+    canvas_draw_dot(canvas, 1, y);
+    canvas_draw_dot(canvas, 0, y + 1);
 
-    canvas_draw_dot(canvas, 0, (Y_OFFSET + idx * FRAME_HEIGHT) + (FRAME_HEIGHT - 2));
-    canvas_draw_dot(canvas, scrollbar ? 121 : 126, Y_OFFSET + idx * FRAME_HEIGHT);
-    canvas_draw_dot(
-        canvas, scrollbar ? 121 : 126, (Y_OFFSET + idx * FRAME_HEIGHT) + (FRAME_HEIGHT - 2));
+    canvas_draw_dot(canvas, 0, y + (FRAME_HEIGHT - 2));
+    canvas_draw_dot(canvas, scrollbar ? 121 : 126, y);
+    canvas_draw_dot(canvas, scrollbar ? 121 : 126, y + (FRAME_HEIGHT - 2));
 }
 
 static void browser_draw_loading(Canvas* canvas, FileBrowserModel* model) {

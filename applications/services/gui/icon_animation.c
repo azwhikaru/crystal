@@ -3,6 +3,7 @@
 
 #include <furi.h>
 #include <momentum/asset_packs_i.h>
+#include <momentum/settings.h>
 
 IconAnimation* icon_animation_alloc(const Icon* icon) {
     furi_check(icon);
@@ -74,10 +75,12 @@ void icon_animation_start(IconAnimation* instance) {
     if(!instance->animating) {
         instance->animating = true;
         furi_assert(instance->icon->frame_rate);
+        uint8_t fps = instance->icon->frame_rate;
+        if(momentum_settings.lcd_anti_ghost && fps > 3) fps = 3;
+        if(fps == 0) fps = 1;
         furi_check(
-            furi_timer_start(
-                instance->timer,
-                (furi_kernel_get_tick_frequency() / instance->icon->frame_rate)) == FuriStatusOk);
+            furi_timer_start(instance->timer, (furi_kernel_get_tick_frequency() / fps)) ==
+            FuriStatusOk);
     }
 }
 

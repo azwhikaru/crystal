@@ -47,6 +47,8 @@ MomentumSettings momentum_settings = {
     .spoof_color = FuriHalVersionColorUnknown, // Real
     .rpc_color_fg = {{ScreenColorModeDefault, {.value = 0x000000}}}, // Default Black
     .rpc_color_bg = {{ScreenColorModeDefault, {.value = 0xFF8200}}}, // Default Orange
+    .text_scroll_mode = TextScrollPaged, // Paged (anti-ghosting default)
+    .lcd_anti_ghost = true, // ON (hollow selection frame + anim FPS cap)
 };
 
 typedef enum {
@@ -121,6 +123,8 @@ static const struct {
     {setting_enum(spoof_color, FuriHalVersionColorCount)},
     {setting_uint(rpc_color_fg, 0x000000, 0xFFFFFF)},
     {setting_uint(rpc_color_bg, 0x000000, 0xFFFFFF)},
+    {setting_enum(text_scroll_mode, TextScrollModeCount)},
+    {setting_bool(lcd_anti_ghost)},
 };
 
 void momentum_settings_load(void) {

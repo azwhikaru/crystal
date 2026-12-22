@@ -206,12 +206,26 @@ static void hand_orient_changed(VariableItem* item) {
 const LocaleResource text_scroll_mode[] = {
     L10N_REF(SystemScrollStandard),
     L10N_REF(SystemScrollLed),
+    L10N_REF(SystemScrollPaged),
 };
 
 static void text_scroll_changed(VariableItem* item) {
     uint8_t index = variable_item_get_current_value_index(item);
     variable_item_set_current_value_ref(item, text_scroll_mode[index]);
-    momentum_settings.scroll_marquee = (index != 0);
+    momentum_settings.text_scroll_mode = (TextScrollMode)index;
+    momentum_settings.scroll_marquee = (index == TextScrollLoop);
+    momentum_settings_save();
+}
+
+const LocaleResource anti_ghost_mode[] = {
+    L10N_REF(CommonOFF),
+    L10N_REF(CommonON),
+};
+
+static void anti_ghost_changed(VariableItem* item) {
+    uint8_t index = variable_item_get_current_value_index(item);
+    variable_item_set_current_value_ref(item, anti_ghost_mode[index]);
+    momentum_settings.lcd_anti_ghost = (index != 0);
     momentum_settings_save();
 }
 
@@ -458,9 +472,21 @@ SystemSettings* system_settings_alloc(void) {
         COUNT_OF(text_scroll_mode),
         text_scroll_changed,
         app);
-    value_index = momentum_settings.scroll_marquee ? 1 : 0;
+    value_index = (momentum_settings.text_scroll_mode < COUNT_OF(text_scroll_mode)) ?
+                      momentum_settings.text_scroll_mode :
+                      TextScrollPaged;
     variable_item_set_current_value_index(item, value_index);
     variable_item_set_current_value_ref(item, text_scroll_mode[value_index]);
+
+    item = variable_item_list_add_ref(
+        app->var_item_list,
+        L10N_REF(SystemAntiGhost),
+        COUNT_OF(anti_ghost_mode),
+        anti_ghost_changed,
+        app);
+    value_index = momentum_settings.lcd_anti_ghost ? 1 : 0;
+    variable_item_set_current_value_index(item, value_index);
+    variable_item_set_current_value_ref(item, anti_ghost_mode[value_index]);
 
     item = variable_item_list_add_ref(app->var_item_list, L10N_REF(SystemUnits),
         COUNT_OF(measurement_units_text),

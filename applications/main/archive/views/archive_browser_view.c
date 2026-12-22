@@ -5,6 +5,7 @@
 #include "toolbox/path.h"
 #include <furi.h>
 #include <gui/elements_i.h>
+#include <momentum/settings.h>
 #include "../archive_i.h"
 #include "archive_browser_view.h"
 #include "../helpers/archive_browser.h"
@@ -247,14 +248,14 @@ static void render_item_menu(Canvas* canvas, ArchiveBrowserViewModel* model) {
 static void archive_draw_frame(Canvas* canvas, uint16_t idx, bool scrollbar, bool moving) {
     uint8_t x_offset = moving ? MOVE_OFFSET : 0;
     const int32_t y = 16 + idx * FRAME_HEIGHT;
+    const size_t w = (scrollbar ? 122 : 127) - x_offset;
+    if(momentum_settings.lcd_anti_ghost) {
+        elements_draw_selection_box(canvas, x_offset, y, w, FRAME_HEIGHT, false);
+        return;
+    }
 
     canvas_set_color(canvas, ColorBlack);
-    canvas_draw_box(
-        canvas,
-        0 + x_offset,
-        y,
-        (scrollbar ? 122 : 127) - x_offset,
-        FRAME_HEIGHT);
+    canvas_draw_box(canvas, 0 + x_offset, y, w, FRAME_HEIGHT);
 
     canvas_set_color(canvas, ColorWhite);
     canvas_draw_dot(canvas, 0 + x_offset, y);

@@ -157,7 +157,7 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
                 menu_get_name(item, name);
                 size_t scroll_counter = menu_scroll_counter(model, selected);
                 elements_scrollable_text_line_centered(
-                    canvas, 20 + x_off, 27 + y_off, 36, name, scroll_counter, false, true);
+                    canvas, 20 + x_off, 26 + y_off, 36, name, scroll_counter, false, true);
                 if(selected) {
                     canvas_set_color(canvas, ColorBlack);
                 } else {

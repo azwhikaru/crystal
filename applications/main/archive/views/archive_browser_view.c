@@ -246,23 +246,24 @@ static void render_item_menu(Canvas* canvas, ArchiveBrowserViewModel* model) {
 
 static void archive_draw_frame(Canvas* canvas, uint16_t idx, bool scrollbar, bool moving) {
     uint8_t x_offset = moving ? MOVE_OFFSET : 0;
+    const int32_t y = 16 + idx * FRAME_HEIGHT;
 
     canvas_set_color(canvas, ColorBlack);
     canvas_draw_box(
         canvas,
         0 + x_offset,
-        15 + idx * FRAME_HEIGHT,
+        y,
         (scrollbar ? 122 : 127) - x_offset,
-        FRAME_HEIGHT + 1);
+        FRAME_HEIGHT);
 
     canvas_set_color(canvas, ColorWhite);
-    canvas_draw_dot(canvas, 0 + x_offset, 15 + idx * FRAME_HEIGHT);
-    canvas_draw_dot(canvas, 1 + x_offset, 15 + idx * FRAME_HEIGHT);
-    canvas_draw_dot(canvas, 0 + x_offset, (15 + idx * FRAME_HEIGHT) + 1);
+    canvas_draw_dot(canvas, 0 + x_offset, y);
+    canvas_draw_dot(canvas, 1 + x_offset, y);
+    canvas_draw_dot(canvas, 0 + x_offset, y + 1);
 
-    canvas_draw_dot(canvas, 0 + x_offset, (15 + idx * FRAME_HEIGHT) + 12);
-    canvas_draw_dot(canvas, scrollbar ? 121 : 126, 15 + idx * FRAME_HEIGHT);
-    canvas_draw_dot(canvas, scrollbar ? 121 : 126, (15 + idx * FRAME_HEIGHT) + 12);
+    canvas_draw_dot(canvas, 0 + x_offset, y + FRAME_HEIGHT - 1);
+    canvas_draw_dot(canvas, scrollbar ? 121 : 126, y);
+    canvas_draw_dot(canvas, scrollbar ? 121 : 126, y + FRAME_HEIGHT - 1);
 }
 
 static void archive_draw_loading(Canvas* canvas, ArchiveBrowserViewModel* model) {
@@ -335,15 +336,15 @@ static void draw_list_item(
     }
 
     if(custom_icon_data) {
-        canvas_draw_bitmap(canvas, 2 + x_offset, 17 + i * FRAME_HEIGHT, 11, 10, custom_icon_data);
+        canvas_draw_bitmap(canvas, 2 + x_offset, 18 + i * FRAME_HEIGHT, 11, 10, custom_icon_data);
     } else {
-        canvas_draw_icon(canvas, 2 + x_offset, 17 + i * FRAME_HEIGHT, ArchiveItemIcons[file_type]);
+        canvas_draw_icon(canvas, 2 + x_offset, 18 + i * FRAME_HEIGHT, ArchiveItemIcons[file_type]);
     }
 
     elements_scrollable_text_line(
         canvas,
         15 + x_offset,
-        25 + i * FRAME_HEIGHT,
+        27 + i * FRAME_HEIGHT,
         ((scrollbar ? MAX_LEN_PX - 6 : MAX_LEN_PX) - x_offset),
         str_buf,
         scroll_counter,
@@ -355,7 +356,7 @@ static void draw_list_item(
 static void draw_list(Canvas* canvas, ArchiveBrowserViewModel* model) {
     furi_assert(model);
 
-    bool scrollbar = model->item_cnt > 4;
+    bool scrollbar = model->item_cnt > MENU_ITEMS;
 
     for(uint32_t i = 0; i < MIN(model->item_cnt, MENU_ITEMS); ++i) {
         int32_t idx = CLAMP((uint32_t)(i + model->list_offset), model->item_cnt, 0u);
@@ -374,7 +375,7 @@ static void draw_list(Canvas* canvas, ArchiveBrowserViewModel* model) {
     }
 
     if(scrollbar) {
-        elements_scrollbar_pos(canvas, 126, 15, 49, model->item_idx, model->item_cnt);
+        elements_scrollbar_pos(canvas, 126, 16, 45, model->item_idx, model->item_cnt);
     }
 
     if(model->menu) {
@@ -401,19 +402,19 @@ static void archive_render_status_bar(Canvas* canvas, ArchiveBrowserViewModel* m
     canvas_draw_icon(canvas, 0, 0, &I_Background_128x11);
 
     canvas_set_color(canvas, ColorWhite);
-    canvas_draw_box(canvas, 0, 0, 51, 14);
-    if(clip) canvas_draw_box(canvas, 67, 0, 29, 14);
+    canvas_draw_box(canvas, 0, 0, 51, 15);
+    if(clip) canvas_draw_box(canvas, 67, 0, 29, 15);
     canvas_draw_box(canvas, 107, 0, 20, 13);
 
     canvas_set_color(canvas, ColorBlack);
-    canvas_draw_rframe(canvas, 0, -1, 51, 15, 1);
+    canvas_draw_rframe(canvas, 0, 0, 51, 15, 1);
     if(tab_name) {
-        elements_draw_fitted_text(canvas, 25, 10, AlignCenter, AlignBottom, 47, tab_name);
+        elements_draw_fitted_text(canvas, 25, 11, AlignCenter, AlignBottom, 47, tab_name);
     } else {
         elements_scrollable_text_line_centered(
             canvas,
             25,
-            10,
+            11,
             47,
             model->archive->browser->formatted_path,
             model->menu ? 0 : model->scroll_counter,
@@ -422,11 +423,11 @@ static void archive_render_status_bar(Canvas* canvas, ArchiveBrowserViewModel* m
     }
 
     if(clip) {
-        canvas_draw_rframe(canvas, 67, -1, 29, 15, 1);
+        canvas_draw_rframe(canvas, 67, 0, 29, 15, 1);
         elements_draw_fitted_text(
             canvas,
             81,
-            10,
+            11,
             AlignCenter,
             AlignBottom,
             25,

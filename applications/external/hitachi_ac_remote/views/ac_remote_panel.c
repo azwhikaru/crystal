@@ -266,14 +266,14 @@ static void ac_remote_panel_view_draw_callback(Canvas* canvas, void* _model) {
             const bool selected = model->selected_item_x == x && model->selected_item_y == y;
             if(locale_resource_valid(button_item->text)) {
                 if(selected) {
-                    canvas_draw_rbox(canvas, 4, 114, 56, 14, 2);
+                    canvas_draw_rbox(canvas, 4, 113, 56, 15, 2);
                     canvas_set_color(canvas, ColorWhite);
                 } else {
-                    canvas_draw_rframe(canvas, 4, 114, 56, 14, 2);
+                    canvas_draw_rframe(canvas, 4, 113, 56, 15, 2);
                 }
                 canvas_set_font(canvas, FontSecondary);
                 elements_draw_fitted_text(
-                    canvas, 32, 115, AlignCenter, AlignTop, 50, locale_resource_text(button_item->text));
+                    canvas, 32, 114, AlignCenter, AlignTop, 50, locale_resource_text(button_item->text));
                 canvas_set_color(canvas, ColorBlack);
             } else {
                 const IconElement* icon = &button_item->icon;

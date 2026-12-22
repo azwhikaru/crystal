@@ -149,7 +149,7 @@ static void subghz_frequency_analyzer_history_frequency_draw(
         }
 
         if(show_frame && i == model->selected_index) {
-            elements_frame(canvas, current_x - 2, current_y - 9, 63, 11);
+            elements_frame(canvas, current_x - 2, current_y - 10, 63, 12);
         }
     }
 }

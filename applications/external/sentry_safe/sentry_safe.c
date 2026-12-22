@@ -139,9 +139,9 @@ static void sentry_safe_render_callback(Canvas* const canvas, void* ctx) {
 
     // Title bar
     if(!state->show_help) {
-        canvas_draw_frame(canvas, 24, 0, 80, 13);
+        canvas_draw_frame(canvas, 24, 0, 80, 15);
         canvas_set_font(canvas, FontPrimary);
-        elements_draw_fitted_text(canvas, 64, 10, AlignCenter, AlignBottom, 128, L10N(UiSENTRYSAFE));
+        elements_draw_fitted_text(canvas, 64, 11, AlignCenter, AlignBottom, 128, L10N(UiSENTRYSAFE));
     }
 
     // Help
@@ -195,13 +195,13 @@ static void sentry_safe_render_callback(Canvas* const canvas, void* ctx) {
     else
         pos += snprintf(line + pos, sizeof(line) - pos, "- %c ", state->is_primary ? 'P' : 'S');
 
-    canvas_draw_frame(canvas, 14, 20, 100, 14);
+    canvas_draw_frame(canvas, 14, 20, 100, 15);
 
     // Show current status or code line
     if(state->status > 0) {
-        canvas_draw_str_aligned(canvas, 64, 30, AlignCenter, AlignBottom, locale_resource_text(status_texts[state->status]));
+        canvas_draw_str_aligned(canvas, 64, 31, AlignCenter, AlignBottom, locale_resource_text(status_texts[state->status]));
     } else {
-        canvas_draw_str_aligned(canvas, 64, 30, AlignCenter, AlignBottom, line);
+        canvas_draw_str_aligned(canvas, 64, 31, AlignCenter, AlignBottom, line);
     }
 
     // Bottom instructions

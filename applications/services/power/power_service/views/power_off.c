@@ -28,14 +28,14 @@ static void power_off_draw_callback(Canvas* canvas, void* _model) {
     canvas_set_font(canvas, FontSecondary);
     if(model->response == PowerOffResponseDefault) {
         snprintf(buff, sizeof(buff), L10N(PowerChargeMeOffInLus), model->time_left_sec);
-        elements_multiline_text_aligned(canvas, 70, 23, AlignLeft, AlignTop, buff);
+        elements_multiline_text_aligned(canvas, 64, 20, AlignLeft, AlignTop, buff);
 
         elements_button_left(canvas, L10N(CommonCancel));
         elements_button_center(canvas, L10N(CommonOK));
         elements_button_right(canvas, L10N(PowerHide));
     } else {
         snprintf(buff, sizeof(buff), "%s", L10N(PowerChargeMeDonTForget));
-        elements_multiline_text_aligned(canvas, 70, 23, AlignLeft, AlignTop, buff);
+        elements_multiline_text_aligned(canvas, 64, 20, AlignLeft, AlignTop, buff);
 
         canvas_draw_str_aligned(canvas, 64, 60, AlignCenter, AlignBottom, L10N(PowerHoldASecond));
     }

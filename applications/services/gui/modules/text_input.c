@@ -368,7 +368,7 @@ static void text_input_view_draw_callback(Canvas* canvas, void* _model) {
     elements_draw_fitted_text(
         canvas,
         2,
-        10,
+        9,
         AlignLeft,
         AlignBottom,
         canvas_width(canvas) - 4,

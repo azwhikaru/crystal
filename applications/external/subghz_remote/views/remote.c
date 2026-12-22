@@ -125,10 +125,10 @@ void subrem_view_remote_draw(Canvas* canvas, SubRemViewRemoteModel* model) {
     canvas_draw_icon(canvas, 0, 0, &I_status_bar);
     if(model->state == SubRemViewRemoteStateOFF) {
         canvas_invert_color(canvas);
-        canvas_draw_rbox(canvas, 12, 0, 52 - 12, 13, 2);
+        canvas_draw_rbox(canvas, 12, 0, 52 - 12, 15, 2);
         canvas_invert_color(canvas);
-        canvas_draw_rframe(canvas, 12, 0, 52 - 12, 13, 2);
-        elements_draw_fitted_text(canvas, 32, 3, AlignCenter, AlignTop, 64, L10N(UiPreview));
+        canvas_draw_rframe(canvas, 12, 0, 52 - 12, 15, 2);
+        elements_draw_fitted_text(canvas, 32, 11, AlignCenter, AlignBottom, 36, L10N(UiPreview));
     } else {
         canvas_draw_icon(
             canvas,
@@ -142,7 +142,7 @@ void subrem_view_remote_draw(Canvas* canvas, SubRemViewRemoteModel* model) {
     }
 
     //Icons for Labels
-    const uint8_t list_y = 14;
+    const uint8_t list_y = 15;
     canvas_draw_icon(canvas, 1, list_y + 5, &I_ButtonUp_7x4);
     canvas_draw_icon(canvas, 1, list_y + 15, &I_ButtonDown_7x4);
     canvas_draw_icon(canvas, 2, list_y + 23, &I_ButtonLeft_4x7);

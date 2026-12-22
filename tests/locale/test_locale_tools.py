@@ -125,5 +125,26 @@ class LocaleToolsTest(unittest.TestCase):
             self.assertIsNotNone(m, f"Missing name in {fam}")
             self.assertIn(m.group(1), mapped, f"Settings app {m.group(1)!r} ({fam}) not mapped in locale_app_ref()")
 
+    def test_no_clipped_negative_frames(self):
+        import re
+        pat = re.compile(r"canvas_draw_(?:rframe|frame)\(\s*[^,]+,\s*(-?\d+)\s*,\s*(-?\d+)\s*,")
+        offenders = []
+        for ext in ("*.c", "*.cpp"):
+            for path in (REPO_ROOT / "applications").rglob(ext):
+                txt = path.read_text(encoding="utf-8", errors="ignore")
+                for m in pat.finditer(txt):
+                    x, y = int(m.group(1)), int(m.group(2))
+                    if x < 0 or y < 0:
+                        offenders.append(f"{path.relative_to(REPO_ROOT)}: {m.group(0)}")
+        self.assertEqual(offenders, [], f"Clipped negative frame coordinates found: {offenders}")
+
+        archive = (REPO_ROOT / "applications/main/archive/views/archive_browser_view.c").read_text(encoding="utf-8")
+        self.assertIn("canvas_draw_rframe(canvas, 0, 0, 51, 15, 1);", archive)
+        self.assertIn("canvas_draw_rframe(canvas, 67, 0, 29, 15, 1);", archive)
+
+        locked = (REPO_ROOT / "applications/services/desktop/views/desktop_view_locked.c").read_text(encoding="utf-8")
+        self.assertIn("canvas_draw_rframe(canvas, 3, 15 + y, arrow_x + 11, 15, 2);", locked)
+
+
 if __name__ == "__main__":
     unittest.main()

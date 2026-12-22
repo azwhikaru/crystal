@@ -65,15 +65,15 @@ void activate_menu(Menu* menu, void* state) {
 void render_menu(Menu* menu, Canvas* canvas, uint8_t pos_x, uint8_t pos_y) {
     if(!menu->enabled) return;
     canvas_set_color(canvas, ColorWhite);
-    canvas_draw_rbox(canvas, pos_x, pos_y, menu->menu_width, 14, 2);
+    canvas_draw_rbox(canvas, pos_x, pos_y, menu->menu_width, 15, 2);
     canvas_set_color(canvas, ColorBlack);
-    canvas_draw_rframe(canvas, pos_x, pos_y, menu->menu_width, 14, 2);
+    canvas_draw_rframe(canvas, pos_x, pos_y, menu->menu_width, 15, 2);
     canvas_set_font(canvas, FontSecondary);
     const int32_t center = pos_x + menu->menu_width / 2;
 
     FuriString* label = furi_string_alloc_set_str(locale_resource_text(menu->items[menu->current_menu].name));
     elements_scrollable_text_line_centered(
-        canvas, center, pos_y + 12, menu->menu_width - 14, label, ELEMENTS_TEXT_SCROLL_AUTO, false, true);
+        canvas, center, pos_y + 11, menu->menu_width - 14, label, ELEMENTS_TEXT_SCROLL_AUTO, false, true);
     furi_string_free(label);
     const int left = pos_x + 5;
     const int right = pos_x + menu->menu_width - 6;

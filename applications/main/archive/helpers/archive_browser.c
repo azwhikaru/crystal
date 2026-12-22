@@ -179,16 +179,16 @@ void archive_update_offset(ArchiveBrowserView* browser) {
         browser->view,
         ArchiveBrowserViewModel * model,
         {
-            uint16_t bounds = model->item_cnt > 3 ? 2 : model->item_cnt;
-
-            if((model->item_cnt > 3u) && (model->item_idx >= ((int32_t)model->item_cnt - 1))) {
-                model->list_offset = model->item_idx - 3;
-            } else if(model->list_offset < model->item_idx - bounds) {
-                model->list_offset =
-                    CLAMP(model->item_idx - 2, (int32_t)model->item_cnt - bounds, 0);
-            } else if(model->list_offset > model->item_idx - bounds) {
-                model->list_offset =
-                    CLAMP(model->item_idx - 1, (int32_t)model->item_cnt - bounds, 0);
+            const int32_t max_offset =
+                model->item_cnt > MENU_ITEMS ? (int32_t)(model->item_cnt - MENU_ITEMS) : 0;
+            if(model->item_cnt <= MENU_ITEMS) {
+                model->list_offset = 0;
+            } else if(model->item_idx <= 0) {
+                model->list_offset = 0;
+            } else if(model->item_idx >= (int32_t)model->item_cnt - 1) {
+                model->list_offset = max_offset;
+            } else {
+                model->list_offset = CLAMP(model->item_idx - 1, max_offset, 0);
             }
         },
         true);

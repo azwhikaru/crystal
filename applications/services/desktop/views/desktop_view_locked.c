@@ -125,11 +125,11 @@ void desktop_view_locked_draw_lockscreen(Canvas* canvas, void* m) {
             MIN(canvas_string_width(canvas, hint), canvas_width(canvas) - 25u);
         const int32_t arrow_x = 9 + text_width;
         canvas_set_color(canvas, ColorWhite);
-        canvas_draw_box(canvas, 3, 15 + y, arrow_x + 11, 14);
+        canvas_draw_box(canvas, 3, 15 + y, arrow_x + 11, 15);
         canvas_set_color(canvas, ColorBlack);
-        canvas_draw_rframe(canvas, 3, 15 + y, arrow_x + 11, 14, 2);
+        canvas_draw_rframe(canvas, 3, 15 + y, arrow_x + 11, 15, 2);
         elements_draw_fitted_text(canvas, 6, 26 + y, AlignLeft, AlignBottom, text_width, hint);
-        canvas_draw_icon(canvas, arrow_x, 17 + y, arrow);
+        canvas_draw_icon(canvas, arrow_x, 18 + y, arrow);
     }
 }
 

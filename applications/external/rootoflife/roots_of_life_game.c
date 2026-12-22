@@ -496,7 +496,7 @@ static void draw_rerolls(Canvas* canvas, GameState* state) {
     // Ugh
     FuriString* tmp_string = furi_string_alloc();
     furi_string_printf(tmp_string, "%d", MAX(0, state->rerolls));
-    canvas_draw_str(canvas, 11, 9, furi_string_get_cstr(tmp_string));
+    canvas_draw_str(canvas, 11, 10, furi_string_get_cstr(tmp_string));
     furi_string_free(tmp_string);
 }
 
@@ -510,7 +510,7 @@ static void draw_score(Canvas* canvas, GameState* state) {
     // Ugh
     FuriString* tmp_string = furi_string_alloc();
     furi_string_printf(tmp_string, "%d", MAX(0, state->score));
-    canvas_draw_str(canvas, x + 11, 9, furi_string_get_cstr(tmp_string));
+    canvas_draw_str(canvas, x + 11, 10, furi_string_get_cstr(tmp_string));
     furi_string_free(tmp_string);
 }
 

@@ -30,61 +30,51 @@ static void gpio_usb_uart_draw_callback(Canvas* canvas, void* _model) {
     canvas_draw_line(canvas, 44, 52, 123, 52);
 
     canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 2, 10, L10N(GpioUSBSerial));
-    canvas_draw_str(canvas, 3, 25, L10N(GpioTX));
-    canvas_draw_str(canvas, 3, 42, L10N(GpioRX));
+    elements_draw_fitted_text(canvas, 2, 10, AlignLeft, AlignBottom, 62, L10N(GpioUSBSerial));
+    canvas_draw_str(canvas, 2, 25, L10N(GpioTX));
+    canvas_draw_str(canvas, 2, 42, L10N(GpioRX));
 
     canvas_set_font(canvas, FontSecondary);
     snprintf(temp_str, sizeof(temp_str), L10N(GpioCOMPORTU), model->vcp_port);
-    canvas_draw_str_aligned(canvas, 126, 10, AlignRight, AlignBottom, temp_str);
+    elements_draw_fitted_text(canvas, 126, 10, AlignRight, AlignBottom, 60, temp_str);
     snprintf(temp_str, sizeof(temp_str), L10N(GpioPinU), model->tx_pin);
-    canvas_draw_str(canvas, 22, 25, temp_str);
+    elements_draw_fitted_text(canvas, 21, 25, AlignLeft, AlignBottom, 42, temp_str);
     snprintf(temp_str, sizeof(temp_str), L10N(GpioPinU), model->rx_pin);
-    canvas_draw_str(canvas, 22, 42, temp_str);
+    elements_draw_fitted_text(canvas, 21, 42, AlignLeft, AlignBottom, 42, temp_str);
 
     if(model->baudrate == 0)
         snprintf(temp_str, sizeof(temp_str), "%s", L10N(GpioBaud));
     else
         snprintf(temp_str, sizeof(temp_str), L10N(GpioBaudLu), model->baudrate);
-    canvas_draw_str(canvas, 45, 62, temp_str);
+    elements_draw_fitted_text(canvas, 45, 61, AlignLeft, AlignBottom, 82, temp_str);
 
-    if(model->tx_cnt < 100000000) {
-        canvas_set_font(canvas, FontSecondary);
-        canvas_draw_str_aligned(canvas, 127, 24, AlignRight, AlignBottom, L10N(GpioB));
-        canvas_set_font(canvas, FontKeyboard);
-        snprintf(temp_str, sizeof(temp_str), "%lu", model->tx_cnt);
-        canvas_draw_str_aligned(canvas, 116, 24, AlignRight, AlignBottom, temp_str);
-    } else {
-        canvas_set_font(canvas, FontSecondary);
-        canvas_draw_str_aligned(canvas, 127, 24, AlignRight, AlignBottom, L10N(GpioKiB));
-        canvas_set_font(canvas, FontKeyboard);
-        snprintf(temp_str, sizeof(temp_str), "%lu", model->tx_cnt / 1024);
-        canvas_draw_str_aligned(canvas, 111, 24, AlignRight, AlignBottom, temp_str);
-    }
+    const char* tx_unit = (model->tx_cnt < 100000000) ? L10N(GpioB) : L10N(GpioKiB);
+    uint32_t tx_val = (model->tx_cnt < 100000000) ? model->tx_cnt : (model->tx_cnt / 1024);
+    canvas_set_font(canvas, FontSecondary);
+    uint16_t unit_w = canvas_string_width(canvas, tx_unit);
+    canvas_draw_str_aligned(canvas, 127, 24, AlignRight, AlignBottom, tx_unit);
+    canvas_set_font(canvas, FontKeyboard);
+    snprintf(temp_str, sizeof(temp_str), "%lu", tx_val);
+    canvas_draw_str_aligned(canvas, 127 - unit_w - 2, 24, AlignRight, AlignBottom, temp_str);
 
-    if(model->rx_cnt < 100000000) {
-        canvas_set_font(canvas, FontSecondary);
-        canvas_draw_str_aligned(canvas, 127, 41, AlignRight, AlignBottom, L10N(GpioB));
-        canvas_set_font(canvas, FontKeyboard);
-        snprintf(temp_str, sizeof(temp_str), "%lu", model->rx_cnt);
-        canvas_draw_str_aligned(canvas, 116, 41, AlignRight, AlignBottom, temp_str);
-    } else {
-        canvas_set_font(canvas, FontSecondary);
-        canvas_draw_str_aligned(canvas, 127, 41, AlignRight, AlignBottom, L10N(GpioKiB));
-        canvas_set_font(canvas, FontKeyboard);
-        snprintf(temp_str, sizeof(temp_str), "%lu", model->rx_cnt / 1024);
-        canvas_draw_str_aligned(canvas, 111, 41, AlignRight, AlignBottom, temp_str);
-    }
+    const char* rx_unit = (model->rx_cnt < 100000000) ? L10N(GpioB) : L10N(GpioKiB);
+    uint32_t rx_val = (model->rx_cnt < 100000000) ? model->rx_cnt : (model->rx_cnt / 1024);
+    canvas_set_font(canvas, FontSecondary);
+    unit_w = canvas_string_width(canvas, rx_unit);
+    canvas_draw_str_aligned(canvas, 127, 41, AlignRight, AlignBottom, rx_unit);
+    canvas_set_font(canvas, FontKeyboard);
+    snprintf(temp_str, sizeof(temp_str), "%lu", rx_val);
+    canvas_draw_str_aligned(canvas, 127 - unit_w - 2, 41, AlignRight, AlignBottom, temp_str);
 
     if(model->tx_active)
-        canvas_draw_icon(canvas, 48, 14, &I_ArrowUpFilled_14x15);
+        canvas_draw_icon(canvas, 64, 14, &I_ArrowUpFilled_14x15);
     else
-        canvas_draw_icon(canvas, 48, 14, &I_ArrowUpEmpty_14x15);
+        canvas_draw_icon(canvas, 64, 14, &I_ArrowUpEmpty_14x15);
 
     if(model->rx_active)
-        canvas_draw_icon_ex(canvas, 48, 34, &I_ArrowUpFilled_14x15, IconRotation180);
+        canvas_draw_icon_ex(canvas, 64, 34, &I_ArrowUpFilled_14x15, IconRotation180);
     else
-        canvas_draw_icon_ex(canvas, 48, 34, &I_ArrowUpEmpty_14x15, IconRotation180);
+        canvas_draw_icon_ex(canvas, 64, 34, &I_ArrowUpEmpty_14x15, IconRotation180);
 }
 
 static bool gpio_usb_uart_input_callback(InputEvent* event, void* context) {

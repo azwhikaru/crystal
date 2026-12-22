@@ -30,5 +30,5 @@ void app_render_card_list(App* app) {
             }
         }
     }
-    widget_add_string_element_ref(app->widget, 0, 54, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiOKSelHoldOKEditImport));
+    widget_add_string_element_ref(app->widget, 0, 52, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiOKSelHoldOKEditImport));
 }

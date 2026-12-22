@@ -111,8 +111,8 @@ static void cbDraw(Canvas* const canvas, void* ctx) {
         show(canvas, 2, 0, &img_csLogo_FULL, SHOW_SET_BLK);
 
         canvas_set_font(canvas, FontSecondary);
-        elements_draw_fitted_text(canvas, 64, 43, AlignCenter, AlignTop, 128, L10N(UiWiiExtensionController));
-        elements_draw_fitted_text(canvas, 64, 55, AlignCenter, AlignTop, 128, L10N(UiProtocolAnalyser));
+        elements_draw_fitted_text(canvas, 64, 40, AlignCenter, AlignTop, 128, L10N(UiWiiExtensionController));
+        elements_draw_fitted_text(canvas, 64, 52, AlignCenter, AlignTop, 128, L10N(UiProtocolAnalyser));
 
         showVer(canvas);
 

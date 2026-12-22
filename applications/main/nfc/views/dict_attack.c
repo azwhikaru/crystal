@@ -78,7 +78,8 @@ static void dict_attack_draw_mf_classic(Canvas* canvas, DictAttackViewModel* m) 
         }
     }
 
-    canvas_draw_str_aligned(canvas, 0, 0, AlignLeft, AlignTop, furi_string_get_cstr(draw_str));
+    elements_draw_fitted_text(
+        canvas, 0, 0, AlignLeft, AlignTop, 128, furi_string_get_cstr(draw_str));
     if(m->nested_phase == MfClassicNestedPhaseCollectNtEnc) {
         uint8_t nonce_sector =
             m->nested_target_key / (m->prng_type == MfClassicPrngTypeWeak ? 4 : 2);
@@ -89,7 +90,8 @@ static void dict_attack_draw_mf_classic(Canvas* canvas, DictAttackViewModel* m) 
     } else {
         furi_string_printf(draw_str, L10N(NfcUnlockingSectorD), m->current_sector);
     }
-    canvas_draw_str_aligned(canvas, 0, 12, AlignLeft, AlignTop, furi_string_get_cstr(draw_str));
+    elements_draw_fitted_text(
+        canvas, 0, 12, AlignLeft, AlignTop, 128, furi_string_get_cstr(draw_str));
     float dict_progress = 0;
     if(m->nested_phase == MfClassicNestedPhaseAnalyzePRNG ||
        m->nested_phase == MfClassicNestedPhaseDictAttack ||
@@ -136,7 +138,8 @@ static void dict_attack_draw_mf_classic(Canvas* canvas, DictAttackViewModel* m) 
         L10N(NfcKeysFoundDD),
         m->keys_found,
         m->sectors_total * NFC_CLASSIC_KEYS_PER_SECTOR);
-    canvas_draw_str_aligned(canvas, 0, 36, AlignLeft, AlignTop, furi_string_get_cstr(draw_str));
+    elements_draw_fitted_text(
+        canvas, 0, 36, AlignLeft, AlignTop, 128, furi_string_get_cstr(draw_str));
     furi_string_printf(draw_str, L10N(NfcSectorsReadDD), m->sectors_read, m->sectors_total);
     const size_t skip_width = canvas_string_width(canvas, L10N(NfcSkip)) + 16;
     elements_string_fit_width(canvas, draw_str, canvas_width(canvas) - MIN(104u, skip_width));
@@ -147,10 +150,12 @@ static void dict_attack_draw_mf_ultralight_c(Canvas* canvas, DictAttackViewModel
     FuriString* draw_str = m->render_text;
     canvas_set_font(canvas, FontCompact);
 
-    canvas_draw_str_aligned(canvas, 0, 0, AlignLeft, AlignTop, furi_string_get_cstr(m->header));
+    elements_draw_fitted_text(
+        canvas, 0, 0, AlignLeft, AlignTop, 128, furi_string_get_cstr(m->header));
 
     furi_string_printf(draw_str, "%s", L10N(NfcTryingKeys));
-    canvas_draw_str_aligned(canvas, 0, 12, AlignLeft, AlignTop, furi_string_get_cstr(draw_str));
+    elements_draw_fitted_text(
+        canvas, 0, 12, AlignLeft, AlignTop, 128, furi_string_get_cstr(draw_str));
 
     float dict_progress =
         m->dict_keys_total == 0 ? 0 : (float)(m->dict_keys_current) / (float)(m->dict_keys_total);
@@ -167,7 +172,8 @@ static void dict_attack_draw_mf_ultralight_c(Canvas* canvas, DictAttackViewModel
 
     canvas_set_font(canvas, FontCompact);
     furi_string_printf(draw_str, L10N(NfcKeyFoundS), m->key_found ? L10N(NfcYes) : L10N(NfcNo));
-    canvas_draw_str_aligned(canvas, 0, 36, AlignLeft, AlignTop, furi_string_get_cstr(draw_str));
+    elements_draw_fitted_text(
+        canvas, 0, 36, AlignLeft, AlignTop, 128, furi_string_get_cstr(draw_str));
 
     furi_string_printf(draw_str, L10N(NfcPagesReadDD), m->pages_read, m->pages_total);
     const size_t skip_width = canvas_string_width(canvas, L10N(NfcSkip)) + 16;

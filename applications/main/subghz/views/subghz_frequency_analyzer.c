@@ -113,16 +113,16 @@ static void subghz_frequency_analyzer_history_frequency_draw(
     Canvas* canvas,
     SubGhzFrequencyAnalyzerModel* model) {
     char buffer[64] = {0};
-    const uint8_t x1 = 2;
-    const uint8_t x2 = 66;
-    const uint8_t y = 37;
+    const uint8_t x1 = 3;
+    const uint8_t x2 = 67;
+    const uint8_t y = 36;
 
-    canvas_set_font(canvas, FontSecondary);
+    canvas_set_font(canvas, FontBatteryPercent);
     uint8_t line = 0;
     bool show_frame = model->show_frame && model->max_index > 0;
     for(uint8_t i = 0; i < MAX_HISTORY; i++) {
         uint8_t current_x;
-        uint8_t current_y = y + line * 11;
+        uint8_t current_y = y + line * 10;
 
         if(i % 2 == 0) {
             current_x = x1;
@@ -143,15 +143,16 @@ static void subghz_frequency_analyzer_history_frequency_draw(
         }
         if(model->history_frequency_rx_count[i] > 0) {
             snprintf(buffer, sizeof(buffer), "x%d", model->history_frequency_rx_count[i]);
-            canvas_draw_str(canvas, current_x + 41, current_y, buffer);
+            canvas_draw_str(canvas, current_x + 38, current_y, buffer);
         } else {
-            canvas_draw_str(canvas, current_x + 41, current_y, L10N(SubghzMHz));
+            canvas_draw_str(canvas, current_x + 38, current_y, L10N(SubghzMHz));
         }
 
         if(show_frame && i == model->selected_index) {
-            elements_frame(canvas, current_x - 2, current_y - 10, 63, 12);
+            elements_frame(canvas, current_x - 2, current_y - 8, 62, 10);
         }
     }
+    canvas_set_font(canvas, FontSecondary);
 }
 
 void subghz_frequency_analyzer_draw(Canvas* canvas, SubGhzFrequencyAnalyzerModel* model) {
@@ -162,12 +163,13 @@ void subghz_frequency_analyzer_draw(Canvas* canvas, SubGhzFrequencyAnalyzerModel
     canvas_set_font(canvas, FontSecondary);
 
     //canvas_draw_str(canvas, 0, 7, model->is_ext_radio ? "Ext" : "Int");
-    canvas_draw_str(canvas, 20, 7, L10N(SubghzFrequencyAnalyzer));
+    elements_draw_fitted_text(
+        canvas, 58, 0, AlignCenter, AlignTop, 114, L10N(SubghzFrequencyAnalyzer));
 
     // RSSI
-    canvas_draw_str(canvas, 33, 62, L10N(SubghzRssi));
+    canvas_draw_str(canvas, 31, 61, L10N(SubghzRssi));
     subghz_frequency_analyzer_draw_rssi(
-        canvas, model->rssi, model->rssi_last, model->trigger, 56, 57);
+        canvas, model->rssi, model->rssi_last, model->trigger, 60, 57);
 
     // Last detected frequency
     subghz_frequency_analyzer_history_frequency_draw(canvas, model);
@@ -181,29 +183,29 @@ void subghz_frequency_analyzer_draw(Canvas* canvas, SubGhzFrequencyAnalyzerModel
         model->frequency / 1000000 % 1000,
         model->frequency / 1000 % 1000);
     if(model->signal) {
-        canvas_draw_box(canvas, 4, 10, 121, 19);
+        canvas_draw_box(canvas, 4, 12, 121, 17);
         canvas_set_color(canvas, ColorWhite);
     } else {
         canvas_set_color(canvas, ColorBlack);
     }
 
-    canvas_draw_str(canvas, 8, 26, buffer);
-    canvas_draw_icon(canvas, 96, 15, &I_MHz_25x11);
+    canvas_draw_str(canvas, 8, 27, buffer);
+    canvas_draw_icon(canvas, 96, 16, &I_MHz_25x11);
 
     canvas_set_color(canvas, ColorBlack);
     canvas_set_font(canvas, FontSecondary);
     const uint8_t icon_x = 119;
     switch(model->feedback_level) {
     case SubGHzFrequencyAnalyzerFeedbackLevelAll:
-        canvas_draw_icon(canvas, icon_x, 1, &I_Volup_8x6);
+        canvas_draw_icon(canvas, icon_x, 2, &I_Volup_8x6);
         break;
     case SubGHzFrequencyAnalyzerFeedbackLevelVibro:
-        canvas_draw_icon(canvas, icon_x, 1, &I_Voldwn_6x6);
+        canvas_draw_icon(canvas, icon_x, 2, &I_Voldwn_6x6);
         break;
     case SubGHzFrequencyAnalyzerFeedbackLevelMute:
-        canvas_draw_icon(canvas, icon_x, 1, &I_Voldwn_6x6);
+        canvas_draw_icon(canvas, icon_x, 2, &I_Voldwn_6x6);
         canvas_set_color(canvas, ColorWhite);
-        canvas_draw_box(canvas, 123, 1, 2, 6);
+        canvas_draw_box(canvas, 123, 2, 2, 6);
         canvas_set_color(canvas, ColorBlack);
         break;
     }

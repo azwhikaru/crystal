@@ -91,7 +91,7 @@ static void draw_module_status(Canvas* canvas, EthWorkerState state) {
         break;
     }
 
-    canvas_draw_str(canvas, 45, 7, furi_string_get_cstr(string));
+    canvas_draw_str(canvas, 45, 10, furi_string_get_cstr(string));
     furi_string_free(string);
 }
 
@@ -105,7 +105,7 @@ static void draw_battery_consumption(Canvas* canvas, double cons) {
         furi_string_printf(string, "%3.f", -(cons * 1000));
     }
 
-    canvas_draw_str(canvas, 112, 7, furi_string_get_cstr(string));
+    canvas_draw_str(canvas, 112, 10, furi_string_get_cstr(string));
     furi_string_free(string);
 }
 
@@ -130,9 +130,9 @@ static void eth_troubleshooter_app_draw_callback(Canvas* canvas, void* ctx) {
         ethernet_view_process_draw(app->eth_worker->active_process, canvas);
         draw_module_status(canvas, app->eth_worker->state);
         if(furi_hal_power_is_otg_enabled()) {
-            elements_draw_fitted_text(canvas, 22, MAX(6, (int32_t)canvas_current_font_ascent(canvas)), AlignLeft, AlignBottom, 106, L10N(UiText));
+            elements_draw_fitted_text(canvas, 22, 10, AlignLeft, AlignBottom, 106, L10N(UiText));
         } else {
-            canvas_draw_str(canvas, 22, 6, L10N_VERBATIM("-"));
+            canvas_draw_str(canvas, 22, 10, L10N_VERBATIM("-"));
         }
     }
 }

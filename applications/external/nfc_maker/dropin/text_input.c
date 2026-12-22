@@ -300,7 +300,7 @@ static void text_input_view_draw_callback(Canvas* canvas, void* _model) {
     canvas_clear(canvas);
     canvas_set_color(canvas, ColorBlack);
 
-    canvas_draw_str(canvas, 2, 8, model->header);
+    canvas_draw_str(canvas, 2, 10, model->header);
     elements_slightly_rounded_frame(canvas, 1, 12, 126, 15);
 
     char buf[text_length + 1];

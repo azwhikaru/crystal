@@ -59,7 +59,7 @@ about_render(Entity* self,
     canvas_draw_str_aligned(canvas, 64, 18, AlignCenter, AlignTop, L10N(CreditDeveloper));
     canvas_draw_str_aligned(canvas, 64, 30, AlignCenter, AlignTop, L10N(CreditInspiration));
     canvas_draw_str_aligned(canvas, 64, 42, AlignCenter, AlignTop, L10N(CreditGraphics));
-    canvas_draw_str_aligned(canvas, 64, 53, AlignCenter, AlignTop, L10N(CreditLink));
+    canvas_draw_str_aligned(canvas, 64, 52, AlignCenter, AlignTop, L10N(CreditLink));
 }
 
 const EntityDescription about_description = {

@@ -24,7 +24,7 @@ void lfrfid_scene_emulate_on_enter(void* context) {
 
     widget_add_icon_element(widget, 0, 0, &I_NFC_dolphin_emulation_51x64);
     widget_add_text_box_element(
-        widget, 51, 6, 79, 50, AlignCenter, AlignTop, furi_string_get_cstr(display_text), false);
+        widget, 51, 6, 77, 50, AlignCenter, AlignTop, furi_string_get_cstr(display_text), false);
 
     furi_string_free(display_text);
 

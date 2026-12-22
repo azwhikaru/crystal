@@ -213,9 +213,9 @@ bool app_custom_event_callback(void* context, uint32_t event) {
     case EventStartScan: {
         widget_reset(app->widget);
         widget_add_icon_element(app->widget, 2, 6, &I_Scanning_123x52);
-        widget_add_icon_element(app->widget, 124, 56, &I_ButtonRight_4x7);
-        widget_add_string_element_ref(app->widget, 117, 56, AlignRight, AlignTop, FontSecondary, L10N_REF(UiManual));
-        widget_add_string_element_ref(app->widget, 0, 56, AlignRight, AlignTop, FontSecondary, L10N_REF(UiBackCancel));
+        widget_add_icon_element(app->widget, 124, 55, &I_ButtonRight_4x7);
+        widget_add_string_element_ref(app->widget, 117, 52, AlignRight, AlignTop, FontSecondary, L10N_REF(UiManual));
+        widget_add_string_element_ref(app->widget, 2, 52, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiBackCancel));
         app_switch_to_view(app, ViewWidget);
         app->widget_state = 1;
         if(!app->enrollment_scanning) {
@@ -264,10 +264,10 @@ bool app_custom_event_callback(void* context, uint32_t event) {
             for(size_t i = 0; i < 4; i++) {
                 char line[32];
                 snprintf(line, sizeof(line), "%s %s", (i == app->edit_menu_index) ? ">" : " ", locale_resource_text(items[i]));
-                widget_add_string_element(app->widget, 0, 12 + i * 12, AlignLeft, AlignTop, FontSecondary, line);
+                widget_add_string_element(app->widget, 0, 12 + i * 10, AlignLeft, AlignTop, FontSecondary, line);
             }
         }
-        widget_add_string_element_ref(app->widget, 0, 60, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiBackList));
+        widget_add_string_element_ref(app->widget, 0, 52, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiBackList));
         app_switch_to_view(app, ViewWidget);
         return true;
     case EventManualUidEntry:

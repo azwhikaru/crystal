@@ -1242,7 +1242,7 @@ static void render_callback(Canvas* const canvas, void* ctx) {
                 Read_cmd_Total,
                 WriteBatch_cmd_Total);
             canvas_draw_str(canvas, 8, 40, screen_buf);
-            canvas_draw_str(canvas, 0, 64, Info);
+            canvas_draw_str(canvas, 0, 62, Info);
             canvas_draw_str(canvas, 0, 10 + setup_cursor * 10, L10N(UiText));
         } else {
             snprintf(screen_buf, sizeof(screen_buf), L10N(UiVerVad7), VERSION);

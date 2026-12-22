@@ -89,21 +89,21 @@ void spectrum_analyzer_draw_scale(Canvas* canvas, const SpectrumAnalyzerModel* m
     case PRECISE:
     case ULTRANARROW:
         snprintf(temp_str, 18, "%.1f", ((double)tag_left) / 1000);
-        canvas_draw_str_aligned(canvas, FREQ_START_X, 63, AlignCenter, AlignBottom, temp_str);
+        canvas_draw_str_aligned(canvas, FREQ_START_X, 62, AlignCenter, AlignBottom, temp_str);
         snprintf(temp_str, 18, "%.1f", ((double)tag_center) / 1000);
-        canvas_draw_str_aligned(canvas, 128 / 2, 63, AlignCenter, AlignBottom, temp_str);
+        canvas_draw_str_aligned(canvas, 128 / 2, 62, AlignCenter, AlignBottom, temp_str);
         snprintf(temp_str, 18, "%.1f", ((double)tag_right) / 1000);
         canvas_draw_str_aligned(
-            canvas, FREQ_START_X + FREQ_LENGTH_X - 1, 63, AlignCenter, AlignBottom, temp_str);
+            canvas, FREQ_START_X + FREQ_LENGTH_X - 1, 62, AlignCenter, AlignBottom, temp_str);
         break;
     default:
         snprintf(temp_str, 18, "%lu", tag_left / 1000);
-        canvas_draw_str_aligned(canvas, FREQ_START_X, 63, AlignCenter, AlignBottom, temp_str);
+        canvas_draw_str_aligned(canvas, FREQ_START_X, 62, AlignCenter, AlignBottom, temp_str);
         snprintf(temp_str, 18, "%lu", tag_center / 1000);
-        canvas_draw_str_aligned(canvas, 128 / 2, 63, AlignCenter, AlignBottom, temp_str);
+        canvas_draw_str_aligned(canvas, 128 / 2, 62, AlignCenter, AlignBottom, temp_str);
         snprintf(temp_str, 18, "%lu", tag_right / 1000);
         canvas_draw_str_aligned(
-            canvas, FREQ_START_X + FREQ_LENGTH_X - 1, 63, AlignCenter, AlignBottom, temp_str);
+            canvas, FREQ_START_X + FREQ_LENGTH_X - 1, 62, AlignCenter, AlignBottom, temp_str);
     }
 }
 

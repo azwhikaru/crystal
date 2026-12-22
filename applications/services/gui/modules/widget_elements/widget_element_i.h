@@ -43,6 +43,12 @@ WidgetElement* widget_element_string_multiline_create(
     Font font,
     const char* text);
 
+/** Draw a multiline string element clamped above bottom. */
+bool widget_element_string_multiline_draw_bounded(
+    Canvas* canvas,
+    WidgetElement* element,
+    int32_t bottom);
+
 /** Store a localized resource reference. */
 WidgetElement* widget_element_string_multiline_create_ref(
     uint8_t x,
@@ -80,6 +86,9 @@ WidgetElement* widget_element_text_box_create(
     Align vertical,
     const char* text,
     bool paginate);
+
+/** Draw a text box element clamped above bottom. */
+bool widget_element_text_box_draw_bounded(Canvas* canvas, WidgetElement* element, int32_t bottom);
 
 /** Update text box element */
 void widget_element_text_box_set_text(WidgetElement* gui_string, const char* text);
@@ -133,6 +142,12 @@ WidgetElement* widget_element_text_scroll_create(
     uint8_t width,
     uint8_t height,
     const char* text);
+
+/** Draw a text scroll element clamped above bottom. */
+bool widget_element_text_scroll_draw_bounded(
+    Canvas* canvas,
+    WidgetElement* element,
+    int32_t bottom);
 
 /** Store a localized resource reference. */
 WidgetElement* widget_element_text_scroll_create_ref(

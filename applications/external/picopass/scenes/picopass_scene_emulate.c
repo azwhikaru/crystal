@@ -68,7 +68,7 @@ void picopass_scene_emulate_update_ui(void* context) {
 
     if(format == WiegandFormat_None) {
         widget_add_string_element_ref(widget, 92, 40, AlignCenter, AlignTop, FontPrimary, L10N_REF(UiPicoPass));
-        widget_add_string_element_ref(widget, 34, 55, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiTouchFlipperToReader));
+        widget_add_string_element_ref(widget, 34, 52, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiTouchFlipperToReader));
     } else {
         FuriString* desc = furi_string_alloc();
         furi_string_printf(desc, L10N(UiFCCN), card.FacilityCode, card.CardNumber);

@@ -58,12 +58,12 @@ static void desktop_view_pin_timeout_draw(Canvas* canvas, void* _model) {
     DesktopViewPinTimeoutModel* model = _model;
 
     canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 36, 31, L10N(CommonWrongPIN));
+    canvas_draw_str_aligned(canvas, 64, 24, AlignCenter, AlignBottom, L10N(CommonWrongPIN));
 
     canvas_set_font(canvas, FontSecondary);
     char str[30] = {0};
     snprintf(str, sizeof(str), L10N(DesktopTimeoutLus), model->time_left);
-    canvas_draw_str_aligned(canvas, 64, 38, AlignCenter, AlignCenter, str);
+    canvas_draw_str_aligned(canvas, 64, 42, AlignCenter, AlignCenter, str);
 }
 
 void desktop_view_pin_timeout_free(DesktopViewPinTimeout* instance) {

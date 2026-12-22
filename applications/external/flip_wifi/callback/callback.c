@@ -207,9 +207,9 @@ void callback_view_draw_callback_scan(Canvas *canvas, void *model)
     canvas_set_font(canvas, FontPrimary);
     canvas_draw_str(canvas, 0, 10, ssid_list[ssid_index]);
     canvas_draw_icon(canvas, 0, 53, &I_ButtonBACK_10x8);
-    elements_draw_fitted_text(canvas, 12, 54, AlignLeft, AlignTop, 89, L10N(UiBack));
+    elements_draw_fitted_text(canvas, 12, 52, AlignLeft, AlignTop, 89, L10N(UiBack));
     canvas_draw_icon(canvas, 96, 53, &I_ButtonRight_4x7);
-    elements_draw_fitted_text(canvas, 103, 54, AlignLeft, AlignTop, 25, L10N(UiAdd));
+    elements_draw_fitted_text(canvas, 103, 52, AlignLeft, AlignTop, 25, L10N(UiAdd));
 }
 
 void callback_view_draw_callback_saved(Canvas *canvas, void *model)
@@ -223,13 +223,13 @@ void callback_view_draw_callback_saved(Canvas *canvas, void *model)
     snprintf(password, sizeof(password), L10N(UiPass), current_password);
     canvas_draw_str(canvas, 0, 20, password);
     canvas_draw_icon(canvas, 0, 54, &I_ButtonLeft_4x7);
-    elements_draw_fitted_text(canvas, 7, 54, AlignLeft, AlignTop, 40, L10N(UiDelete));
+    elements_draw_fitted_text(canvas, 7, 52, AlignLeft, AlignTop, 40, L10N(UiDelete));
     canvas_draw_icon(canvas, 37, 53, &I_ButtonBACK_10x8);
-    elements_draw_fitted_text(canvas, 49, 54, AlignLeft, AlignTop, 30, L10N(UiBack));
+    elements_draw_fitted_text(canvas, 49, 52, AlignLeft, AlignTop, 30, L10N(UiBack));
     canvas_draw_icon(canvas, 73, 54, &I_ButtonOK_7x7);
-    elements_draw_fitted_text(canvas, 81, 54, AlignLeft, AlignTop, 24, L10N(UiSet));
+    elements_draw_fitted_text(canvas, 81, 52, AlignLeft, AlignTop, 24, L10N(UiSet));
     canvas_draw_icon(canvas, 100, 54, &I_ButtonRight_4x7);
-    elements_draw_fitted_text(canvas, 107, 54, AlignLeft, AlignTop, 21, L10N(UiEdit));
+    elements_draw_fitted_text(canvas, 107, 52, AlignLeft, AlignTop, 21, L10N(UiEdit));
 }
 
 // Callback for drawing the deauth screen
@@ -240,7 +240,7 @@ void callback_view_draw_callback_deauth(Canvas *canvas, void *model)
     canvas_set_font(canvas, FontPrimary);
     elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiDeauthing));
     canvas_draw_icon(canvas, 0, 53, &I_ButtonBACK_10x8);
-    elements_draw_fitted_text(canvas, 12, 54, AlignLeft, AlignTop, 116, L10N(UiHitBackToStop));
+    elements_draw_fitted_text(canvas, 12, 52, AlignLeft, AlignTop, 116, L10N(UiHitBackToStop));
 }
 
 // Input callback for the view (async input handling)

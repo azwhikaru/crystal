@@ -75,9 +75,9 @@ static void render_view_set_fields(Canvas* const canvas, ProtoViewApp* app) {
     canvas_draw_box(canvas, 0, 0, 128, 21);
     canvas_set_color(canvas, ColorWhite);
     canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 1, 9, buf);
+    canvas_draw_str(canvas, 1, 10, buf);
     canvas_set_font(canvas, FontSecondary);
-    elements_draw_fitted_text(canvas, 1, 19, AlignLeft, AlignBottom, 127, L10N(UiUpDownNextFieldOkEdit));
+    elements_draw_fitted_text(canvas, 1, 21, AlignLeft, AlignBottom, 127, L10N(UiUpDownNextFieldOkEdit));
 
     /* Write the field name, type, current content. */
     canvas_set_color(canvas, ColorBlack);

@@ -59,26 +59,33 @@ void subghz_scene_receiver_info_draw_widget(SubGhz* subghz) {
 
         subghz_txrx_get_frequency_and_modulation(
             subghz->txrx, frequency_str, modulation_str, false);
-        widget_add_string_element(
-            subghz->widget,
-            78,
-            0,
-            AlignLeft,
-            AlignTop,
-            FontSecondary,
-            furi_string_get_cstr(frequency_str));
-
-        widget_add_string_element(
-            subghz->widget,
-            113,
-            0,
-            AlignLeft,
-            AlignTop,
-            FontSecondary,
-            furi_string_get_cstr(modulation_str));
         subghz_protocol_decoder_base_get_string(subghz_txrx_get_decoder(subghz->txrx), text);
-        widget_add_string_multiline_element(
-            subghz->widget, 0, 0, AlignLeft, AlignTop, FontSecondary, furi_string_get_cstr(text));
+        furi_string_replace_all(text, "\r\n", "\n");
+        furi_string_replace_all(text, "\r", "\n");
+
+        FuriString* display = furi_string_alloc();
+        size_t nl = furi_string_search_char(text, '\n');
+        if(nl != FURI_STRING_FAILURE) {
+            furi_string_set_n(display, text, 0, nl);
+            furi_string_cat_printf(
+                display,
+                "\n%s %s %s",
+                furi_string_get_cstr(frequency_str),
+                L10N(SubghzMHz),
+                furi_string_get_cstr(modulation_str));
+            furi_string_cat_str(display, furi_string_get_cstr(text) + nl);
+        } else {
+            furi_string_printf(
+                display,
+                "%s\n%s %s %s",
+                furi_string_get_cstr(text),
+                furi_string_get_cstr(frequency_str),
+                L10N(SubghzMHz),
+                furi_string_get_cstr(modulation_str));
+        }
+        widget_add_text_scroll_element(
+            subghz->widget, 0, 0, 128, 50, furi_string_get_cstr(display));
+        furi_string_free(display);
 
         if(subghz->gps) {
             widget_add_button_element_ref(
@@ -112,8 +119,16 @@ void subghz_scene_receiver_info_draw_widget(SubGhz* subghz) {
         }
     } else {
         widget_add_icon_element(subghz->widget, 83, 22, &I_WarningDolphinFlip_45x42);
-        widget_add_string_element_ref(
-            subghz->widget, 13, 8, AlignLeft, AlignBottom, FontSecondary, L10N_REF(SubghzErrorHistoryParse));
+        widget_add_text_box_element_ref(
+            subghz->widget,
+            2,
+            4,
+            79,
+            56,
+            AlignLeft,
+            AlignTop,
+            L10N_REF(SubghzErrorHistoryParse),
+            false);
     }
 
     view_dispatcher_switch_to_view(subghz->view_dispatcher, SubGhzViewIdWidget);

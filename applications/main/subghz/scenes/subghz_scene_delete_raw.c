@@ -30,25 +30,17 @@ void subghz_scene_delete_raw_on_enter(void* context) {
         subghz->widget, 0, 0, 128, 23, AlignCenter, AlignCenter, delete_str, false);
 
     widget_add_string_element_ref(
-        subghz->widget, 38, 25, AlignLeft, AlignTop, FontSecondary, L10N_REF(SubghzRAWSignal));
+        subghz->widget, 64, 25, AlignCenter, AlignTop, FontSecondary, L10N_REF(SubghzRAWSignal));
     subghz_txrx_get_frequency_and_modulation(subghz->txrx, frequency_str, modulation_str, false);
+    furi_string_cat_printf(frequency_str, " %s", furi_string_get_cstr(modulation_str));
     widget_add_string_element(
         subghz->widget,
-        35,
+        64,
         37,
-        AlignLeft,
+        AlignCenter,
         AlignTop,
         FontSecondary,
         furi_string_get_cstr(frequency_str));
-
-    widget_add_string_element(
-        subghz->widget,
-        72,
-        37,
-        AlignLeft,
-        AlignTop,
-        FontSecondary,
-        furi_string_get_cstr(modulation_str));
 
     furi_string_free(frequency_str);
     furi_string_free(modulation_str);

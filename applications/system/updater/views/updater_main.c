@@ -98,12 +98,14 @@ static void updater_main_draw_callback(Canvas* canvas, void* _model) {
             true);
 
         canvas_draw_icon(canvas, 3, 53, &I_Ok_btn_9x9);
-        canvas_draw_str(canvas, 15, 62, L10N(UpdaterActionRetry));
+        elements_draw_fitted_text(
+            canvas, 15, 62, AlignLeft, AlignBottom, 37, L10N(UpdaterActionRetry));
         canvas_draw_icon(canvas, 54, 53, &I_Pin_back_arrow_10x8);
-        canvas_draw_str(canvas, 67, 62, L10N(UpdaterHoldToCancel));
+        elements_draw_fitted_text(
+            canvas, 67, 62, AlignLeft, AlignBottom, 60, L10N(UpdaterHoldToCancel));
     } else {
         canvas_set_font(canvas, FontSecondary);
-        canvas_draw_str_aligned(canvas, 82, 5, AlignCenter, AlignTop, L10N(UpdaterInstalling));
+        canvas_draw_str_aligned(canvas, 82, 3, AlignCenter, AlignTop, L10N(UpdaterInstalling));
         elements_multiline_text_aligned(
             canvas, 64, 50, AlignCenter, AlignTop, furi_string_get_cstr(model->status));
         canvas_draw_icon(canvas, 4, 5, &I_Updating_32x40);

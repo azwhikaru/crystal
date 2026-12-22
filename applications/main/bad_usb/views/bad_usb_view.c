@@ -30,7 +30,7 @@ static void bad_usb_draw_callback(Canvas* canvas, void* _model) {
     FuriString* disp_str = furi_string_alloc_set(model->file_name);
     elements_string_fit_width(canvas, disp_str, 128 - 2);
     canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 2, 8, furi_string_get_cstr(disp_str));
+    canvas_draw_str(canvas, 2, 10, furi_string_get_cstr(disp_str));
 
     if(strlen(model->layout) == 0) {
         furi_string_set(disp_str, L10N(BadUsbDefault));
@@ -45,7 +45,7 @@ static void bad_usb_draw_callback(Canvas* canvas, void* _model) {
     }
     elements_string_fit_width(canvas, disp_str, 128 - 2);
     canvas_draw_str(
-        canvas, 2, 8 + canvas_current_font_height(canvas), furi_string_get_cstr(disp_str));
+        canvas, 2, 10 + canvas_current_font_height(canvas), furi_string_get_cstr(disp_str));
 
     furi_string_reset(disp_str);
 
@@ -95,13 +95,13 @@ static void bad_usb_draw_callback(Canvas* canvas, void* _model) {
         canvas_draw_icon(canvas, 4, 26, &I_Error_18x18);
         furi_string_printf(disp_str, L10N(BadUsbLineZu), model->state.error_line);
         canvas_draw_str_aligned(
-            canvas, 127, 46, AlignRight, AlignBottom, furi_string_get_cstr(disp_str));
+            canvas, 127, 47, AlignRight, AlignBottom, furi_string_get_cstr(disp_str));
         furi_string_set_str(disp_str, model->state.error);
         elements_string_fit_width(canvas, disp_str, canvas_width(canvas));
         canvas_draw_str_aligned(
-            canvas, 127, 56, AlignRight, AlignBottom, furi_string_get_cstr(disp_str));
+            canvas, 127, 60, AlignRight, AlignBottom, furi_string_get_cstr(disp_str));
         canvas_set_font(canvas, FontPrimary);
-        canvas_draw_str_aligned(canvas, 127, 33, AlignRight, AlignBottom, L10N(BadUsbERROR_f079aa));
+        canvas_draw_str_aligned(canvas, 127, 34, AlignRight, AlignBottom, L10N(BadUsbERROR_f079aa));
     } else if(state == BadUsbStateIdle) {
         canvas_draw_icon(canvas, 4, 26, &I_Smile_18x18);
         furi_string_printf(disp_str, "0/%zu", model->state.line_nb);

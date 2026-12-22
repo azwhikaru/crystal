@@ -86,13 +86,13 @@ static void draw_callback(Canvas* canvas, void* ctx) {
             int freq = 2400 + currCh;
             char strfreq[10] = {0};
             snprintf(strfreq, sizeof(strfreq), L10N(UiMHZ), freq);
-            canvas_draw_str(canvas, 40, 8, strfreq);
+            canvas_draw_str(canvas, 40, 10, strfreq);
         } else {
             //show delay
             int dly = delayPerChan;
             char strdel[20] = {0};
             snprintf(strdel, sizeof(strdel), L10N(UiUs), dly);
-            canvas_draw_str(canvas, 40, 8, strdel);
+            canvas_draw_str(canvas, 40, 10, strdel);
         }
     }
 

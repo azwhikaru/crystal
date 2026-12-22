@@ -330,7 +330,7 @@ void flipbip_scene_1_draw(Canvas* canvas, FlipBipScene1Model* model) {
         flipbip_btox(addr_num, 1, addr_name_text + strlen(addr_name_text));
         strcpy(addr_name_text + strlen(addr_name_text), TEXT_QRFILE_EXT);
         //elements_button_right(canvas, addr_name_text);
-        canvas_draw_str_aligned(canvas, 125, 53, AlignRight, AlignTop, addr_name_text);
+        canvas_draw_str_aligned(canvas, 125, 52, AlignRight, AlignTop, addr_name_text);
 
         // draw address
         canvas_set_font(canvas, FontPrimary);

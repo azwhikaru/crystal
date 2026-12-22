@@ -261,7 +261,7 @@ void rolling_flaws_receive_signal_draw_callback(Canvas* canvas, void* model) {
     canvas_draw_str(canvas, 2, 54, furi_string_get_cstr(str));
     canvas_set_font(canvas, FontSecondary);
     furi_string_printf(str, L10N(UiRX), furi_string_get_cstr(my_model->key));
-    canvas_draw_str(canvas, 2, 64, furi_string_get_cstr(str));
+    canvas_draw_str(canvas, 2, 62, furi_string_get_cstr(str));
     if(my_model->opened) {
         canvas_draw_icon(canvas, 100, 15, &I_Unlock_10x8);
         canvas_set_font(canvas, FontPrimary);

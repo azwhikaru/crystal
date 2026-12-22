@@ -3,7 +3,7 @@
 
 #include <assets_icons.h>
 #include <input/input.h>
-#include <gui/elements.h>
+#include <gui/elements_i.h>
 
 #include <lib/subghz/blocks/custom_btn.h>
 
@@ -63,17 +63,17 @@ void subghz_view_transmitter_set_radio_device_type(
         true);
 }
 
-static void subghz_view_transmitter_button_right(Canvas* canvas, const char* str) {
-    const uint8_t button_height = 12;
+static int32_t subghz_view_transmitter_button_right(Canvas* canvas, const char* str) {
+    const uint8_t button_height = 13;
     const uint8_t vertical_offset = 3;
-    const uint8_t horizontal_offset = 1;
+    const uint8_t horizontal_offset = 2;
     const uint8_t string_width = canvas_string_width(canvas, str);
     const Icon* icon = &I_ButtonCenter_7x7;
     const uint8_t icon_offset = 3;
     const uint8_t icon_width_with_offset = icon_get_width(icon) + icon_offset;
     const uint8_t button_width = string_width + horizontal_offset * 2 + icon_width_with_offset;
 
-    const uint8_t x = (canvas_width(canvas) - button_width) / 2 + 40;
+    const uint8_t x = canvas_width(canvas) - button_width - 3;
     const uint8_t y = canvas_height(canvas);
 
     canvas_draw_box(canvas, x, y - button_height, button_width, button_height);
@@ -90,21 +90,56 @@ static void subghz_view_transmitter_button_right(Canvas* canvas, const char* str
     canvas_draw_icon(
         canvas,
         x + horizontal_offset,
-        y - button_height + vertical_offset - 1,
+        y - button_height + (button_height - icon_get_height(icon)) / 2,
         &I_ButtonCenter_7x7);
     canvas_draw_str(
         canvas, x + horizontal_offset + icon_width_with_offset, y - vertical_offset, str);
     canvas_invert_color(canvas);
+    return (int32_t)x - 3;
 }
 
 void subghz_view_transmitter_draw(Canvas* canvas, SubGhzViewTransmitterModel* model) {
     canvas_clear(canvas);
     canvas_set_color(canvas, ColorBlack);
     canvas_set_font(canvas, FontSecondary);
-    elements_multiline_text_aligned(
-        canvas, 0, 0, AlignLeft, AlignTop, furi_string_get_cstr(model->key_str));
-    canvas_draw_str(canvas, 78, 7, furi_string_get_cstr(model->frequency_str));
-    canvas_draw_str(canvas, 113, 7, furi_string_get_cstr(model->preset_str));
+
+    FuriString* display = furi_string_alloc_set(model->key_str);
+    furi_string_replace_all(display, "\r\n", "\n");
+    furi_string_replace_all(display, "\r", "\n");
+    if(!furi_string_empty(model->frequency_str) || !furi_string_empty(model->preset_str)) {
+        FuriString* header = furi_string_alloc();
+        size_t nl = furi_string_search_char(display, '\n');
+        if(nl != FURI_STRING_FAILURE) {
+            furi_string_set_n(header, display, 0, nl);
+            furi_string_cat_printf(
+                header,
+                "\n%s %s %s",
+                furi_string_get_cstr(model->frequency_str),
+                L10N(SubghzMHz),
+                furi_string_get_cstr(model->preset_str));
+            furi_string_cat_str(header, furi_string_get_cstr(display) + nl);
+        } else {
+            furi_string_printf(
+                header,
+                "%s\n%s %s %s",
+                furi_string_get_cstr(display),
+                furi_string_get_cstr(model->frequency_str),
+                L10N(SubghzMHz),
+                furi_string_get_cstr(model->preset_str));
+        }
+        furi_string_set(display, header);
+        furi_string_free(header);
+    }
+
+    elements_multiline_text_bounded(
+        canvas,
+        0,
+        0,
+        AlignLeft,
+        AlignTop,
+        model->show_button ? 50 : (int32_t)canvas_height(canvas),
+        furi_string_get_cstr(display));
+    furi_string_free(display);
 
     if(model->draw_temp_button) {
         canvas_set_font(canvas, FontBatteryPercent);
@@ -113,13 +148,12 @@ void subghz_view_transmitter_draw(Canvas* canvas, SubGhzViewTransmitterModel* mo
     }
 
     if(model->show_button) {
-        // TODO
-        canvas_draw_str(
-            canvas,
-            58,
-            62,
-            (model->device_type == SubGhzRadioDeviceTypeInternal) ? L10N(SubghzRInt) : L10N(SubghzRExt));
-        subghz_view_transmitter_button_right(canvas, L10N(CommonSend));
+        const int32_t btn_left = subghz_view_transmitter_button_right(canvas, L10N(CommonSend));
+        const char* radio_label =
+            (model->device_type == SubGhzRadioDeviceTypeInternal) ? L10N(SubghzRInt) :
+                                                                    L10N(SubghzRExt);
+        elements_draw_fitted_text(
+            canvas, 2, 61, AlignLeft, AlignBottom, btn_left > 6 ? btn_left - 6 : 0, radio_label);
     }
 }
 

@@ -460,7 +460,7 @@ void elements_multiline_text(Canvas* canvas, int32_t x, int32_t y, const char* t
         }
         canvas_draw_str(canvas, x, y, furi_string_get_cstr(str));
         y += font_height;
-    } while(end && y < (int32_t)canvas_height(canvas));
+    } while(end && y + (int32_t)canvas_current_font_descender(canvas) <= (int32_t)canvas_height(canvas));
     furi_string_free(str);
 }
 
@@ -863,11 +863,14 @@ void elements_draw_fitted_text(
     size_t available = right;
     if(horizontal == AlignRight) available = x;
     if(horizontal == AlignCenter) available = 2 * MIN(x, right);
-    if(vertical == AlignTop) y += canvas_current_font_ascent(canvas);
-    if(vertical == AlignCenter) {
-        const int32_t descender =
-            canvas->use_unicode_font ? (int32_t)canvas_current_font_descender(canvas) : 0;
-        y += ((int32_t)canvas_current_font_ascent(canvas) - descender) / 2;
+    const int32_t ascent = (int32_t)canvas_current_font_ascent(canvas);
+    const int32_t descender =
+        canvas->use_unicode_font ? (int32_t)canvas_current_font_descender(canvas) : 0;
+    if(vertical == AlignTop) y += ascent;
+    if(vertical == AlignCenter) y += (ascent - descender) / 2;
+    const int32_t max_y = (int32_t)canvas_height(canvas) - descender;
+    if(y >= 0 && max_y >= ascent) {
+        y = CLAMP(y, max_y, ascent);
     }
     elements_draw_scroll_text(
         canvas, x, y, horizontal, MIN(width, available), text, ELEMENTS_TEXT_SCROLL_AUTO);
@@ -1010,6 +1013,23 @@ void elements_text_box(
     bool paginate) {
     furi_check(canvas);
     if(!text || !*text || !width || !height) return;
+
+    const int32_t canvas_w = (int32_t)canvas_width(canvas);
+    const int32_t canvas_h = (int32_t)canvas_height(canvas);
+    if(x >= canvas_w || y >= canvas_h) return;
+    if(x < 0) {
+        if((int32_t)width <= -x) return;
+        width += x;
+        x = 0;
+    }
+    if(y < 0) {
+        if((int32_t)height <= -y) return;
+        height += y;
+        y = 0;
+    }
+    if(x + (int32_t)width > canvas_w) width = (size_t)(canvas_w - x);
+    if(y + (int32_t)height > canvas_h) height = (size_t)(canvas_h - y);
+    if(!width || !height) return;
 
     const ElementTextStyle initial = {.font = FontSecondary};
     ElementTextStyle style = initial;

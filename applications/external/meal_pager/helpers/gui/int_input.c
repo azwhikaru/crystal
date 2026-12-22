@@ -203,7 +203,7 @@ static void int_input_view_draw_callback(Canvas* canvas, void* _model) {
     int_input_draw_input(canvas, model);
 
     canvas_set_font(canvas, FontSecondary);
-    canvas_draw_str(canvas, 2, 9, model->header);
+    canvas_draw_str(canvas, 2, 10, model->header);
     canvas_set_font(canvas, FontKeyboard);
     // Draw keyboard
     for(uint8_t row = 0; row < keyboard_row_count; row++) {

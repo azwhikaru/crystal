@@ -553,7 +553,7 @@ static void usb_ccb_start_draw_callback(Canvas* canvas, void* context) {
 
     elements_draw_fitted_text(canvas, 0, 56, AlignLeft, AlignBottom, 22, is_running ? L10N(UiSentHIDCONSUMER) : L10N(UiNextHIDCONSUMER));
     canvas_draw_str(canvas, 24, 56, hexString);
-    canvas_draw_str(canvas, 0, 64, hidConsumerArray[i].name);
+    canvas_draw_str(canvas, 0, 62, hidConsumerArray[i].name);
 
     if(is_running) {
         uint16_t consumer_key = hidConsumerArray[i].value;

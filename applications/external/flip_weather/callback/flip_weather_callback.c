@@ -394,8 +394,8 @@ void flip_weather_loader_draw_callback(Canvas *canvas, void *model)
         return;
     }
 
-    canvas_draw_str(canvas, 0, 7, title);
-    elements_draw_fitted_text(canvas, 0, 17, AlignLeft, AlignBottom, 128, L10N(UiLoading));
+    canvas_draw_str(canvas, 0, 10, title);
+    elements_draw_fitted_text(canvas, 0, 22, AlignLeft, AlignBottom, 128, L10N(UiLoading));
 
     if (data_state == DataStateInitial)
     {
@@ -404,7 +404,7 @@ void flip_weather_loader_draw_callback(Canvas *canvas, void *model)
 
     if (http_state == SENDING)
     {
-        elements_draw_fitted_text(canvas, 0, 27, AlignLeft, AlignBottom, 128, L10N(UiSending));
+        elements_draw_fitted_text(canvas, 0, 34, AlignLeft, AlignBottom, 128, L10N(UiSending));
         return;
     }
 

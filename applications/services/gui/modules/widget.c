@@ -30,11 +30,22 @@ static void gui_widget_view_draw_callback(Canvas* canvas, void* _model) {
         button_width /= (buttons & (1U << GuiButtonTypeCenter)) ? 3 : 2;
     }
 
+    canvas_set_font(canvas, FontSecondary);
+    const int32_t content_bottom =
+        buttons ?
+            ((int32_t)canvas_height(canvas) -
+             (int32_t)MAX(12u, canvas_current_font_height(canvas) + 1) - 1) :
+            (int32_t)canvas_height(canvas);
+
     for(ElementArray_it(it, model->element); !ElementArray_end_p(it); ElementArray_next(it)) {
         WidgetElement* element = *ElementArray_ref(it);
         if(widget_element_button_mask(element)) {
             widget_element_button_draw_bounded(canvas, element, button_width);
-        } else if(element->draw) {
+        } else if(
+            !widget_element_string_multiline_draw_bounded(canvas, element, content_bottom) &&
+            !widget_element_text_box_draw_bounded(canvas, element, content_bottom) &&
+            !widget_element_text_scroll_draw_bounded(canvas, element, content_bottom) &&
+            element->draw) {
             element->draw(canvas, element);
         }
     }

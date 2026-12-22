@@ -49,7 +49,7 @@ static void dap_main_view_draw_callback(Canvas* canvas, void* _model) {
         header_string = L10N(UiDAPLink_501ca393);
     }
 
-    canvas_draw_str_aligned(canvas, 64, 9, AlignCenter, AlignBottom, header_string);
+    canvas_draw_str_aligned(canvas, 64, 10, AlignCenter, AlignBottom, header_string);
 
     canvas_set_color(canvas, ColorBlack);
     if(model->dap_active) {

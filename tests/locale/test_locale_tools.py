@@ -145,6 +145,161 @@ class LocaleToolsTest(unittest.TestCase):
         locked = (REPO_ROOT / "applications/services/desktop/views/desktop_view_locked.c").read_text(encoding="utf-8")
         self.assertIn("canvas_draw_rframe(canvas, 3, 15 + y, arrow_x + 11, 15, 2);", locked)
 
+    def test_no_clipped_text_coordinates(self):
+        import re
+
+        def strip_comments(code):
+            code = re.sub(r"/\*.*?\*/", lambda m: "\n" * m.group(0).count("\n"), code, flags=re.S)
+            return re.sub(r"//[^\n]*", "", code)
+
+        def parse_calls(code, func_names):
+            pat = re.compile(r"\b(" + "|".join(func_names) + r")\s*\(")
+            results = []
+            for m in pat.finditer(code):
+                fname = m.group(1)
+                start = m.end()
+                depth, i, in_str = 1, start, None
+                while i < len(code) and depth > 0:
+                    ch = code[i]
+                    if in_str:
+                        if ch == "\\" and i + 1 < len(code):
+                            i += 2
+                            continue
+                        if ch == in_str:
+                            in_str = None
+                    else:
+                        if ch in ('"', "'"):
+                            in_str = ch
+                        elif ch == "(":
+                            depth += 1
+                        elif ch == ")":
+                            depth -= 1
+                    i += 1
+                args_str = code[start : i - 1]
+                args, cur, d, ins, j = [], [], 0, None, 0
+                while j < len(args_str):
+                    c = args_str[j]
+                    if ins:
+                        cur.append(c)
+                        if c == "\\" and j + 1 < len(args_str):
+                            cur.append(args_str[j + 1])
+                            j += 2
+                            continue
+                        if c == ins:
+                            ins = None
+                    else:
+                        if c in ('"', "'"):
+                            ins = c
+                            cur.append(c)
+                        elif c in "([{":
+                            d += 1
+                            cur.append(c)
+                        elif c in ")]}":
+                            d -= 1
+                            cur.append(c)
+                        elif c == "," and d == 0:
+                            args.append("".join(cur).strip())
+                            cur = []
+                        else:
+                            cur.append(c)
+                    j += 1
+                if cur:
+                    args.append("".join(cur).strip())
+                results.append((code.count("\n", 0, m.start()) + 1, fname, args))
+            return results
+
+        def to_int(s):
+            s = s.strip()
+            return int(re.sub(r"[uUlL]+$", "", s)) if re.fullmatch(r"-?\d+[uUlL]*", s) else None
+
+        funcs = [
+            "canvas_set_font",
+            "canvas_set_custom_u8g2_font",
+            "canvas_draw_str",
+            "canvas_draw_str_aligned",
+            "elements_draw_fitted_text",
+            "widget_add_string_element",
+            "widget_add_string_element_ref",
+            "widget_add_text_box_element",
+            "widget_add_text_box_element_ref",
+            "widget_add_text_scroll_element",
+            "widget_add_text_scroll_element_ref",
+        ]
+        is_12px = lambda f: f in ("FontPrimary", "FontSecondary", "FontCompact")
+        # External file using a tiny 4x6 custom font throughout its draw helper.
+        custom_font_allowlist = {"applications/external/flizzer_tracker/view/pattern_editor.c"}
+        core_scopes = (
+            "applications/main",
+            "applications/settings",
+            "applications/services",
+            "applications/system",
+        )
+        offenders = []
+        for scope in (*core_scopes, "applications/external"):
+            is_core = scope != "applications/external"
+            for path in sorted((REPO_ROOT / scope).rglob("*.c")):
+                rel = str(path.relative_to(REPO_ROOT))
+                if "/tests/" in rel or "/unit_tests/" in rel or rel in custom_font_allowlist:
+                    continue
+                code = strip_comments(path.read_text(encoding="utf-8", errors="ignore"))
+                portrait = "Vertical" in code
+                cur_font = "FontSecondary"
+                for ln, fn, args in parse_calls(code, funcs):
+                    if fn == "canvas_set_font" and len(args) >= 2:
+                        cur_font = args[1]
+                    elif fn == "canvas_set_custom_u8g2_font":
+                        cur_font = "Custom"
+                    elif fn == "canvas_draw_str" and len(args) >= 4 and is_12px(cur_font):
+                        y = to_int(args[2])
+                        if y is not None and 0 <= y < 10:
+                            offenders.append(f"top_clip {rel}:{ln} y={y}")
+                        elif y is not None and y >= 63 and not portrait:
+                            offenders.append(f"bot_clip {rel}:{ln} y={y}")
+                    elif fn == "canvas_draw_str_aligned" and len(args) >= 6 and is_12px(cur_font):
+                        y, av = to_int(args[2]), args[4]
+                        if y is not None:
+                            if av == "AlignBottom" and 0 <= y < 10:
+                                offenders.append(f"top_clip {rel}:{ln} bot_y={y}")
+                            elif av == "AlignBottom" and y >= 63 and not portrait:
+                                offenders.append(f"bot_clip {rel}:{ln} bot_y={y}")
+                            elif av == "AlignTop" and y > 52 and not portrait:
+                                offenders.append(f"bot_clip {rel}:{ln} top_y={y}")
+                    elif fn == "elements_draw_fitted_text" and len(args) >= 7 and is_12px(cur_font):
+                        y, av = to_int(args[2]), args[4]
+                        if y is not None:
+                            if av == "AlignBottom" and 0 <= y < 10:
+                                offenders.append(f"top_clip {rel}:{ln} fitted_bot_y={y}")
+                            elif av == "AlignTop" and y > 52 and not portrait:
+                                offenders.append(f"bot_clip {rel}:{ln} fitted_top_y={y}")
+                    elif fn in ("widget_add_string_element", "widget_add_string_element_ref") and len(args) >= 7:
+                        y, av, fnt = to_int(args[2]), args[4], args[5]
+                        if is_12px(fnt) and y is not None:
+                            if av == "AlignBottom" and 0 <= y < 10:
+                                offenders.append(f"top_clip {rel}:{ln} widget_bot_y={y}")
+                            elif av == "AlignTop" and y > 52 and not portrait:
+                                offenders.append(f"bot_clip {rel}:{ln} widget_top_y={y}")
+                    elif is_core and fn in (
+                        "widget_add_text_box_element",
+                        "widget_add_text_box_element_ref",
+                        "widget_add_text_scroll_element",
+                        "widget_add_text_scroll_element_ref",
+                    ) and len(args) >= 5:
+                        x, y, w, h = to_int(args[1]), to_int(args[2]), to_int(args[3]), to_int(args[4])
+                        if x is not None and w is not None and x + w > 128:
+                            offenders.append(f"box_overflow {rel}:{ln} x={x}+w={w}")
+                        if y is not None and h is not None and y + h > 64:
+                            offenders.append(f"box_overflow {rel}:{ln} y={y}+h={h}")
+        self.assertEqual(offenders, [], f"Clipped text/box coordinates found:\n" + "\n".join(offenders))
+
+        # Verify systemic runtime guards in elements.c and widget.c
+        elements_c = (REPO_ROOT / "applications/services/gui/elements.c").read_text(encoding="utf-8")
+        self.assertIn("y = CLAMP(y, max_y, ascent);", elements_c)
+        self.assertIn("if(x + (int32_t)width > canvas_w) width = (size_t)(canvas_w - x);", elements_c)
+        widget_c = (REPO_ROOT / "applications/services/gui/modules/widget.c").read_text(encoding="utf-8")
+        self.assertIn("widget_element_string_multiline_draw_bounded", widget_c)
+        self.assertIn("widget_element_text_box_draw_bounded", widget_c)
+        self.assertIn("widget_element_text_scroll_draw_bounded", widget_c)
+
 
 if __name__ == "__main__":
     unittest.main()

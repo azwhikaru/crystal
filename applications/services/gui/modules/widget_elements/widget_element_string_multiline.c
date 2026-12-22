@@ -1,6 +1,6 @@
 #include "widget_element_i.h"
 #include "../localized_text_i.h"
-#include <gui/elements.h>
+#include <gui/elements_i.h>
 
 typedef struct {
     uint8_t x;
@@ -22,6 +22,25 @@ static void gui_string_multiline_draw(Canvas* canvas, WidgetElement* element) {
         elements_multiline_text_aligned(
             canvas, model->x, model->y, model->horizontal, model->vertical, text);
     }
+}
+
+bool widget_element_string_multiline_draw_bounded(
+    Canvas* canvas,
+    WidgetElement* element,
+    int32_t bottom) {
+    furi_assert(canvas);
+    furi_assert(element);
+    if(element->draw != gui_string_multiline_draw) return false;
+    GuiStringMultiLineModel* model = element->model;
+
+    const char* text = gui_localized_text_get(&model->text);
+    if(*text) {
+        const int32_t limit = (model->y < bottom) ? bottom : (int32_t)canvas_height(canvas);
+        canvas_set_font(canvas, model->font);
+        elements_multiline_text_bounded(
+            canvas, model->x, model->y, model->horizontal, model->vertical, limit, text);
+    }
+    return true;
 }
 
 static void gui_string_multiline_free(WidgetElement* gui_string) {

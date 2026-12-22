@@ -19,6 +19,7 @@ typedef struct {
     uint8_t y;
     uint8_t width;
     uint8_t height;
+    uint8_t layout_height;
     FuriString* text;
     LocaleResource resource;
     uint32_t generation;
@@ -59,8 +60,39 @@ void widget_element_text_scroll_add_line(WidgetElement* element, TextScrollLineA
     TextScrollLineArray_push_back(model->line_array, new_line);
 }
 
-static void widget_element_text_scroll_fill_lines(Canvas* canvas, WidgetElement* element) {
+static void widget_element_text_scroll_update_total(
+    Canvas* canvas,
+    WidgetElementTextScrollModel* model,
+    uint8_t eff_height) {
+    // Find the last page using the same glyph height and descent as the draw callback.
+    size_t first = TextScrollLineArray_size(model->line_array);
+    size_t height = 0;
+    while(first > 0) {
+        TextScrollLineArray* line = TextScrollLineArray_get(model->line_array, first - 1);
+        const CanvasFontParameters* params = canvas_get_font_params(canvas, line->font);
+        height = MAX(
+            height ? height + params->leading_default : 0,
+            (size_t)(params->height + params->descender));
+        if(height > eff_height) break;
+        first--;
+    }
+    model->scroll_pos_total = MAX(1u, MIN(first + 1, TextScrollLineArray_size(model->line_array)));
+    if(model->scroll_pos_current >= model->scroll_pos_total) {
+        model->scroll_pos_current = model->scroll_pos_total - 1;
+    }
+    model->layout_height = eff_height;
+}
+
+static void widget_element_text_scroll_fill_lines(
+    Canvas* canvas,
+    WidgetElement* element,
+    uint8_t eff_height) {
     WidgetElementTextScrollModel* model = element->model;
+    const int32_t max_w =
+        (int32_t)canvas_width(canvas) - (int32_t)model->x - WIDGET_ELEMENT_TEXT_SCROLL_BAR_OFFSET;
+    if(max_w > 0 && model->width > (uint8_t)max_w) {
+        model->width = (uint8_t)max_w;
+    }
     TextScrollLineArray line_tmp;
     bool all_text_processed = false;
     line_tmp.text = furi_string_alloc();
@@ -100,19 +132,7 @@ static void widget_element_text_scroll_fill_lines(Canvas* canvas, WidgetElement*
 
     furi_string_free(line_tmp.text);
 
-    // Find the last page using the same glyph height and descent as the draw callback.
-    size_t first = TextScrollLineArray_size(model->line_array);
-    size_t height = 0;
-    while(first > 0) {
-        TextScrollLineArray* line = TextScrollLineArray_get(model->line_array, first - 1);
-        const CanvasFontParameters* params = canvas_get_font_params(canvas, line->font);
-        height = MAX(
-            height ? height + params->leading_default : 0,
-            (size_t)(params->height + params->descender));
-        if(height > model->height) break;
-        first--;
-    }
-    model->scroll_pos_total = MIN(first + 1, TextScrollLineArray_size(model->line_array));
+    widget_element_text_scroll_update_total(canvas, model, eff_height);
 }
 
 static void widget_element_text_scroll_clear_lines(WidgetElementTextScrollModel* model) {
@@ -126,13 +146,26 @@ static void widget_element_text_scroll_clear_lines(WidgetElementTextScrollModel*
     model->scroll_pos_total = 1;
 }
 
-static void widget_element_text_scroll_draw(Canvas* canvas, WidgetElement* element) {
+static void widget_element_text_scroll_draw_impl(
+    Canvas* canvas,
+    WidgetElement* element,
+    int32_t bottom) {
     furi_assert(canvas);
     furi_assert(element);
 
     furi_mutex_acquire(element->model_mutex, FuriWaitForever);
 
     WidgetElementTextScrollModel* model = element->model;
+    const int32_t canvas_h = (int32_t)canvas_height(canvas);
+    if(model->y >= canvas_h) {
+        furi_mutex_release(element->model_mutex);
+        return;
+    }
+    int32_t eff_h = model->height;
+    if(model->y + eff_h > canvas_h) eff_h = canvas_h - model->y;
+    if(model->y < bottom && model->y + eff_h > bottom) eff_h = bottom - model->y;
+    const uint8_t bounded_height = eff_h > 0 ? (uint8_t)eff_h : 0;
+
     if(locale_resource_valid(model->resource) &&
        (!model->text_formatted || model->generation != locale_get_generation())) {
         widget_element_text_scroll_clear_lines(model);
@@ -142,10 +175,12 @@ static void widget_element_text_scroll_draw(Canvas* canvas, WidgetElement* eleme
         model->text_formatted = false;
     }
     if(!model->text_formatted) {
-        widget_element_text_scroll_fill_lines(canvas, element);
+        widget_element_text_scroll_fill_lines(canvas, element, bounded_height);
         furi_string_free(model->text);
         model->text = NULL;
         model->text_formatted = true;
+    } else if(model->layout_height != bounded_height) {
+        widget_element_text_scroll_update_total(canvas, model, bounded_height);
     }
 
     uint8_t y = model->y;
@@ -158,7 +193,7 @@ static void widget_element_text_scroll_draw(Canvas* canvas, WidgetElement* eleme
             if(curr_line < model->scroll_pos_current) continue;
             TextScrollLineArray* line = TextScrollLineArray_ref(it);
             const CanvasFontParameters* params = canvas_get_font_params(canvas, line->font);
-            if(y + params->height + params->descender > model->y + model->height) break;
+            if(y + params->height + params->descender > model->y + bounded_height) break;
             canvas_set_font(canvas, line->font);
             if(line->horizontal == AlignLeft) {
                 x = model->x;
@@ -177,13 +212,28 @@ static void widget_element_text_scroll_draw(Canvas* canvas, WidgetElement* eleme
                 canvas,
                 model->x + model->width + WIDGET_ELEMENT_TEXT_SCROLL_BAR_OFFSET,
                 model->y,
-                model->height,
+                bounded_height,
                 model->scroll_pos_current,
                 model->scroll_pos_total);
         }
     }
 
     furi_mutex_release(element->model_mutex);
+}
+
+static void widget_element_text_scroll_draw(Canvas* canvas, WidgetElement* element) {
+    widget_element_text_scroll_draw_impl(canvas, element, (int32_t)canvas_height(canvas));
+}
+
+bool widget_element_text_scroll_draw_bounded(
+    Canvas* canvas,
+    WidgetElement* element,
+    int32_t bottom) {
+    furi_assert(canvas);
+    furi_assert(element);
+    if(element->draw != widget_element_text_scroll_draw) return false;
+    widget_element_text_scroll_draw_impl(canvas, element, bottom);
+    return true;
 }
 
 static bool widget_element_text_scroll_input(InputEvent* event, WidgetElement* element) {
@@ -242,6 +292,7 @@ static WidgetElement* widget_element_text_scroll_create_impl(
     model->y = y;
     model->width = width - WIDGET_ELEMENT_TEXT_SCROLL_BAR_OFFSET;
     model->height = height;
+    model->layout_height = 0;
     model->scroll_pos_current = 0;
     model->scroll_pos_total = 1;
     TextScrollLineArray_init(model->line_array);

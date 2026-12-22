@@ -14,8 +14,8 @@ static void spi_mem_scene_verify_error_widget_callback(
 void spi_mem_scene_verify_error_on_enter(void* context) {
     SPIMemApp* app = context;
     widget_add_button_element_ref(app->widget, GuiButtonTypeLeft, L10N_REF(UiBack), spi_mem_scene_verify_error_widget_callback, app);
-    widget_add_string_element_ref(app->widget, 64, 9, AlignCenter, AlignBottom, FontPrimary, L10N_REF(UiVerificationError));
-    widget_add_string_element_ref(app->widget, 64, 21, AlignCenter, AlignBottom, FontSecondary, L10N_REF(UiDataMismatch));
+    widget_add_string_element_ref(app->widget, 64, 10, AlignCenter, AlignBottom, FontPrimary, L10N_REF(UiVerificationError));
+    widget_add_string_element_ref(app->widget, 64, 22, AlignCenter, AlignBottom, FontSecondary, L10N_REF(UiDataMismatch));
     view_dispatcher_switch_to_view(app->view_dispatcher, SPIMemViewWidget);
 }
 

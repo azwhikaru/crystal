@@ -50,10 +50,10 @@ void tpms_view_receiver_info_draw(Canvas* canvas, TPMSReceiverInfoModel* model) 
         "%s %db",
         furi_string_get_cstr(model->protocol_name),
         model->generic->data_count_bit);
-    canvas_draw_str(canvas, 0, 8, buffer);
+    canvas_draw_str(canvas, 0, 10, buffer);
 
     snprintf(buffer, sizeof(buffer), L10N(UiID0x), model->generic->id);
-    canvas_draw_str(canvas, 0, 20, buffer);
+    canvas_draw_str(canvas, 0, 22, buffer);
 
     if(model->generic->battery_low != TPMS_NO_BATT) {
         snprintf(

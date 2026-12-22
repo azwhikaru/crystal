@@ -33,6 +33,34 @@ static void gui_text_box_draw(Canvas* canvas, WidgetElement* element) {
     }
 }
 
+bool widget_element_text_box_draw_bounded(Canvas* canvas, WidgetElement* element, int32_t bottom) {
+    furi_assert(canvas);
+    furi_assert(element);
+    if(element->draw != gui_text_box_draw) return false;
+    GuiTextBoxModel* model = element->model;
+
+    const char* text = gui_localized_text_get(&model->text);
+    if(*text) {
+        size_t height = model->height;
+        bool paginate = model->paginate;
+        if(model->y < bottom && model->y + (int32_t)height > bottom) {
+            height = (size_t)(bottom - model->y);
+            paginate = true;
+        }
+        elements_text_box(
+            canvas,
+            model->x,
+            model->y,
+            model->width,
+            height,
+            model->horizontal,
+            model->vertical,
+            text,
+            paginate);
+    }
+    return true;
+}
+
 static void gui_text_box_free(WidgetElement* gui_string) {
     furi_assert(gui_string);
 

@@ -16,8 +16,8 @@ void spi_mem_scene_chip_detect_fail_on_enter(void* context) {
     SPIMemApp* app = context;
     FuriString* str = furi_string_alloc();
     widget_add_button_element_ref(app->widget, GuiButtonTypeCenter, L10N_REF(UiRetry), spi_mem_scene_chip_detect_fail_widget_callback, app);
-    widget_add_string_element_ref(app->widget, 64, 9, AlignCenter, AlignBottom, FontPrimary, L10N_REF(UiDetected));
-    widget_add_string_element_ref(app->widget, 64, 20, AlignCenter, AlignBottom, FontPrimary, L10N_REF(UiUnknownSPIChip));
+    widget_add_string_element_ref(app->widget, 64, 10, AlignCenter, AlignBottom, FontPrimary, L10N_REF(UiDetected));
+    widget_add_string_element_ref(app->widget, 64, 22, AlignCenter, AlignBottom, FontPrimary, L10N_REF(UiUnknownSPIChip));
     furi_string_printf(str, L10N(UiVendorId0x), spi_mem_chip_get_vendor_id(app->chip_info));
     widget_add_string_multiline_element(
         app->widget, 18, 44, AlignCenter, AlignBottom, FontSecondary, furi_string_get_cstr(str));

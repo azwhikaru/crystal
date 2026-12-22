@@ -302,10 +302,10 @@ static void subghz_view_receiver_draw_readout(
         furi_string_printf(readout, "%s %s", frequency, preset);
     }
     elements_draw_fitted_text(
-        canvas, left, 53, AlignLeft, AlignTop, readout_width, furi_string_get_cstr(readout));
+        canvas, left, 52, AlignLeft, AlignTop, readout_width, furi_string_get_cstr(readout));
 
     if(*status) {
-        elements_draw_fitted_text(canvas, right, 53, AlignRight, AlignTop, status_width, status);
+        elements_draw_fitted_text(canvas, right, 52, AlignRight, AlignTop, status_width, status);
         canvas_draw_icon(
             canvas, 117, 54, model->show_sats ? &I_Sats_6x9 : &I_sub1_10px);
     }
@@ -319,9 +319,9 @@ void subghz_view_receiver_draw(Canvas* canvas, SubGhzViewReceiverModel* model) {
     if(model->mode == SubGhzViewReceiverModeLive) {
         elements_button_bounded(canvas, L10N(SubghzSetup), AlignLeft, 48);
     } else {
-        canvas_draw_line(canvas, 2, 52, 125, 52);
+        canvas_draw_line(canvas, 2, 51, 125, 51);
         elements_draw_fitted_text(
-            canvas, 3, 53, AlignLeft, AlignTop, 46, furi_string_get_cstr(model->progress_str));
+            canvas, 3, 52, AlignLeft, AlignTop, 46, furi_string_get_cstr(model->progress_str));
     }
 
     bool scrollbar = model->history_item > 4;
@@ -404,7 +404,7 @@ void subghz_view_receiver_draw(Canvas* canvas, SubGhzViewReceiverModel* model) {
         const bool locked = model->bar_show == SubGhzViewReceiverBarShowLock;
         canvas_draw_icon(canvas, 53, 55, locked ? &I_Lock_7x8 : &I_Unlock_7x8);
         const char* label = locked ? L10N(CommonLocked) : L10N(CommonUnlocked);
-        elements_draw_fitted_text(canvas, 65, 53, AlignLeft, AlignTop, 62, label);
+        elements_draw_fitted_text(canvas, 65, 52, AlignLeft, AlignTop, 62, label);
         break;
     }
     default:

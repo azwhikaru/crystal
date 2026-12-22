@@ -118,11 +118,11 @@ static void uart_hex_input_view_draw_callback(Canvas* canvas, void* _model) {
     canvas_clear(canvas);
     canvas_set_color(canvas, ColorBlack);
 
-    canvas_draw_str(canvas, 2, 7, model->header);
-    elements_slightly_rounded_frame(canvas, 1, 8, 126, 12);
+    canvas_draw_str(canvas, 2, 10, model->header);
+    elements_slightly_rounded_frame(canvas, 1, 12, 126, 14);
 
     if(canvas_string_width(canvas, text) > needed_string_width) {
-        canvas_draw_str(canvas, start_pos, 17, L10N(UiText));
+        canvas_draw_str(canvas, start_pos, 22, L10N(UiText));
         start_pos += 6;
         needed_string_width -= 8;
     }
@@ -133,13 +133,13 @@ static void uart_hex_input_view_draw_callback(Canvas* canvas, void* _model) {
 
     if(model->clear_default_text) {
         elements_slightly_rounded_box(
-            canvas, start_pos - 1, 14, canvas_string_width(canvas, text) + 2, 10);
+            canvas, start_pos - 1, 13, canvas_string_width(canvas, text) + 2, 12);
         canvas_set_color(canvas, ColorWhite);
     } else {
-        canvas_draw_str(canvas, start_pos + canvas_string_width(canvas, text) + 1, 18, L10N(UiText_8bb1d29a));
-        canvas_draw_str(canvas, start_pos + canvas_string_width(canvas, text) + 2, 18, L10N(UiText_8bb1d29a));
+        canvas_draw_str(canvas, start_pos + canvas_string_width(canvas, text) + 1, 22, L10N(UiText_8bb1d29a));
+        canvas_draw_str(canvas, start_pos + canvas_string_width(canvas, text) + 2, 22, L10N(UiText_8bb1d29a));
     }
-    canvas_draw_str(canvas, start_pos, 17, text);
+    canvas_draw_str(canvas, start_pos, 22, text);
 
     canvas_set_font(canvas, FontKeyboard);
 

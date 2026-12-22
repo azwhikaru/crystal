@@ -29,9 +29,9 @@ static void infrared_progress_view_draw_callback(Canvas* canvas, void* _model) {
     InfraredProgressViewModel* model = (InfraredProgressViewModel*)_model;
 
     uint8_t x = 0;
-    uint8_t y = 25;
+    uint8_t y = 20;
     uint8_t width = 63;
-    uint8_t height = 81;
+    uint8_t height = 88;
 
     elements_bold_rounded_frame(canvas, x, y, width, height);
 
@@ -60,29 +60,43 @@ static void infrared_progress_view_draw_callback(Canvas* canvas, void* _model) {
         snprintf(progress_string, sizeof(progress_string), "%d%%", percent_value);
     }
     elements_multiline_text_aligned(
-        canvas, x + 33, y + 37, AlignCenter, AlignCenter, progress_string);
+        canvas, x + 33, y + 36, AlignCenter, AlignCenter, progress_string);
 
-    uint8_t buttons_x = x + (model->is_paused ? 10 : 14);
+    uint8_t buttons_x = x + (model->is_paused ? 8 : 12);
     uint8_t buttons_y = y + (model->is_paused ? 46 : 50);
+    const size_t label_w = width - 16 - (buttons_x - x);
 
-    canvas_draw_icon(canvas, buttons_x + 0, buttons_y + 0, &I_Pin_back_arrow_10x8);
-    canvas_draw_str(
+    canvas_draw_icon(canvas, buttons_x + 0, buttons_y + 2, &I_Pin_back_arrow_10x8);
+    elements_draw_fitted_text(
         canvas,
         buttons_x + 14,
-        buttons_y + 8,
+        buttons_y + 10,
+        AlignLeft,
+        AlignBottom,
+        label_w,
         model->is_paused ? L10N(InfraredResume) : L10N(InfraredStop));
 
-    canvas_draw_icon(canvas, buttons_x + 1, buttons_y + 10, &I_Ok_btn_9x9);
-    canvas_draw_str(
+    canvas_draw_icon(canvas, buttons_x + 1, buttons_y + 13, &I_Ok_btn_9x9);
+    elements_draw_fitted_text(
         canvas,
         buttons_x + 14,
-        buttons_y + 17,
+        buttons_y + 22,
+        AlignLeft,
+        AlignBottom,
+        label_w,
         model->is_paused ? L10N(InfraredSend1) : L10N(InfraredPause));
 
     if(model->is_paused) {
-        canvas_draw_icon(canvas, buttons_x + 2, buttons_y + 21, &I_ButtonLeftSmall_3x5);
-        canvas_draw_icon(canvas, buttons_x + 7, buttons_y + 21, &I_ButtonRightSmall_3x5);
-        canvas_draw_str(canvas, buttons_x + 14, buttons_y + 26, L10N(InfraredSelect));
+        canvas_draw_icon(canvas, buttons_x + 2, buttons_y + 27, &I_ButtonLeftSmall_3x5);
+        canvas_draw_icon(canvas, buttons_x + 7, buttons_y + 27, &I_ButtonRightSmall_3x5);
+        elements_draw_fitted_text(
+            canvas,
+            buttons_x + 14,
+            buttons_y + 34,
+            AlignLeft,
+            AlignBottom,
+            label_w,
+            L10N(InfraredSelect));
     }
 }
 

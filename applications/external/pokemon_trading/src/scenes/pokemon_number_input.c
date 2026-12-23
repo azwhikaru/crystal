@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <furi.h>
 #include <gui/modules/text_input.h>
 #include <gui/view_dispatcher.h>
@@ -68,19 +69,19 @@ static void select_number_input_callback(void* context) {
 
 void pokemon_scene_select_number_on_enter(void* context) {
     PokemonFap* pokemon_fap = (PokemonFap*)context;
-    char* header;
+    const char* header;
     uint32_t state = scene_manager_get_scene_state(pokemon_fap->scene_manager, PokemonSceneLevel);
     int len;
     DataStat stat;
 
     switch(state) {
     case PokemonSceneLevel:
-        header = "Enter level (numbers only)";
+        header = L10N(UiEnterLevel);
         len = LEN_LEVEL;
         stat = STAT_LEVEL;
         break;
     case PokemonSceneOTID:
-        header = "Enter OT ID (numbers only)";
+        header = L10N(UiEnterOtId);
         len = LEN_OT_ID;
         stat = STAT_OT_ID;
         break;

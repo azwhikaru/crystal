@@ -539,11 +539,11 @@ static void web_crawler_draw_error(Canvas *canvas, DataLoaderModel *model)
 
     if (model->fhttp->state == INACTIVE)
     {
-        elements_draw_fitted_text(canvas, 0, MAX(7, (int32_t)canvas_current_font_ascent(canvas)), AlignLeft, AlignBottom, 128, L10N(UiWifiDevBoardDisconnected));
-        elements_draw_fitted_text(canvas, 0, 17, AlignLeft, AlignBottom, 128, L10N(UiPleaseConnectToTheBoard));
-        elements_draw_fitted_text(canvas, 0, 32, AlignLeft, AlignBottom, 128, L10N(UiIfYourBoardIsConnected));
-        elements_draw_fitted_text(canvas, 0, 42, AlignLeft, AlignBottom, 128, L10N(UiMakeSureYouHaveFlashed));
-        elements_draw_fitted_text(canvas, 0, 52, AlignLeft, AlignBottom, 128, L10N(UiYourWiFiDevboardWithThe));
+        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiWifiDevBoardDisconnected));
+        // Redundant line omitted for 12px CJK legibility
+        elements_draw_fitted_text(canvas, 0, 23, AlignLeft, AlignBottom, 128, L10N(UiIfYourBoardIsConnected));
+        elements_draw_fitted_text(canvas, 0, 36, AlignLeft, AlignBottom, 128, L10N(UiMakeSureYouHaveFlashed));
+        elements_draw_fitted_text(canvas, 0, 49, AlignLeft, AlignBottom, 128, L10N(UiYourWiFiDevboardWithThe));
         elements_draw_fitted_text(canvas, 0, 62, AlignLeft, AlignBottom, 128, L10N(UiLatestFlipperHTTPFlash));
         return;
     }
@@ -553,21 +553,21 @@ static void web_crawler_draw_error(Canvas *canvas, DataLoaderModel *model)
         if (strstr(model->fhttp->last_response, "[ERROR] Not connected to Wifi. Failed to reconnect.") != NULL)
         {
             elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiERRORNotConnectedToWifi));
-            elements_draw_fitted_text(canvas, 0, 50, AlignLeft, AlignBottom, 128, L10N(UiUpdateYourWiFiSettings));
+            elements_draw_fitted_text(canvas, 0, 46, AlignLeft, AlignBottom, 128, L10N(UiUpdateYourWiFiSettings));
             elements_draw_fitted_text(canvas, 0, 60, AlignLeft, AlignBottom, 128, L10N(UiPressBACKToReturn));
             return;
         }
         if (strstr(model->fhttp->last_response, "[ERROR] Failed to connect to Wifi.") != NULL)
         {
             elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiERRORNotConnectedToWifi));
-            elements_draw_fitted_text(canvas, 0, 50, AlignLeft, AlignBottom, 128, L10N(UiUpdateYourWiFiSettings));
+            elements_draw_fitted_text(canvas, 0, 46, AlignLeft, AlignBottom, 128, L10N(UiUpdateYourWiFiSettings));
             elements_draw_fitted_text(canvas, 0, 60, AlignLeft, AlignBottom, 128, L10N(UiPressBACKToReturn));
             return;
         }
         if (strstr(model->fhttp->last_response, "request failed with error: connection refused") != NULL)
         {
             elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiERRORConnectionRefused));
-            elements_draw_fitted_text(canvas, 0, 50, AlignLeft, AlignBottom, 128, L10N(UiChooseAnotherURL));
+            elements_draw_fitted_text(canvas, 0, 46, AlignLeft, AlignBottom, 128, L10N(UiChooseAnotherURL));
             elements_draw_fitted_text(canvas, 0, 60, AlignLeft, AlignBottom, 128, L10N(UiPressBACKToReturn));
             return;
         }
@@ -581,23 +581,23 @@ static void web_crawler_draw_error(Canvas *canvas, DataLoaderModel *model)
         if (strstr(model->fhttp->last_response, "request failed or returned empty data.") != NULL)
         {
             elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiERRORRequestFailed));
-            elements_draw_fitted_text(canvas, 0, 50, AlignLeft, AlignBottom, 128, L10N(UiIfThisIsYourThirdAttempt));
-            elements_draw_fitted_text(canvas, 0, 60, AlignLeft, AlignBottom, 128, L10N(UiItSLikelyYourURLIsNot));
-            elements_draw_fitted_text(canvas, 0, 70, AlignLeft, AlignBottom, 128, L10N(UiCompabilbeOrCorrect));
-            elements_draw_fitted_text(canvas, 0, 60, AlignLeft, AlignBottom, 128, L10N(UiPressBACKToReturn));
+            elements_draw_fitted_text(canvas, 0, 23, AlignLeft, AlignBottom, 128, L10N(UiIfThisIsYourThirdAttempt));
+            elements_draw_fitted_text(canvas, 0, 36, AlignLeft, AlignBottom, 128, L10N(UiItSLikelyYourURLIsNot));
+            elements_draw_fitted_text(canvas, 0, 49, AlignLeft, AlignBottom, 128, L10N(UiCompabilbeOrCorrect));
+            elements_draw_fitted_text(canvas, 0, 62, AlignLeft, AlignBottom, 128, L10N(UiPressBACKToReturn));
             return;
         }
 
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiERRORFailedToSyncData));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiIfThisIsYourThirdAttempt));
-        elements_draw_fitted_text(canvas, 0, 40, AlignLeft, AlignBottom, 128, L10N(UiItSLikelyYourURLIsNot));
-        elements_draw_fitted_text(canvas, 0, 50, AlignLeft, AlignBottom, 128, L10N(UiCompabilbeOrCorrect));
-        elements_draw_fitted_text(canvas, 0, 60, AlignLeft, AlignBottom, 128, L10N(UiPressBACKToReturn));
+        elements_draw_fitted_text(canvas, 0, 22, AlignLeft, AlignBottom, 128, L10N(UiIfThisIsYourThirdAttempt));
+        elements_draw_fitted_text(canvas, 0, 35, AlignLeft, AlignBottom, 128, L10N(UiItSLikelyYourURLIsNot));
+        elements_draw_fitted_text(canvas, 0, 48, AlignLeft, AlignBottom, 128, L10N(UiCompabilbeOrCorrect));
+        elements_draw_fitted_text(canvas, 0, 61, AlignLeft, AlignBottom, 128, L10N(UiPressBACKToReturn));
         return;
     }
 
     elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiHTTPRequestFailed));
-    elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPressBACKToReturn));
+    elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiPressBACKToReturn));
 }
 
 static void save_simply()
@@ -1531,11 +1531,11 @@ void web_crawler_loader_draw_callback(Canvas *canvas, void *model)
 
     if (http_state == INACTIVE)
     {
-        elements_draw_fitted_text(canvas, 0, MAX(7, (int32_t)canvas_current_font_ascent(canvas)), AlignLeft, AlignBottom, 128, L10N(UiWifiDevBoardDisconnected));
-        elements_draw_fitted_text(canvas, 0, 17, AlignLeft, AlignBottom, 128, L10N(UiPleaseConnectToTheBoard));
-        elements_draw_fitted_text(canvas, 0, 32, AlignLeft, AlignBottom, 128, L10N(UiIfYourBoardIsConnected));
-        elements_draw_fitted_text(canvas, 0, 42, AlignLeft, AlignBottom, 128, L10N(UiMakeSureYouHaveFlashed));
-        elements_draw_fitted_text(canvas, 0, 52, AlignLeft, AlignBottom, 128, L10N(UiYourWiFiDevboardWithThe));
+        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiWifiDevBoardDisconnected));
+        // Redundant line omitted for 12px CJK legibility
+        elements_draw_fitted_text(canvas, 0, 23, AlignLeft, AlignBottom, 128, L10N(UiIfYourBoardIsConnected));
+        elements_draw_fitted_text(canvas, 0, 36, AlignLeft, AlignBottom, 128, L10N(UiMakeSureYouHaveFlashed));
+        elements_draw_fitted_text(canvas, 0, 49, AlignLeft, AlignBottom, 128, L10N(UiYourWiFiDevboardWithThe));
         elements_draw_fitted_text(canvas, 0, 62, AlignLeft, AlignBottom, 128, L10N(UiLatestFlipperHTTPFlash));
         return;
     }

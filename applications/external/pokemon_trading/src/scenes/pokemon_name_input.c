@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include <ctype.h>
 #include <furi.h>
 #include <gui/modules/text_input.h>
@@ -80,23 +81,23 @@ void pokemon_scene_select_name_on_enter(void* context) {
     PokemonFap* pokemon_fap = (PokemonFap*)context;
     uint32_t state =
         scene_manager_get_scene_state(pokemon_fap->scene_manager, PokemonSceneNickname);
-    char* header;
+    const char* header;
     int len;
     DataStat stat;
 
     switch(state) {
     case PokemonSceneNickname:
-        header = "Nickname (none for default)";
+        header = L10N(UiNicknameDefault);
         len = LEN_NICKNAME;
         stat = STAT_NICKNAME;
         break;
     case PokemonSceneOTName:
-        header = "Enter OT Name";
+        header = L10N(UiEnterOtName);
         len = LEN_OT_NAME;
         stat = STAT_OT_NAME;
         break;
     case PokemonSceneUnownForm:
-        header = "Enter Unown Letter Form";
+        header = L10N(UiEnterUnownForm);
         len = 2;
         stat = STAT_OT_NAME;
         break;

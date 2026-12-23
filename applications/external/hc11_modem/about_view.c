@@ -46,7 +46,7 @@ void about_view_draw_callback(Canvas *canvas, void *model) {
 
       /* Draw "modem" and the app's version number */
       canvas_set_font(canvas, FontPrimary);
-      elements_draw_fitted_text(canvas, 90, 15, AlignLeft, AlignBottom, 38, L10N(UiModem));
+      elements_draw_fitted_text(canvas, 84, 16, AlignLeft, AlignBottom, 38, L10N(UiModem));
       elements_draw_fitted_text(canvas, 90, 28, AlignLeft, AlignBottom, 6, L10N(UiV));
       canvas_draw_str(canvas, 96, 28, VERSION);
 
@@ -68,8 +68,8 @@ void about_view_draw_callback(Canvas *canvas, void *model) {
 
       /* Draw the description */
       canvas_set_font(canvas, FontSecondary);
-      elements_draw_fitted_text(canvas, 4, 29, AlignLeft, AlignBottom, 120, L10N(UiSendDataToFromAHC11));
-      elements_draw_fitted_text(canvas, 11, 40, AlignLeft, AlignBottom, 117, L10N(UiWirelessRFUARTModule));
+      elements_draw_fitted_text(canvas, 4, 28, AlignLeft, AlignBottom, 120, L10N(UiSendDataToFromAHC11));
+      elements_draw_fitted_text(canvas, 4, 42, AlignLeft, AlignBottom, 120, L10N(UiWirelessRFUARTModule));
 
       /* Draw a left arrow at the top left */
       canvas_draw_icon(canvas, 0, 0, &I_arrow_left);
@@ -88,9 +88,9 @@ void about_view_draw_callback(Canvas *canvas, void *model) {
 
       /* Draw the description */
       canvas_set_font(canvas, FontSecondary);
-      elements_draw_fitted_text(canvas, 4, 29, AlignLeft, AlignBottom, 120, L10N(UiCurrentlyOnlyTransmissions));
+      elements_draw_fitted_text(canvas, 4, 27, AlignLeft, AlignBottom, 120, L10N(UiCurrentlyOnlyTransmissions));
       elements_draw_fitted_text(canvas, 4, 40, AlignLeft, AlignBottom, 120, L10N(UiMode3FU3WorksReliably));
-      elements_draw_fitted_text(canvas, 3, 51, AlignLeft, AlignBottom, 125, L10N(UiMode1FU1InReceptionOnly));
+      elements_draw_fitted_text(canvas, 4, 53, AlignLeft, AlignBottom, 120, L10N(UiMode1FU1InReceptionOnly));
 
       /* Draw a left arrow at the top left */
       canvas_draw_icon(canvas, 0, 0, &I_arrow_left);

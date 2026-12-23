@@ -1166,11 +1166,11 @@ static void render_callback(Canvas *const canvas, void *ctx)
 	char draw_str[44] = {};
 
 	canvas_draw_frame(canvas, 0, 0, 128, 64);
-	canvas_draw_frame(canvas, 0, 15, 128, 64);
+	canvas_draw_frame(canvas, 0, 15, 128, 49);
 
 	// FontSecondary by default, title is drawn at the end
 	snprintf(draw_str, sizeof(draw_str), L10N(UiRAMB), memmgr_get_free_heap());
-	canvas_draw_str_aligned(canvas, 48, 5, AlignLeft, AlignTop, draw_str);
+	elements_draw_fitted_text(canvas, 111, 1, AlignRight, AlignTop, 68, draw_str);
 	canvas_draw_icon(canvas, 114, 4, &I_mfkey);
 	if (program_state->mfkey_state == MFKeyAttack)
 	{
@@ -1211,21 +1211,21 @@ static void render_callback(Canvas *const canvas, void *ctx)
 	{
 		snprintf(
 			draw_str, sizeof(draw_str), L10N(UiDictSolvesInProgress), program_state->cracked);
-		canvas_draw_str_aligned(canvas, 10, 18, AlignLeft, AlignTop, draw_str);
+		canvas_draw_str_aligned(canvas, 8, 20, AlignLeft, AlignTop, draw_str);
 		snprintf(draw_str, sizeof(draw_str), L10N(UiKeysInDict), program_state->dict_count);
-		canvas_draw_str_aligned(canvas, 26, 28, AlignLeft, AlignTop, draw_str);
+		canvas_draw_str_aligned(canvas, 8, 36, AlignLeft, AlignTop, draw_str);
 	}
 	else if (program_state->mfkey_state == Complete)
 	{
 		// TODO: Scrollable list view to see cracked keys if user presses down
 		elements_progress_bar(canvas, 5, 18, 118, 1);
-		elements_draw_fitted_text(canvas, 64, 31, AlignCenter, AlignTop, 128, L10N(UiComplete));
+		elements_draw_fitted_text(canvas, 64, 26, AlignCenter, AlignTop, 120, L10N(UiComplete));
 		snprintf(
 			draw_str,
 			sizeof(draw_str),
 			L10N(UiKeysAddedToUserDict),
 			program_state->unique_cracked);
-		canvas_draw_str_aligned(canvas, 64, 41, AlignCenter, AlignTop, draw_str);
+		canvas_draw_str_aligned(canvas, 64, 38, AlignCenter, AlignTop, draw_str);
 		if (program_state->num_candidates > 0)
 		{
 			snprintf(
@@ -1233,7 +1233,7 @@ static void render_callback(Canvas *const canvas, void *ctx)
 				sizeof(draw_str),
 				L10N(UiSENKeyCandidates),
 				program_state->num_candidates);
-			canvas_draw_str_aligned(canvas, 64, 51, AlignCenter, AlignTop, draw_str);
+			canvas_draw_str_aligned(canvas, 64, 50, AlignCenter, AlignTop, draw_str);
 		}
 	}
 	else if (program_state->mfkey_state == Ready)
@@ -1244,25 +1244,24 @@ static void render_callback(Canvas *const canvas, void *ctx)
 	}
 	else if (program_state->mfkey_state == Help)
 	{
-		elements_draw_fitted_text(canvas, 7, 20, AlignLeft, AlignTop, 121, L10N(UiCollectNoncesByReading));
-		elements_draw_fitted_text(canvas, 7, 30, AlignLeft, AlignTop, 121, L10N(UiTagOrReaderInNFCApp));
-		canvas_draw_str_aligned(canvas, 7, 40, AlignLeft, AlignTop, L10N_VERBATIM("https://docs.flipper.net/"));
-		elements_draw_fitted_text(canvas, 7, 50, AlignLeft, AlignTop, 121, L10N(UiNfcMfkey32));
+		elements_draw_fitted_text(canvas, 5, 19, AlignLeft, AlignTop, 118, L10N(UiCollectNoncesByReading));
+		canvas_draw_str_aligned(canvas, 5, 34, AlignLeft, AlignTop, L10N_VERBATIM("https://docs.flipper.net/"));
+		elements_draw_fitted_text(canvas, 5, 49, AlignLeft, AlignTop, 118, L10N(UiNfcMfkey32));
 	}
 	else if (program_state->mfkey_state == Error)
 	{
-		elements_draw_fitted_text(canvas, 50, 25, AlignLeft, AlignTop, 78, L10N(UiError));
+		elements_draw_fitted_text(canvas, 50, 22, AlignLeft, AlignTop, 74, L10N(UiError));
 		if (program_state->err == MissingNonces)
 		{
-			elements_draw_fitted_text(canvas, 25, 36, AlignLeft, AlignTop, 103, L10N(UiNoNoncesFound));
+			elements_draw_fitted_text(canvas, 25, 38, AlignLeft, AlignTop, 99, L10N(UiNoNoncesFound));
 		}
 		else if (program_state->err == ZeroNonces)
 		{
-			elements_draw_fitted_text(canvas, 15, 36, AlignLeft, AlignTop, 113, L10N(UiNoncesAlreadyCracked));
+			elements_draw_fitted_text(canvas, 15, 38, AlignLeft, AlignTop, 109, L10N(UiNoncesAlreadyCracked));
 		}
 		else if (program_state->err == InsufficientRAM)
 		{
-			elements_draw_fitted_text(canvas, 35, 36, AlignLeft, AlignTop, 93, L10N(UiNoFreeRAM));
+			elements_draw_fitted_text(canvas, 35, 38, AlignLeft, AlignTop, 89, L10N(UiNoFreeRAM));
 		}
 		else
 		{

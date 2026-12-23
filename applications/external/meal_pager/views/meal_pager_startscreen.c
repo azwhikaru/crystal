@@ -37,7 +37,7 @@ void meal_pager_startscreen_draw(Canvas* canvas, Meal_PagerStartscreenModel* mod
     canvas_set_font(canvas, FontSecondary);
     elements_draw_fitted_text(canvas, 64, 22, AlignCenter, AlignTop, 128, L10N(UiTriggerTool));
     snprintf(buffer, sizeof(buffer), L10N(UiVersion), MEAL_PAGER_VERSION);
-    canvas_draw_str_aligned(canvas, 64, 42, AlignCenter, AlignTop, buffer);
+    canvas_draw_str_aligned(canvas, 64, 36, AlignCenter, AlignTop, buffer);
     elements_button_center(canvas, L10N(UiStart));
 }
 

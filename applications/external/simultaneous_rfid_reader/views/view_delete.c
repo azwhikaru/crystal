@@ -18,14 +18,14 @@ void uhf_reader_view_delete_draw_callback(Canvas* canvas, void* model) {
     canvas_set_font(canvas, FontPrimary);
     elements_draw_fitted_text(canvas, 4, 11, AlignLeft, AlignBottom, 124, L10N(UiConfirmEPCDeletion));
     canvas_set_font(canvas, FontSecondary);
-    elements_draw_fitted_text(canvas, 4, 22, AlignLeft, AlignBottom, 26, L10N(UiName));
+    elements_draw_fitted_text(canvas, 4, 24, AlignLeft, AlignBottom, 26, L10N(UiName));
 
     //Displaying the name of the saved UHF Tag to delete.
-    canvas_draw_str(canvas, 32, 22, furi_string_get_cstr(MyModel->SelectedTagName));
+    canvas_draw_str(canvas, 32, 24, furi_string_get_cstr(MyModel->SelectedTagName));
 
     //Displaying the index of the saved tag as shown in the Index file.
     furi_string_printf(XStr, "%ld", MyModel->SelectedTagIndex);
-    elements_draw_fitted_text(canvas, 4, 33, AlignLeft, AlignBottom, 47, L10N(UiEPCIndex));
+    elements_draw_fitted_text(canvas, 4, 37, AlignLeft, AlignBottom, 47, L10N(UiEPCIndex));
     canvas_draw_str(canvas, 53, 33, furi_string_get_cstr(XStr));
 
     //Displaying the EPC scrolling across the screen

@@ -428,7 +428,7 @@ static void archive_render_status_bar(Canvas* canvas, ArchiveBrowserViewModel* m
         elements_draw_fitted_text(
             canvas,
             81,
-            11,
+            10,
             AlignCenter,
             AlignBottom,
             25,

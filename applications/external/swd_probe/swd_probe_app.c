@@ -701,10 +701,10 @@ static void swd_script_log(ScriptContext* ctx, FuriLogLevel level, const char* f
 
         switch(level) {
         case FuriLogLevelWarn:
-            prefix = "Warning: ";
+            prefix = L10N(UiWarningPrefix);
             break;
         case FuriLogLevelError:
-            prefix = "ERROR: ";
+            prefix = L10N(UiErrorPrefix);
             break;
         default:
             break;
@@ -2327,9 +2327,9 @@ static void render_callback(Canvas* const canvas, void* ctx_in) {
         bool info_page = (ctx->loop_count % 500) >= 250;
         if(info_page) {
             elements_draw_fitted_text(canvas, 2, y, AlignLeft, AlignBottom, 124, L10N(UiConnectGNDWithTargetGND));
-            y += 10;
+            y += 12;
             elements_draw_fitted_text(canvas, 2, y, AlignLeft, AlignBottom, 124, L10N(UiAndAnyTwoGPIOsWithPads));
-            y += 10;
+            y += 12;
             elements_draw_fitted_text(canvas, 2, y, AlignLeft, AlignBottom, 124, L10N(UiYouWantToCheckForSWD));
 
             canvas_set_font(canvas, FontPrimary);
@@ -2347,7 +2347,7 @@ static void render_callback(Canvas* const canvas, void* ctx_in) {
 
             canvas_set_font(canvas, FontSecondary);
             canvas_draw_str_aligned(canvas, 64, y, AlignCenter, AlignBottom, L10N(UiAutoexecScript));
-            y += 10;
+            y += 12;
             canvas_set_font(canvas, FontKeyboard);
             canvas_draw_str_aligned(canvas, 64, y, AlignCenter, AlignBottom, filename);
             y += 16;
@@ -2389,6 +2389,7 @@ static void render_callback(Canvas* const canvas, void* ctx_in) {
         canvas_draw_str_aligned(canvas, 5, y, AlignLeft, AlignBottom, buffer);
         y += 10;
 
+        canvas_set_font(canvas, FontSecondary);
         snprintf(
             buffer,
             sizeof(buffer),
@@ -2449,6 +2450,7 @@ static void render_callback(Canvas* const canvas, void* ctx_in) {
         y += 10;
         canvas_set_font(canvas, FontKeyboard);
         if(ctx->dpidr_info.version != 2) {
+            canvas_set_font(canvas, FontSecondary);
             snprintf(buffer, sizeof(buffer), "%s", L10N(UiTARGETIDNotSupported));
             canvas_draw_str_aligned(canvas, 5, y, AlignLeft, AlignBottom, buffer);
             y += 10;
@@ -2458,6 +2460,7 @@ static void render_callback(Canvas* const canvas, void* ctx_in) {
                 canvas_draw_str_aligned(canvas, 5, y, AlignLeft, AlignBottom, buffer);
                 y += 10;
 
+                canvas_set_font(canvas, FontSecondary);
                 snprintf(buffer, sizeof(buffer), L10N(UiPartNo), ctx->targetid_info.partno);
                 canvas_draw_str_aligned(canvas, 5, y, AlignLeft, AlignBottom, buffer);
                 y += 10;
@@ -2476,7 +2479,7 @@ static void render_callback(Canvas* const canvas, void* ctx_in) {
     case ModePageAPID: {
         canvas_draw_str_aligned(canvas, 64, y, AlignCenter, AlignBottom, L10N(UiAPMenu));
         y += 10;
-        canvas_set_font(canvas, FontKeyboard);
+        canvas_set_font(canvas, FontSecondary);
 
         char state = ' ';
         if(ctx->ap_pos >= ctx->ap_scanned && ctx->ap_pos <= ctx->ap_scanned + 10) {
@@ -2500,16 +2503,16 @@ static void render_callback(Canvas* const canvas, void* ctx_in) {
 
             switch(ctx->apidr_info[ctx->ap_pos].class) {
             case 0:
-                class = "und";
+                class = L10N(UiClassUndef);
                 break;
             case 1:
-                class = "COM";
+                class = L10N_VERBATIM("COM");
                 break;
             case 8:
-                class = "MEM";
+                class = L10N_VERBATIM("MEM");
                 break;
             default:
-                class = "unk";
+                class = L10N(UiClassUnk);
                 break;
             }
 
@@ -2570,7 +2573,9 @@ static void render_callback(Canvas* const canvas, void* ctx_in) {
         y += 10;
         canvas_set_font(canvas, FontKeyboard);
 
+        canvas_set_font(canvas, FontSecondary);
         canvas_draw_str_aligned(canvas, 5, y, AlignLeft, AlignBottom, L10N(UiAddr));
+        canvas_set_font(canvas, FontKeyboard);
 
         snprintf(buffer, sizeof(buffer), "%08lX", ctx->hex_addr);
         canvas_draw_str_aligned(canvas, 38, y, AlignLeft, AlignBottom, buffer);
@@ -2653,8 +2658,7 @@ static void render_callback(Canvas* const canvas, void* ctx_in) {
     /* hex dump view */
     case ModePageScript: {
         canvas_draw_str_aligned(canvas, 64, y, AlignCenter, AlignBottom, L10N(UiScript));
-        y += 10;
-        y += 10;
+        y += 20;
         canvas_draw_str_aligned(canvas, 10, y, AlignLeft, AlignBottom, L10N(UiStatus));
         y += 10;
         canvas_set_font(canvas, FontKeyboard);

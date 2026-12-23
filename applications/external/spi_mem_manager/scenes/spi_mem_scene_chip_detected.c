@@ -64,7 +64,7 @@ void spi_mem_scene_chip_detected_on_enter(void* context) {
     SPIMemApp* app = context;
     widget_add_button_element_ref(app->widget, GuiButtonTypeLeft, L10N_REF(UiRetry), spi_mem_scene_chip_detected_widget_callback, app);
     spi_mem_scene_chip_detect_draw_next_button(app);
-    widget_add_icon_element(app->widget, 0, 12, &I_Dip8_32x36);
+    widget_add_icon_element(app->widget, 0, 14, &I_Dip8_32x36);
     widget_add_string_element_ref(app->widget, 64, 10, AlignCenter, AlignBottom, FontPrimary, L10N_REF(UiDetectedSPIChip));
     spi_mem_scene_chip_detected_print_chip_info(app->widget, app->chip_info);
     view_dispatcher_switch_to_view(app->view_dispatcher, SPIMemViewWidget);

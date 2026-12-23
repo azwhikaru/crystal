@@ -64,7 +64,7 @@ static void draw_callback(Canvas* canvas, void* context) {
     canvas_set_font(canvas, FontSecondary);
     char text[24];
     snprintf(text, sizeof(text), L10N(Byte), (unsigned)editor->preview);
-    canvas_draw_str_aligned(canvas, 67, 38, AlignCenter, AlignTop, text);
+    canvas_draw_str_aligned(canvas, 67, 37, AlignCenter, AlignTop, text);
 
     if(editor->editing) {
         elements_button_left(canvas, L10N(Decrease));

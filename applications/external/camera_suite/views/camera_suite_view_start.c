@@ -85,7 +85,7 @@ void camera_suite_view_start_draw(Canvas* canvas, CameraSuiteViewStartModel* mod
     canvas_draw_dot(canvas, 78, 56);
     canvas_draw_line(canvas, 43, 47, 43, 59);
     canvas_draw_line(canvas, 44, 46, 81, 46);
-    canvas_draw_line(canvas, 44, 60, 81, 60);
+    canvas_draw_line(canvas, 44, 61, 81, 61);
     canvas_draw_line(canvas, 71, 51, 71, 55);
     canvas_draw_line(canvas, 73, 49, 77, 49);
     canvas_draw_line(canvas, 73, 57, 77, 57);

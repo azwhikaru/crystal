@@ -24,7 +24,7 @@ void spi_mem_scene_about_on_enter(void* context) {
     furi_string_cat_printf(
         tmp_string,
         "%s", L10N(UiSPIMemoryDumperOriginallyWrittenByHedger));
-    widget_add_text_scroll_element(app->widget, 0, 16, 128, 50, furi_string_get_cstr(tmp_string));
+    widget_add_text_scroll_element(app->widget, 0, 16, 128, 48, furi_string_get_cstr(tmp_string));
 
     furi_string_free(tmp_string);
     view_dispatcher_switch_to_view(app->view_dispatcher, SPIMemViewWidget);

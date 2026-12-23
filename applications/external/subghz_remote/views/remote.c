@@ -60,13 +60,13 @@ void subrem_view_remote_update_data_labels(
             break;
 
         case SubRemLoadSubStateErrorNoFile:
-            labels[i] = furi_string_alloc_set("[X] Can't open file");
+            labels[i] = furi_string_alloc_set(L10N(UiCantOpenFile));
             break;
 
         case SubRemLoadSubStateErrorFreq:
         case SubRemLoadSubStateErrorMod:
         case SubRemLoadSubStateErrorProtocol:
-            labels[i] = furi_string_alloc_set("[X] Error in .sub file");
+            labels[i] = furi_string_alloc_set(L10N(UiErrorInSubFile));
             break;
 
         default:
@@ -128,7 +128,7 @@ void subrem_view_remote_draw(Canvas* canvas, SubRemViewRemoteModel* model) {
         canvas_draw_rbox(canvas, 12, 0, 52 - 12, 15, 2);
         canvas_invert_color(canvas);
         canvas_draw_rframe(canvas, 12, 0, 52 - 12, 15, 2);
-        elements_draw_fitted_text(canvas, 32, 11, AlignCenter, AlignBottom, 36, L10N(UiPreview));
+        elements_draw_fitted_text(canvas, 32, 10, AlignCenter, AlignBottom, 36, L10N(UiPreview));
     } else {
         canvas_draw_icon(
             canvas,

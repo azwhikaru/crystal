@@ -33,7 +33,7 @@ void pokemon_scene_exit_confirm_on_enter(void* context) {
         12,
         AlignCenter,
         AlignTop);
-    dialog_ex_set_icon(dialog_ex, 44, 32, &I_surprised_pika);
+    dialog_ex_set_icon(dialog_ex, 44, 39, &I_surprised_pika);
     dialog_ex_set_context(dialog_ex, pokemon_fap);
     dialog_ex_set_result_callback(dialog_ex, pokemon_scene_exit_confirm_dialog_callback);
 

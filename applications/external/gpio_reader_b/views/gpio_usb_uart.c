@@ -25,7 +25,7 @@ static void gpio_usb_uart_draw_callback(Canvas* canvas, void* _model) {
     GpioUsbUartModel* model = _model;
     char temp_str[36];
     elements_button_left(canvas, L10N(Config));
-    canvas_draw_line(canvas, 2, 13, 125, 13);
+    canvas_draw_line(canvas, 2, 15, 125, 15);
     canvas_draw_line(canvas, 44, 52, 123, 52);
 
     canvas_set_font(canvas, FontPrimary);

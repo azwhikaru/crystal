@@ -49,12 +49,7 @@ void pcsg_view_receiver_info_draw(Canvas* canvas, PCSGReceiverInfoModel* model) 
             false);
     }
     if(model->generic->result_msg != NULL) {
-        elements_text_box(
-            canvas,
-            0,
-            12,
-            128,
-            64,
+        elements_text_box(canvas, 0, 12, 128, 52,
             AlignLeft,
             AlignTop,
             furi_string_get_cstr(model->generic->result_msg),

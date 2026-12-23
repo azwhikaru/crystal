@@ -35,7 +35,7 @@ void xremote_pause_set_draw(Canvas* canvas, XRemotePauseSetModel* model) {
     canvas_clear(canvas);
     canvas_set_color(canvas, ColorBlack);
     canvas_set_font(canvas, FontPrimary);
-    elements_draw_fitted_text(canvas, 64, 10, AlignCenter, AlignTop, 128, L10N(UiPauseDuration));
+    elements_draw_fitted_text(canvas, 64, 6, AlignCenter, AlignTop, 124, L10N(UiPauseDuration));
     canvas_set_font(canvas, FontSecondary);
     canvas_draw_icon(canvas, 59, 22, &I_ButtonUp_10x5);
     canvas_draw_icon(canvas, 59, 42, &I_ButtonDown_10x5);

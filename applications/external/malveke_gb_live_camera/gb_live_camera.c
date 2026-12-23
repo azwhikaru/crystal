@@ -13,10 +13,10 @@ static void gb_live_camera_view_draw_callback(Canvas* canvas, void* _model) {
     if(!model->initialized) {
         canvas_draw_icon(canvas, 76, 1, &I_gbcam_48x49);
         canvas_set_font(canvas, FontSecondary);
-        elements_draw_fitted_text(canvas, 5, 2, AlignLeft, AlignTop, 67, L10N(Waiting));
-        elements_draw_fitted_text(canvas, 5, 14, AlignLeft, AlignTop, 67, L10N(GameBoy));
-        elements_draw_fitted_text(canvas, 5, 26, AlignLeft, AlignTop, 67, L10N(Camera));
-        elements_draw_fitted_text(canvas, 5, 38, AlignLeft, AlignTop, 67, L10N(Cartridge));
+        elements_draw_fitted_text(canvas, 5, 1, AlignLeft, AlignTop, 67, L10N(Waiting));
+        elements_draw_fitted_text(canvas, 5, 13, AlignLeft, AlignTop, 67, L10N(GameBoy));
+        elements_draw_fitted_text(canvas, 5, 25, AlignLeft, AlignTop, 67, L10N(Camera));
+        elements_draw_fitted_text(canvas, 5, 37, AlignLeft, AlignTop, 67, L10N(Cartridge));
         elements_button_bounded(canvas, L10N(Ok), AlignCenter, 61);
     } else {
         for(size_t p = 0; p < FRAME_BUFFER_LENGTH; ++p) {

@@ -87,10 +87,10 @@ static void draw_menu(GameManager *manager, Canvas *canvas)
             canvas_set_font(canvas, FontPrimary);
             canvas_draw_str(canvas, 7, 16, player_context->username);
             canvas_set_font_custom(canvas, FONT_SIZE_SMALL);
-            canvas_draw_str(canvas, 7, 30, level);
-            canvas_draw_str(canvas, 7, 37, health);
-            canvas_draw_str(canvas, 7, 44, xp);
-            canvas_draw_str(canvas, 7, 51, strength);
+            canvas_draw_str(canvas, 7, 22, level);
+            canvas_draw_str(canvas, 7, 35, health);
+            canvas_draw_str(canvas, 7, 48, xp);
+            canvas_draw_str(canvas, 7, 61, strength);
 
             // draw a box around the selected option
             canvas_draw_frame(canvas, 80, 18, 36, 30);

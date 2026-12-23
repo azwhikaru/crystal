@@ -9,7 +9,7 @@ void subbrute_scene_save_success_on_enter(void* context) {
     // Setup view
     Popup* popup = instance->popup;
     popup_set_icon(popup, 36, 5, &I_DolphinDone_80x58);
-    popup_set_header_ref(popup, L10N_REF(UiSaved), 13, 22, AlignLeft, AlignBottom);
+    popup_set_header_ref(popup, L10N_REF(UiSaved), 8, 22, AlignLeft, AlignBottom);
     popup_set_timeout(popup, 1500);
     popup_set_context(popup, instance);
     popup_set_callback(popup, subbrute_popup_closed_callback);

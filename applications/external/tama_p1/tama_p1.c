@@ -340,14 +340,14 @@ static void draw_menu(Canvas* canvas) {
 
     canvas_set_font(canvas, FontCompact);
     canvas_draw_str_aligned(canvas, 64, 0, AlignCenter, AlignTop, L10N(AppName));
-    canvas_draw_line(canvas, 0, 12, 127, 12);
+    canvas_draw_line(canvas, 0, 14, 127, 14);
     draw_mini(canvas);
 
     canvas_draw_str_aligned(
-        canvas, 11, 13, AlignLeft, AlignTop, locale_resource_text(layouts[layout_mode]));
+        canvas, 11, 16, AlignLeft, AlignTop, locale_resource_text(layouts[layout_mode]));
     char value[32];
     snprintf(value, sizeof(value), L10N(Speed), (unsigned)speed);
-    canvas_draw_str_aligned(canvas, 11, 25, AlignLeft, AlignTop, value);
+    canvas_draw_str_aligned(canvas, 11, 28, AlignLeft, AlignTop, value);
 
     for(size_t i = 0; i < COUNT_OF(controls); i++) {
         const bool selected = menu_cursor == 2 && sub_menu_buttons == i;

@@ -52,11 +52,11 @@ static void send_view_draw_callback(Canvas* canvas, void* context) {
     SendViewModel* model = context;
     canvas_clear(canvas);
     canvas_set_color(canvas, ColorBlack);
-    elements_draw_fitted_text(canvas, 64, 0, AlignCenter, AlignTop, 128, L10N(UiSENDMODULE));
-    canvas_draw_line(canvas, 0, 10, 128, 10);
-    elements_draw_fitted_text(canvas, 64, 15, AlignCenter, AlignTop, 128, L10N(UiPressRightToSendIFTTT));
-    elements_draw_fitted_text(canvas, 64, 25, AlignCenter, AlignTop, 128, L10N(UiCommandOrPressAndHold));
-    elements_draw_fitted_text(canvas, 64, 35, AlignCenter, AlignTop, 128, L10N(UiBackToReturnToTheMenu));
+    elements_draw_fitted_text(canvas, 64, 0, AlignCenter, AlignTop, 124, L10N(UiSENDMODULE));
+    canvas_draw_line(canvas, 0, 14, 128, 14);
+    elements_draw_fitted_text(canvas, 64, 18, AlignCenter, AlignTop, 124, L10N(UiPressRightToSendIFTTT));
+    elements_draw_fitted_text(canvas, 64, 32, AlignCenter, AlignTop, 124, L10N(UiCommandOrPressAndHold));
+    elements_draw_fitted_text(canvas, 64, 46, AlignCenter, AlignTop, 124, L10N(UiBackToReturnToTheMenu));
 
     // Right
     if(model->right_pressed) {

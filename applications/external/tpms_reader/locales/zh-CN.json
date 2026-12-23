@@ -5,7 +5,7 @@
     "AppName": "TPMS 读取器",
     "UiAM": "上午",
     "UiAbout": "关于",
-    "UiBar": "%2.1f 条",
+    "UiBar": "%2.1fbar",
     "UiBatt": "电池: %s",
     "UiCommon": "标准音高",
     "UiConfig": "配置",
@@ -35,7 +35,7 @@
     "UiTPMSReader": "\u001b# \u001b! TPMS 读取器 \u001b!\n",
     "UiText": " -----",
     "UiToRelearn": "- > 重新学习",
-    "UiToUnlockPress": "解锁请按：",
+    "UiToUnlockPress": "解锁\n请按：",
     "UiType": "类型",
     "UiUnlocked": "已解锁",
     "UiVersion": "版本：%s\n"

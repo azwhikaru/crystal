@@ -27,6 +27,8 @@
     "BadUsbUSB": "USB",
     "BtPairingCode": "Pairing code\n%06lu",
     "BtQuit": "Quit",
+    "BtRadioStackUnsupportedApp": "Radio stack doesn't support this app",
+    "BtUnsupportedRadioStack": "Unsupported radio stack",
     "BtVerifyCode": "Verify code\n%06lu",
     "ClockSettingsSnooze": "Snooze",
     "Common0": "0",

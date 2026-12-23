@@ -281,7 +281,7 @@ static void extra_config(Ctx* ctx) {
         switch(payload->mode) {
         case PayloadModeRandom:
         default:
-            model_name = "Random";
+            model_name = L10N(UiRandom);
             value_index = 0;
             break;
         case PayloadModeValue:
@@ -299,7 +299,7 @@ static void extra_config(Ctx* ctx) {
             }
             break;
         case PayloadModeBruteforce:
-            model_name = "Bruteforce";
+            model_name = L10N(UiBruteforce);
             value_index = buds_models_count + 1;
             break;
         }
@@ -317,7 +317,7 @@ static void extra_config(Ctx* ctx) {
         switch(payload->mode) {
         case PayloadModeRandom:
         default:
-            model_name = "Random";
+            model_name = L10N(UiRandom);
             value_index = 0;
             break;
         case PayloadModeValue:
@@ -335,7 +335,7 @@ static void extra_config(Ctx* ctx) {
             }
             break;
         case PayloadModeBruteforce:
-            model_name = "Bruteforce";
+            model_name = L10N(UiBruteforce);
             value_index = watch_models_count + 1;
             break;
         }

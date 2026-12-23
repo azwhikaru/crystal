@@ -161,16 +161,16 @@ static void cbDraw(Canvas* const canvas, void* ctx) {
         canvas_set_font(canvas, FontSecondary);
 
         show(canvas, 0, 0, &img_key_U, SHOW_SET_BLK);
-        elements_draw_fitted_text(canvas, 11, 0, AlignLeft, AlignTop, 117, L10N(UiInitialisePerhipheral));
+        elements_draw_fitted_text(canvas, 12, 0, AlignLeft, AlignTop, 114, L10N(UiInitialisePerhipheral));
 
-        show(canvas, 0, 11, &img_key_OK, SHOW_SET_BLK);
-        elements_draw_fitted_text(canvas, 11, 11, AlignLeft, AlignTop, 117, L10N(UiReadValuesSeeLog));
+        show(canvas, 0, 15, &img_key_OK, SHOW_SET_BLK);
+        elements_draw_fitted_text(canvas, 12, 14, AlignLeft, AlignTop, 114, L10N(UiReadValuesSeeLog));
 
-        show(canvas, 0, 23, &img_key_D, SHOW_SET_BLK);
-        elements_draw_fitted_text(canvas, 11, 22, AlignLeft, AlignTop, 117, L10N(UiRestartScanner));
+        show(canvas, 0, 29, &img_key_D, SHOW_SET_BLK);
+        elements_draw_fitted_text(canvas, 12, 28, AlignLeft, AlignTop, 114, L10N(UiRestartScanner));
 
-        show(canvas, 0, 33, &img_key_Back, SHOW_SET_BLK);
-        elements_draw_fitted_text(canvas, 11, 33, AlignLeft, AlignTop, 117, L10N(UiExit));
+        show(canvas, 0, 43, &img_key_Back, SHOW_SET_BLK);
+        elements_draw_fitted_text(canvas, 12, 42, AlignLeft, AlignTop, 114, L10N(UiExit));
 
         break;
 

@@ -442,7 +442,7 @@ static void bt_change_profile(Bt* bt, BtMessage* message) {
         }
 
     } else {
-        bt_show_warning(bt, "Radio stack doesn't support this app");
+        bt_show_warning(bt, L10N(BtRadioStackUnsupportedApp));
         if(message->result) {
             *message->result = false;
         }
@@ -467,7 +467,7 @@ static void bt_apply_settings(Bt* bt) {
 
 static void bt_load_keys(Bt* bt) {
     if(!furi_hal_bt_is_gatt_gap_supported()) {
-        bt_show_warning(bt, "Unsupported radio stack");
+        bt_show_warning(bt, L10N(BtUnsupportedRadioStack));
         bt->status = BtStatusUnavailable;
         return;
 

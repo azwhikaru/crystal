@@ -19,14 +19,14 @@ static void view_draw_callback(Canvas* canvas, void* _model) {
 
     if(model->connected) {
         canvas_set_font(canvas, FontPrimary);
-        elements_draw_fitted_text(canvas, 2, 11, AlignLeft, AlignBottom, 126, L10N(UiSSID));
+        elements_draw_fitted_text(canvas, 2, 11, AlignLeft, AlignBottom, 124, L10N(UiSSID));
         canvas_set_font(canvas, FontSecondary);
         elements_draw_fitted_text(
-            canvas, 2, 20, AlignLeft, AlignBottom, 126, L10N(UiMALVEKEFlipperGBCam));
+            canvas, 2, 24, AlignLeft, AlignBottom, 124, L10N(UiMALVEKEFlipperGBCam));
         canvas_set_font(canvas, FontPrimary);
-        elements_draw_fitted_text(canvas, 2, 30, AlignLeft, AlignBottom, 126, L10N(UiPassword));
+        elements_draw_fitted_text(canvas, 2, 37, AlignLeft, AlignBottom, 124, L10N(UiPassword));
         canvas_set_font(canvas, FontSecondary);
-        canvas_draw_str(canvas, 2, 40, L10N_VERBATIM("12345678"));
+        canvas_draw_str(canvas, 2, 50, L10N_VERBATIM("12345678"));
 
         canvas_set_font(canvas, FontPrimary);
         elements_draw_fitted_text(canvas, 2, 50, AlignLeft, AlignBottom, 126, L10N(UiHost));

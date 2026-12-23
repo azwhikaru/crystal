@@ -89,7 +89,7 @@ void Keyboard::draw(Canvas *canvas, const char *title, const char *current_text)
     }
 
     // Draw the visible portion of the text
-    canvas_draw_str(canvas, text_start_x, 8, display_text);
+    canvas_draw_str(canvas, text_start_x, 10, display_text);
 
     // Draw blinking text cursor
     uint32_t tick = furi_get_tick();
@@ -212,7 +212,7 @@ void Keyboard::draw(Canvas *canvas, const char *title, const char *current_text)
 
     // Draw title at the bottom
     canvas_set_font_custom(canvas, FONT_SIZE_SMALL);
-    canvas_draw_str(canvas, 50, 64, title);
+    canvas_draw_str(canvas, 50, 62, title);
 }
 
 char Keyboard::getCurrentChar(bool long_press)

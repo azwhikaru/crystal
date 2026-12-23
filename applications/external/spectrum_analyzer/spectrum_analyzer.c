@@ -148,7 +148,7 @@ static void spectrum_analyzer_render_callback(Canvas* const canvas, void* ctx) {
         // Current mode label
         char tmp_str[48];
         snprintf(tmp_str, sizeof(tmp_str), L10N(UiMode), temp_mode_str);
-        canvas_draw_str_aligned(canvas, 127, 4, AlignRight, AlignTop, tmp_str);
+        canvas_draw_str_aligned(canvas, 127, 13, AlignRight, AlignTop, tmp_str);
     }
 
     if(model->modulation_change) {
@@ -165,7 +165,7 @@ static void spectrum_analyzer_render_callback(Canvas* const canvas, void* ctx) {
         // Current modulation label
         char tmp_str[48];
         snprintf(tmp_str, sizeof(tmp_str), L10N(UiModulation), temp_mod_str);
-        canvas_draw_str_aligned(canvas, 127, 4, AlignRight, AlignTop, tmp_str);
+        canvas_draw_str_aligned(canvas, 127, 13, AlignRight, AlignTop, tmp_str);
     }
 
     // Draw cross and label

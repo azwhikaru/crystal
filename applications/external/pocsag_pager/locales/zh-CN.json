@@ -22,7 +22,7 @@
     "UiScanning": "扫描中…",
     "UiSupportedProtocolsPOCSAG512POCSAG1200POCSAG": "辅助协议:\nPOCSAG 512\nPOCSAG 1200\nPOCSAG 24\n",
     "UiText": " -----",
-    "UiToUnlockPress": "解锁请按：",
+    "UiToUnlockPress": "解锁\n请按：",
     "UiUnlocked": "已解锁",
     "UiVersion": "版本：%s\n"
   }

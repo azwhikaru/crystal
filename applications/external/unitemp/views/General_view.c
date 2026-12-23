@@ -252,7 +252,7 @@ static void _draw_view_noSensors(Canvas* canvas) {
     canvas_draw_rframe(canvas, 0, 0, 128, 63, 7);
     canvas_draw_rframe(canvas, 0, 0, 128, 64, 7);
     canvas_set_font(canvas, FontPrimary);
-    elements_draw_fitted_text(canvas, 63, 10, AlignCenter, AlignCenter, 126, L10N(UiNoSensorsFound));
+    elements_draw_fitted_text(canvas, 63, 9, AlignCenter, AlignCenter, 122, L10N(UiNoSensorsFound));
     canvas_set_font(canvas, FontSecondary);
     const uint8_t x = 65, y = 31;
     canvas_draw_rframe(canvas, x - 4, y - 11, 54, 37, 3);
@@ -330,10 +330,10 @@ static void _draw_carousel_values(Canvas* canvas) {
                 ((OneWireSensor*)unitemp_sensor_getActive(generalview_sensor_index)->instance)
                     ->bus->gpio->num);
         }
-        if(unitemp_sensor_getActive(generalview_sensor_index)->type->interface == &I2C) {
+        else if(unitemp_sensor_getActive(generalview_sensor_index)->type->interface == &I2C) {
             snprintf(app->buff, BUFF_SIZE, "%s", L10N(UiWaitingForModuleOnI2CPins));
         }
-        if(unitemp_sensor_getActive(generalview_sensor_index)->type->interface == &SPI) {
+        else if(unitemp_sensor_getActive(generalview_sensor_index)->type->interface == &SPI) {
             snprintf(app->buff, BUFF_SIZE, "%s", L10N(UiWaitingForModuleOnSPIPins));
         }
         canvas_draw_str_aligned(canvas, 64, 19, AlignCenter, AlignCenter, app->buff);
@@ -453,9 +453,7 @@ static void _draw_carousel_info(Canvas* canvas) {
             35,
             ((SingleWireSensor*)unitemp_sensor_getActive(generalview_sensor_index)->instance)
                 ->gpio->name);
-    }
-
-    if(unitemp_sensor_getActive(generalview_sensor_index)->type->interface == &SPI) {
+    } else if(unitemp_sensor_getActive(generalview_sensor_index)->type->interface == &SPI) {
         canvas_set_font(canvas, FontPrimary);
         elements_draw_fitted_text(canvas, 10, 35, AlignLeft, AlignBottom, 48, L10N(UiMISOPin));
         elements_draw_fitted_text(canvas, 10, 46, AlignLeft, AlignBottom, 35, L10N(UiCSPin));
@@ -472,9 +470,7 @@ static void _draw_carousel_info(Canvas* canvas) {
             ((SPISensor*)unitemp_sensor_getActive(generalview_sensor_index)->instance)
                 ->CS_pin->name);
         canvas_draw_str(canvas, 54, 58, unitemp_gpio_getFromInt(5)->name);
-    }
-
-    if(unitemp_sensor_getActive(generalview_sensor_index)->type->interface == &I2C) {
+    } else if(unitemp_sensor_getActive(generalview_sensor_index)->type->interface == &I2C) {
         canvas_set_font(canvas, FontPrimary);
         elements_draw_fitted_text(canvas, 10, 35, AlignLeft, AlignBottom, 45, L10N(UiI2CAddr));
         elements_draw_fitted_text(canvas, 10, 46, AlignLeft, AlignBottom, 42, L10N(UiSDAPin));

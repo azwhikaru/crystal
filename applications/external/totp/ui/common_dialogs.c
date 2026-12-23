@@ -14,9 +14,9 @@ static DialogMessageButton totp_dialogs_common(PluginState* plugin_state, const 
 }
 
 DialogMessageButton totp_dialogs_config_loading_error(PluginState* plugin_state) {
-    return totp_dialogs_common(plugin_state, "An error has occurred\nduring loading config file");
+    return totp_dialogs_common(plugin_state, L10N(UiErrLoadingConfig));
 }
 
 DialogMessageButton totp_dialogs_config_updating_error(PluginState* plugin_state) {
-    return totp_dialogs_common(plugin_state, "An error has occurred\nduring updating config file");
+    return totp_dialogs_common(plugin_state, L10N(UiErrUpdatingConfig));
 }

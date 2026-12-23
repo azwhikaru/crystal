@@ -80,20 +80,22 @@ static void render_callback(Canvas* canvas, void* _ctx) {
     FuriString* line = furi_string_alloc_set_str(my_name ? my_name : L10N(CommonUnknown));
     elements_scrollable_text_line(canvas, 59, 10, 63, line, ELEMENTS_TEXT_SCROLL_AUTO, false);
     furi_string_set_str(line, mood_str);
-    elements_scrollable_text_line(canvas, 59, 22, 61, line, ELEMENTS_TEXT_SCROLL_AUTO, false);
+    elements_scrollable_text_line(canvas, 59, 21, 61, line, ELEMENTS_TEXT_SCROLL_AUTO, false);
     canvas_set_color(canvas, ColorWhite);
     canvas_draw_box(canvas, 99, 27, 21, 9);
     canvas_set_color(canvas, ColorBlack);
     furi_string_printf(line, L10N(DolphinPassportLevelHu), stats->level);
-    elements_scrollable_text_line(canvas, 59, 34, 60, line, ELEMENTS_TEXT_SCROLL_AUTO, false);
+    elements_scrollable_text_line(canvas, 59, 32, 60, line, ELEMENTS_TEXT_SCROLL_AUTO, false);
 
-    canvas_set_font(canvas, FontBatteryPercent);
     if(stats->level == DOLPHIN_LEVEL_COUNT + 1) {
+        canvas_set_font(canvas, FontCompact);
         furi_string_set_str(line, L10N(DolphinPassportMaxLevel));
+        elements_scrollable_text_line(canvas, 59, 44, 63, line, ELEMENTS_TEXT_SCROLL_AUTO, false);
     } else {
+        canvas_set_font(canvas, FontBatteryPercent);
         furi_string_printf(line, "%lu/%lu", xp_have, xp_target);
+        elements_scrollable_text_line(canvas, 59, 43, 63, line, ELEMENTS_TEXT_SCROLL_AUTO, false);
     }
-    elements_scrollable_text_line(canvas, 59, 43, 63, line, ELEMENTS_TEXT_SCROLL_AUTO, false);
     furi_string_free(line);
 
     canvas_set_color(canvas, ColorWhite);

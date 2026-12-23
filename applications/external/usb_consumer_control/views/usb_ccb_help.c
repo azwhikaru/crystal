@@ -22,12 +22,10 @@ static void usb_ccb_help_draw_callback(Canvas* canvas, void* context) {
     furi_assert(context);
 
     canvas_set_font(canvas, FontSecondary);
-    elements_draw_fitted_text(canvas, 0, MAX(8, (int32_t)canvas_current_font_ascent(canvas)), AlignLeft, AlignBottom, 128, L10N(UiExitToMenuHoldBack));
-    elements_draw_fitted_text(canvas, 0, 18, AlignLeft, AlignBottom, 128, L10N(UiAdjustDelayBetweenKeys));
-    elements_draw_fitted_text(canvas, 0, 26, AlignLeft, AlignBottom, 128, L10N(UiPushUpOrDown));
-    elements_draw_fitted_text(canvas, 0, 36, AlignLeft, AlignBottom, 128, L10N(UiCycleBetweenKeys));
-    elements_draw_fitted_text(canvas, 0, 44, AlignLeft, AlignBottom, 128, L10N(UiPushHoldLeftOrRight));
-    elements_draw_fitted_text(canvas, 0, 54, AlignLeft, AlignBottom, 128, L10N(UiToggleSendingKeysPushOk));
+    elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiExitToMenuHoldBack));
+    elements_draw_fitted_text(canvas, 0, 23, AlignLeft, AlignBottom, 128, L10N(UiPushUpOrDown));
+    elements_draw_fitted_text(canvas, 0, 36, AlignLeft, AlignBottom, 128, L10N(UiPushHoldLeftOrRight));
+    elements_draw_fitted_text(canvas, 0, 49, AlignLeft, AlignBottom, 128, L10N(UiToggleSendingKeysPushOk));
     elements_draw_fitted_text(canvas, 0, 62, AlignLeft, AlignBottom, 128, L10N(UiSendOneKeyDoubleClickOk));
 }
 

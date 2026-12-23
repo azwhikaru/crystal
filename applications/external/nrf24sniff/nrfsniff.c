@@ -116,10 +116,10 @@ static void render_callback(Canvas* const canvas, void* ctx) {
     snprintf(
         sniffed_address, sizeof(sniffed_address), sniffed_address_fmt, top_address, (int)rate);
     elements_draw_fitted_text(canvas, 10, 10, AlignLeft, AlignBottom, 108, rate_text);
-    elements_draw_fitted_text(canvas, 10, 20, AlignLeft, AlignBottom, 108, sample_text);
-    elements_draw_fitted_text(canvas, 10, 30, AlignLeft, AlignBottom, 108, channel_text);
+    elements_draw_fitted_text(canvas, 10, 22, AlignLeft, AlignBottom, 108, sample_text);
+    elements_draw_fitted_text(canvas, 10, 35, AlignLeft, AlignBottom, 108, channel_text);
     //canvas_draw_str_aligned(canvas, 10, 30, AlignLeft, AlignBottom, preamble_text);
-    elements_draw_fitted_text(canvas, 10, 40, AlignLeft, AlignBottom, 108, sniff_text);
+    elements_draw_fitted_text(canvas, 10, 48, AlignLeft, AlignBottom, 108, sniff_text);
     canvas_draw_str_aligned(canvas, 30, 50, AlignLeft, AlignBottom, addresses_header_text);
     canvas_draw_str_aligned(canvas, 30, 60, AlignLeft, AlignBottom, sniffed_address);
 

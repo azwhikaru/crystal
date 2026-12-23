@@ -73,8 +73,7 @@ void view_about_alloc(UHFReaderApp* App) {
         "%s", L10N(UiTheKillMenuHasTheFollowingOptions));
     
     //Adding the widget to the view dispatcher 
-    widget_add_text_scroll_element(
-        App->WidgetAbout, 0, 16, 128, 50, furi_string_get_cstr(TmpString));
+    widget_add_text_scroll_element(App->WidgetAbout, 0, 16, 128, 48, furi_string_get_cstr(TmpString));
     furi_string_free(TmpString);
     view_set_previous_callback(
         widget_get_view(App->WidgetAbout), uhf_reader_navigation_about_submenu_callback);

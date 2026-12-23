@@ -60,7 +60,7 @@ void nfc_apdu_runner_scene_running_on_enter(void* context) {
     // 确保文件路径有效
     if(furi_string_empty(app->file_path)) {
         FURI_LOG_E("APDU_DEBUG", "文件路径为空");
-        show_error_popup(app, "Invalid file path");
+        show_error_popup(app, L10N(UiInvalidFilePath));
         return;
     }
     FURI_LOG_I("APDU_DEBUG", "文件路径: %s", furi_string_get_cstr(app->file_path));
@@ -79,7 +79,7 @@ void nfc_apdu_runner_scene_running_on_enter(void* context) {
 
     if(app->script == NULL) {
         FURI_LOG_E("APDU_DEBUG", "解析脚本文件失败");
-        show_error_popup(app, "Failed to parse script file");
+        show_error_popup(app, L10N(UiFailedParseScript));
         return;
     }
     FURI_LOG_I("APDU_DEBUG", "脚本解析成功, 卡类型: %d", app->script->card_type);
@@ -87,7 +87,7 @@ void nfc_apdu_runner_scene_running_on_enter(void* context) {
     // 检查卡类型是否支持
     if(app->script->card_type == CardTypeUnknown) {
         FURI_LOG_E("APDU_DEBUG", "不支持的卡类型");
-        show_error_popup(app, "Unsupported card type");
+        show_error_popup(app, L10N(UiUnsupportedCardType));
         return;
     }
     FURI_LOG_I("APDU_DEBUG", "卡类型支持");
@@ -137,7 +137,7 @@ bool nfc_apdu_runner_scene_running_on_event(void* context, SceneManagerEvent eve
                 show_error_popup(app, error_message);
             } else {
                 show_error_popup(
-                    app, "Failed to detect card or run APDU commands\nCheck the log for details");
+                    app, L10N(UiFailedDetectOrApdu));
             }
 
             consumed = true;
@@ -155,7 +155,7 @@ bool nfc_apdu_runner_scene_running_on_event(void* context, SceneManagerEvent eve
             const char* error_message = nfc_worker_get_error_message(app->worker);
             if(!error_message) {
                 // 只有在没有错误信息的情况下才显示用户取消的消息
-                show_error_popup(app, "Operation cancelled by user");
+                show_error_popup(app, L10N(UiCancelledByUser));
             }
 
             consumed = true;

@@ -83,7 +83,7 @@ void Keyboard::draw(Canvas *canvas, const char *title, const char *current_text)
     }
 
     // Draw the visible portion of the text
-    canvas_draw_str(canvas, text_start_x, 8, display_text);
+    canvas_draw_str(canvas, text_start_x, 10, display_text);
 
     // Draw compact 3x10 virtual keyboard
     for (int row = 0; row < KEYBOARD_ROWS; row++)
@@ -188,7 +188,7 @@ void Keyboard::draw(Canvas *canvas, const char *title, const char *current_text)
 
     // Draw title at the bottom
     canvas_set_font_custom(canvas, FONT_SIZE_SMALL);
-    canvas_draw_str(canvas, 50, 64, title);
+    canvas_draw_str(canvas, 50, 62, title);
 }
 
 const char (*Keyboard::getCurrentKeyboard())[11]

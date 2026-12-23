@@ -50,10 +50,10 @@ void xremote_transmit_draw_ir(Canvas* canvas, XRemoteTransmitModel* model) {
     canvas_set_color(canvas, ColorBlack);
     canvas_draw_icon(canvas, 0, 0, &I_ir_transmit_128x64);
     canvas_set_font(canvas, FontPrimary);
-    elements_draw_fitted_text(canvas, 74, 5, AlignLeft, AlignTop, 54, L10N(UiSending));
+    elements_draw_fitted_text(canvas, 74, 3, AlignLeft, AlignTop, 52, L10N(UiSending));
     canvas_set_font(canvas, FontSecondary);
-    elements_draw_fitted_text(canvas, 74, 15, AlignLeft, AlignTop, 54, L10N(UiInfrared));
-    canvas_draw_str_aligned(canvas, 74, 25, AlignLeft, AlignTop, model->name);
+    elements_draw_fitted_text(canvas, 74, 16, AlignLeft, AlignTop, 52, L10N(UiInfrared));
+    canvas_draw_str_aligned(canvas, 74, 29, AlignLeft, AlignTop, model->name);
 
     if(model->time == 0) {
         canvas_draw_icon(canvas, 36, 2, &I_ir_ani_1_32x22);
@@ -70,10 +70,10 @@ void xremote_transmit_draw_pause(Canvas* canvas, XRemoteTransmitModel* model) {
     canvas_set_color(canvas, ColorBlack);
     canvas_draw_icon(canvas, 0, 0, &I_pause_128x64);
     canvas_set_font(canvas, FontPrimary);
-    elements_draw_fitted_text(canvas, 74, 5, AlignLeft, AlignTop, 54, L10N(UiWaiting));
+    elements_draw_fitted_text(canvas, 74, 3, AlignLeft, AlignTop, 52, L10N(UiWaiting));
     canvas_set_font(canvas, FontSecondary);
-    elements_draw_fitted_text(canvas, 74, 15, AlignLeft, AlignTop, 54, L10N(UiSequence));
-    canvas_draw_str_aligned(canvas, 74, 25, AlignLeft, AlignTop, model->name);
+    elements_draw_fitted_text(canvas, 74, 16, AlignLeft, AlignTop, 52, L10N(UiSequence));
+    canvas_draw_str_aligned(canvas, 74, 29, AlignLeft, AlignTop, model->name);
 
     if(model->time == 0) {
         canvas_draw_icon(canvas, 9, 28, &I_pause_ani_1_22x23);
@@ -90,10 +90,10 @@ void xremote_transmit_draw_subghz(Canvas* canvas, XRemoteTransmitModel* model) {
     canvas_set_color(canvas, ColorBlack);
     canvas_draw_icon(canvas, 0, 0, &I_sg_transmit_128x64);
     canvas_set_font(canvas, FontPrimary);
-    elements_draw_fitted_text(canvas, 74, 5, AlignLeft, AlignTop, 54, L10N(UiSending));
+    elements_draw_fitted_text(canvas, 74, 3, AlignLeft, AlignTop, 52, L10N(UiSending));
     canvas_set_font(canvas, FontSecondary);
-    elements_draw_fitted_text(canvas, 74, 15, AlignLeft, AlignTop, 54, L10N(UiSubGhz));
-    canvas_draw_str_aligned(canvas, 74, 25, AlignLeft, AlignTop, model->name);
+    elements_draw_fitted_text(canvas, 74, 16, AlignLeft, AlignTop, 52, L10N(UiSubGhz));
+    canvas_draw_str_aligned(canvas, 74, 29, AlignLeft, AlignTop, model->name);
 
     if(model->time == 0) {
         canvas_draw_icon(canvas, 15, 1, &I_sg_ani_1_19x13);

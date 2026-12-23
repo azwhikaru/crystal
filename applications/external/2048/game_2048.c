@@ -171,7 +171,7 @@ static void draw_callback(Canvas* const canvas, void* ctx) {
         canvas_draw_rbox(canvas, 12, 8, 104, 48, 4);
 
         canvas_set_color(canvas, ColorBlack);
-        canvas_draw_line(canvas, 12, 24, 115, 24);
+        canvas_draw_line(canvas, 12, 25, 115, 25);
         canvas_draw_rframe(canvas, 12, 8, 104, 48, 4);
 
         canvas_set_font(canvas, FontPrimary);

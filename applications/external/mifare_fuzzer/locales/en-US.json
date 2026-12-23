@@ -9,16 +9,18 @@
     "UiClassic4k": "Classic 4k",
     "UiFromFile": "From file",
     "UiLoadUIDsFromFile": "Load UIDs from file",
+    "UiLoadUidsFromFile": "Load Uids From File",
     "UiMifareFuzzerAttack": "Mifare Fuzzer (attack)",
     "UiMifareFuzzerCard": "Mifare Fuzzer (card)",
     "UiMifareFuzzerEmulator": "Mifare Fuzzer (emulator)",
-    "UiRandomValues": "Random Values",
+    "UiRandomValues": "Random values",
     "UiStart": "Start",
     "UiStop": "Stop",
     "UiT": "t:",
     "UiT1": "t-1",
     "UiT1_8b17e4cd": "t+1",
-    "UiTestValues": "Test Values",
-    "UiUltralight": "Ultralight"
+    "UiTestValues": "Test values",
+    "UiUltralight": "Ultralight",
+    "UiUnsupportedCard": "Unsupported Card!"
   }
 }

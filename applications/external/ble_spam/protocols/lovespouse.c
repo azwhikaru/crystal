@@ -169,7 +169,7 @@ static void extra_config(Ctx* ctx) {
     switch(payload->mode) {
     case PayloadModeRandom:
     default:
-        mode_name = "Random";
+        mode_name = L10N(UiRandom);
         value_index = 0;
         break;
     case PayloadModeValue:
@@ -187,7 +187,7 @@ static void extra_config(Ctx* ctx) {
         }
         break;
     case PayloadModeBruteforce:
-        mode_name = "Bruteforce";
+        mode_name = L10N(UiBruteforce);
         value_index = modes[cfg->state].count + 1;
         break;
     }

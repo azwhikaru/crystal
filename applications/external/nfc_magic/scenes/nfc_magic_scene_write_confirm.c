@@ -17,7 +17,7 @@ void nfc_magic_scene_write_confirm_on_enter(void* context) {
     Widget* widget = instance->widget;
 
     widget_add_string_element_ref(widget, 3, 0, AlignLeft, AlignTop, FontPrimary, L10N_REF(UiRiskyOperation));
-    widget_add_text_box_element_ref(widget, 0, 13, 128, 54, AlignLeft, AlignTop, L10N_REF(UiWritingToThisCardWillChangeManufacturer), true);
+    widget_add_text_box_element_ref(widget, 0, 13, 128, 51, AlignLeft, AlignTop, L10N_REF(UiWritingToThisCardWillChangeManufacturer), true);
     widget_add_button_element_ref(widget, GuiButtonTypeCenter, L10N_REF(UiContinue), nfc_magic_scene_write_confirm_widget_callback, instance);
     widget_add_button_element_ref(widget, GuiButtonTypeLeft, L10N_REF(UiBack), nfc_magic_scene_write_confirm_widget_callback, instance);
 

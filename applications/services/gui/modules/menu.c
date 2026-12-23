@@ -366,7 +366,7 @@ static void menu_draw_callback(Canvas* canvas, void* _model) {
             canvas_set_font(canvas, FontCompact);
             char clk[20];
             snprintf(clk, sizeof(clk), "%02u:%02u", hour, min);
-            canvas_draw_str(canvas, 5, 34, clk);
+            canvas_draw_str(canvas, 5, 30, clk);
 
             bool ext5v = furi_hal_power_is_otg_enabled();
             uint8_t battery_percent = furi_hal_power_get_pct();

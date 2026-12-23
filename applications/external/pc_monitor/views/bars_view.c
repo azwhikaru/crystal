@@ -6,7 +6,7 @@ void draw_bars_view(Canvas* canvas, void* ctx) {
 
     canvas_clear(canvas);
     canvas_set_color(canvas, ColorBlack);
-    canvas_set_font(canvas, FontKeyboard);
+    canvas_set_font(canvas, FontCompact);
 
     uint8_t line = 0;
     uint8_t spacing = app->lines_count ? SCREEN_HEIGHT / app->lines_count : 0;

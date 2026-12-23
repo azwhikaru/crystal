@@ -9,7 +9,7 @@ void nfc_playlist_view_playlist_content_scene_on_enter(void* context) {
    Stream* stream = file_stream_alloc(storage);
 
    if(nfc_playlist->worker_info.settings->playlist_length == 0) {
-      widget_add_text_box_element_ref(nfc_playlist->views.widget, 4, 4, 128, 64, AlignCenter, AlignCenter, L10N_REF(UiPlaylistIsEmptyPressBack), true);
+      widget_add_text_box_element_ref(nfc_playlist->views.widget, 4, 4, 124, 60, AlignCenter, AlignCenter, L10N_REF(UiPlaylistIsEmptyPressBack), true);
    } else if(file_stream_open(
                 stream,
                 furi_string_get_cstr(nfc_playlist->worker_info.settings->playlist_path),

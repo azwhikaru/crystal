@@ -26,7 +26,7 @@ void Loading::animate()
     }
     drawSpinner();
     canvas_set_font_custom(canvas, FONT_SIZE_SMALL);
-    canvas_draw_str(canvas, 44, 5, currentText);
+    canvas_draw_str(canvas, 44, 10, currentText);
     timeElapsed = millis() - timeStart;
     spinnerPosition = (spinnerPosition + 10) % 360; // Rotate by 10 degrees each frame
 }

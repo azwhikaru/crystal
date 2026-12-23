@@ -102,7 +102,7 @@ void tpms_view_receiver_info_draw(Canvas* canvas, TPMSReceiverInfoModel* model) 
     // Pressure
     canvas_draw_icon(canvas, 46, 43, &I_Press_7x16);
     snprintf(buffer, sizeof(buffer), L10N(UiBar), (double)model->generic->pressure);
-    canvas_draw_str(canvas, 56, 55, buffer);
+    elements_draw_fitted_text(canvas, 55, 55, AlignLeft, AlignBottom, 34, buffer);
 
     if((int)model->generic->timestamp > 0 && model->curr_ts) {
         int ts_diff = (int)model->curr_ts - (int)model->generic->timestamp;

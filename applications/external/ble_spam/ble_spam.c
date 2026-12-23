@@ -280,24 +280,24 @@ enum {
 
 static void draw_callback(Canvas* canvas, void* _ctx) {
     State* state = *(State**)_ctx;
-    const char* back = L10N(UiBack);
-    const char* next = L10N(UiNext);
+    LocaleResource back = L10N_REF(UiBack);
+    LocaleResource next = L10N_REF(UiNext);
     if(state->index < 0) {
-        back = L10N(UiNext);
-        next = L10N(UiBack);
+        back = L10N_REF(UiNext);
+        next = L10N_REF(UiBack);
     }
     switch(state->index) {
     case PageStart - 1:
-        next = "Spam";
+        next = L10N_REF(UiSpam);
         break;
     case PageStart:
-        back = "Help";
+        back = L10N_REF(UiHelp);
         break;
     case PageEnd:
-        next = "About";
+        next = L10N_REF(UiAbout);
         break;
     case PageEnd + 1:
-        back = "Spam";
+        back = L10N_REF(UiSpam);
         break;
     }
 
@@ -308,92 +308,92 @@ static void draw_callback(Canvas* canvas, void* _ctx) {
 
     canvas_set_font(canvas, FontSecondary);
     const Icon* icon = protocol ? protocol->icon : &I_ble_spam;
-    canvas_draw_icon(canvas, 4 - (icon == &I_ble_spam), 3, icon);
-    elements_draw_fitted_text(canvas, 14, 12, AlignLeft, AlignBottom, 114, L10N(UiBLESpam));
+    canvas_draw_icon(canvas, 4 - (icon == &I_ble_spam), 1, icon);
+    elements_draw_fitted_text(canvas, 15, 10, AlignLeft, AlignBottom, 74, L10N(UiBLESpam));
 
     switch(state->index) {
     case PageHelpBruteforce:
-        canvas_set_font(canvas, FontBatteryPercent);
-        elements_draw_fitted_text(canvas, 124, 12, AlignRight, AlignBottom, 124, L10N(UiHelp));
+        canvas_set_font(canvas, FontSecondary);
+        elements_draw_fitted_text(canvas, 124, 10, AlignRight, AlignBottom, 32, L10N(UiHelp));
         elements_text_box(
             canvas,
             4,
-            16,
+            13,
             120,
-            48,
+            37,
             AlignLeft,
             AlignTop,
             L10N(UiBruteforceCyclesCodesToFindPopupsHold),
             true);
         break;
     case PageHelpApps:
-        canvas_set_font(canvas, FontBatteryPercent);
-        elements_draw_fitted_text(canvas, 124, 12, AlignRight, AlignBottom, 124, L10N(UiHelp));
+        canvas_set_font(canvas, FontSecondary);
+        elements_draw_fitted_text(canvas, 124, 10, AlignRight, AlignBottom, 32, L10N(UiHelp));
         elements_text_box(
             canvas,
             4,
-            16,
+            13,
             120,
-            48,
+            37,
             AlignLeft,
             AlignTop,
             L10N(UiSomeAppsInterfereWithTheAttacksStay),
             true);
         break;
     case PageHelpDelay:
-        canvas_set_font(canvas, FontBatteryPercent);
-        elements_draw_fitted_text(canvas, 124, 12, AlignRight, AlignBottom, 124, L10N(UiHelp));
+        canvas_set_font(canvas, FontSecondary);
+        elements_draw_fitted_text(canvas, 124, 10, AlignRight, AlignBottom, 32, L10N(UiHelp));
         elements_text_box(
             canvas,
             4,
-            16,
+            13,
             120,
-            48,
+            37,
             AlignLeft,
             AlignTop,
             L10N(UiDelayIsTimeBetweenAttackAttemptsTop),
             true);
         break;
     case PageHelpDistance:
-        canvas_set_font(canvas, FontBatteryPercent);
-        elements_draw_fitted_text(canvas, 124, 12, AlignRight, AlignBottom, 124, L10N(UiHelp));
+        canvas_set_font(canvas, FontSecondary);
+        elements_draw_fitted_text(canvas, 124, 10, AlignRight, AlignBottom, 32, L10N(UiHelp));
         elements_text_box(
             canvas,
             4,
-            16,
+            13,
             120,
-            48,
+            37,
             AlignLeft,
             AlignTop,
             L10N(UiDistanceVariesGreatlySomeAreLongRange),
             true);
         break;
     case PageHelpInfoConfig:
-        canvas_set_font(canvas, FontBatteryPercent);
-        elements_draw_fitted_text(canvas, 124, 12, AlignRight, AlignBottom, 124, L10N(UiHelp));
+        canvas_set_font(canvas, FontSecondary);
+        elements_draw_fitted_text(canvas, 124, 10, AlignRight, AlignBottom, 32, L10N(UiHelp));
         elements_text_box(
             canvas,
             4,
-            16,
+            13,
             120,
-            48,
+            37,
             AlignLeft,
             AlignTop,
             L10N(UiSeeMoreInfoAndChangeAttackOptions),
             true);
         break;
     case PageAboutCredits:
-        canvas_set_font(canvas, FontBatteryPercent);
-        elements_draw_fitted_text(canvas, 124, 12, AlignRight, AlignBottom, 124, L10N(UiCredits));
+        canvas_set_font(canvas, FontSecondary);
+        elements_draw_fitted_text(canvas, 124, 10, AlignRight, AlignBottom, 32, L10N(UiCredits));
         do {
             FuriString* localized_text =
                 furi_string_alloc_printf(L10N(UiAppSpamWillyJLMNTMAppleCrashECTO), FAP_VERSION);
             elements_text_box(
                 canvas,
                 4,
-                16,
-                122,
-                48,
+                13,
+                120,
+                37,
                 AlignLeft,
                 AlignTop,
                 furi_string_get_cstr(localized_text),
@@ -407,7 +407,7 @@ static void draw_callback(Canvas* canvas, void* _ctx) {
             // Forgive me Lord for I have sinned by handling state in draw
             toggle_adv(state);
         }
-        char str[32];
+        char str[48];
 
         canvas_set_font(canvas, FontBatteryPercent);
         if(payload->mode == PayloadModeBruteforce) {
@@ -420,27 +420,48 @@ static void draw_callback(Canvas* canvas, void* _ctx) {
         } else {
             snprintf(str, sizeof(str), L10N(UiMs), delays[state->delay]);
         }
-        canvas_draw_str_aligned(canvas, 116, 12, AlignRight, AlignBottom, str);
-        canvas_draw_icon(canvas, 119, 6, &I_SmallArrowUp_3x5);
-        canvas_draw_icon(canvas, 119, 10, &I_SmallArrowDown_3x5);
+        canvas_draw_str_aligned(canvas, 116, 10, AlignRight, AlignBottom, str);
+        canvas_draw_icon(canvas, 119, 1, &I_SmallArrowUp_3x5);
+        canvas_draw_icon(canvas, 119, 7, &I_SmallArrowDown_3x5);
 
-        canvas_set_font(canvas, FontBatteryPercent);
         if(payload->mode == PayloadModeBruteforce) {
-            elements_draw_fitted_text(
-                canvas, 64, 22, AlignCenter, AlignBottom, 128, L10N(UiBruteforce));
+            canvas_set_font(canvas, FontBatteryPercent);
             if(delays[state->delay] < 100) {
                 snprintf(str, sizeof(str), L10N(UiMs_0c51800d), delays[state->delay]);
             } else {
                 snprintf(str, sizeof(str), "%.1fs>", (double)delays[state->delay] / 1000);
             }
-            uint16_t w = canvas_string_width(canvas, str);
-            elements_slightly_rounded_box(canvas, 3, 14, 30, 10);
-            elements_slightly_rounded_box(canvas, 119 - w, 14, 6 + w, 10);
+            uint16_t rw = canvas_string_width(canvas, str);
+            uint16_t rpill_w = rw + 6;
+            uint16_t rpill_x = 125 - rpill_w;
+            elements_slightly_rounded_box(canvas, rpill_x, 13, rpill_w, 12);
             canvas_invert_color(canvas);
-            elements_draw_fitted_text(canvas, 5, 22, AlignLeft, AlignBottom, 123, L10N(UiSend));
-            canvas_draw_str_aligned(canvas, 122, 22, AlignRight, AlignBottom, str);
+            canvas_draw_str_aligned(canvas, rpill_x + rpill_w - 3, 22, AlignRight, AlignBottom, str);
             canvas_invert_color(canvas);
+
+            canvas_set_font(canvas, FontSecondary);
+            const char* send_label = L10N(UiSend);
+            uint16_t lw = canvas_string_width(canvas, send_label);
+            uint16_t lpill_w = lw + 6;
+            elements_slightly_rounded_box(canvas, 3, 13, lpill_w, 12);
+            canvas_invert_color(canvas);
+            elements_draw_fitted_text(canvas, 6, 22, AlignLeft, AlignBottom, lw, send_label);
+            canvas_invert_color(canvas);
+
+            int32_t mid_left = 3 + lpill_w + 3;
+            int32_t mid_w = (int32_t)rpill_x - 3 - mid_left;
+            if(mid_w > 6) {
+                elements_draw_fitted_text(
+                    canvas,
+                    mid_left + mid_w / 2,
+                    22,
+                    AlignCenter,
+                    AlignBottom,
+                    mid_w,
+                    L10N(UiBruteforce));
+            }
         } else {
+            canvas_set_font(canvas, FontSecondary);
             snprintf(
                 str,
                 sizeof(str),
@@ -448,16 +469,16 @@ static void draw_callback(Canvas* canvas, void* _ctx) {
                 state->index + 1,
                 ATTACKS_COUNT,
                 protocol ? protocol->get_name(payload) : L10N(UiEverythingAND));
-            canvas_draw_str(canvas, 4 - (state->index < 19 ? 1 : 0), 22, str);
+            elements_draw_fitted_text(canvas, 4, 22, AlignLeft, AlignBottom, 120, str);
         }
 
         canvas_set_font(canvas, FontPrimary);
         elements_draw_fitted_text(
-            canvas, 4, 33, AlignLeft, AlignBottom, 120, locale_resource_text(attack->title));
+            canvas, 4, 35, AlignLeft, AlignBottom, 120, locale_resource_text(attack->title));
 
         canvas_set_font(canvas, FontSecondary);
         elements_draw_fitted_text(
-            canvas, 4, 46, AlignLeft, AlignBottom, 120, locale_resource_text(attack->text));
+            canvas, 4, 47, AlignLeft, AlignBottom, 120, locale_resource_text(attack->text));
 
         elements_button_center(canvas, state->advertising ? L10N(UiStop) : L10N(UiStart));
         break;
@@ -465,16 +486,16 @@ static void draw_callback(Canvas* canvas, void* _ctx) {
     }
 
     if(state->index > PAGE_MIN) {
-        elements_button_left(canvas, back);
+        elements_button_left(canvas, locale_resource_text(back));
     }
     if(state->index < PAGE_MAX) {
-        elements_button_right(canvas, next);
+        elements_button_right(canvas, locale_resource_text(next));
     }
 
     if(state->lock_warning) {
         canvas_set_font(canvas, FontSecondary);
         elements_bold_rounded_frame(canvas, 14, 8, 99, 48);
-        elements_multiline_text(canvas, 65, 26, L10N(UiToUnlockPress));
+        elements_multiline_text_aligned(canvas, 65, 13, AlignLeft, AlignTop, L10N(UiToUnlockPress));
         canvas_draw_icon(canvas, 65, 42, &I_Pin_back_arrow_10x8);
         canvas_draw_icon(canvas, 80, 42, &I_Pin_back_arrow_10x8);
         canvas_draw_icon(canvas, 95, 42, &I_Pin_back_arrow_10x8);

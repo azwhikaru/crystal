@@ -217,16 +217,16 @@ void mifare_fuzzer_emulator_set_card(
             if(name == NULL) {
                 switch(mifare_card) {
                 case MifareCardClassic1k:
-                    model->mifare_card_dsc = "Classic 1k";
+                    model->mifare_card_dsc = L10N(UiClassic1k);
                     break;
                 case MifareCardClassic4k:
-                    model->mifare_card_dsc = "Classic 4k";
+                    model->mifare_card_dsc = L10N(UiClassic4k);
                     break;
                 case MifareCardUltralight:
-                    model->mifare_card_dsc = "Ultralight";
+                    model->mifare_card_dsc = L10N(UiUltralight);
                     break;
                 case MifareCardUnsupported:
-                    model->mifare_card_dsc = "Unsupported Card!";
+                    model->mifare_card_dsc = L10N(UiUnsupportedCard);
                     break;
                 }
             } else {
@@ -255,13 +255,13 @@ void mifare_fuzzer_emulator_set_attack(
             model->attack = mifare_attack;
             switch(mifare_attack) {
             case MifareFuzzerAttackTestValues:
-                model->attack_dsc = "Test values";
+                model->attack_dsc = L10N(UiTestValues);
                 break;
             case MifareFuzzerAttackRandomValues:
-                model->attack_dsc = "Random values";
+                model->attack_dsc = L10N(UiRandomValues);
                 break;
             case MifareFuzzerAttackLoadUidsFromFile:
-                model->attack_dsc = "Load Uids From File";
+                model->attack_dsc = L10N(UiLoadUidsFromFile);
                 break;
             }
         },

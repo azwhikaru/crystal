@@ -166,33 +166,24 @@ void gba_cartridge_scene_1_draw(Canvas* canvas, GameBoyCartridgeModel* model) {
         canvas, 128 / 2, 1, AlignCenter, AlignTop, 124, locale_resource_text(model->cart_title));
     // canvas_draw_str_aligned(canvas, 128 / 2, 1, AlignCenter, AlignTop, "Prueba"); //  title
     canvas_set_font(canvas, FontSecondary);
-    elements_draw_fitted_text(canvas, 2, 20, AlignLeft, AlignBottom, 60, L10N(UiGameCodeREV));
+    elements_draw_fitted_text(canvas, 2, 24, AlignLeft, AlignBottom, 60, L10N(UiGameCodeREV));
     canvas_set_font(canvas, FontPrimary);
-    // canvas_draw_str(canvas, 87, 20, "APSS-0");  //  serial
-    elements_draw_fitted_text(canvas, 126, 20, AlignRight, AlignBottom, 63, model->cart_serial);
+    elements_draw_fitted_text(canvas, 126, 24, AlignRight, AlignBottom, 62, model->cart_serial);
     canvas_set_font(canvas, FontSecondary);
-    elements_draw_fitted_text(canvas, 2, 30, AlignLeft, AlignBottom, 60, L10N(UiBootLogo));
+    elements_draw_fitted_text(canvas, 2, 36, AlignLeft, AlignBottom, 60, L10N(UiROMChecksum));
     canvas_set_font(canvas, FontPrimary);
     elements_draw_fitted_text(
-        canvas, 126, 30, AlignRight, AlignBottom, 63, locale_resource_text(model->cart_logo));
+        canvas, 126, 36, AlignRight, AlignBottom, 62, locale_resource_text(model->cart_checksum));
     canvas_set_font(canvas, FontSecondary);
-    elements_draw_fitted_text(canvas, 2, 40, AlignLeft, AlignBottom, 60, L10N(UiROMChecksum));
+    elements_draw_fitted_text(canvas, 2, 48, AlignLeft, AlignBottom, 60, L10N(UiROMSize));
     canvas_set_font(canvas, FontPrimary);
-    // canvas_draw_str(canvas, 87, 40, "0X04C7"); //  checksum
     elements_draw_fitted_text(
-        canvas, 126, 39, AlignRight, AlignBottom, 63, locale_resource_text(model->cart_checksum));
-    canvas_set_font(canvas, FontSecondary);
-    elements_draw_fitted_text(canvas, 2, 50, AlignLeft, AlignBottom, 60, L10N(UiROMSize));
-    canvas_set_font(canvas, FontPrimary);
-    // canvas_draw_str(canvas, 98, 49, "1 MiB"); //  ROMSize
-    elements_draw_fitted_text(
-        canvas, 126, 49, AlignRight, AlignBottom, 63, locale_resource_text(model->cart_ROMSize));
+        canvas, 126, 48, AlignRight, AlignBottom, 62, locale_resource_text(model->cart_ROMSize));
     canvas_set_font(canvas, FontSecondary);
     elements_draw_fitted_text(canvas, 2, 60, AlignLeft, AlignBottom, 60, L10N(UiSaveType));
     canvas_set_font(canvas, FontPrimary);
-    // canvas_draw_str(canvas, 63, 60, "SRAM 32KiB"); //  RAMSize
     elements_draw_fitted_text(
-        canvas, 126, 59, AlignRight, AlignBottom, 63, locale_resource_text(model->cart_RAMSize));
+        canvas, 126, 60, AlignRight, AlignBottom, 62, locale_resource_text(model->cart_RAMSize));
 }
 
 static void gba_cartridge_scene_1_model_init(GameBoyCartridgeModel* const model) {

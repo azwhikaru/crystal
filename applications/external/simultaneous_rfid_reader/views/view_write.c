@@ -454,10 +454,10 @@ void uhf_reader_view_write_draw_callback(Canvas* canvas, void* model) {
     canvas_set_font(canvas, FontPrimary);
     elements_draw_fitted_text(canvas, 4, 11, AlignLeft, AlignBottom, 124, L10N(UiWriteMenu));
     canvas_set_font(canvas, FontSecondary);
-    elements_draw_fitted_text(canvas, 0, 33, AlignLeft, AlignBottom, 49, L10N(UiWriteMode));
+    elements_draw_fitted_text(canvas, 0, 34, AlignLeft, AlignBottom, 49, L10N(UiWriteMode));
 
     //Displaying the current write mode selected
-    canvas_draw_str(canvas, 51, 33, furi_string_get_cstr(MyModel->WriteFunction));
+    canvas_draw_str(canvas, 51, 34, furi_string_get_cstr(MyModel->WriteFunction));
 
     //Display the CRC
     canvas_draw_str(canvas, 4, 22, L10N_VERBATIM("CRC:"));
@@ -469,8 +469,8 @@ void uhf_reader_view_write_draw_callback(Canvas* canvas, void* model) {
     canvas_draw_str(canvas, 90, 22, furi_string_get_cstr(MyModel->Pc));
 
     //Display the current write status
-    elements_draw_fitted_text(canvas, 0, 44, AlignLeft, AlignBottom, 63, L10N(UiWriteStatus));
-    canvas_draw_str(canvas, 65, 44, furi_string_get_cstr(MyModel->WriteStatus));
+    elements_draw_fitted_text(canvas, 0, 47, AlignLeft, AlignBottom, 63, L10N(UiWriteStatus));
+    canvas_draw_str(canvas, 65, 47, furi_string_get_cstr(MyModel->WriteStatus));
 
     //Display the write button
     if(!MyModel->IsWriting) {

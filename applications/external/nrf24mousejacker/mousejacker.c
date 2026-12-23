@@ -54,36 +54,37 @@ static void render_callback(Canvas* const canvas, void* ctx) {
     if(!plugin_state->addr_err && !plugin_state->ducky_err && !plugin_state->is_thread_running &&
        !plugin_state->is_ducky_running) {
         snprintf(target_text, sizeof(target_text), target_fmt_text, target_address_str);
-        canvas_draw_str_aligned(canvas, 7, 10, AlignLeft, AlignBottom, target_text);
-        elements_draw_fitted_text(canvas, 22, 20, AlignLeft, AlignBottom, 106, L10N(UiSelectAddress));
+        canvas_draw_str_aligned(canvas, 5, 11, AlignLeft, AlignBottom, target_text);
+        elements_draw_fitted_text(canvas, 22, 23, AlignLeft, AlignBottom, 102, L10N(UiSelectAddress));
         snprintf(
             index_text, sizeof(index_text), L10N(UiAddressIndex), addr_idx + 1, addrs_count);
-        canvas_draw_str_aligned(canvas, 10, 30, AlignLeft, AlignBottom, index_text);
-        elements_draw_fitted_text(canvas, 10, 40, AlignLeft, AlignBottom, 118, L10N(UiPressOkButtonTo));
-        elements_draw_fitted_text(canvas, 10, 50, AlignLeft, AlignBottom, 118, L10N(UiBrowseForDuckyScript));
+        canvas_draw_str_aligned(canvas, 5, 35, AlignLeft, AlignBottom, index_text);
+        elements_draw_fitted_text(canvas, 5, 47, AlignLeft, AlignBottom, 118, L10N(UiPressOkButtonTo));
         if(!plugin_state->is_nrf24_connected) {
-            elements_draw_fitted_text(canvas, 10, 60, AlignLeft, AlignBottom, 118, L10N(UiConnectNRF24ToGPIO));
+            elements_draw_fitted_text(canvas, 5, 59, AlignLeft, AlignBottom, 118, L10N(UiConnectNRF24ToGPIO));
+        } else {
+            elements_draw_fitted_text(canvas, 5, 59, AlignLeft, AlignBottom, 118, L10N(UiBrowseForDuckyScript));
         }
     } else if(plugin_state->addr_err) {
-        elements_draw_fitted_text(canvas, 10, 10, AlignLeft, AlignBottom, 118, L10N(UiErrorNoNrf24sniffFolder));
-        elements_draw_fitted_text(canvas, 10, 20, AlignLeft, AlignBottom, 118, L10N(UiOrAddressesTxtFile));
-        elements_draw_fitted_text(canvas, 10, 30, AlignLeft, AlignBottom, 118, L10N(UiLoadingErrorEmptyFile));
-        elements_draw_fitted_text(canvas, 7, 40, AlignLeft, AlignBottom, 121, L10N(UiRunNRF24SniffAppFirst));
+        elements_draw_fitted_text(canvas, 5, 13, AlignLeft, AlignBottom, 118, L10N(UiErrorNoNrf24sniffFolder));
+        elements_draw_fitted_text(canvas, 5, 27, AlignLeft, AlignBottom, 118, L10N(UiOrAddressesTxtFile));
+        elements_draw_fitted_text(canvas, 5, 41, AlignLeft, AlignBottom, 118, L10N(UiLoadingErrorEmptyFile));
+        elements_draw_fitted_text(canvas, 5, 55, AlignLeft, AlignBottom, 118, L10N(UiRunNRF24SniffAppFirst));
     } else if(plugin_state->ducky_err) {
-        elements_draw_fitted_text(canvas, 3, 10, AlignLeft, AlignBottom, 125, L10N(UiErrorNoMousejackerFolder));
-        elements_draw_fitted_text(canvas, 3, 20, AlignLeft, AlignBottom, 125, L10N(UiOrDuckyscriptFile));
-        elements_draw_fitted_text(canvas, 3, 30, AlignLeft, AlignBottom, 125, L10N(UiLoadingError));
+        elements_draw_fitted_text(canvas, 5, 15, AlignLeft, AlignBottom, 118, L10N(UiErrorNoMousejackerFolder));
+        elements_draw_fitted_text(canvas, 5, 31, AlignLeft, AlignBottom, 118, L10N(UiOrDuckyscriptFile));
+        elements_draw_fitted_text(canvas, 5, 47, AlignLeft, AlignBottom, 118, L10N(UiLoadingError));
     } else if(plugin_state->is_thread_running && !plugin_state->is_ducky_running) {
-        elements_draw_fitted_text(canvas, 3, 10, AlignLeft, AlignBottom, 125, L10N(UiLoading));
-        elements_draw_fitted_text(canvas, 3, 20, AlignLeft, AlignBottom, 125, L10N(UiPleaseWait));
+        elements_draw_fitted_text(canvas, 5, 20, AlignLeft, AlignBottom, 118, L10N(UiLoading));
+        elements_draw_fitted_text(canvas, 5, 38, AlignLeft, AlignBottom, 118, L10N(UiPleaseWait));
     } else if(plugin_state->is_thread_running && plugin_state->is_ducky_running) {
-        elements_draw_fitted_text(canvas, 3, 10, AlignLeft, AlignBottom, 125, L10N(UiRunningDuckyscript));
-        elements_draw_fitted_text(canvas, 3, 20, AlignLeft, AlignBottom, 125, L10N(UiPleaseWait));
-        elements_draw_fitted_text(canvas, 3, 30, AlignLeft, AlignBottom, 125, L10N(UiPressBackToExitIfItStuck));
+        elements_draw_fitted_text(canvas, 5, 15, AlignLeft, AlignBottom, 118, L10N(UiRunningDuckyscript));
+        elements_draw_fitted_text(canvas, 5, 31, AlignLeft, AlignBottom, 118, L10N(UiPleaseWait));
+        elements_draw_fitted_text(canvas, 5, 47, AlignLeft, AlignBottom, 118, L10N(UiPressBackToExitIfItStuck));
     } else {
-        elements_draw_fitted_text(canvas, 3, 10, AlignLeft, AlignBottom, 125, L10N(UiUnknownError));
-        elements_draw_fitted_text(canvas, 3, 20, AlignLeft, AlignBottom, 125, L10N(UiPressBack));
-        elements_draw_fitted_text(canvas, 3, 30, AlignLeft, AlignBottom, 125, L10N(UiToExit));
+        elements_draw_fitted_text(canvas, 5, 15, AlignLeft, AlignBottom, 118, L10N(UiUnknownError));
+        elements_draw_fitted_text(canvas, 5, 31, AlignLeft, AlignBottom, 118, L10N(UiPressBack));
+        elements_draw_fitted_text(canvas, 5, 47, AlignLeft, AlignBottom, 118, L10N(UiToExit));
     }
 
     furi_mutex_release(plugin_state->mutex);

@@ -72,9 +72,9 @@ void flipboard_view_flip_keyboard_draw(Canvas* canvas, void* model) {
             canvas_set_font(canvas, FontPrimary);
             elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiFXBMFileNotFound));
             canvas_set_font(canvas, FontSecondary);
-            elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiSaveFXBMFileOnSDCardAt));
-            elements_draw_fitted_text(canvas, 0, 40, AlignLeft, AlignBottom, 128, L10N(UiAppsDataFlipboard));
-            elements_draw_fitted_text(canvas, 0, 50, AlignLeft, AlignBottom, 128, L10N(UiBlinkyFxbm));
+            elements_draw_fitted_text(canvas, 0, 28, AlignLeft, AlignBottom, 128, L10N(UiSaveFXBMFileOnSDCardAt));
+            elements_draw_fitted_text(canvas, 0, 42, AlignLeft, AlignBottom, 128, L10N(UiAppsDataFlipboard));
+            elements_draw_fitted_text(canvas, 0, 56, AlignLeft, AlignBottom, 128, L10N(UiBlinkyFxbm));
         }
     } else if(fbm->render_model.source == FlipboardBlinkySourceText) {
         canvas_set_color(canvas, ColorBlack);

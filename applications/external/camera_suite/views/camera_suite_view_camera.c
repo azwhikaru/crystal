@@ -139,18 +139,18 @@ static void camera_suite_view_camera_draw(Canvas* canvas, void* model) {
 
         // Draw the pinout labels.
         canvas_draw_str(canvas, 91, 11, L10N_VERBATIM("VCC-3V"));
-        elements_draw_fitted_text(canvas, 91, 27, AlignLeft, AlignBottom, 37, L10N(UiU0RTX));
-        elements_draw_fitted_text(canvas, 91, 43, AlignLeft, AlignBottom, 37, L10N(UiU0TRX));
+        elements_draw_fitted_text(canvas, 91, 25, AlignLeft, AlignBottom, 37, L10N(UiU0RTX));
+        elements_draw_fitted_text(canvas, 91, 41, AlignLeft, AlignBottom, 37, L10N(UiU0TRX));
         canvas_draw_str(canvas, 2, 16, L10N_VERBATIM("GND"));
         elements_draw_fitted_text(canvas, 12, 25, AlignLeft, AlignBottom, 77, L10N(UiGND));
 
         // Draw the "Please Connect Module!" text.
-        elements_draw_fitted_text(canvas, 2, 40, AlignLeft, AlignBottom, 126, L10N(UiPlease));
+        elements_draw_fitted_text(canvas, 2, 37, AlignLeft, AlignBottom, 80, L10N(UiPlease));
         elements_draw_fitted_text(canvas, 2, 49, AlignLeft, AlignBottom, 43, L10N(UiConnect));
-        elements_draw_fitted_text(canvas, 2, 58, AlignLeft, AlignBottom, 48, L10N(UiModule));
+        elements_draw_fitted_text(canvas, 2, 61, AlignLeft, AlignBottom, 48, L10N(UiModule));
 
         // Draw the "Back" text and button logo.
-        elements_draw_fitted_text(canvas, 92, 57, AlignLeft, AlignBottom, 36, L10N(UiBack));
+        elements_draw_fitted_text(canvas, 88, 57, AlignLeft, AlignBottom, 24, L10N(UiBack));
         canvas_draw_line(canvas, 116, 49, 116, 53);
         canvas_draw_line(canvas, 115, 50, 115, 52);
         canvas_draw_dot(canvas, 114, 51);

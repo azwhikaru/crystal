@@ -141,6 +141,7 @@ static void bad_usb_draw_callback(Canvas* canvas, void* _model) {
         }
         uint32_t delay = model->state.delay_remain / 10;
         if(delay) {
+            canvas_set_font(canvas, FontSecondary);
             furi_string_printf(disp_str, L10N(BadUsbDelayLus2), delay);
             canvas_draw_str_aligned(
                 canvas, 4, 61, AlignLeft, AlignBottom, furi_string_get_cstr(disp_str));
@@ -161,6 +162,7 @@ static void bad_usb_draw_callback(Canvas* canvas, void* _model) {
             canvas_draw_icon(canvas, 4, 23, &I_EviWaiting2_18x21);
         }
         if(state != BadUsbStateWaitForBtn) {
+            canvas_set_font(canvas, FontSecondary);
             canvas_draw_str_aligned(canvas, 4, 61, AlignLeft, AlignBottom, L10N(CommonPaused));
         }
         furi_string_printf(disp_str, "%zu/%zu", model->state.line_cur, model->state.line_nb);

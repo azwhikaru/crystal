@@ -152,7 +152,7 @@ static void thanks(Canvas *canvas, void *context)
     canvas_set_font(canvas, FontPrimary);
     elements_draw_fitted_text(canvas, 35, MAX(8, (int32_t)canvas_current_font_ascent(canvas)), AlignLeft, AlignBottom, 93, L10N(UiSavingGame));
     canvas_set_font(canvas, FontSecondary);
-    elements_draw_fitted_text(canvas, 0, 50, AlignLeft, AlignBottom, 128, L10N(UiPleaseWaitWhileYour));
+    elements_draw_fitted_text(canvas, 0, 46, AlignLeft, AlignBottom, 128, L10N(UiPleaseWaitWhileYour));
     elements_draw_fitted_text(canvas, 0, 60, AlignLeft, AlignBottom, 128, L10N(UiGameIsSaved));
 }
 

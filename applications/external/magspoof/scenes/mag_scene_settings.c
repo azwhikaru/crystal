@@ -156,14 +156,14 @@ void mag_scene_settings_on_enter(void* context) {
     mag_state_load(&mag->state);
 
     mag_pin_variable_item_list_add(
-        mag, "Input pin:", mag->state.pin_input, mag_scene_settings_set_gpio_input);
+        mag, L10N(UiInputPinLabel), mag->state.pin_input, mag_scene_settings_set_gpio_input);
     mag_pin_variable_item_list_add(
-        mag, "Output pin:", mag->state.pin_output, mag_scene_settings_set_gpio_output);
+        mag, L10N(UiOutputPinLabel), mag->state.pin_output, mag_scene_settings_set_gpio_output);
     mag_pin_variable_item_list_add(
-        mag, "Enable pin:", mag->state.pin_enable, mag_scene_settings_set_gpio_enable);
+        mag, L10N(UiEnablePinLabel), mag->state.pin_enable, mag_scene_settings_set_gpio_enable);
 
     mag_bool_variable_item_list_add(
-        mag, "Repeat default:", mag->state.repeat_mode, mag_scene_settings_set_repeat_mode);
+        mag, L10N(UiRepeatDefaultLabel), mag->state.repeat_mode, mag_scene_settings_set_repeat_mode);
 
     item = variable_item_list_add_ref(var_item_list, L10N_REF(UiRepeats), N_REPEATS_COUNT, mag_scene_settings_set_n_repeats, mag);
     value_index = value_index_uint32(mag->state.n_repeats, n_repeats_value, N_REPEATS_COUNT);
@@ -171,7 +171,7 @@ void mag_scene_settings_on_enter(void* context) {
     variable_item_set_current_value_text(item, n_repeats_text[value_index]);
 
     mag_bool_variable_item_list_add(
-        mag, "UART MSR:", mag->state.allow_uart, mag_scene_settings_set_allow_uart);
+        mag, L10N(UiUartMsrLabel), mag->state.allow_uart, mag_scene_settings_set_allow_uart);
 
     variable_item_list_set_enter_callback(
         var_item_list, mag_scene_settings_var_item_list_callback, mag);

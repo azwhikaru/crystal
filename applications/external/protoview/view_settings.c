@@ -23,7 +23,7 @@ void render_view_settings(Canvas* const canvas, ProtoViewApp* app) {
     elements_draw_fitted_text(canvas, 10, 61, AlignLeft, AlignBottom, 118, L10N(UiUseUpAndDownToModify));
 
     if(app->txrx->debug_timer_sampling)
-        elements_draw_fitted_text(canvas, 3, 52, AlignLeft, AlignBottom, 125, L10N(UiDEBUGTimerSamplingIsON));
+        elements_draw_fitted_text(canvas, 3, 47, AlignLeft, AlignBottom, 122, L10N(UiDEBUGTimerSamplingIsON));
 
     /* Show frequency. We can use big numbers font since it's just a number. */
     if(app->current_view == ViewFrequencySettings) {

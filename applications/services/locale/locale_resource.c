@@ -17,7 +17,7 @@
 #define LOCALE_PREFERENCE_VER   1
 #define LOCALE_RTC_EXTERNAL_A   2
 #define LOCALE_RTC_EXTERNAL_B   3
-#define LOCALE_CACHE_SIZE       6
+#define LOCALE_CACHE_SIZE       12
 
 struct LocaleAppBinding {
     uint32_t domain;

@@ -446,8 +446,7 @@ static void wifi_module_render_callback(Canvas* const canvas, void* ctx) {
             uint8_t offsetX = 0;
             canvas_draw_frame(canvas, 0, 0, 128, 64);
 
-            //canvas_set_font(canvas, FontPrimary);
-            canvas_set_custom_u8g2_font(canvas, u8g2_font_7x13B_tr);
+            canvas_set_font(canvas, FontPrimary);
             uint8_t fontHeight = canvas_current_font_height(canvas);
 
             offsetX += 5;
@@ -509,12 +508,12 @@ static void wifi_module_render_callback(Canvas* const canvas, void* ctx) {
             canvas_set_custom_u8g2_font(canvas, u8g2_font_open_iconic_arrow_2x_t);
             if(app->m_currentIndexAccessPoint != app->m_totalAccessPoints) {
                 //canvas_draw_triangle(canvas, offsetX - 5 - 20, offsetY + 5, 4, 4, CanvasDirectionBottomToTop);
-                canvas_draw_str(canvas, offsetX - 0 - 35, offsetY + 5, L10N(UiL));
+                canvas_draw_str(canvas, offsetX - 0 - 35, offsetY + 5, L10N_VERBATIM("L"));
             }
 
             if(app->m_currentIndexAccessPoint != 1) {
                 //canvas_draw_triangle(canvas, offsetX - 6 - 35, offsetY + 5, 4, 4, CanvasDirectionTopToBottom);
-                canvas_draw_str(canvas, offsetX - 4 - 20, offsetY + 5, L10N(UiO));
+                canvas_draw_str(canvas, offsetX - 4 - 20, offsetY + 5, L10N_VERBATIM("O"));
             }
         } break;
         case MonitorMode: {
@@ -588,8 +587,7 @@ static void wifi_module_render_callback(Canvas* const canvas, void* ctx) {
                     5 * (app->m_animtaionCounter == i ? mutliplier : 1));
             }
 
-            canvas_set_custom_u8g2_font(canvas, u8g2_font_7x13B_tr);
-            //canvas_set_font(canvas, FontPrimary);
+            canvas_set_font(canvas, FontPrimary);
             const char* message = L10N(UiScanning);
             canvas_draw_str(
                 canvas, 128 / 2 - canvas_string_width(canvas, message) / 2, 55, message);
@@ -621,8 +619,7 @@ static void wifi_module_render_callback(Canvas* const canvas, void* ctx) {
                 64 / 2 - 7,
                 5 * (app->m_animtaionCounter == 0 ? mutliplier : 1));
 
-            canvas_set_custom_u8g2_font(canvas, u8g2_font_7x13B_tr);
-            //canvas_set_font(canvas, FontPrimary);
+            canvas_set_font(canvas, FontPrimary);
             const char* message = L10N(UiMonitorMode);
             canvas_draw_str(
                 canvas, 128 / 2 - canvas_string_width(canvas, message) / 2, 55, message);

@@ -23,12 +23,12 @@ static void power_off_draw_callback(Canvas* canvas, void* _model) {
     canvas_draw_str_aligned(canvas, 64, 1, AlignCenter, AlignTop, L10N(PowerBatteryLow));
     canvas_draw_icon(canvas, 0, 18, &I_BatteryBody_52x28);
     canvas_draw_icon(canvas, 16, 25, &I_FaceNopower_29x14);
-    elements_bubble(canvas, 54, 17, 70, 30);
+    elements_bubble(canvas, 53, 16, 73, 32);
 
     canvas_set_font(canvas, FontSecondary);
     if(model->response == PowerOffResponseDefault) {
         snprintf(buff, sizeof(buff), L10N(PowerChargeMeOffInLus), model->time_left_sec);
-        elements_multiline_text_aligned(canvas, 64, 20, AlignLeft, AlignTop, buff);
+        elements_multiline_text_aligned(canvas, 61, 19, AlignLeft, AlignTop, buff);
 
         elements_button_left(canvas, L10N(CommonCancel));
         elements_button_center(canvas, L10N(CommonOK));

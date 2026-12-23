@@ -57,7 +57,7 @@ static void app_draw_callback(Canvas* canvas, void* ctx) {
         canvas_set_font(canvas, FontSecondary);
         elements_draw_fitted_text(canvas, 12, 1, AlignLeft, AlignTop, 24, L10N(Tap));
         elements_draw_fitted_text(canvas, 39, 1, AlignLeft, AlignTop, 24, L10N(Hold));
-        canvas_draw_line(canvas, 0, 14, 63, 14);
+        canvas_draw_line(canvas, 0, 15, 63, 15);
         canvas_draw_line(canvas, 37, 16, 37, 122);
 
         const Icon* const keys[] = {

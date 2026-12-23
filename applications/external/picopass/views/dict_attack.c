@@ -75,14 +75,14 @@ static void dict_attack_draw_callback(Canvas* canvas, void* model) {
         elements_progress_bar_with_text(canvas, 0, 20, 128, dict_progress, draw_str);
         canvas_set_font(canvas, FontSecondary);
         snprintf(draw_str, sizeof(draw_str), L10N(UiKeysFound), m->keys_found, m->keys_total);
-        canvas_draw_str_aligned(canvas, 0, 33, AlignLeft, AlignTop, draw_str);
+        canvas_draw_str_aligned(canvas, 0, 35, AlignLeft, AlignTop, draw_str);
         snprintf(
             draw_str,
             sizeof(draw_str),
             L10N(UiApplicationAreaRead),
             m->sectors_read,
             m->sectors_total);
-        canvas_draw_str_aligned(canvas, 0, 43, AlignLeft, AlignTop, draw_str);
+        canvas_draw_str_aligned(canvas, 128, 35, AlignRight, AlignTop, draw_str);
         elements_button_center(canvas, L10N(UiSkip));
     }
 }

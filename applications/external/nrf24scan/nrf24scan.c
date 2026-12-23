@@ -965,88 +965,116 @@ static void render_callback(Canvas* const canvas, void* ctx) {
     if(furi_mutex_acquire(plugin_state->mutex, 25) != FuriStatusOk) return;
     //canvas_draw_frame(canvas, 0, 0, 128, 64); // border around the edge of the screen
     if(what_doing == 0) {
-        canvas_set_font(canvas, FontSecondary); // 8x10 font, 6 lines
-        if(save_settings)
-            snprintf(
-                screen_buf, sizeof(screen_buf), L10N(UiSave), SETTINGS_FILENAME); // menu_selected = 0
-        else
-            snprintf(screen_buf, sizeof(screen_buf), L10N(UiLoad), strcmp(addr_file_name, L10N_VERBATIM("NONE")) == 0 ? L10N(UiNONE_4905ed7b) : addr_file_name);
-        canvas_draw_str(canvas, 10, 10, screen_buf);
-        snprintf(screen_buf, sizeof(screen_buf), L10N(UiCh), NRF_channel); // menu_selected = 1
-        canvas_draw_str(canvas, 10, 20, screen_buf);
-        if(NRF_ESB) {
-            strlcpy(screen_buf, L10N_VERBATIM("ESB"), sizeof(screen_buf));
-            if(NRF_DPL) strlcat(screen_buf, L10N_VERBATIM(" DPL"), sizeof(screen_buf));
-            canvas_draw_str(canvas, 78, 20, screen_buf);
+        canvas_set_font(canvas, FontSecondary);
+        const uint8_t visible_rows = 5;
+        const uint8_t first_row =
+            (menu_selected >= visible_rows) ? (menu_selected - visible_rows + 1) : 0;
+        if(0 >= first_row && 0 < first_row + visible_rows) {
+            int y = 10 + (0 - first_row) * 13;
+            if(save_settings)
+                snprintf(screen_buf, sizeof(screen_buf), L10N(UiSave), SETTINGS_FILENAME);
+            else
+                snprintf(
+                    screen_buf,
+                    sizeof(screen_buf),
+                    L10N(UiLoad),
+                    strcmp(addr_file_name, L10N_VERBATIM("NONE")) == 0 ? L10N(UiNONE_4905ed7b) :
+                                                                         addr_file_name);
+            elements_draw_fitted_text(canvas, 10, y, AlignLeft, AlignBottom, 116, screen_buf);
         }
-        if(NRF_AA_OFF) {
-            canvas_draw_str(canvas, 61, 20, L10N_VERBATIM("AA"));
-            canvas_draw_line(canvas, 60, 21, 72, 12);
+        if(1 >= first_row && 1 < first_row + visible_rows) {
+            int y = 10 + (1 - first_row) * 13;
+            snprintf(screen_buf, sizeof(screen_buf), L10N(UiCh), NRF_channel);
+            elements_draw_fitted_text(canvas, 10, y, AlignLeft, AlignBottom, 48, screen_buf);
+            if(NRF_ESB) {
+                strlcpy(screen_buf, L10N_VERBATIM("ESB"), sizeof(screen_buf));
+                if(NRF_DPL) strlcat(screen_buf, L10N_VERBATIM(" DPL"), sizeof(screen_buf));
+                canvas_draw_str(canvas, 78, y, screen_buf);
+            }
+            if(NRF_AA_OFF) {
+                canvas_draw_str(canvas, 61, y, L10N_VERBATIM("AA"));
+                canvas_draw_line(canvas, 60, y + 1, 72, y - 8);
+            }
         }
-        snprintf(
-            screen_buf,
-            sizeof(screen_buf),
-            L10N(UiRateBps),
-            NRF_rate == 2 ? "2M" :
-            NRF_rate == 1 ? "1M" :
-                            "250K"); // menu_selected = 2
-        canvas_draw_str(canvas, 10, 30, screen_buf);
-        if(what_to_do == 1)
-            snprintf(screen_buf, sizeof(screen_buf), L10N(UiMinPayl), NRF_Payload_sniff_min);
-        else if(what_to_do >= 2) {
-            uint8_t* p = APP->log_arr + view_log_arr_idx * LOG_REC_SIZE;
+        if(2 >= first_row && 2 < first_row + visible_rows) {
+            int y = 10 + (2 - first_row) * 13;
             snprintf(
                 screen_buf,
                 sizeof(screen_buf),
-                L10N(UiPayload),
-                log_arr_idx && (*p & 0x80) ? *(p + 1) >> 3 : NRF_Payload);
-        } else
-            snprintf(screen_buf, sizeof(screen_buf), L10N(UiPayload), NRF_Payload);
-        canvas_draw_str(canvas, 78, 30, screen_buf);
-        strlcpy(screen_buf, L10N(UiNextChTime), sizeof(screen_buf)); // menu_selected = 3
-        if(find_channel_period == 0)
-            strlcat(screen_buf, L10N(UiOff), sizeof(screen_buf));
-        else
+                L10N(UiRateBps),
+                NRF_rate == 2 ? "2M" :
+                NRF_rate == 1 ? "1M" :
+                                "250K");
+            elements_draw_fitted_text(canvas, 10, y, AlignLeft, AlignBottom, 64, screen_buf);
+            if(what_to_do == 1)
+                snprintf(screen_buf, sizeof(screen_buf), L10N(UiMinPayl), NRF_Payload_sniff_min);
+            else if(what_to_do >= 2) {
+                uint8_t* p = APP->log_arr + view_log_arr_idx * LOG_REC_SIZE;
+                snprintf(
+                    screen_buf,
+                    sizeof(screen_buf),
+                    L10N(UiPayload),
+                    log_arr_idx && (*p & 0x80) ? *(p + 1) >> 3 : NRF_Payload);
+            } else
+                snprintf(screen_buf, sizeof(screen_buf), L10N(UiPayload), NRF_Payload);
+            elements_draw_fitted_text(canvas, 76, y, AlignLeft, AlignBottom, 50, screen_buf);
+        }
+        if(3 >= first_row && 3 < first_row + visible_rows) {
+            int y = 10 + (3 - first_row) * 13;
+            strlcpy(screen_buf, L10N(UiNextChTime), sizeof(screen_buf));
+            if(find_channel_period == 0)
+                strlcat(screen_buf, L10N(UiOff), sizeof(screen_buf));
+            else
+                snprintf(
+                    screen_buf + strlen(screen_buf),
+                    sizeof(screen_buf) - strlen(screen_buf),
+                    "%d s",
+                    find_channel_period);
+            elements_draw_fitted_text(canvas, 10, y, AlignLeft, AlignBottom, 86, screen_buf);
+            if(NRF_CRC == 1)
+                canvas_draw_str(canvas, 99, y, L10N_VERBATIM("CRC1"));
+            else if(NRF_CRC == 2)
+                canvas_draw_str(canvas, 99, y, L10N_VERBATIM("CRC2"));
+        }
+        if(4 >= first_row && 4 < first_row + visible_rows) {
+            int y = 10 + (4 - first_row) * 13;
             snprintf(
-                screen_buf + strlen(screen_buf), sizeof(screen_buf), "%d s", find_channel_period);
-        canvas_draw_str(canvas, 10, 40, screen_buf);
-        if(NRF_CRC == 1)
-            canvas_draw_str(canvas, 99, 40, L10N_VERBATIM("CRC1"));
-        else if(NRF_CRC == 2)
-            canvas_draw_str(canvas, 99, 40, L10N_VERBATIM("CRC2"));
-        snprintf(
-            screen_buf,
-            sizeof(screen_buf),
-            L10N(UiLog),
-            log_to_file == 0 ? L10N(UiNo) :
-            log_to_file == 1 ? L10N(UiYes) :
-            log_to_file == 2 ? L10N(UiAppend) :
-                               L10N(UiClear)); // menu_selected = 4
-        canvas_draw_str(canvas, 10, 50, screen_buf);
-        if(what_to_do) { // menu_selected = 5
-            if(NRF_ERROR)
-                snprintf(screen_buf, sizeof(screen_buf), "%s", L10N(UiNRF24L01RWERROR));
-            else {
-                if(what_to_do == 1)
-                    snprintf(screen_buf, sizeof(screen_buf), "%s", L10N(UiStartSniff));
+                screen_buf,
+                sizeof(screen_buf),
+                L10N(UiLog),
+                log_to_file == 0 ? L10N(UiNo) :
+                log_to_file == 1 ? L10N(UiYes) :
+                log_to_file == 2 ? L10N(UiAppend) :
+                                   L10N(UiClear));
+            elements_draw_fitted_text(canvas, 10, y, AlignLeft, AlignBottom, 116, screen_buf);
+        }
+        if(5 >= first_row && 5 < first_row + visible_rows) {
+            int y = 10 + (5 - first_row) * 13;
+            if(what_to_do) {
+                if(NRF_ERROR)
+                    snprintf(screen_buf, sizeof(screen_buf), "%s", L10N(UiNRF24L01RWERROR));
                 else {
-                    uint8_t* p = APP->log_arr + view_log_arr_idx * LOG_REC_SIZE;
-                    if(log_arr_idx && (*p & 0x80)) { // +RAW
-                        snprintf(screen_buf, sizeof(screen_buf), "%s", L10N(UiStartRead));
-                        add_to_str_hex_bytes(screen_buf, (char*)p + 2, (*(p + 1) & 0b11) + 2);
-                        if(what_to_do == 2) strcpy(screen_buf + strlen(screen_buf) - 2, "* ");
-                    } else
-                        snprintf(
-                            screen_buf,
-                            sizeof(screen_buf),
-                            L10N(UiStartScanPipes),
-                            addrs.addr_count);
+                    if(what_to_do == 1)
+                        snprintf(screen_buf, sizeof(screen_buf), "%s", L10N(UiStartSniff));
+                    else {
+                        uint8_t* p = APP->log_arr + view_log_arr_idx * LOG_REC_SIZE;
+                        if(log_arr_idx && (*p & 0x80)) { // +RAW
+                            snprintf(screen_buf, sizeof(screen_buf), "%s", L10N(UiStartRead));
+                            add_to_str_hex_bytes(screen_buf, (char*)p + 2, (*(p + 1) & 0b11) + 2);
+                            if(what_to_do == 2) strcpy(screen_buf + strlen(screen_buf) - 2, "* ");
+                        } else
+                            snprintf(
+                                screen_buf,
+                                sizeof(screen_buf),
+                                L10N(UiStartScanPipes),
+                                addrs.addr_count);
+                    }
                 }
-            }
-        } else
-            snprintf(screen_buf, sizeof(screen_buf), L10N(UiViewLogPipes), addrs.addr_count);
-        canvas_draw_str(canvas, 10, 60, screen_buf);
-        canvas_draw_str(canvas, 0, menu_selected * 10 + 10, L10N(UiText));
+            } else
+                snprintf(screen_buf, sizeof(screen_buf), L10N(UiViewLogPipes), addrs.addr_count);
+            elements_draw_fitted_text(canvas, 10, y, AlignLeft, AlignBottom, 116, screen_buf);
+        }
+        canvas_draw_str(canvas, 0, 10 + (menu_selected - first_row) * 13, L10N(UiText));
     } else if(what_doing == 1) {
         canvas_set_font(canvas, FontBatteryPercent); // 5x7 font, 9 lines
         bool ch2 = false;
@@ -1248,8 +1276,10 @@ static void render_callback(Canvas* const canvas, void* ctx) {
     } else {
         canvas_set_font(canvas, FontBatteryPercent); // 5x7 font, 9 lines
         if(view_found >= 0) {
+            canvas_set_font(canvas, FontSecondary);
             snprintf(screen_buf, sizeof(screen_buf), L10N(UiFound1), found_total);
-            canvas_draw_str(canvas, 0, 1 * 7, screen_buf);
+            canvas_draw_str(canvas, 0, 10, screen_buf);
+            canvas_set_font(canvas, FontBatteryPercent);
             int16_t idx = view_found * 7;
             for(uint8_t i = 0; i < 7; i++, idx++) {
                 if(idx >= found_total) break;
@@ -1265,13 +1295,15 @@ static void render_callback(Canvas* const canvas, void* ctx) {
             }
         } else {
             struct ADDRS* a;
+            canvas_set_font(canvas, FontSecondary);
             if(what_to_do == 1) {
                 a = &addrs_sniff;
-                canvas_draw_str(canvas, 0, 1 * 7, L10N(UiSniffPrefix));
+                canvas_draw_str(canvas, 0, 10, L10N(UiSniffPrefix));
             } else {
                 a = &addrs;
-                canvas_draw_str(canvas, 0, 1 * 7, L10N(UiAddresses));
+                canvas_draw_str(canvas, 0, 10, L10N(UiAddresses));
             }
+            canvas_set_font(canvas, FontBatteryPercent);
             if(a->addr_count > 0) {
                 snprintf(screen_buf, sizeof(screen_buf), "P0: ");
                 add_to_str_hex_bytes(screen_buf, (char*)a->addr_P0, a->addr_len);
@@ -1329,7 +1361,9 @@ static void render_callback(Canvas* const canvas, void* ctx) {
                 strlcat(screen_buf, L10N_VERBATIM("CRC1"), sizeof(screen_buf));
             else if(view_log_decode_CRC == 2)
                 strlcat(screen_buf, L10N_VERBATIM("CRC2"), sizeof(screen_buf));
-            canvas_draw_str(canvas, 0, 64, screen_buf);
+            canvas_set_font(canvas, FontSecondary);
+            canvas_draw_str(canvas, 0, 62, screen_buf);
+            canvas_set_font(canvas, FontBatteryPercent);
         }
     }
     furi_mutex_release(plugin_state->mutex);

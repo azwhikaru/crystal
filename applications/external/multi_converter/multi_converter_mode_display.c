@@ -61,7 +61,7 @@ void multi_converter_mode_display_draw(
 
     canvas_set_font(canvas, FontPrimary);
     // SEPARATOR_LINE
-    canvas_draw_line(canvas, 2, 25, 128 - 3, 25);
+    canvas_draw_line(canvas, 2, 26, 128 - 3, 26);
 
     // KEYBOARD
     uint8_t _x = 5;

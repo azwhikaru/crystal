@@ -335,15 +335,15 @@ static void render_callback(Canvas* const canvas) {
 
         if(loaded_saving_ticks && game_state.scene != ScenePopup) {
             canvas_set_color(canvas, ColorWhite);
-            canvas_draw_rbox(canvas, 20, 24, 88, 16, 4);
+            canvas_draw_rbox(canvas, 20, 23, 88, 18, 4);
             canvas_set_color(canvas, ColorBlack);
-            canvas_draw_rframe(canvas, 20, 24, 88, 16, 4);
+            canvas_draw_rframe(canvas, 20, 23, 88, 18, 4);
             canvas_draw_str_aligned(
-                canvas, 64, 26, AlignCenter, AlignTop, L10N(Restore));
+                canvas, 64, 32, AlignCenter, AlignCenter, L10N(Restore));
         }
     }
 
-    if(game_state.scene == SceneWin) {
+    else if(game_state.scene == SceneWin) {
         gray_screen(canvas);
         canvas_draw_box(canvas, 7, 20, 114, 24);
         canvas_set_color(canvas, ColorBlack);
@@ -352,7 +352,7 @@ static void render_callback(Canvas* const canvas) {
         canvas_draw_box(canvas, 10, 23, 108, 18);
         canvas_set_color(canvas, ColorBlack);
         canvas_set_font(canvas, FontPrimary);
-        canvas_draw_str_aligned(canvas, 64, 26, AlignCenter, AlignTop, L10N(Solved));
+        canvas_draw_str_aligned(canvas, 64, 32, AlignCenter, AlignCenter, L10N(Solved));
     } else if(game_state.scene == ScenePopup) {
         gray_screen(canvas);
         canvas_set_color(canvas, ColorWhite);

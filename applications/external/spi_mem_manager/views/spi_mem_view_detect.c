@@ -24,8 +24,8 @@ static void spi_mem_view_detect_draw_callback(Canvas* canvas, void* context) {
     SPIMemDetectViewModel* model = context;
     canvas_set_font(canvas, FontPrimary);
     canvas_draw_icon_animation(canvas, 0, 0, model->icon);
-    elements_draw_fitted_text(canvas, 64, 26, AlignLeft, AlignCenter, 64, L10N(UiDetecting));
-    elements_draw_fitted_text(canvas, 64, 36, AlignLeft, AlignCenter, 64, L10N(UiSPIChip));
+    elements_draw_fitted_text(canvas, 64, 24, AlignLeft, AlignCenter, 62, L10N(UiDetecting));
+    elements_draw_fitted_text(canvas, 64, 39, AlignLeft, AlignCenter, 62, L10N(UiSPIChip));
 }
 
 static void spi_mem_view_detect_enter_callback(void* context) {

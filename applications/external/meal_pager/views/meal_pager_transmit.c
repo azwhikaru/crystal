@@ -51,8 +51,8 @@ void meal_pager_transmit_draw(Canvas* canvas, Meal_PagerTransmitModel* model) {
     canvas_set_font(canvas, FontSecondary);
     if(model->sending == 0) {
         elements_draw_fitted_text(canvas, 0, 22, AlignLeft, AlignTop, 128, L10N(UiGeneratingData));
-        canvas_draw_str_aligned(canvas, 0, 32, AlignLeft, AlignTop, stationText);
-        canvas_draw_str_aligned(canvas, 0, 42, AlignLeft, AlignTop, pagerText);
+        canvas_draw_str_aligned(canvas, 0, 36, AlignLeft, AlignTop, stationText);
+        canvas_draw_str_aligned(canvas, 0, 50, AlignLeft, AlignTop, pagerText);
     } else {
         elements_draw_fitted_text(canvas, 0, 22, AlignLeft, AlignTop, 128, L10N(UiSendingData));
     }

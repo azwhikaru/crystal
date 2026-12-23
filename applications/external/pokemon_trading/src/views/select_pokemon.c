@@ -50,7 +50,7 @@ static void select_pokemon_render_callback(Canvas* canvas, void* model) {
     canvas_set_font(canvas, FontSecondary);
     canvas_draw_str_aligned(canvas, 58, 38, AlignLeft, AlignTop, pokedex_num);
     elements_frame(canvas, 55, 0, 71, 18);
-    elements_draw_fitted_text(canvas, 90, 5, AlignCenter, AlignTop, 76, L10N(UiSelectPokemon));
+    elements_draw_fitted_text(canvas, 90, 9, AlignCenter, AlignCenter, 67, L10N(UiSelectPokemon));
 
     canvas_set_font(canvas, FontPrimary);
     elements_button_center(canvas, L10N(UiOK));

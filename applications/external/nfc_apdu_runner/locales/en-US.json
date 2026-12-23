@@ -6,13 +6,17 @@
     "UiAbout": "About",
     "UiBack": "Back",
     "UiCancel": "Cancel",
+    "UiCancelledByUser": "Operation cancelled by user",
     "UiCannotCreateAppFolder": "Cannot create\napp folder",
     "UiCommand": "Command: %s\n",
     "UiERROR": "[ERROR] ",
     "UiExecutionLog": "Execution Log:\n\n",
     "UiExecutionResult": "Execution result",
+    "UiFailedDetectOrApdu": "Failed to detect card or run APDU commands\nCheck the log for details",
+    "UiFailedParseScript": "Failed to parse script file",
     "UiINFO": "[INFO] ",
     "UiInputSaveFileName": "Input save file name",
+    "UiInvalidFilePath": "Invalid file path",
     "UiLoadScript": "Load Script",
     "UiLoadingScriptPleaseWait": "Loading script...\nPlease wait",
     "UiNFCAPDURunner": "NFC APDU Runner",
@@ -29,6 +33,7 @@
     "UiSaveFailed": "Save failed",
     "UiSaveSuccess": "Save success",
     "UiTheFlipperSBack": "the Flipper's back",
+    "UiUnsupportedCardType": "Unsupported card type",
     "UiWaitingForCardPlaceCardOnFlipper": "Waiting for card...\nPlace card on Flipper's back"
   }
 }

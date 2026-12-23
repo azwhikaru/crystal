@@ -70,7 +70,7 @@ bool saflip_scene_save_on_event(void* context, SceneManagerEvent event) {
                 if(saflip_save_file(app, furi_string_get_cstr(saflip_full_path))) {
                     Popup* popup = app->popup;
                     popup_set_icon(popup, 36, 5, &I_DolphinDone_80x58);
-                    popup_set_header_ref(popup, L10N_REF(UiSaved), 13, 22, AlignLeft, AlignBottom);
+                    popup_set_header_ref(popup, L10N_REF(UiSaved), 8, 22, AlignLeft, AlignBottom);
                     popup_set_timeout(popup, 1500);
                     popup_set_context(popup, app);
                     popup_set_callback(popup, saflip_scene_save_popup_callback);
@@ -97,7 +97,7 @@ bool saflip_scene_save_on_event(void* context, SceneManagerEvent event) {
                     if(nfc_device_save(app->nfc_device, furi_string_get_cstr(nfc_full_path))) {
                         Popup* popup = app->popup;
                         popup_set_icon(popup, 36, 5, &I_DolphinDone_80x58);
-                        popup_set_header_ref(popup, L10N_REF(UiSaved), 13, 22, AlignLeft, AlignBottom);
+                        popup_set_header_ref(popup, L10N_REF(UiSaved), 8, 22, AlignLeft, AlignBottom);
                         popup_set_timeout(popup, 1500);
                         popup_set_context(popup, app);
                         popup_set_callback(popup, saflip_scene_save_popup_callback);

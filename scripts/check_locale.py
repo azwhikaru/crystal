@@ -303,7 +303,7 @@ def text_name(tokens, span):
 def assignment_value(source, tokens, index):
     # Assignments and initialized char buffers, pointers, and string tables.
     start = index - 1
-    while start >= 0 and tokens[start].group() not in (";", "{", "}", ",", "(", ")"):
+    while start >= 0 and tokens[start].group() not in (";", "{", "}", ",", "(", ")", ":"):
         start -= 1
     start += 1
     target = text_name(tokens, (start, index))
@@ -337,6 +337,94 @@ def indirect_literal(path, name, value):
     visible = STYLE.sub("", re.sub(FORMAT, "", value)).strip()
     return bool(INDIRECT_WORD.search(visible))
 
+
+
+
+def _find_ui_wrappers(tokens):
+    """Detect single-file helper functions that forward a const char* param to a UI sink."""
+    wrappers = {}
+    skip_names = {"if", "for", "while", "switch", "return", "sizeof", "alignof"}
+    n = len(tokens)
+    i = 0
+    while i < n:
+        if (
+            tokens[i].lastgroup == "id"
+            and tokens[i].group() not in UI_TEXT_ARGUMENTS
+            and tokens[i].group() not in skip_names
+            and i + 1 < n
+            and tokens[i + 1].group() == "("
+        ):
+            # Look backward briefly to confirm this is a function definition (has a return type token, not a call).
+            prev = tokens[i - 1].group() if i > 0 else ""
+            if prev and prev not in (";", "{", "}", ",", "=", "(", "?", ":", "&&", "||", "!"):
+                # Match parameter list
+                depth = 1
+                j = i + 2
+                while j < n and depth > 0:
+                    g = tokens[j].group()
+                    if g == "(":
+                        depth += 1
+                    elif g == ")":
+                        depth -= 1
+                    j += 1
+                if j < n and tokens[j].group() == "{":
+                    # Parse parameter list for const char* <name>
+                    param_tokens = tokens[i + 2 : j - 1]
+                    params = []
+                    cur = []
+                    pd = 0
+                    for tok in param_tokens:
+                        g = tok.group()
+                        if g in ("(", "[", "{"):
+                            pd += 1
+                            cur.append(tok)
+                        elif g in (")", "]", "}"):
+                            pd -= 1
+                            cur.append(tok)
+                        elif g == "," and pd == 0:
+                            params.append(cur)
+                            cur = []
+                        else:
+                            cur.append(tok)
+                    if cur:
+                        params.append(cur)
+                    str_params = {}
+                    for pidx, pt in enumerate(params):
+                        names = [t.group() for t in pt]
+                        # Match: const char * <ident>  (and not double pointer / array)
+                        if "const" in names and "char" in names and "*" in names and names.count("*") == 1:
+                            star_i = names.index("*")
+                            if star_i + 1 < len(names) and pt[star_i + 1].lastgroup == "id":
+                                pname = names[star_i + 1]
+                                if star_i + 2 == len(names):
+                                    str_params[pname] = pidx
+                    if str_params:
+                        # Find matching body closing brace
+                        bd = 1
+                        k = j + 1
+                        while k < n and bd > 0:
+                            g = tokens[k].group()
+                            if g == "{":
+                                bd += 1
+                            elif g == "}":
+                                bd -= 1
+                            k += 1
+                        body_end = k - 1
+                        # Inspect calls inside body
+                        fname = tokens[i].group()
+                        for m in range(j + 1, body_end - 1):
+                            callee = tokens[m].group()
+                            if callee in UI_TEXT_ARGUMENTS and tokens[m + 1].group() == "(":
+                                cargs = argument_spans(tokens, m + 1)
+                                for ai in UI_TEXT_ARGUMENTS[callee]:
+                                    if ai < len(cargs):
+                                        aname = text_name(tokens, cargs[ai])
+                                        if aname in str_params:
+                                            wrappers.setdefault(fname, set()).add(str_params[aname])
+                        i = k
+                        continue
+        i += 1
+    return wrappers
 
 def check_source(path, resources, errors, layout=None):
     source = path.read_text(encoding="utf-8")
@@ -403,6 +491,25 @@ def check_source(path, resources, errors, layout=None):
             if name:
                 for span in args[writer_arg:]:
                     record_assignment(name, span)
+
+    wrappers = _find_ui_wrappers(tokens)
+    if wrappers:
+        for index, token in enumerate(tokens[:-1]):
+            wname = token.group()
+            if wname not in wrappers or tokens[index + 1].group() != "(":
+                continue
+            prev = tokens[index - 1].group() if index > 0 else ""
+            # Skip the function definition itself
+            if prev and prev not in (";", "{", "}", ",", "=", "(", "?", ":", "&&", "||", "!"):
+                # Still allow `return wrapper(...)`
+                if prev != "return":
+                    continue
+            args = argument_spans(tokens, index + 1)
+            for pidx in sorted(wrappers[wname]):
+                if pidx < len(args):
+                    for position, value in string_groups(tokens, *args[pidx]):
+                        if indirect_literal(relative, wname, value):
+                            report(position, f"{wname}()", value)
 
     pending = list(displayed.items())
     for name, function in pending:

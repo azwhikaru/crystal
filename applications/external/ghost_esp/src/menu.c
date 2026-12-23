@@ -2932,7 +2932,7 @@ void show_wifi_scanning_menu(AppState* state) {
         state,
         wifi_scanning_commands,
         COUNT_OF(wifi_scanning_commands),
-        "Scanning & Probing",
+        L10N(UiScanningProbing),
         state->wifi_scanning_menu,
         10);
 
@@ -2955,7 +2955,7 @@ void show_wifi_capture_menu(AppState* state) {
         state,
         wifi_capture_commands,
         COUNT_OF(wifi_capture_commands),
-        "Packet Capture",
+        L10N(UiPacketCapture),
         state->wifi_capture_menu,
         11);
 }
@@ -2965,7 +2965,7 @@ void show_wifi_attack_menu(AppState* state) {
         state,
         wifi_attack_commands,
         COUNT_OF(wifi_attack_commands),
-        "Attacks",
+        L10N(UiAttacks),
         state->wifi_attack_menu,
         12);
 
@@ -2979,7 +2979,7 @@ void show_wifi_network_menu(AppState* state) {
         state,
         wifi_network_commands,
         COUNT_OF(wifi_network_commands),
-        "Portal & Network",
+        L10N(UiPortalNetwork),
         state->wifi_network_menu,
         13);
 }
@@ -2989,7 +2989,7 @@ void show_wifi_settings_menu(AppState* state) {
         state,
         wifi_settings_commands,
         COUNT_OF(wifi_settings_commands),
-        "Settings & Hardware",
+        L10N(UiSettingsHardware),
         state->wifi_settings_menu,
         14);
 
@@ -3003,7 +3003,7 @@ void show_status_idle_menu(AppState* state) {
         state,
         status_idle_commands,
         COUNT_OF(status_idle_commands),
-        "Select an animation",
+        L10N(UiSelectAnimation),
         state->status_idle_menu,
         40);
 }
@@ -3013,7 +3013,7 @@ void show_ble_scanning_menu(AppState* state) {
         state,
         ble_scanning_commands,
         COUNT_OF(ble_scanning_commands),
-        "Scanning & Detection",
+        L10N(UiScanningDetection),
         state->ble_scanning_menu,
         20);
 }
@@ -3023,7 +3023,7 @@ void show_ble_capture_menu(AppState* state) {
         state,
         ble_capture_commands,
         COUNT_OF(ble_capture_commands),
-        "Packet Capture",
+        L10N(UiPacketCapture),
         state->ble_capture_menu,
         21);
 }
@@ -3033,7 +3033,7 @@ void show_ble_attack_menu(AppState* state) {
         state,
         ble_attack_commands,
         COUNT_OF(ble_attack_commands),
-        "Attacks & Spoofing",
+        L10N(UiAttacksSpoofing),
         state->ble_attack_menu,
         22);
 
@@ -3063,7 +3063,7 @@ void show_aerial_menu(AppState* state) {
         state,
         aerial_commands,
         COUNT_OF(aerial_commands),
-        "Aerial Detector:",
+        L10N(UiAerialDetector),
         state->aerial_menu,
         15);
 }
@@ -3084,11 +3084,11 @@ void show_ble_menu(AppState* state) {
 
 void show_gps_menu(AppState* state) {
     state->came_from_settings = false;
-    show_menu(state, gps_commands, COUNT_OF(gps_commands), "GPS Commands:", state->gps_menu, 3);
+    show_menu(state, gps_commands, COUNT_OF(gps_commands), L10N(UiGPSCommands), state->gps_menu, 3);
 }
 
 void show_ir_menu(AppState* state) {
-    show_menu(state, ir_commands, COUNT_OF(ir_commands), "IR Commands:", state->ir_menu, 30);
+    show_menu(state, ir_commands, COUNT_OF(ir_commands), L10N(UiIRCommands), state->ir_menu, 30);
 }
 
 // Menu command handlers

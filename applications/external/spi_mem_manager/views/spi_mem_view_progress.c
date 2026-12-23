@@ -50,7 +50,7 @@ static void
     if(model->file_size > model->chip_size) {
         elements_draw_fitted_text(canvas, 64, 13, AlignCenter, AlignTop, 128, L10N(UiSizeClampedToChip));
     }
-    if(model->chip_size > model->file_size) {
+    else if(model->chip_size > model->file_size) {
         elements_draw_fitted_text(canvas, 64, 13, AlignCenter, AlignTop, 128, L10N(UiSizeClampedToFile));
     }
 }

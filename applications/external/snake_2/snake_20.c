@@ -150,7 +150,7 @@ static void snake_game_render_callback(Canvas* const canvas, void* ctx) {
         canvas_draw_str_aligned(canvas, 64, 15, AlignCenter, AlignTop, buffer);
 
         snprintf(buffer, sizeof(buffer), "%.1f%%", (double)(score / 4.57));
-        canvas_draw_str_aligned(canvas, 8, 27, AlignLeft, AlignTop, buffer);
+        canvas_draw_str_aligned(canvas, 8, 24, AlignLeft, AlignTop, buffer);
         const uint32_t seconds = snake_state->timer_stopped_seconds;
         snprintf(
             buffer,
@@ -159,20 +159,20 @@ static void snake_game_render_callback(Canvas* const canvas, void* ctx) {
             (unsigned long)(seconds / 3600),
             (unsigned long)(seconds / 60 % 60),
             (unsigned long)(seconds % 60));
-        canvas_draw_str_aligned(canvas, 120, 27, AlignRight, AlignTop, buffer);
+        canvas_draw_str_aligned(canvas, 120, 24, AlignRight, AlignTop, buffer);
 
-        canvas_draw_str_aligned(canvas, 8, 38, AlignLeft, AlignTop, L10N(Endless));
-        canvas_draw_triangle(canvas, 83, 43, 5, 5, CanvasDirectionRightToLeft);
-        canvas_draw_triangle(canvas, 115, 43, 5, 5, CanvasDirectionLeftToRight);
+        canvas_draw_str_aligned(canvas, 8, 36, AlignLeft, AlignTop, L10N(Endless));
+        canvas_draw_triangle(canvas, 83, 41, 5, 5, CanvasDirectionRightToLeft);
+        canvas_draw_triangle(canvas, 115, 41, 5, 5, CanvasDirectionLeftToRight);
         canvas_draw_str_aligned(
             canvas,
             100,
-            38,
+            36,
             AlignCenter,
             AlignTop,
             snake_state->Endlessmode ? L10N(On) : L10N(Off));
 
-        canvas_draw_str_aligned(canvas, 64, 50, AlignCenter, AlignTop, L10N(ExitHint));
+        canvas_draw_str_aligned(canvas, 64, 48, AlignCenter, AlignTop, L10N(ExitHint));
     }
 
     furi_mutex_release(snake_state->mutex);

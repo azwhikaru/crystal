@@ -12,6 +12,7 @@
     "UiButtonNotSet": "未设置按钮",
     "UiCannotCreateAppFolder": "无法创建\n应用目录",
     "UiCannotLoadMapFile": "无法装入\n映射文件",
+    "UiCantOpenFile": "[X] 无法打开文件",
     "UiChangesAreNotSaved": "未保存更改",
     "UiClearDefault": "清除默认",
     "UiClearSlot": "清除槽",
@@ -28,6 +29,7 @@
     "UiEmptyLabel": "空标签",
     "UiEmptyLabelName": "空标签名称",
     "UiEmptyLabel_4720cf01": "空标签",
+    "UiErrorInSubFile": "[X] .sub 文件错误",
     "UiExit": "退出",
     "UiFileNotFound": "未找到文件",
     "UiLEFT": "左",
@@ -35,7 +37,7 @@
     "UiMapFileName": "映射文件名称",
     "UiNewMapFile": "新建地图文件",
     "UiNo": "否",
-    "UiNotOfficialFW": "不是正式的战舰",
+    "UiNotOfficialFW": "非官方固件",
     "UiOK": "确定",
     "UiOk": "确定",
     "UiOpenMapFile": "打开地图文件",
@@ -48,7 +50,7 @@
     "UiUP": "上",
     "UiUnsupportedProtocol": "不支持的协议",
     "UiYes": "是",
-    "UiYesIUnderstandThatTheApplicationCan": "是的,我知道\n应用程序可以\n打破我的子 ghz 密钥文件",
-    "UiYouAreUsingCustomFirmwarePleaseDownload": "您正在使用自定义固件\n请下载一个兼容的\n版本的应用程序"
+    "UiYesIUnderstandThatTheApplicationCan": "已知悉该应用可能\n损坏 Sub-GHz 密钥",
+    "UiYouAreUsingCustomFirmwarePleaseDownload": "当前为自定义固件，\n请下载兼容版本应用"
   }
 }

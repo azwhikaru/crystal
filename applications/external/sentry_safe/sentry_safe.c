@@ -141,7 +141,7 @@ static void sentry_safe_render_callback(Canvas* const canvas, void* ctx) {
     if(!state->show_help) {
         canvas_draw_frame(canvas, 24, 0, 80, 15);
         canvas_set_font(canvas, FontPrimary);
-        elements_draw_fitted_text(canvas, 64, 11, AlignCenter, AlignBottom, 128, L10N(UiSENTRYSAFE));
+        elements_draw_fitted_text(canvas, 64, 10, AlignCenter, AlignBottom, 76, L10N(UiSENTRYSAFE));
     }
 
     // Help
@@ -195,7 +195,7 @@ static void sentry_safe_render_callback(Canvas* const canvas, void* ctx) {
     else
         pos += snprintf(line + pos, sizeof(line) - pos, "- %c ", state->is_primary ? 'P' : 'S');
 
-    canvas_draw_frame(canvas, 14, 20, 100, 15);
+    canvas_draw_frame(canvas, 14, 18, 100, 18);
 
     // Show current status or code line
     if(state->status > 0) {
@@ -205,8 +205,8 @@ static void sentry_safe_render_callback(Canvas* const canvas, void* ctx) {
     }
 
     // Bottom instructions
-    elements_draw_fitted_text(canvas, 64, 50, AlignCenter, AlignBottom, 128, L10N(UiHoldOKHelp));
-    elements_draw_fitted_text(canvas, 64, 58, AlignCenter, AlignBottom, 128, L10N(UiPressOKSend));
+    elements_draw_fitted_text(canvas, 64, 46, AlignCenter, AlignBottom, 124, L10N(UiHoldOKHelp));
+    elements_draw_fitted_text(canvas, 64, 60, AlignCenter, AlignBottom, 124, L10N(UiPressOKSend));
 
     furi_mutex_release(state->mutex);
 }

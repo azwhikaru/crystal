@@ -33,7 +33,7 @@ void storage_settings_scene_benchmark_confirm_on_enter(void* context) {
             dialog_ex,
             L10N_REF(StorageSettingsSDWillBeTestedInSPIMode),
             0,
-            14,
+            12,
             AlignLeft,
             AlignTop);
         dialog_ex_set_icon(dialog_ex, 103, 12, &I_qr_benchmark_25x25);

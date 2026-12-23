@@ -68,8 +68,8 @@ void avr_isp_chip_detect_view_draw(Canvas* canvas, AvrIspChipDetectViewModel* mo
 
     default:
         //AvrIspChipDetectViewStateNoDetect
-        elements_draw_fitted_text(canvas, 64, 5, AlignCenter, AlignCenter, 128, L10N(UiAVRChipNotFound));
-        canvas_draw_icon(canvas, 29, 12, &I_chif_not_found_83x37);
+        elements_draw_fitted_text(canvas, 64, 0, AlignCenter, AlignTop, 124, L10N(UiAVRChipNotFound));
+        canvas_draw_icon(canvas, 29, 14, &I_chif_not_found_83x37);
 
         break;
     }

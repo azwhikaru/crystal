@@ -120,17 +120,17 @@ void FlipMapRun::drawLocationView(Canvas *canvas)
         break;
     case LocationSuccess:
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiLocationSuccessful));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPressOKToContinue));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiPressOKToContinue));
         break;
     case LocationCredentialsMissing:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiMissingCredentials));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPleaseSetYourUsername));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiAndPasswordInTheApp));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiMissingCredentials));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiPleaseSetYourUsername));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiAndPasswordInTheApp));
         break;
     case LocationRequestError:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiLocationRequestFailed));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiLocationRequestFailed));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
         break;
     case LocationNotStarted:
         locationStatus = LocationWaiting;
@@ -221,22 +221,22 @@ void FlipMapRun::drawLoginView(Canvas *canvas)
         break;
     case LoginSuccess:
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiLoginSuccessful));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPressOKToContinue));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiPressOKToContinue));
         break;
     case LoginCredentialsMissing:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiMissingCredentials));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPleaseSetYourUsername));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiAndPasswordInTheApp));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiMissingCredentials));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiPleaseSetYourUsername));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiAndPasswordInTheApp));
         break;
     case LoginRequestError:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiLoginRequestFailed));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiLoginRequestFailed));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
         break;
     case LoginWrongPassword:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiWrongPassword));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPleaseCheckYourPassword));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiAndTryAgain));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiWrongPassword));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiPleaseCheckYourPassword));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiAndTryAgain));
         break;
     case LoginNotStarted:
         loginStatus = LoginWaiting;
@@ -292,7 +292,7 @@ void FlipMapRun::drawMapDataMenu(Canvas *canvas)
     char users_text[16];
     snprintf(users_text, sizeof(users_text), L10N(UiUsers), total_users);
     int users_width = canvas_string_width(canvas, users_text);
-    canvas_draw_str(canvas, 128 - users_width - 2, 63, users_text);
+    canvas_draw_str(canvas, 128 - users_width - 2, 62, users_text);
 
     // Count items for the current view
     uint8_t currentItemCount = 0;
@@ -515,12 +515,12 @@ void FlipMapRun::drawMapDataView(Canvas *canvas)
     }
     case MapDataNotStarted:
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiMapDataNotStarted));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPleaseTryAgainLater));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiPleaseTryAgainLater));
         break;
     case MapDataRequestError:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiMapDataRequestFailed));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiMapDataRequestFailed));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
         break;
     case MapDataParseError:
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiErrorParsingMapData));
@@ -601,17 +601,17 @@ void FlipMapRun::drawRegistrationView(Canvas *canvas)
         break;
     case RegistrationSuccess:
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiRegistrationSuccessful));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPressOKToContinue));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiPressOKToContinue));
         break;
     case RegistrationCredentialsMissing:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiMissingCredentials));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPleaseSetYourUsername));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiAndPasswordInTheApp));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiMissingCredentials));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiPleaseSetYourUsername));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiAndPasswordInTheApp));
         break;
     case RegistrationRequestError:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiRegistrationRequestFailed));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiRegistrationRequestFailed));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
         break;
     default:
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiRegistering));

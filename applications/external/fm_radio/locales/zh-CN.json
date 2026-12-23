@@ -23,7 +23,7 @@
     "Signal": "%s %d",
     "Stereo": "立体声",
     "Title": "FM 收音",
-    "Unmute": "取消静音",
+    "Unmute": "开声",
     "VolumeSetting": "音量",
     "Wiring": "15: SDA · 16: SCL"
   }

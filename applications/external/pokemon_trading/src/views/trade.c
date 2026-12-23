@@ -438,15 +438,15 @@ static void trade_draw_callback(Canvas* canvas, void* view_model) {
         break;
     case GAMEBOY_READY:
         trade_draw_pkmn_avatar(canvas, model->pdata);
-        trade_draw_frame(canvas, "READY");
+        trade_draw_frame(canvas, L10N(UiTradeReady));
         break;
     case GAMEBOY_WAITING:
         trade_draw_pkmn_avatar(canvas, model->pdata);
-        trade_draw_frame(canvas, "WAITING");
+        trade_draw_frame(canvas, L10N(UiTradeWaiting));
         break;
     case GAMEBOY_TRADE_PENDING:
         trade_draw_pkmn_avatar(canvas, model->pdata);
-        trade_draw_frame(canvas, "DEAL?");
+        trade_draw_frame(canvas, L10N(UiTradeDeal));
         break;
     case GAMEBOY_TRADING:
         furi_hal_light_set(LightGreen, 0x00);
@@ -457,16 +457,16 @@ static void trade_draw_callback(Canvas* canvas, void* view_model) {
             furi_hal_light_set(LightBlue, 0x00);
             canvas_draw_icon(canvas, 0, 5, &I_gb_step_2);
         }
-        trade_draw_frame(canvas, "TRADING");
+        trade_draw_frame(canvas, L10N(UiTradeTrading));
         break;
     case GAMEBOY_TRADE_CANCEL:
-        trade_draw_frame(canvas, "CANCEL");
+        trade_draw_frame(canvas, L10N(UiTradeCancel));
         break;
     case GAMEBOY_COLOSSEUM:
-        trade_draw_frame(canvas, "FIGHT!");
+        trade_draw_frame(canvas, L10N(UiTradeFight));
         break;
     default:
-        trade_draw_frame(canvas, "INITIAL");
+        trade_draw_frame(canvas, L10N(UiTradeInitial));
         break;
     }
 }

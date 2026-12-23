@@ -224,10 +224,10 @@ void callback_view_draw_callback_saved(Canvas *canvas, void *model)
     canvas_draw_str(canvas, 0, 20, password);
     canvas_draw_icon(canvas, 0, 54, &I_ButtonLeft_4x7);
     elements_draw_fitted_text(canvas, 7, 52, AlignLeft, AlignTop, 40, L10N(UiDelete));
-    canvas_draw_icon(canvas, 37, 53, &I_ButtonBACK_10x8);
-    elements_draw_fitted_text(canvas, 49, 52, AlignLeft, AlignTop, 30, L10N(UiBack));
-    canvas_draw_icon(canvas, 73, 54, &I_ButtonOK_7x7);
-    elements_draw_fitted_text(canvas, 81, 52, AlignLeft, AlignTop, 24, L10N(UiSet));
+    canvas_draw_icon(canvas, 33, 53, &I_ButtonBACK_10x8);
+    elements_draw_fitted_text(canvas, 45, 52, AlignLeft, AlignTop, 23, L10N(UiBack));
+    canvas_draw_icon(canvas, 70, 54, &I_ButtonOK_7x7);
+    elements_draw_fitted_text(canvas, 79, 52, AlignLeft, AlignTop, 20, L10N(UiSet));
     canvas_draw_icon(canvas, 100, 54, &I_ButtonRight_4x7);
     elements_draw_fitted_text(canvas, 107, 52, AlignLeft, AlignTop, 21, L10N(UiEdit));
 }

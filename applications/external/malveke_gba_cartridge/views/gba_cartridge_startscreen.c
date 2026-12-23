@@ -59,11 +59,11 @@ void gba_cartridge_startscreen_draw(Canvas* canvas, GBACartridgeStartscreenModel
     canvas_draw_icon(canvas, 0 /*128/2 - (42/2)*/, 64 / 2 - (64 / 2), &I_cartridge_gba_42x64);
 
     canvas_set_font(canvas, FontPrimary);
-    elements_draw_fitted_text(canvas, 85, 2, AlignCenter, AlignTop, 82, L10N(UiConnectMalveke));
+    elements_draw_fitted_text(canvas, 85, 1, AlignCenter, AlignTop, 82, L10N(UiConnectMalveke));
     canvas_set_font(canvas, FontSecondary);
-    elements_draw_fitted_text(canvas, 85, 14, AlignCenter, AlignTop, 82, L10N(UiToTheFlipperAnd));
-    elements_draw_fitted_text(canvas, 85, 26, AlignCenter, AlignTop, 82, L10N(UiAndInsertGBA));
-    elements_draw_fitted_text(canvas, 85, 38, AlignCenter, AlignTop, 82, L10N(UiCartridge));
+    elements_draw_fitted_text(canvas, 85, 13, AlignCenter, AlignTop, 82, L10N(UiToTheFlipperAnd));
+    elements_draw_fitted_text(canvas, 85, 25, AlignCenter, AlignTop, 82, L10N(UiAndInsertGBA));
+    elements_draw_fitted_text(canvas, 85, 37, AlignCenter, AlignTop, 82, L10N(UiCartridge));
     elements_button_center(canvas, L10N(UiOk));
 }
 

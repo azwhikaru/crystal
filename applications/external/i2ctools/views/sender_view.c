@@ -34,16 +34,16 @@ void draw_sender_view(Canvas* canvas, i2cSender* i2c_sender) {
         (int)i2c_sender->scanner->addresses[i2c_sender->address_idx]);
     canvas_draw_str_aligned(canvas, 43, 5, AlignLeft, AlignTop, addr_text);
     // Value
-    elements_draw_fitted_text(canvas, 3, 15, AlignLeft, AlignTop, 38, L10N(UiValue));
-    canvas_draw_icon(canvas, 33, 17, &I_ButtonUp_7x4);
-    canvas_draw_icon(canvas, 68, 17, &I_ButtonDown_7x4);
+    elements_draw_fitted_text(canvas, 3, 18, AlignLeft, AlignTop, 34, L10N(UiValue));
+    canvas_draw_icon(canvas, 38, 22, &I_ButtonUp_7x4);
+    canvas_draw_icon(canvas, 78, 22, &I_ButtonDown_7x4);
     snprintf(addr_text, sizeof(addr_text), "0x%02x", (int)i2c_sender->value);
-    canvas_draw_str_aligned(canvas, 43, 15, AlignLeft, AlignTop, addr_text);
+    canvas_draw_str_aligned(canvas, 48, 18, AlignLeft, AlignTop, addr_text);
     if(i2c_sender->must_send) {
         i2c_send(i2c_sender);
     }
     // Result
-    elements_draw_fitted_text(canvas, 3, 25, AlignLeft, AlignTop, 125, L10N(UiResult));
+    elements_draw_fitted_text(canvas, 3, 33, AlignLeft, AlignTop, 125, L10N(UiResult));
     if(i2c_sender->sended) {
         uint8_t row = 1;
         uint8_t column = 1;

@@ -19,9 +19,9 @@ void uhf_reader_view_epc_info_draw_callback(Canvas* canvas, void* model) {
     elements_draw_fitted_text(canvas, 4, 11, AlignLeft, AlignBottom, 124, L10N(UiEPCInfo));
     canvas_set_font(canvas, FontSecondary);
     canvas_draw_str(canvas, 4, 22, L10N_VERBATIM("EPC: "));
-    elements_draw_fitted_text(canvas, 4, 44, AlignLeft, AlignBottom, 40, L10N(UiReserved));
+    elements_draw_fitted_text(canvas, 4, 47, AlignLeft, AlignBottom, 40, L10N(UiReserved));
     canvas_draw_str(canvas, 4, 33, L10N_VERBATIM("TID: "));
-    elements_draw_fitted_text(canvas, 4, 55, AlignLeft, AlignBottom, 42, L10N(UiUserMem));
+    elements_draw_fitted_text(canvas, 4, 60, AlignLeft, AlignBottom, 42, L10N(UiUserMem));
 
     //Displaying the EPC, TID, Reserved, and User memory in a scrolling fashion
     MyModel->ScrollingTextEpc = (char*)furi_string_get_cstr(MyModel->Epc);

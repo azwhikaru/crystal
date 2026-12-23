@@ -24,7 +24,7 @@ void uv_meter_scene_about_on_enter(void* context) {
     furi_string_cat_str(tmp_string, L10N(UiDescription));
     furi_string_cat_str(tmp_string, L10N(UiMeasureUVRadiationUsing));
     furi_string_cat_str(tmp_string, L10N(UiTheAS7331Sensor));
-    widget_add_text_scroll_element(app->widget, 0, 16, 128, 50, furi_string_get_cstr(tmp_string));
+    widget_add_text_scroll_element(app->widget, 0, 16, 128, 48, furi_string_get_cstr(tmp_string));
 
     furi_string_free(tmp_string);
     view_dispatcher_switch_to_view(app->view_dispatcher, UVMeterViewWidget);

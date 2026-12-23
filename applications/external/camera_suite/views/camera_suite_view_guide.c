@@ -31,13 +31,12 @@ void camera_suite_view_guide_draw(Canvas* canvas, CameraSuiteViewGuideModel* mod
     canvas_clear(canvas);
     canvas_set_color(canvas, ColorBlack);
     canvas_set_font(canvas, FontPrimary);
-    elements_draw_fitted_text(canvas, 0, 0, AlignLeft, AlignTop, 128, L10N(UiCameraSuiteGuide));
+    elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiLeftToggleInvert));
     canvas_set_font(canvas, FontSecondary);
-    elements_draw_fitted_text(canvas, 0, 12, AlignLeft, AlignTop, 128, L10N(UiLeftToggleInvert));
-    elements_draw_fitted_text(canvas, 0, 22, AlignLeft, AlignTop, 128, L10N(UiRightToggleDithering));
-    elements_draw_fitted_text(canvas, 0, 32, AlignLeft, AlignTop, 128, L10N(UiUpContrastUp));
-    elements_draw_fitted_text(canvas, 0, 42, AlignLeft, AlignTop, 128, L10N(UiDownContrastDown));
-    elements_draw_fitted_text(canvas, 0, 52, AlignLeft, AlignTop, 128, L10N(UiCenterTakePicture));
+    elements_draw_fitted_text(canvas, 0, 23, AlignLeft, AlignBottom, 128, L10N(UiRightToggleDithering));
+    elements_draw_fitted_text(canvas, 0, 36, AlignLeft, AlignBottom, 128, L10N(UiUpContrastUp));
+    elements_draw_fitted_text(canvas, 0, 49, AlignLeft, AlignBottom, 128, L10N(UiDownContrastDown));
+    elements_draw_fitted_text(canvas, 0, 62, AlignLeft, AlignBottom, 128, L10N(UiCenterTakePicture));
 }
 
 static void camera_suite_view_guide_model_init(CameraSuiteViewGuideModel* const model) {

@@ -35,7 +35,7 @@ static void write_problems_view_draw_callback(Canvas* canvas, void* _model) {
     // Warning message
     canvas_set_font(canvas, FontSecondary);
     elements_text_box(
-        canvas, 1, 13, 76, 42, AlignLeft, AlignTop, furi_string_get_cstr(model->content), false);
+        canvas, 1, 13, 76, 36, AlignLeft, AlignTop, furi_string_get_cstr(model->content), false);
 
     // Butttons
     if(model->problem_index == model->problems_total - 1) {

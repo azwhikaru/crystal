@@ -272,7 +272,7 @@ static void flappy_game_tick(GameState* const game_state) {
         game_state->collision_frame--;
     }
 
-    if(game_state->state == GameStateLife) {
+    else if(game_state->state == GameStateLife) {
         if(!game_state->debug) {
             game_state->bird.gravity += FLAPPY_GRAVITY_TICK;
             game_state->bird.point.y += game_state->bird.gravity;
@@ -337,9 +337,9 @@ static void flappy_game_render_callback(Canvas* const canvas, void* ctx) {
     if(game_state->state == GameStateStart) {
         if(!game_state->in_bird_select) {
             canvas_set_color(canvas, ColorWhite);
-            canvas_draw_box(canvas, 8, 4, 112, 56);
+            canvas_draw_box(canvas, 8, 3, 112, 58);
             canvas_set_color(canvas, ColorBlack);
-            canvas_draw_frame(canvas, 8, 4, 112, 56);
+            canvas_draw_frame(canvas, 8, 3, 112, 58);
 
             static const LocaleResource titles[] = {
                 [BirdTypeDefault] = L10N_REF(Title),
@@ -350,18 +350,18 @@ static void flappy_game_render_callback(Canvas* const canvas, void* ctx) {
             canvas_draw_str_aligned(
                 canvas,
                 64,
-                9,
+                5,
                 AlignCenter,
                 AlignTop,
                 locale_resource_text(titles[game_state->selected_bird]));
             canvas_set_font(canvas, FontSecondary);
-            canvas_draw_str_aligned(canvas, 64, 22, AlignCenter, AlignTop, L10N(StartHint));
-            canvas_draw_str_aligned(canvas, 64, 35, AlignCenter, AlignTop, L10N(ChooseHint));
+            canvas_draw_str_aligned(canvas, 64, 19, AlignCenter, AlignTop, L10N(StartHint));
+            canvas_draw_str_aligned(canvas, 64, 32, AlignCenter, AlignTop, L10N(ChooseHint));
 
             if(game_state->high_score > 0) {
                 char score[48];
                 snprintf(score, sizeof(score), L10N(Best), game_state->high_score);
-                canvas_draw_str_aligned(canvas, 64, 48, AlignCenter, AlignTop, score);
+                canvas_draw_str_aligned(canvas, 64, 45, AlignCenter, AlignTop, score);
             }
         } else {
             canvas_set_color(canvas, ColorWhite);
@@ -382,7 +382,7 @@ static void flappy_game_render_callback(Canvas* const canvas, void* ctx) {
             canvas_draw_triangle(canvas, 101, 32, 5, 7, CanvasDirectionLeftToRight);
 
             canvas_set_font(canvas, FontSecondary);
-            canvas_draw_str_aligned(canvas, 64, 48, AlignCenter, AlignTop, L10N(ConfirmHint));
+            canvas_draw_str_aligned(canvas, 64, 46, AlignCenter, AlignTop, L10N(ConfirmHint));
         }
     }
 
@@ -463,11 +463,11 @@ static void flappy_game_render_callback(Canvas* const canvas, void* ctx) {
         if(game_state->debug) {
             char coordinates[20];
             snprintf(coordinates, sizeof(coordinates), "Y: %u", adjusted_y);
-            canvas_draw_str_aligned(canvas, 1, 12, AlignCenter, AlignBottom, coordinates);
+            canvas_draw_str_aligned(canvas, 2, 12, AlignLeft, AlignBottom, coordinates);
         }
     }
 
-    if(game_state->state == GameStateGameOver) {
+    else if(game_state->state == GameStateGameOver) {
         canvas_set_color(canvas, ColorWhite);
         canvas_draw_box(canvas, 8, 4, 112, 56);
         canvas_set_color(canvas, ColorBlack);
@@ -479,11 +479,11 @@ static void flappy_game_render_callback(Canvas* const canvas, void* ctx) {
         canvas_set_font(canvas, FontSecondary);
         char score[48];
         snprintf(score, sizeof(score), L10N(Score), game_state->points);
-        canvas_draw_str_aligned(canvas, 64, 22, AlignCenter, AlignTop, score);
+        canvas_draw_str_aligned(canvas, 64, 21, AlignCenter, AlignTop, score);
         snprintf(score, sizeof(score), L10N(Best), game_state->high_score);
-        canvas_draw_str_aligned(canvas, 64, 35, AlignCenter, AlignTop, score);
+        canvas_draw_str_aligned(canvas, 64, 33, AlignCenter, AlignTop, score);
         if(game_state->new_record) {
-            canvas_draw_str_aligned(canvas, 64, 48, AlignCenter, AlignTop, L10N(NewBest));
+            canvas_draw_str_aligned(canvas, 64, 45, AlignCenter, AlignTop, L10N(NewBest));
         }
 
         // Collision effect

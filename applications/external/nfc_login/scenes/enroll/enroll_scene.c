@@ -212,10 +212,10 @@ bool app_custom_event_callback(void* context, uint32_t event) {
         return true;
     case EventStartScan: {
         widget_reset(app->widget);
-        widget_add_icon_element(app->widget, 2, 6, &I_Scanning_123x52);
+        widget_add_icon_element(app->widget, 2, 0, &I_Scanning_123x52);
         widget_add_icon_element(app->widget, 124, 55, &I_ButtonRight_4x7);
-        widget_add_string_element_ref(app->widget, 117, 52, AlignRight, AlignTop, FontSecondary, L10N_REF(UiManual));
-        widget_add_string_element_ref(app->widget, 2, 52, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiBackCancel));
+        widget_add_string_element_ref(app->widget, 117, 62, AlignRight, AlignBottom, FontSecondary, L10N_REF(UiManual));
+        widget_add_string_element_ref(app->widget, 2, 62, AlignLeft, AlignBottom, FontSecondary, L10N_REF(UiBackCancel));
         app_switch_to_view(app, ViewWidget);
         app->widget_state = 1;
         if(!app->enrollment_scanning) {

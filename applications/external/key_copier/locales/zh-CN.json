@@ -3,7 +3,7 @@
   "name": "简体中文",
   "messages": {
     "AppName": "密钥复制器",
-    "Ui3DPrintingACopy": "3D 打印一个拷贝!",
+    "Ui3DPrintingACopy": "3D 打印复制!",
     "UiAKeyToEventually": "最终的密钥",
     "UiBack": "返回",
     "UiCheckOut": "检查出来",
@@ -15,7 +15,7 @@
     "UiMeasure": "测距",
     "UiSave": "保存",
     "UiSelectKeyFormat": "选择密钥格式",
-    "UiTalkingSasquachS": "@Talking-Sasquach's ",
+    "UiTalkingSasquachS": "Sasquach 视频",
     "UiVideoFromDecoding": "解码的视频",
     "UiVideoInstruction": "视频指令"
   }

@@ -19,19 +19,19 @@
     "UiJarvisJudiceNinke": "贾维斯-法官-宁克",
     "UiLEDEffects": "LED 效果 :",
     "UiLeftToggleInvert": "左 = 切换倒转",
-    "UiModule": "模块!",
+    "UiModule": "模块！",
     "UiOFF": "关",
     "UiON": "开",
     "UiOrientation": "方向 :",
-    "UiPlease": "求你",
+    "UiPlease": "请先",
     "UiRightToggleDithering": "右 = 切换偏移",
     "UiSoundEffects": "声音效果 :",
     "UiStart": "开始",
     "UiStreamCameraToScreen": "串流相机到屏幕",
     "UiStucki": "斯图克",
     "UiSuite": "套房",
-    "UiU0RTX": "U0R-TX 导弹",
-    "UiU0TRX": "U0T-RX 电源",
+    "UiU0RTX": "U0R-TX 引脚",
+    "UiU0TRX": "U0T-RX 引脚",
     "UiUpContrastUp": "上 = 比较"
   }
 }

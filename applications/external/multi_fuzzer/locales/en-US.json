@@ -8,7 +8,9 @@
     "UiAttackIsOver": "Attack is over",
     "UiAttacking": "Attacking",
     "UiBack": "Back",
+    "UiCantLoadBrokenFile": "Cant load\nor broken file",
     "UiChangeUID": "Change UID",
+    "UiDefaultDictEmpty": "Default dictionary\nis empty",
     "UiEmT": "EmT -",
     "UiEmT_1a05891a": "+ EmT",
     "UiEmT_c17c1e1b": "EmT: %d.%d",
@@ -17,6 +19,7 @@
     "UiEmulationTime": "Emulation time:",
     "UiExit": "Exit",
     "UiFieldIndex": "Field index : %d",
+    "UiIncorrectKeyFormat": "Incorrect key format\nor length",
     "UiLeftAndRightSelectByte": "Left and right: select byte",
     "UiNameTheKey": "Name the key",
     "UiNotSet": "Not_set",
@@ -33,6 +36,8 @@
     "UiText": "<",
     "UiText_1363f226": ">",
     "UiTimeDelay": "Time delay:",
+    "UiUnsupportedAttack": "Unsuported attack",
+    "UiUnsupportedProtocol": "Unsupported protocol",
     "UiUpAndDownAdjustByte": "Up and down: adjust byte"
   }
 }

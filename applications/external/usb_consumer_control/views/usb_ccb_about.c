@@ -22,12 +22,11 @@ static void usb_ccb_about_draw_callback(Canvas* canvas, void* context) {
     furi_assert(context);
 
     canvas_set_font(canvas, FontSecondary);
-    elements_draw_fitted_text(canvas, 0, MAX(7, (int32_t)canvas_current_font_ascent(canvas)), AlignLeft, AlignBottom, 128, L10N(UiAToolToSendUSBCCBs));
-    elements_draw_fitted_text(canvas, 0, 16, AlignLeft, AlignBottom, 128, L10N(UiToLaunchControlApps));
-    elements_draw_fitted_text(canvas, 0, 28, AlignLeft, AlignBottom, 128, L10N(UiForSecurityResearch));
-    elements_draw_fitted_text(canvas, 0, 37, AlignLeft, AlignBottom, 128, L10N(UiOnlyUseWithPermission));
+    elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiAToolToSendUSBCCBs));
+    elements_draw_fitted_text(canvas, 0, 23, AlignLeft, AlignBottom, 128, L10N(UiForSecurityResearch));
+    elements_draw_fitted_text(canvas, 0, 36, AlignLeft, AlignBottom, 128, L10N(UiOnlyUseWithPermission));
     elements_draw_fitted_text(canvas, 0, 49, AlignLeft, AlignBottom, 128, L10N(UiMoreInfoAtGithubCom));
-    elements_draw_fitted_text(canvas, 0, 58, AlignLeft, AlignBottom, 128, L10N(UiPiraijaUsbHidAndRun));
+    elements_draw_fitted_text(canvas, 0, 62, AlignLeft, AlignBottom, 128, L10N(UiPiraijaUsbHidAndRun));
 }
 
 static bool usb_ccb_about_input_callback(InputEvent* event, void* context) {

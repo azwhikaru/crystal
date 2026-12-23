@@ -51,15 +51,14 @@ void app_render_credits(App* app) {
     widget_add_string_element_ref(app->widget, 0, 0, AlignLeft, AlignTop, FontPrimary, L10N_REF(UiCredits));
 
     if(app->credits_page == 0) {
-        widget_add_string_element_ref(app->widget, 0, 12, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiNFCLogin));
-        widget_add_string_element_ref(app->widget, 0, 22, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiVersion10));
-        widget_add_string_element_ref(app->widget, 0, 32, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiCreatorPlay2BReal));
-        widget_add_string_element_ref(app->widget, 0, 42, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiGithubComPlay2BReal));
+        widget_add_string_element_ref(app->widget, 0, 13, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiNFCLogin));
+        widget_add_string_element_ref(app->widget, 0, 26, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiVersion10));
+        widget_add_string_element_ref(app->widget, 0, 39, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiCreatorPlay2BReal));
+        widget_add_string_element_ref(app->widget, 0, 52, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiGithubComPlay2BReal));
     } else if(app->credits_page == 1) {
-        widget_add_string_element_ref(app->widget, 0, 12, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiSpecialThanksTo));
-        widget_add_string_element_ref(app->widget, 0, 22, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiEquipTac0sWillyJLPr3));
-        widget_add_string_element_ref(app->widget, 0, 32, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiTheBiohackingCommunity));
-        widget_add_string_element(app->widget, 0, 42, AlignLeft, AlignTop, FontSecondary, "");
+        widget_add_string_element_ref(app->widget, 0, 13, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiSpecialThanksTo));
+        widget_add_string_element_ref(app->widget, 0, 26, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiEquipTac0sWillyJLPr3));
+        widget_add_string_element_ref(app->widget, 0, 39, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiTheBiohackingCommunity));
     }
 
     char page_info[48];

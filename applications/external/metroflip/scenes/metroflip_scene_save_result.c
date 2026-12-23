@@ -45,7 +45,7 @@ void metroflip_scene_save_result_on_enter(void* context) {
 
     if(success) {
         popup_set_icon(popup, 36, 5, &I_DolphinDone_80x58);
-        popup_set_header_ref(popup, L10N_REF(UiSaved), 13, 22, AlignLeft, AlignBottom);
+        popup_set_header_ref(popup, L10N_REF(UiSaved), 8, 22, AlignLeft, AlignBottom);
         popup_enable_timeout(popup);
     } else {
         popup_set_icon(popup, 69, 15, &I_WarningDolphinFlip_45x42);

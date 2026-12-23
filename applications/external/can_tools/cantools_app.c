@@ -896,7 +896,7 @@ static bool dbc_validate_all(App* app) {
     FuriString* error = furi_string_alloc();
     for(uint8_t i = 0; i < DbcFieldCount; i++) {
         if(!dbc_validate_field(app, (DbcFieldId)i, error)) {
-            cantools_show_message(app, "Invalid input", furi_string_get_cstr(error));
+            cantools_show_message(app, L10N(UiInvalidInput), furi_string_get_cstr(error));
             furi_string_free(error);
             return false;
         }
@@ -1142,7 +1142,7 @@ static bool
        event.event == CANTOOLS_EVENT_TEXT_INPUT_SAVE) {
         FuriString* error = furi_string_alloc();
         if(!dbc_field_configs[field_id].validator(app, app->buffer, error)) {
-            cantools_show_message(app, "Invalid input", furi_string_get_cstr(error));
+            cantools_show_message(app, L10N(UiInvalidInput), furi_string_get_cstr(error));
             furi_string_free(error);
             return true;
         }
@@ -1210,7 +1210,7 @@ void Cantools_scenes_calculate_scene_on_enter(void* context) {
         app->max_val,
         app->unit);
 
-    widget_add_text_scroll_element(app->widget, 1, 1, 128, 64, furi_string_get_cstr(dbc));
+    widget_add_text_scroll_element(app->widget, 1, 1, 127, 63, furi_string_get_cstr(dbc));
 
     furi_string_free(dbc);
 
@@ -1235,7 +1235,7 @@ void Cantools_scenes_view_dbc_list_scene_on_enter(void* context) {
 
     if(app->signal_count == 0) {
         widget_reset(app->widget);
-        widget_add_text_scroll_element_ref(app->widget, 1, 1, 128, 64, L10N_REF(UiNoSignalsDefinedUseDBCMakerTo));
+        widget_add_text_scroll_element_ref(app->widget, 1, 1, 127, 63, L10N_REF(UiNoSignalsDefinedUseDBCMakerTo));
         view_dispatcher_switch_to_view(app->view_dispatcher, CantoolsScenesWidgetView);
     } else {
         submenu_reset(app->submenu);
@@ -1313,7 +1313,7 @@ bool Cantools_scenes_signal_actions_scene_on_event(void* context, SceneManagerEv
     App* app = context;
     if(event.type == SceneManagerEventTypeCustom) {
         if(app->selected_signal_index < 0 || app->selected_signal_index >= app->signal_count) {
-            cantools_show_message(app, "Error", "Invalid signal selection.");
+            cantools_show_message(app, L10N(UiErrorTitle), L10N(UiInvalidSignalSelection));
             scene_manager_next_scene(app->scene_manager, CantoolsScenesViewDbcListScene);
             return true;
         }
@@ -1345,7 +1345,7 @@ bool Cantools_scenes_signal_actions_scene_on_event(void* context, SceneManagerEv
                     dbc_load_all_signals(app);
                     scene_manager_next_scene(app->scene_manager, CantoolsScenesViewDbcListScene);
                 } else {
-                    cantools_show_message(app, "Error", "Failed to delete file.");
+                    cantools_show_message(app, L10N(UiErrorTitle), L10N(UiFailedToDeleteFile));
                     scene_manager_next_scene(app->scene_manager, CantoolsScenesViewDbcListScene);
                 }
             } else {
@@ -1370,11 +1370,11 @@ void Cantools_scenes_view_dbc_detail_scene_on_enter(void* context) {
     widget_reset(app->widget);
 
     if(app->selected_signal_index < 0 || app->selected_signal_index >= app->signal_count) {
-        widget_add_text_scroll_element_ref(app->widget, 1, 1, 128, 64, L10N_REF(UiInvalidSignalIndex));
+        widget_add_text_scroll_element_ref(app->widget, 1, 1, 127, 63, L10N_REF(UiInvalidSignalIndex));
     } else {
         DbcSignal* sig = &app->signals[app->selected_signal_index];
         if(!sig->used) {
-            widget_add_text_scroll_element_ref(app->widget, 1, 1, 128, 64, L10N_REF(UiEmptySignalSlot));
+            widget_add_text_scroll_element_ref(app->widget, 1, 1, 127, 63, L10N_REF(UiEmptySignalSlot));
         } else {
             FuriString* dbc = furi_string_alloc();
             format_dbc_entry(
@@ -1390,7 +1390,7 @@ void Cantools_scenes_view_dbc_detail_scene_on_enter(void* context) {
                 sig->min_val,
                 sig->max_val,
                 sig->unit);
-            widget_add_text_scroll_element(app->widget, 1, 1, 128, 64, furi_string_get_cstr(dbc));
+            widget_add_text_scroll_element(app->widget, 1, 1, 127, 63, furi_string_get_cstr(dbc));
             furi_string_free(dbc);
         }
     }
@@ -1483,7 +1483,7 @@ void Cantools_scenes_decode_manual_can_id_scene_on_enter(void* context) {
         strlcpy(app->decode_can_id_text, "0x", sizeof(app->decode_can_id_text));
     }
     cantools_decode_text_input_on_enter(
-        app, "CAN ID (dec/0x):", app->decode_can_id_text, cantools_decode_canid_input_callback);
+        app, L10N(UiCanIdDecHex), app->decode_can_id_text, cantools_decode_canid_input_callback);
 }
 
 bool Cantools_scenes_decode_manual_can_id_scene_on_event(void* context, SceneManagerEvent event) {
@@ -1493,7 +1493,7 @@ bool Cantools_scenes_decode_manual_can_id_scene_on_event(void* context, SceneMan
         strlcpy(app->decode_can_id_text, app->buffer, sizeof(app->decode_can_id_text));
         uint32_t can_id = 0;
         if(!parse_uint32_str(app->decode_can_id_text, &can_id) || can_id > 0x1FFFFFFF) {
-            cantools_show_message(app, "Invalid CAN ID", "Use 0x0..0x1FFFFFFF.");
+            cantools_show_message(app, L10N(UiInvalidCanId), L10N(UiCanIdRange));
             return true;
         }
         app->decode_can_id = can_id;
@@ -1513,7 +1513,7 @@ void Cantools_scenes_decode_manual_dlc_scene_on_enter(void* context) {
         strlcpy(app->decode_dlc_text, "8", sizeof(app->decode_dlc_text));
     }
     cantools_decode_text_input_on_enter(
-        app, "DLC (0-8):", app->decode_dlc_text, cantools_decode_dlc_input_callback);
+        app, L10N(UiDlcRangeLabel), app->decode_dlc_text, cantools_decode_dlc_input_callback);
 }
 
 bool Cantools_scenes_decode_manual_dlc_scene_on_event(void* context, SceneManagerEvent event) {
@@ -1523,7 +1523,7 @@ bool Cantools_scenes_decode_manual_dlc_scene_on_event(void* context, SceneManage
         strlcpy(app->decode_dlc_text, app->buffer, sizeof(app->decode_dlc_text));
         int32_t dlc = 0;
         if(!parse_int32_str(app->decode_dlc_text, &dlc) || dlc < 0 || dlc > 8) {
-            cantools_show_message(app, "Invalid DLC", "DLC must be 0..8.");
+            cantools_show_message(app, L10N(UiInvalidDlc), L10N(UiDlcRangeError));
             return true;
         }
         app->decode_dlc = (uint8_t)dlc;
@@ -1546,7 +1546,7 @@ void Cantools_scenes_decode_manual_data_scene_on_enter(void* context) {
     App* app = context;
     uint8_t len = app->decode_data_len;
     if(len == 0 || len > 8) len = 8;
-    cantools_decode_byte_input_on_enter(app, "Data bytes:", app->decode_data_bytes, len);
+    cantools_decode_byte_input_on_enter(app, L10N(UiDataBytes), app->decode_data_bytes, len);
 }
 
 bool Cantools_scenes_decode_manual_data_scene_on_event(void* context, SceneManagerEvent event) {
@@ -1568,7 +1568,7 @@ void Cantools_scenes_decode_result_scene_on_enter(void* context) {
     widget_reset(app->widget);
 
     if(app->signal_count == 0) {
-        widget_add_text_scroll_element_ref(app->widget, 1, 1, 128, 64, L10N_REF(UiNoSignalsSavedAddDBCSignalsFirst));
+        widget_add_text_scroll_element_ref(app->widget, 1, 1, 127, 63, L10N_REF(UiNoSignalsSavedAddDBCSignalsFirst));
         view_dispatcher_switch_to_view(app->view_dispatcher, CantoolsScenesWidgetView);
         return;
     }
@@ -1599,7 +1599,7 @@ void Cantools_scenes_decode_result_scene_on_enter(void* context) {
         furi_string_cat_str(result, L10N(UiNoMatchingSignals));
     }
 
-    widget_add_text_scroll_element(app->widget, 1, 1, 128, 64, furi_string_get_cstr(result));
+    widget_add_text_scroll_element(app->widget, 1, 1, 127, 63, furi_string_get_cstr(result));
     furi_string_free(result);
     view_dispatcher_switch_to_view(app->view_dispatcher, CantoolsScenesWidgetView);
 }
@@ -1617,7 +1617,7 @@ void Cantools_scenes_decode_result_scene_on_exit(void* context) {
 void Cantools_scenes_decode_log_scene_on_enter(void* context) {
     App* app = context;
     widget_reset(app->widget);
-    widget_add_text_scroll_element_ref(app->widget, 1, 1, 128, 64, L10N_REF(UiDecodeLogComingSoon));
+    widget_add_text_scroll_element_ref(app->widget, 1, 1, 127, 63, L10N_REF(UiDecodeLogComingSoon));
     view_dispatcher_switch_to_view(app->view_dispatcher, CantoolsScenesWidgetView);
 }
 

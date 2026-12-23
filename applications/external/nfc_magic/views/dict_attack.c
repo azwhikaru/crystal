@@ -70,10 +70,10 @@ static void dict_attack_draw_callback(Canvas* canvas, void* model) {
             L10N(UiKeysFound),
             m->keys_found,
             m->sectors_total * NFC_CLASSIC_KEYS_PER_SECTOR);
-        canvas_draw_str_aligned(canvas, 0, 33, AlignLeft, AlignTop, draw_str);
+        canvas_draw_str_aligned(canvas, 0, 35, AlignLeft, AlignTop, draw_str);
         snprintf(
             draw_str, sizeof(draw_str), L10N(UiSectorsRead), m->sectors_read, m->sectors_total);
-        canvas_draw_str_aligned(canvas, 0, 43, AlignLeft, AlignTop, draw_str);
+        canvas_draw_str_aligned(canvas, 128, 35, AlignRight, AlignTop, draw_str);
     }
     elements_button_center(canvas, L10N(UiSkip));
 }

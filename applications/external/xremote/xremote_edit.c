@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 /*!
  *  @file flipper-xremote/xremote_edit.c
     @license This project is released under the GNU GPLv3 License
@@ -120,25 +121,25 @@ static XRemoteEditContext* xremote_edit_context_alloc(XRemoteAppButtons* buttons
 
     /* Add press items to the variable list */
     xremote_edit_list_add_item(
-        context, "Ok press", buttons->custom_ok, xremote_edit_ok_press_changed);
+        context, L10N(UiOkPress), buttons->custom_ok, xremote_edit_ok_press_changed);
     xremote_edit_list_add_item(
-        context, "Up press", buttons->custom_up, xremote_edit_up_press_changed);
+        context, L10N(UiUpPress), buttons->custom_up, xremote_edit_up_press_changed);
     xremote_edit_list_add_item(
-        context, "Down press", buttons->custom_down, xremote_edit_down_press_changed);
+        context, L10N(UiDownPress), buttons->custom_down, xremote_edit_down_press_changed);
     xremote_edit_list_add_item(
-        context, "Left press", buttons->custom_left, xremote_edit_left_press_changed);
+        context, L10N(UiLeftPress), buttons->custom_left, xremote_edit_left_press_changed);
     xremote_edit_list_add_item(
-        context, "Right press", buttons->custom_right, xremote_edit_right_press_changed);
+        context, L10N(UiRightPress), buttons->custom_right, xremote_edit_right_press_changed);
     xremote_edit_list_add_item(
-        context, "Ok hold", buttons->custom_ok_hold, xremote_edit_ok_hold_changed);
+        context, L10N(UiOkHold), buttons->custom_ok_hold, xremote_edit_ok_hold_changed);
     xremote_edit_list_add_item(
-        context, "Up hold", buttons->custom_up_hold, xremote_edit_up_hold_changed);
+        context, L10N(UiUpHold), buttons->custom_up_hold, xremote_edit_up_hold_changed);
     xremote_edit_list_add_item(
-        context, "Down hold", buttons->custom_down_hold, xremote_edit_down_hold_changed);
+        context, L10N(UiDownHold), buttons->custom_down_hold, xremote_edit_down_hold_changed);
     xremote_edit_list_add_item(
-        context, "Left hold", buttons->custom_left_hold, xremote_edit_left_hold_changed);
+        context, L10N(UiLeftHold), buttons->custom_left_hold, xremote_edit_left_hold_changed);
     xremote_edit_list_add_item(
-        context, "Right hold", buttons->custom_right_hold, xremote_edit_right_hold_changed);
+        context, L10N(UiRightHold), buttons->custom_right_hold, xremote_edit_right_hold_changed);
 
     return context;
 }

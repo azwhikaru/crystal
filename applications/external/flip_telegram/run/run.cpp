@@ -212,7 +212,7 @@ void FlipTelegramRun::drawMessageView(Canvas *canvas)
     case MessageRequestError:
         canvas_set_font(canvas, FontSecondary);
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiMessageRequestFailed));
-        elements_draw_fitted_text(canvas, 0, 50, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkToken));
+        elements_draw_fitted_text(canvas, 0, 46, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkToken));
         elements_draw_fitted_text(canvas, 0, 60, AlignLeft, AlignBottom, 128, L10N(UiChatIdAndTryAgainLater));
         break;
     case MessageKeyboard:
@@ -293,7 +293,7 @@ void FlipTelegramRun::drawViewingView(Canvas *canvas)
     case ViewingRequestError:
         canvas_set_font(canvas, FontSecondary);
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiMessageFetchFailed));
-        elements_draw_fitted_text(canvas, 0, 50, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkToken));
+        elements_draw_fitted_text(canvas, 0, 46, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkToken));
         elements_draw_fitted_text(canvas, 0, 60, AlignLeft, AlignBottom, 128, L10N(UiAndTryAgainLater));
         break;
     case ViewingWaiting:

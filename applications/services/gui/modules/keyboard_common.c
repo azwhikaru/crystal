@@ -11,9 +11,18 @@ void keyboard_draw_save(Canvas* canvas, uint8_t x, uint8_t y, bool selected) {
         elements_slightly_rounded_frame(canvas, x, y, 22, 11);
     }
 
-    canvas_set_font(canvas, FontKeyboard);
     const char* label = L10N(GuiKeyboardSave);
-    if(canvas_string_width(canvas, label) <= 20) {
+    bool ascii_only = true;
+    for(const unsigned char* c = (const unsigned char*)label; *c; c++) {
+        if(*c >= 0x80) {
+            ascii_only = false;
+            break;
+        }
+    }
+    if(ascii_only) {
+        canvas_set_font(canvas, FontKeyboard);
+    }
+    if(ascii_only && canvas_string_width(canvas, label) <= 20) {
         canvas_draw_str_aligned(canvas, x + 11, y + 8, AlignCenter, AlignBottom, label);
     } else {
         // The key cannot grow without covering adjacent keys. A check mark

@@ -33,10 +33,10 @@ void boilerplate_startscreen_draw(Canvas* canvas, BoilerplateStartscreenModel* m
     canvas_set_color(canvas, ColorBlack);
     canvas_set_font(canvas, FontPrimary);
     elements_draw_fitted_text(canvas, 64, 10, AlignCenter, AlignTop, 128, L10N(UiGAMEBOYPHOTO));
-    canvas_set_custom_u8g2_font(canvas, u8g2_font_5x7_mf);
-    elements_draw_fitted_text(canvas, 64, 28, AlignCenter, AlignTop, 128, L10N(UiSELECTASAVFILE));
+    canvas_set_font(canvas, FontSecondary);
+    elements_draw_fitted_text(canvas, 64, 24, AlignCenter, AlignTop, 120, L10N(UiSELECTASAVFILE));
     elements_draw_fitted_text(
-        canvas, 64, 38, AlignCenter, AlignTop, 128, L10N(UiFROMGBCAMERATOPROCEED));
+        canvas, 64, 37, AlignCenter, AlignTop, 120, L10N(UiFROMGBCAMERATOPROCEED));
     canvas_set_font(canvas, FontSecondary);
     elements_button_center(canvas, L10N(UiStart));
 }

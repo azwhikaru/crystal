@@ -79,10 +79,10 @@ static void draw_splash(Canvas* canvas, void* context) {
     canvas_set_color(canvas, ColorBlack);
     canvas_set_font(canvas, FontSecondary);
     elements_draw_fitted_text(canvas, 96, 2, AlignCenter, AlignTop, 64, L10N(Title));
-    canvas_draw_rframe(canvas, 64, 49, 31, 15, 2);
-    elements_draw_fitted_text(canvas, 79, 51, AlignCenter, AlignTop, 27, L10N(Exit));
-    canvas_draw_rframe(canvas, 97, 49, 31, 15, 2);
-    elements_draw_fitted_text(canvas, 112, 51, AlignCenter, AlignTop, 27, L10N(Open));
+    canvas_draw_rframe(canvas, 64, 47, 31, 17, 2);
+    elements_draw_fitted_text(canvas, 79, 55, AlignCenter, AlignCenter, 27, L10N(Exit));
+    canvas_draw_rframe(canvas, 97, 47, 31, 17, 2);
+    elements_draw_fitted_text(canvas, 112, 55, AlignCenter, AlignCenter, 27, L10N(Open));
 }
 
 Action upython_splash_screen() {

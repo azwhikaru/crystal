@@ -175,10 +175,9 @@ static void render_callback(Canvas* canvas, void* context) {
 
         if(UART_CH_ESP == UART_CH_GPS) {
             elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiGPSChannelInvalid));
-            elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiChangeUART));
-            elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiChannel));
-            elements_draw_fitted_text(canvas, 0, 40, AlignLeft, AlignBottom, 128, L10N(UiInTheMomentum));
-            elements_draw_fitted_text(canvas, 0, 50, AlignLeft, AlignBottom, 128, L10N(UiApp));
+            elements_draw_fitted_text(canvas, 0, 23, AlignLeft, AlignBottom, 128, L10N(UiChangeUART));
+            elements_draw_fitted_text(canvas, 0, 36, AlignLeft, AlignBottom, 80, L10N(UiChannel));
+            elements_draw_fitted_text(canvas, 0, 49, AlignLeft, AlignBottom, 80, L10N(UiInTheMomentum));
         } else {
             furi_string_printf(
                 string, "%f", isnan(ctx->gps_data.latitude) ? 0 : (double)ctx->gps_data.latitude);
@@ -208,8 +207,8 @@ static void render_callback(Canvas* canvas, void* context) {
         canvas_draw_icon(canvas, 82, 20, &I_WarningDolphinFlip_45x42);
         break;
     case NO_APS:
-        elements_draw_fitted_text(canvas, 80, 30, AlignLeft, AlignBottom, 48, L10N(UiNoAPS));
-        elements_draw_fitted_text(canvas, 80, 40, AlignLeft, AlignBottom, 48, L10N(UiFound));
+        elements_draw_fitted_text(canvas, 80, 28, AlignLeft, AlignBottom, 48, L10N(UiNoAPS));
+        elements_draw_fitted_text(canvas, 80, 42, AlignLeft, AlignBottom, 48, L10N(UiFound));
         canvas_draw_icon(canvas, 1, 9, &I_DolphinWait_59x54);
         break;
     case NORMAL:

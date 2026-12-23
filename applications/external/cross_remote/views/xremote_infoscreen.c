@@ -29,14 +29,14 @@ void xremote_infoscreen_draw(Canvas* canvas, XRemoteInfoscreenModel* model) {
     canvas_clear(canvas);
     canvas_set_color(canvas, ColorBlack);
     canvas_set_font(canvas, FontPrimary);
-    elements_draw_fitted_text(canvas, 64, 10, AlignCenter, AlignTop, 128, L10N(UiCrossRemote));
+    elements_draw_fitted_text(canvas, 64, 1, AlignCenter, AlignTop, 124, L10N(UiCrossRemote));
     canvas_set_font(canvas, FontSecondary);
     elements_draw_fitted_text(
-        canvas, 64, 22, AlignCenter, AlignTop, 128, L10N(UiChainIRAndSubGhz));
-    elements_draw_fitted_text(canvas, 64, 32, AlignCenter, AlignTop, 128, L10N(UiCommands));
+        canvas, 64, 13, AlignCenter, AlignTop, 124, L10N(UiChainIRAndSubGhz));
+    elements_draw_fitted_text(canvas, 64, 25, AlignCenter, AlignTop, 124, L10N(UiCommands));
 
     snprintf(buffer, sizeof(buffer), L10N(UiVersion), XREMOTE_VERSION);
-    canvas_draw_str_aligned(canvas, 64, 42, AlignCenter, AlignTop, buffer);
+    canvas_draw_str_aligned(canvas, 64, 37, AlignCenter, AlignTop, buffer);
     elements_button_center(canvas, L10N(UiBack));
 }
 

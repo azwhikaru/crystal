@@ -29,8 +29,8 @@ void callback_message_draw(Canvas *canvas, void *model)
         canvas_draw_str(canvas, 0, 10, VERSION_TAG);
         canvas_set_font_custom(canvas, FONT_SIZE_SMALL);
         elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiDevJBlankedCodeallnight));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiGFXThe1anonlypr3));
-        elements_draw_fitted_text(canvas, 0, 40, AlignLeft, AlignBottom, 128, L10N(UiGithubComJblankedFlipWorld));
+        elements_draw_fitted_text(canvas, 0, 34, AlignLeft, AlignBottom, 128, L10N(UiGFXThe1anonlypr3));
+        elements_draw_fitted_text(canvas, 0, 48, AlignLeft, AlignBottom, 128, L10N(UiGithubComJblankedFlipWorld));
 
         canvas_draw_str_multi(canvas, 0, 55, "The first open world multiplayer\ngame on the Flipper Zero.");
     }
@@ -41,7 +41,7 @@ void callback_message_draw(Canvas *canvas, void *model)
         {
             elements_draw_fitted_text(canvas, 64, 0, AlignCenter, AlignTop, 128, L10N(UiStartingFlipWorld));
             canvas_set_font(canvas, FontSecondary);
-            elements_draw_fitted_text(canvas, 0, 50, AlignLeft, AlignBottom, 128, L10N(UiPleaseWaitWhileYour));
+            elements_draw_fitted_text(canvas, 0, 46, AlignLeft, AlignBottom, 128, L10N(UiPleaseWaitWhileYour));
             elements_draw_fitted_text(canvas, 0, 60, AlignLeft, AlignBottom, 128, L10N(UiGameIsStarted));
         }
         else

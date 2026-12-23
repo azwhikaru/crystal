@@ -21,7 +21,7 @@ void Loading::animate()
     }
     drawSpinner();
     canvas_set_font_custom(canvas, FONT_SIZE_SMALL);
-    canvas_draw_str(canvas, 0, 5, currentText);
+    canvas_draw_str(canvas, 0, 10, currentText);
 
     uint32_t currentTime = millis();
     if (currentTime >= timeStart)
@@ -84,13 +84,13 @@ void Loading::drawSpinner()
         {
             snprintf(timeStr, sizeof(timeStr), L10N(UiSeconds), (unsigned long)seconds);
         }
-        canvas_draw_str(canvas, 90, 5, timeStr);
+        canvas_draw_str(canvas, 90, 10, timeStr);
     }
     else
     {
         uint32_t minutes = seconds / 60;
         uint32_t remainingSeconds = seconds % 60;
         snprintf(timeStr, sizeof(timeStr), "%lu:%02lu", (unsigned long)minutes, (unsigned long)remainingSeconds);
-        canvas_draw_str(canvas, 105, 5, timeStr);
+        canvas_draw_str(canvas, 105, 10, timeStr);
     }
 }

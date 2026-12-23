@@ -67,10 +67,9 @@ static void draw_callback(Canvas* canvas, void* ctx) {
     //draw hello mesage
     if(szuz) {
         canvas_set_font(canvas, FontSecondary);
-        elements_draw_fitted_text(canvas, 1, 22, AlignLeft, AlignBottom, 127, L10N(UiOKScanStopLongInfinite));
-        elements_draw_fitted_text(canvas, 1, 33, AlignLeft, AlignBottom, 127, L10N(UiUpDownToChangeChannelTime));
-        elements_draw_fitted_text(canvas, 1, 44, AlignLeft, AlignBottom, 127, L10N(UiLeftRightToSelectChannel));
-        elements_draw_fitted_text(canvas, 1, 56, AlignLeft, AlignBottom, 127, L10N(UiToGetItSFrequency));
+        elements_draw_fitted_text(canvas, 1, 25, AlignLeft, AlignBottom, 126, L10N(UiOKScanStopLongInfinite));
+        elements_draw_fitted_text(canvas, 1, 39, AlignLeft, AlignBottom, 126, L10N(UiUpDownToChangeChannelTime));
+        elements_draw_fitted_text(canvas, 1, 53, AlignLeft, AlignBottom, 126, L10N(UiLeftRightToSelectChannel));
     }
 
     //draw freq ir the progress

@@ -117,6 +117,38 @@ if assetsenv["IS_BASE_FIRMWARE"]:
         assetsenv["ASSETS_WORK_DIR"].File("locale_catalog.c"),
     ]
     locale_args += " --output-header ${TARGETS[1]} --output-c ${TARGETS[2]}"
+# Mandatory global pre-build UI, font, clipping, localization, and pixel zero-touch gate.
+if assetsenv["IS_BASE_FIRMWARE"]:
+    ui_check_sources = [
+        assetsenv.File("#/scripts/check_ui_integrity.py"),
+        assetsenv.File("#/scripts/check_locale.py"),
+        assetsenv.File("#/scripts/locale_resources.py"),
+        unicode_font_dir.File("FusionPixel12.bdf"),
+    ] + locale_sources
+    for scope in ("main", "settings", "services", "system", "external"):
+        scope_path = Path(locale_root.abspath) / scope
+        if not scope_path.exists():
+            continue
+        for ext in ("*.c", "*.cpp"):
+            for src_path in sorted(scope_path.rglob(ext)):
+                rel_posix = src_path.as_posix()
+                if "/tests/" in rel_posix or "/unit_tests/" in rel_posix:
+                    continue
+                ui_check_sources.append(assetsenv.File(str(src_path)))
+    no_scan = Scanner(function=lambda node, env, path: [])
+    ui_check_env = assetsenv.Clone(SCANNERS=[])
+    ui_check_builder = Builder(
+        action="${PYTHON3} ${SOURCES[0]} --stamp ${TARGETS[0]}",
+        source_scanner=no_scan,
+        target_scanner=no_scan,
+    )
+    ui_check_env.Append(BUILDERS={"UiIntegrityCheck": ui_check_builder})
+    ui_integrity_stamp = ui_check_env.UiIntegrityCheck(
+        assetsenv["ASSETS_WORK_DIR"].File("ui_integrity.ok"),
+        [n.srcnode() for n in ui_check_sources],
+    )
+    assetsenv.Alias("ui_check", ui_integrity_stamp)
+
 locale_catalog = assetsenv.Command(
     locale_targets,
     [
@@ -126,6 +158,9 @@ locale_catalog = assetsenv.Command(
     ] + locale_sources,
     "${PYTHON3} ${SOURCES[0]} --root " + locale_root.abspath + locale_args,
 )
+if assetsenv["IS_BASE_FIRMWARE"]:
+    assetsenv.Depends(locale_catalog, ui_integrity_stamp)
+
 
 # Extra system languages live on the SD card. APP language packs are bundled
 # by the external application builder and never enter this resource directory.

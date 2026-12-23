@@ -225,13 +225,13 @@ static void uv_meter_data_draw_config_section(
     const char* setting_string;
     switch(current_config_mode) {
     case UVMeterConfigModeGain:
-        setting_string = "Gain";
+        setting_string = L10N(UiGain);
         break;
     case UVMeterConfigModeExposureTime:
-        setting_string = "Exposure Time (s)";
+        setting_string = L10N(UiExposureTimeS);
         break;
     case UVMeterConfigModeEyesProtection:
-        setting_string = "Eyes Protected";
+        setting_string = L10N(UiEyesProtected);
         break;
     default:
         setting_string = "";

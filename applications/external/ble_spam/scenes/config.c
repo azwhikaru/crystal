@@ -8,8 +8,8 @@ static void _config_bool(VariableItem* item) {
     *value = variable_item_get_current_value_index(item);
     variable_item_set_current_value_ref(item, *value ? L10N_REF(UiON) : L10N_REF(UiOFF));
 }
-static void config_bool(VariableItemList* list, const char* name, bool* value) {
-    VariableItem* item = variable_item_list_add(list, name, 2, _config_bool, value);
+static void config_bool(VariableItemList* list, LocaleResource name, bool* value) {
+    VariableItem* item = variable_item_list_add_ref(list, name, 2, _config_bool, value);
     variable_item_set_current_value_index(item, *value);
     variable_item_set_current_value_ref(item, *value ? L10N_REF(UiON) : L10N_REF(UiOFF));
 }
@@ -44,7 +44,7 @@ void scene_config_on_enter(void* _ctx) {
 
     variable_item_list_set_header_ref(list, ctx->attack->title);
 
-    config_bool(list, "Random MAC", &ctx->attack->payload.random_mac);
+    config_bool(list, L10N_REF(UiRandomMAC), &ctx->attack->payload.random_mac);
 
     variable_item_list_set_enter_callback(list, config_callback, ctx);
     if(!ctx->attack->protocol) {
@@ -54,7 +54,7 @@ void scene_config_on_enter(void* _ctx) {
         ctx->attack->protocol->extra_config(ctx);
     }
 
-    config_bool(list, "LED Indicator", &ctx->led_indicator);
+    config_bool(list, L10N_REF(UiLEDIndicator), &ctx->led_indicator);
 
     variable_item_list_add_ref(list, L10N_REF(UiLockKeyboard), 0, NULL, NULL);
 

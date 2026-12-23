@@ -18,16 +18,16 @@ static void xremote_about_view_draw_vertical(Canvas* canvas, XRemoteViewModel* m
     canvas_set_font(canvas, FontSecondary);
     xremote_get_version(version, sizeof(version));
 
-    elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignTop, 33, L10N(UiVersion));
-    canvas_draw_str_aligned(canvas, 35, 30, AlignLeft, AlignTop, version);
+    elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignTop, 33, L10N(UiVersion));
+    canvas_draw_str_aligned(canvas, 35, 24, AlignLeft, AlignTop, version);
 
-    elements_draw_fitted_text(canvas, 0, 40, AlignLeft, AlignTop, 128, L10N(UiLicenseGPLv3));
-    elements_draw_fitted_text(canvas, 0, 50, AlignLeft, AlignTop, 128, L10N(UiAuthorKala13x));
+    elements_draw_fitted_text(canvas, 0, 38, AlignLeft, AlignTop, 128, L10N(UiLicenseGPLv3));
+    elements_draw_fitted_text(canvas, 0, 52, AlignLeft, AlignTop, 128, L10N(UiAuthorKala13x));
 
     elements_slightly_rounded_frame(canvas, 9, 78, 45, 33);
     elements_draw_fitted_text(canvas, 0, 69, AlignLeft, AlignTop, 128, L10N(UiContact));
     elements_draw_fitted_text(canvas, 13, 80, AlignLeft, AlignTop, 115, L10N(UiSKalatoz));
-    elements_draw_fitted_text(canvas, 28, 91, AlignLeft, AlignTop, 100, L10N(UiText));
+    elements_draw_fitted_text(canvas, 28, 88, AlignLeft, AlignTop, 100, L10N(UiText));
     elements_draw_fitted_text(canvas, 11, 100, AlignLeft, AlignTop, 117, L10N(UiGmailCom));
 }
 
@@ -41,14 +41,11 @@ static void xremote_about_view_draw_horizontal(Canvas* canvas, XRemoteViewModel*
     elements_draw_fitted_text(canvas, 0, 0, AlignLeft, AlignTop, 33, L10N(UiVersion));
     canvas_draw_str_aligned(canvas, 35, 0, AlignLeft, AlignTop, version);
 
-    elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignTop, 128, L10N(UiLicenseGPLv3));
-    elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignTop, 128, L10N(UiAuthorKala13x));
+    elements_draw_fitted_text(canvas, 0, 13, AlignLeft, AlignTop, 128, L10N(UiLicenseGPLv3));
+    elements_draw_fitted_text(canvas, 0, 26, AlignLeft, AlignTop, 128, L10N(UiAuthorKala13x));
 
-    elements_slightly_rounded_frame(canvas, 8, 30, 45, 33);
-    elements_draw_fitted_text(canvas, 0, 69, AlignLeft, AlignTop, 128, L10N(UiContact));
-    elements_draw_fitted_text(canvas, 12, 32, AlignLeft, AlignTop, 116, L10N(UiSKalatoz));
-    elements_draw_fitted_text(canvas, 27, 43, AlignLeft, AlignTop, 101, L10N(UiText));
-    elements_draw_fitted_text(canvas, 10, 52, AlignLeft, AlignTop, 118, L10N(UiGmailCom));
+    elements_slightly_rounded_frame(canvas, 8, 40, 112, 22);
+    elements_draw_fitted_text(canvas, 12, 45, AlignLeft, AlignTop, 104, L10N(UiSKalatoz));
 }
 
 static void xremote_about_view_draw_callback(Canvas* canvas, void* context) {

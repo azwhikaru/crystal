@@ -45,7 +45,7 @@ EthViewProcess* ethernet_view_process_malloc(EthWorkerProcess type, EthernetSave
     } else if(type == EthWorkerProcessDHCP) {
         evp->strings_cnt = 20;
     } else if(type == EthWorkerProcessPing) {
-        evp->y += 11;
+        evp->y += 12;
         EthViewDrawPing* ping = malloc(sizeof(EthViewDrawPing));
         memset(ping, 0, sizeof(EthViewDrawPing));
         ping->ip = config->ping_ip;
@@ -148,7 +148,7 @@ void ethernet_view_process_draw(EthViewProcess* process, Canvas* canvas) {
 
     const uint8_t x = process->x;
     const uint8_t y = process->y;
-    const uint8_t str_height = 11;
+    const uint8_t str_height = 12;
     const uint8_t str_count = (64 - y) / str_height;
     uint8_t carriage = process->carriage;
     uint8_t position = process->position;

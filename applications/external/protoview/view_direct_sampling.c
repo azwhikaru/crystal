@@ -30,13 +30,12 @@ void render_view_direct_sampling(Canvas* const canvas, ProtoViewApp* app) {
 
     if(!app->direct_sampling_enabled && privdata->show_usage_info) {
         canvas_set_font(canvas, FontSecondary);
-        elements_draw_fitted_text(canvas, 2, MAX(9, (int32_t)canvas_current_font_ascent(canvas)), AlignLeft, AlignBottom, 126, L10N(UiDirectSamplingDisplaysThe));
-        elements_draw_fitted_text(canvas, 2, 18, AlignLeft, AlignBottom, 126, L10N(UiTheCapturedSignalInReal));
-        elements_draw_fitted_text(canvas, 2, 27, AlignLeft, AlignBottom, 126, L10N(UiTimeLikeInACRTTVSet));
-        elements_draw_fitted_text(canvas, 2, 36, AlignLeft, AlignBottom, 126, L10N(UiUseUPDOWNToChangeThe));
-        elements_draw_fitted_text(canvas, 2, 45, AlignLeft, AlignBottom, 126, L10N(UiResolutionUsecPixel));
+        elements_draw_fitted_text(canvas, 2, 10, AlignLeft, AlignBottom, 124, L10N(UiDirectSamplingDisplaysThe));
+        elements_draw_fitted_text(canvas, 2, 22, AlignLeft, AlignBottom, 124, L10N(UiTheCapturedSignalInReal));
+        elements_draw_fitted_text(canvas, 2, 34, AlignLeft, AlignBottom, 124, L10N(UiUseUPDOWNToChangeThe));
+        elements_draw_fitted_text(canvas, 2, 47, AlignLeft, AlignBottom, 124, L10N(UiResolutionUsecPixel));
         canvas_set_font(canvas, FontPrimary);
-        elements_draw_fitted_text(canvas, 5, 60, AlignLeft, AlignBottom, 123, L10N(UiToStartStopPressOK));
+        elements_draw_fitted_text(canvas, 5, 61, AlignLeft, AlignBottom, 123, L10N(UiToStartStopPressOK));
         return;
     }
     privdata->show_usage_info = false;

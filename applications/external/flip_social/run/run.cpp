@@ -259,15 +259,15 @@ void FlipSocialRun::drawCommentsView(Canvas *canvas)
     case CommentsRequestError:
         canvas_clear(canvas);
         canvas_set_font(canvas, FontPrimary);
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiCommentsRequestFailed));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiCommentsRequestFailed));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
         break;
     case CommentsParseError:
         canvas_clear(canvas);
         canvas_set_font(canvas, FontPrimary);
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiFailedToParseComments));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiTryAgain));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiTryAgain));
 
         break;
     case CommentsNotStarted:
@@ -400,7 +400,7 @@ void FlipSocialRun::drawExploreView(Canvas *canvas)
     case ExploreSuccess:
     {
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiExploreSuccess));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPressOKToContinue));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiPressOKToContinue));
         char *messagesUserList = (char *)malloc(1024);
         if (!messagesUserList)
         {
@@ -451,14 +451,14 @@ void FlipSocialRun::drawExploreView(Canvas *canvas)
         break;
     }
     case ExploreRequestError:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiMessagesRequestFailed));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiMessagesRequestFailed));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
         break;
     case ExploreParseError:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiErrorParsingMessages));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPleaseSetYourUsername));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiAndPasswordInTheApp));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiErrorParsingMessages));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiPleaseSetYourUsername));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiAndPasswordInTheApp));
         break;
     case ExploreNotStarted:
         exploreStatus = ExploreWaiting;
@@ -547,14 +547,14 @@ void FlipSocialRun::drawFeedItem(Canvas *canvas, char *username, char *message, 
     // auto commentCount = atoi(comments);
     canvas_clear(canvas);
     canvas_set_font_custom(canvas, FONT_SIZE_LARGE);
-    canvas_draw_str(canvas, 0, 7, username);
+    canvas_draw_str(canvas, 0, 10, username);
 
     if (!isComment)
     {
         // Draw date in top-right corner
         canvas_set_font_custom(canvas, FONT_SIZE_SMALL);
         int date_width = canvas_string_width(canvas, date_created);
-        canvas_draw_str(canvas, 128 - date_width, 7, date_created);
+        canvas_draw_str(canvas, 128 - date_width, 10, date_created);
     }
     else
     {
@@ -570,10 +570,10 @@ void FlipSocialRun::drawFeedItem(Canvas *canvas, char *username, char *message, 
     char flip_message[32];
     snprintf(flip_message, sizeof(flip_message), "%u %s", flipCount, flipCount == 1 ? L10N(UiFlip) : L10N(UiFlips));
     canvas_draw_str(canvas, 0, 60, flip_message);
-    canvas_draw_icon(canvas, 35, 54, &I_ButtonOK_7x7);
+    canvas_draw_icon(canvas, 44, 54, &I_ButtonOK_7x7);
     char flip_status[16];
     snprintf(flip_status, sizeof(flip_status), "%s", isFlipped ? L10N(UiUnflip) : L10N(UiFlip_3acc4b6b));
-    canvas_draw_str(canvas, isFlipped ? 44 : 46, 60, flip_status);
+    canvas_draw_str(canvas, 53, 60, flip_status);
 
     if (!isComment)
     {
@@ -899,15 +899,15 @@ void FlipSocialRun::drawFeedView(Canvas *canvas)
     case FeedRequestError:
         canvas_clear(canvas);
         canvas_set_font(canvas, FontPrimary);
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiFeedRequestFailed));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiFeedRequestFailed));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
         break;
     case FeedParseError:
         canvas_clear(canvas);
         canvas_set_font(canvas, FontPrimary);
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiFailedToParseFeed));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiTryAgain));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiTryAgain));
         break;
     case FeedNotStarted:
         canvas_clear(canvas);
@@ -1003,22 +1003,22 @@ void FlipSocialRun::drawLoginView(Canvas *canvas)
         break;
     case LoginSuccess:
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiLoginSuccessful));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPressOKToContinue));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiPressOKToContinue));
         break;
     case LoginCredentialsMissing:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiMissingCredentials));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPleaseSetYourUsername));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiAndPasswordInTheApp));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiMissingCredentials));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiPleaseSetYourUsername));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiAndPasswordInTheApp));
         break;
     case LoginRequestError:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiLoginRequestFailed));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiLoginRequestFailed));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
         break;
     case LoginWrongPassword:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiWrongPassword));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPleaseCheckYourPassword));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiAndTryAgain));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiWrongPassword));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiPleaseCheckYourPassword));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiAndTryAgain));
         break;
     case LoginNotStarted:
         loginStatus = LoginWaiting;
@@ -1284,14 +1284,14 @@ void FlipSocialRun::drawMessagesView(Canvas *canvas)
         break;
     }
     case MessagesRequestError:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiMessagesRequestFailed));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiMessagesRequestFailed));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
         break;
     case MessagesParseError:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiErrorParsingMessages));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPleaseSetYourUsername));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiAndPasswordInTheApp));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiErrorParsingMessages));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiPleaseSetYourUsername));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiAndPasswordInTheApp));
         break;
     case MessagesNotStarted:
         messagesStatus = MessagesWaiting;
@@ -1416,7 +1416,7 @@ void FlipSocialRun::drawMessageUsersView(Canvas *canvas)
     case MessageUsersSuccess:
     {
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiMessagesRetrievedSuccessfully));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPressOKToContinue));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiPressOKToContinue));
         char *messagesUserList = (char *)malloc(1024);
         if (!messagesUserList)
         {
@@ -1466,14 +1466,14 @@ void FlipSocialRun::drawMessageUsersView(Canvas *canvas)
         break;
     }
     case MessageUsersRequestError:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiMessagesRequestFailed));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiMessagesRequestFailed));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
         break;
     case MessageUsersParseError:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiErrorParsingMessages));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPleaseSetYourUsername));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiAndPasswordInTheApp));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiErrorParsingMessages));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiPleaseSetYourUsername));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiAndPasswordInTheApp));
         break;
     case MessageUsersNotStarted:
         messageUsersStatus = MessageUsersWaiting;
@@ -1547,17 +1547,17 @@ void FlipSocialRun::drawPostView(Canvas *canvas)
         // unlike other "views", we shouldnt hit here
         // since after posting, users will be redirected to feed
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiPostedSuccessfully));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPressOKToContinue));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiPressOKToContinue));
         break;
     case PostRequestError:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiPostRequestFailed));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiEnsureYourMessage));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiFollowsTheRules));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiPostRequestFailed));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiEnsureYourMessage));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiFollowsTheRules));
         break;
     case PostParseError:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiErrorParsingPost));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiEnsureYourMessage));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiFollowsTheRules));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiErrorParsingPost));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiEnsureYourMessage));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiFollowsTheRules));
         break;
     case PostKeyboard:
         if (!keyboard)
@@ -1959,51 +1959,51 @@ void FlipSocialRun::drawRegistrationView(Canvas *canvas)
         break;
     case RegistrationSuccess:
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiRegistrationSuccessful));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPressOKToContinue));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiPressOKToContinue));
         break;
     case RegistrationCredentialsMissing:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiMissingCredentials));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPleaseSetYourUsername));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiAndPasswordInTheApp));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiMissingCredentials));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiPleaseSetYourUsername));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiAndPasswordInTheApp));
         break;
     case RegistrationErrorAllOneLetter:
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiUsernameCannotBe));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiAllOneLetter));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiAllOneLetter));
         break;
     case RegistrationErrorAllNumbers:
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiUsernameCannotBe));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiAllNumbers));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiAllNumbers));
         break;
     case RegistrationErrorUsernameTooShort:
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiUsernameTooShort));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiMustBeAtLeast5Chars));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiMustBeAtLeast5Chars));
         break;
     case RegistrationErrorPasswordTooShort:
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiPasswordTooShort));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiMustBeAtLeast5Chars));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiMustBeAtLeast5Chars));
         break;
     case RegistrationErrorUsernameTooLong:
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiUsernameTooLong));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiMustBe32CharsOrLess));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiMustBe32CharsOrLess));
         break;
     case RegistrationErrorPasswordTooLong:
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiPasswordTooLong));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiMustBe32CharsOrLess));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiMustBe32CharsOrLess));
         break;
     case RegistrationErrorUsernameNotAllowed:
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiUsernameNotAllowed));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPleaseChooseAnother));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiPleaseChooseAnother));
         break;
     case RegistrationUserExists:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiUserAlreadyExists));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPleaseChooseAnother_6c408489));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiUserAlreadyExists));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiPleaseChooseAnother_6c408489));
         ;
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiUsername));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiUsername));
         break;
     case RegistrationRequestError:
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiRegistrationRequestFailed));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiRegistrationRequestFailed));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
         break;
     default:
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiRegistering));
@@ -2038,9 +2038,9 @@ void FlipSocialRun::drawUserInfoView(Canvas *canvas)
         }
         else
         {
-            elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiLoadingUserInfo));
-            elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPleaseWait));
-            elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiItMayTakeUpTo15Seconds));
+            elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiLoadingUserInfo));
+            elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiPleaseWait));
+            elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiItMayTakeUpTo15Seconds));
             FlipSocialApp *app = static_cast<FlipSocialApp *>(appContext);
             if (app->getHttpState() == ISSUE)
             {
@@ -2075,27 +2075,27 @@ void FlipSocialRun::drawUserInfoView(Canvas *canvas)
         canvas_clear(canvas);
         canvas_set_font(canvas, FontPrimary);
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiUserInfoLoadedSuccessfully));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPressOKToContinue));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiPressOKToContinue));
         break;
     case UserInfoCredentialsMissing:
         canvas_clear(canvas);
         canvas_set_font(canvas, FontPrimary);
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiMissingCredentials));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPleaseUpdateYourUsername));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiAndPasswordInTheSettings));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiMissingCredentials));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiPleaseUpdateYourUsername));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiAndPasswordInTheSettings));
         break;
     case UserInfoRequestError:
         canvas_clear(canvas);
         canvas_set_font(canvas, FontPrimary);
-        elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiUserInfoRequestFailed));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
-        elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
+        elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiUserInfoRequestFailed));
+        elements_draw_fitted_text(canvas, 0, 25, AlignLeft, AlignBottom, 128, L10N(UiCheckYourNetworkAnd));
+        elements_draw_fitted_text(canvas, 0, 39, AlignLeft, AlignBottom, 128, L10N(UiTryAgainLater));
         break;
     case UserInfoParseError:
         canvas_clear(canvas);
         canvas_set_font(canvas, FontPrimary);
         elements_draw_fitted_text(canvas, 0, 10, AlignLeft, AlignBottom, 128, L10N(UiFailedToParseUserInfo));
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiTryAgain));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiTryAgain));
         break;
     default:
         canvas_clear(canvas);

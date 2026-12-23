@@ -619,7 +619,7 @@ static void extra_config(Ctx* ctx) {
         switch(payload->mode) {
         case PayloadModeRandom:
         default:
-            model_name = "Random";
+            model_name = L10N(UiRandom);
             value_index = 0;
             color_name = L10N(UiRandom);
             colors_count = 1;
@@ -659,7 +659,7 @@ static void extra_config(Ctx* ctx) {
             switch(cfg->data.proximity_pair.bruteforce_mode) {
             case ContinuityPpBruteforceModel:
             default:
-                model_name = "Bruteforce";
+                model_name = L10N(UiBruteforce);
                 value_index = pp_models_count + 1;
                 snprintf(
                     color_name_buf, sizeof(color_name_buf), "%02X", cfg->data.proximity_pair.color);
@@ -737,7 +737,7 @@ static void extra_config(Ctx* ctx) {
         switch(payload->mode) {
         case PayloadModeRandom:
         default:
-            action_name = "Random";
+            action_name = L10N(UiRandom);
             value_index = 0;
             break;
         case PayloadModeValue:
@@ -759,7 +759,7 @@ static void extra_config(Ctx* ctx) {
             }
             break;
         case PayloadModeBruteforce:
-            action_name = "Bruteforce";
+            action_name = L10N(UiBruteforce);
             value_index = na_actions_count + 1;
             break;
         }

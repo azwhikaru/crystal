@@ -77,7 +77,7 @@ Flipboard* flipboard_alloc(
 
     app->widget_qr = widget_alloc();
     widget_add_icon_element(app->widget_qr, 0, 0, qr_icon);
-    widget_add_text_scroll_element_ref(app->widget_qr, 70, 5, 128, 64, L10N_REF(UiScanThisQRCodeToAccessGitHub));
+    widget_add_text_scroll_element_ref(app->widget_qr, 70, 5, 58, 59, L10N_REF(UiScanThisQRCodeToAccessGitHub));
     app_menu_add_item(
         app->app_menu, "Instructions QR Code", widget_get_view(app->widget_qr), FlipboardViewQRId);
 

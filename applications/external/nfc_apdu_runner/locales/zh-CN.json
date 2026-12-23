@@ -6,13 +6,17 @@
     "UiAbout": "关于",
     "UiBack": "返回",
     "UiCancel": "取消",
+    "UiCancelledByUser": "操作已取消",
     "UiCannotCreateAppFolder": "无法创建\n应用目录",
     "UiCommand": "指挥:%s\n",
     "UiERROR": "[错误] ",
     "UiExecutionLog": "执行记录:\n\n",
     "UiExecutionResult": "执行结果",
+    "UiFailedDetectOrApdu": "检测卡片或执行 APDU 失败\n请查看日志了解详情",
+    "UiFailedParseScript": "解析脚本文件失败",
     "UiINFO": "[INFO]. ",
     "UiInputSaveFileName": "输入保存文件名",
+    "UiInvalidFilePath": "文件路径无效",
     "UiLoadScript": "装入脚本",
     "UiLoadingScriptPleaseWait": "正在装入脚本...\n请稍候",
     "UiNFCAPDURunner": "NFC APDU 运行器",
@@ -29,6 +33,7 @@
     "UiSaveFailed": "保存失败",
     "UiSaveSuccess": "保存成功",
     "UiTheFlipperSBack": "Flipper 回来了",
+    "UiUnsupportedCardType": "不支持的卡片类型",
     "UiWaitingForCardPlaceCardOnFlipper": "等待卡片...\n飞客背上的位置卡片"
   }
 }

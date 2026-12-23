@@ -47,15 +47,15 @@ static void
     case SceneFwWarningStateAttention:
         widget_add_button_element_ref(widget, GuiButtonTypeLeft, L10N_REF(UiExit), subrem_scene_fw_warning_widget_callback, app);
         widget_add_button_element_ref(widget, GuiButtonTypeRight, L10N_REF(UiContinue_ea954889), subrem_scene_fw_warning_widget_callback, app);
-        widget_add_string_element_ref(widget, 64, 12, AlignCenter, AlignBottom, FontPrimary, L10N_REF(UiNotOfficialFW));
-        widget_add_string_multiline_element_ref(widget, 64, 32, AlignCenter, AlignCenter, FontSecondary, L10N_REF(UiYouAreUsingCustomFirmwarePleaseDownload));
+        widget_add_string_element_ref(widget, 64, 11, AlignCenter, AlignBottom, FontPrimary, L10N_REF(UiNotOfficialFW));
+        widget_add_string_multiline_element_ref(widget, 64, 31, AlignCenter, AlignCenter, FontSecondary, L10N_REF(UiYouAreUsingCustomFirmwarePleaseDownload));
         break;
 
     case SceneFwWarningStateAccept:
         widget_add_button_element_ref(widget, GuiButtonTypeLeft, L10N_REF(UiExit), subrem_scene_fw_warning_widget_callback, app);
         widget_add_button_element_ref(widget, GuiButtonTypeRight, L10N_REF(UiAccept), subrem_scene_fw_warning_widget_callback, app);
-        widget_add_string_element_ref(widget, 64, 12, AlignCenter, AlignBottom, FontPrimary, L10N_REF(UiNotOfficialFW));
-        widget_add_string_multiline_element_ref(widget, 64, 32, AlignCenter, AlignCenter, FontSecondary, L10N_REF(UiYesIUnderstandThatTheApplicationCan));
+        widget_add_string_element_ref(widget, 64, 11, AlignCenter, AlignBottom, FontPrimary, L10N_REF(UiNotOfficialFW));
+        widget_add_string_multiline_element_ref(widget, 64, 31, AlignCenter, AlignCenter, FontSecondary, L10N_REF(UiYesIUnderstandThatTheApplicationCan));
         break;
     }
 }

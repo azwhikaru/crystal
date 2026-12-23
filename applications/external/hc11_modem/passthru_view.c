@@ -758,12 +758,12 @@ void passthru_view_draw_callback(Canvas *canvas, void *model) {
 
   /* Print the OK button symbol followed by "Start" or "Stop" in a frame at the
      right-hand side depending on whether the passthrough is enabled or not */
-  canvas_draw_frame(canvas, 77, 52, 51, 12);
-  canvas_draw_icon(canvas, 79, 54, &I_ok_button);
+  canvas_draw_frame(canvas, 77, 47, 51, 17);
+  canvas_draw_icon(canvas, 79, 51, &I_ok_button);
   if(passthru_model->enabled)
-    elements_draw_fitted_text(canvas, 102, 62, AlignLeft, AlignBottom, 26, L10N(UiStop));
+    elements_draw_fitted_text(canvas, 101, 59, AlignLeft, AlignBottom, 25, L10N(UiStop));
   else
-    elements_draw_fitted_text(canvas, 102, 62, AlignLeft, AlignBottom, 26, L10N(UiStart));
+    elements_draw_fitted_text(canvas, 101, 59, AlignLeft, AlignBottom, 25, L10N(UiStart));
 }
 
 

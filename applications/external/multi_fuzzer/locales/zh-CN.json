@@ -8,7 +8,9 @@
     "UiAttackIsOver": "攻击结束了",
     "UiAttacking": "攻击",
     "UiBack": "返回",
+    "UiCantLoadBrokenFile": "无法加载或文件损坏",
     "UiChangeUID": "更改 UID",
+    "UiDefaultDictEmpty": "默认字典为空",
     "UiEmT": "EmT - 翻译:",
     "UiEmT_1a05891a": "+ EMT 组合键",
     "UiEmT_c17c1e1b": "EMT: %d. %d ",
@@ -17,6 +19,7 @@
     "UiEmulationTime": "模拟时间 :",
     "UiExit": "退出",
     "UiFieldIndex": "外地指数:%d",
+    "UiIncorrectKeyFormat": "密钥格式或长度错误",
     "UiLeftAndRightSelectByte": "左右: 选择字节",
     "UiNameTheKey": "命名钥匙",
     "UiNotSet": "未设置",
@@ -33,6 +36,8 @@
     "UiText": "<",
     "UiText_1363f226": ">",
     "UiTimeDelay": "时间延迟 :",
+    "UiUnsupportedAttack": "不支持的攻击",
+    "UiUnsupportedProtocol": "不支持的协议",
     "UiUpAndDownAdjustByte": "上下行: 调整字节"
   }
 }

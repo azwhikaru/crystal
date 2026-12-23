@@ -17,7 +17,7 @@ void esp_flasher_scene_about_on_enter(void* context) {
 
     widget_add_text_box_element(app->widget, 0, 0, 128, 14, AlignCenter, AlignBottom, L10N_VERBATIM("\e#\e!                                                      \e!\n"), false);
     widget_add_text_box_element_ref(app->widget, 0, 2, 128, 14, AlignCenter, AlignBottom, L10N_REF(UiESPFlasher), true);
-    widget_add_text_scroll_element(app->widget, 0, 16, 128, 50, ESP_FLASHER_APP_DESCRIPTION);
+    widget_add_text_scroll_element(app->widget, 0, 16, 128, 48, ESP_FLASHER_APP_DESCRIPTION);
 
     view_dispatcher_switch_to_view(app->view_dispatcher, EspFlasherAppViewWidget);
 }

@@ -1218,22 +1218,22 @@ static void render_callback(Canvas* const canvas, void* ctx) {
         if(addr_len) {
             if(Edit) {
                 if(setup_cursor == 1)
-                    display_edit_ttf_font(canvas, 45, 20);
+                    display_edit_ttf_font(canvas, 45, 23);
                 else if(setup_cursor == 2)
-                    display_edit_ttf_font(canvas, 55, 30);
+                    display_edit_ttf_font(canvas, 72, 36);
             }
             if(!Edit || setup_cursor != 1) {
                 screen_buf[0] = '\0';
                 add_to_str_hex_bytes(screen_buf, addr, addr_len);
-                canvas_draw_str(canvas, 45, 20, screen_buf);
+                canvas_draw_str(canvas, 45, 23, screen_buf);
             }
             if(!Edit || setup_cursor != 2) {
                 snprintf(screen_buf, sizeof(screen_buf), "%d", NRF_channel);
-                canvas_draw_str(canvas, 55, 30, screen_buf);
+                canvas_draw_str(canvas, 72, 36, screen_buf);
             }
-            elements_draw_fitted_text(canvas, 8, 20, AlignLeft, AlignBottom, 120, L10N(UiAddress));
+            elements_draw_fitted_text(canvas, 8, 23, AlignLeft, AlignBottom, 35, L10N(UiAddress));
             snprintf(screen_buf, sizeof(screen_buf), L10N(UiRateCh), NRF_rate);
-            canvas_draw_str(canvas, 8, 30, screen_buf);
+            canvas_draw_str(canvas, 8, 36, screen_buf);
             snprintf(
                 screen_buf,
                 sizeof(screen_buf),
@@ -1241,7 +1241,7 @@ static void render_callback(Canvas* const canvas, void* ctx) {
                 ReadBatch_cmd_Total,
                 Read_cmd_Total,
                 WriteBatch_cmd_Total);
-            canvas_draw_str(canvas, 8, 40, screen_buf);
+            canvas_draw_str(canvas, 8, 49, screen_buf);
             canvas_draw_str(canvas, 0, 62, Info);
             canvas_draw_str(canvas, 0, 10 + setup_cursor * 10, L10N(UiText));
         } else {
@@ -1269,23 +1269,30 @@ static void render_callback(Canvas* const canvas, void* ctx) {
                 CurrentStart);
             canvas_draw_str(canvas, 0, 60, screen_buf);
         } else {
-            canvas_set_font(canvas, FontBatteryPercent); // 5x7 font, 9 lines, 25 cols
+            canvas_set_font(canvas, FontSecondary);
             if(rw_type == rwt_read_batch) {
-                elements_draw_fitted_text(canvas, 0, MAX(7, (int32_t)canvas_current_font_ascent(canvas)), AlignLeft, AlignBottom, 128, L10N(UiReadBatch));
+                elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiReadBatch));
+                canvas_set_font(canvas, FontBatteryPercent);
                 render_display_list(
                     canvas, &ReadBatch_cmd, ':', view_cmd[rw_type], ReadBatch_cmd_Total);
             } else if(rw_type == rwt_read_cmd) {
-                elements_draw_fitted_text(canvas, 0, MAX(7, (int32_t)canvas_current_font_ascent(canvas)), AlignLeft, AlignBottom, 128, L10N(UiReadCommand));
+                canvas_set_font(canvas, FontSecondary);
+                elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, L10N(UiReadCommand));
+                canvas_set_font(canvas, FontBatteryPercent);
                 render_display_list(canvas, &Read_cmd, '=', view_cmd[rw_type], Read_cmd_Total);
             } else if(rw_type == rwt_write_batch) {
+                canvas_set_font(canvas, FontSecondary);
                 if(!ask_fill_screen_buf()) strlcpy(screen_buf, L10N(UiWriteBatch), sizeof(screen_buf));
-                canvas_draw_str(canvas, 0, 7, screen_buf);
+                elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, screen_buf);
+                canvas_set_font(canvas, FontBatteryPercent);
                 render_display_list(
                     canvas, &WriteBatch_cmd, ':', view_cmd[rw_type], WriteBatch_cmd_Total);
             } else if(rw_type == rwt_set_batch) {
+                canvas_set_font(canvas, FontSecondary);
                 strlcpy(screen_buf, L10N(UiSet), sizeof(screen_buf));
                 display_add_status();
-                canvas_draw_str(canvas, 0, 7, screen_buf);
+                elements_draw_fitted_text(canvas, 0, 11, AlignLeft, AlignBottom, 128, screen_buf);
+                canvas_set_font(canvas, FontBatteryPercent);
                 render_display_list(
                     canvas, &SetBatch_cmd, ':', view_cmd[rw_type], SetBatch_cmd_Total);
             }
@@ -1370,6 +1377,7 @@ static void render_callback(Canvas* const canvas, void* ctx) {
                 if(rw_type == rwt_read_batch || send_status != sst_none) {
                     display_add_status();
                 } else if(rw_type == rwt_write_batch) {
+                canvas_set_font(canvas, FontSecondary);
                     char* p =
                         (char*)furi_string_get_cstr(WriteBatch_cmd[view_cmd[rwt_write_batch]]);
                     char* end = strchr(p, ':');
@@ -1390,6 +1398,7 @@ static void render_callback(Canvas* const canvas, void* ctx) {
                     }
                 }
             }
+            canvas_set_font(canvas, FontBatteryPercent);
             canvas_draw_str(canvas, 0, 7, screen_buf);
             if(Log_Total) {
                 char* p;

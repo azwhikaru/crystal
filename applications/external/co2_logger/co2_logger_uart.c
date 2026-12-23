@@ -321,7 +321,7 @@ static void co2_logger_uart_draw_settings_view(Canvas* canvas, const co2_loggerU
 
     canvas_set_font(canvas, FontCompact);
     canvas_draw_str_aligned(canvas, 64, 1, AlignCenter, AlignTop, L10N(Settings));
-    canvas_draw_line(canvas, 0, 14, 127, 14);
+    canvas_draw_line(canvas, 0, 15, 127, 15);
     for(size_t i = 0; i < COUNT_OF(labels); i++) {
         const int y = 16 * (i + 1);
         const bool selected = app->settings_selection == (int)i;

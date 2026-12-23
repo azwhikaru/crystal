@@ -52,7 +52,7 @@ void tpms_scene_about_on_enter(void* context) {
         furi_string_cat_printf(temp_str, "%s (%s %s)\n", protocol->name, frequency, modulation);
     }
 
-    widget_add_text_scroll_element(app->widget, 0, 16, 128, 50, furi_string_get_cstr(temp_str));
+    widget_add_text_scroll_element(app->widget, 0, 16, 128, 48, furi_string_get_cstr(temp_str));
     furi_string_free(temp_str);
 
     view_dispatcher_switch_to_view(app->view_dispatcher, TPMSViewWidget);

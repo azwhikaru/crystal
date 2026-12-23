@@ -368,10 +368,10 @@ bool totp_scene_add_new_token_handle_event(
                     totp_scene_director_activate_scene(plugin_state, TotpSceneGenerateToken);
                 } else if(add_result == TotpIteratorUpdateTokenResultInvalidSecret) {
                     show_invalid_field_message(
-                        plugin_state, TokenSecretTextBox, "Token secret is invalid");
+                        plugin_state, TokenSecretTextBox, L10N(UiTokenSecretInvalid));
                 } else if(add_result == TotpIteratorUpdateTokenResultInvalidCounter) {
                     show_invalid_field_message(
-                        plugin_state, TokenDurationOrCounterSelect, "Initial counter is invalid");
+                        plugin_state, TokenDurationOrCounterSelect, L10N(UiInitialCounterInvalid));
                 } else if(add_result == TotpIteratorUpdateTokenResultFileUpdateFailed) {
                     totp_dialogs_config_updating_error(plugin_state);
                 }

@@ -43,9 +43,9 @@ void draw_decoded_bits(
     bool waiting_for_interrupt,
     bool waiting_for_sync) {
     if(waiting_for_interrupt) {
-        draw_before_start(canvas, top, "Waiting first interrupt...");
+        draw_before_start(canvas, top, L10N(UiWaitingFirstInterrupt));
     } else if(waiting_for_sync) {
-        draw_before_start(canvas, top, "Waiting for sync...");
+        draw_before_start(canvas, top, L10N(UiWaitingForSync));
     }
     uint8_t left = canvas_width(canvas) - ICON_WIDTH;
     canvas_draw_icon(canvas, left, ICON_TOP, &I_lwc_sender);

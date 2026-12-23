@@ -24,7 +24,7 @@ static void gpio_i2c_scanner_draw_callback(Canvas* canvas, void* _model) {
     FuriString* line = furi_string_alloc();
     canvas_set_font(canvas, FontCompact);
     elements_button_center(canvas, L10N(GpioStartScan));
-    canvas_draw_line(canvas, 2, 13, 125, 13);
+    canvas_draw_line(canvas, 2, 14, 125, 14);
 
     elements_draw_fitted_text(canvas, 2, 10, AlignLeft, AlignBottom, 66, L10N(GpioScanTitle));
     furi_string_printf(line, L10N(GpioScanDeviceCount), model->items);

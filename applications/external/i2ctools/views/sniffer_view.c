@@ -38,13 +38,13 @@ void draw_sniffer_view(Canvas* canvas, i2cSniffer* i2c_sniffer) {
         sizeof(text_buffer),
         "0x%02x",
         (int)(i2c_sniffer->frames[i2c_sniffer->menu_index].data[0] >> 1));
-    elements_draw_fitted_text(canvas, 3, 13, AlignLeft, AlignTop, 25, L10N(UiAddr));
-    canvas_draw_str_aligned(canvas, 30, 13, AlignLeft, AlignTop, text_buffer);
+    elements_draw_fitted_text(canvas, 3, 16, AlignLeft, AlignTop, 25, L10N(UiAddr));
+    canvas_draw_str_aligned(canvas, 30, 16, AlignLeft, AlignTop, text_buffer);
     // R/W
     if((int)(i2c_sniffer->frames[i2c_sniffer->menu_index].data[0]) % 2 == 0) {
-        elements_draw_fitted_text(canvas, 58, 13, AlignLeft, AlignTop, 70, L10N(UiWrite));
+        elements_draw_fitted_text(canvas, 62, 16, AlignLeft, AlignTop, 64, L10N(UiWrite));
     } else {
-        elements_draw_fitted_text(canvas, 58, 13, AlignLeft, AlignTop, 70, L10N(UiRead));
+        elements_draw_fitted_text(canvas, 62, 16, AlignLeft, AlignTop, 64, L10N(UiRead));
     }
     // ACK
     if(i2c_sniffer->frames[i2c_sniffer->menu_index].ack[0]) {

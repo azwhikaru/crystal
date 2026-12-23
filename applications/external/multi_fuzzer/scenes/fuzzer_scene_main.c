@@ -1,3 +1,4 @@
+#include <locale/locale_strings.h>
 #include "../fuzzer_i.h"
 #include "../helpers/fuzzer_custom_event.h"
 
@@ -112,7 +113,7 @@ bool fuzzer_scene_main_on_event(void* context, SceneManagerEvent event) {
 
                 if(!loading_ok) {
                     // error
-                    fuzzer_scene_main_show_error(app, "Default dictionary\nis empty");
+                    fuzzer_scene_main_show_error(app, L10N(UiDefaultDictEmpty));
                 }
                 break;
 
@@ -153,13 +154,13 @@ bool fuzzer_scene_main_on_event(void* context, SceneManagerEvent event) {
                         break;
 
                     case FuzzerWorkerLoadKeyStateBadFile:
-                        fuzzer_scene_main_show_error(app, "Cant load\nor broken file");
+                        fuzzer_scene_main_show_error(app, L10N(UiCantLoadBrokenFile));
                         FURI_LOG_E(TAG, "Cant load or broken file");
                         break;
 
                     case FuzzerWorkerLoadKeyStateUnsuportedProto:
-                        fuzzer_scene_main_show_error(app, "Unsupported protocol");
-                        FURI_LOG_E(TAG, "Unsupported protocol");
+                        fuzzer_scene_main_show_error(app, L10N(UiUnsupportedProtocol));
+                        FURI_LOG_E(TAG, L10N(UiUnsupportedProtocol));
                         break;
                     }
                 }
@@ -172,14 +173,14 @@ bool fuzzer_scene_main_on_event(void* context, SceneManagerEvent event) {
                     loading_ok = fuzzer_worker_init_attack_file_dict(
                         app->worker, app->fuzzer_state.proto_index, app->file_path);
                     if(!loading_ok) {
-                        fuzzer_scene_main_show_error(app, "Incorrect key format\nor length");
+                        fuzzer_scene_main_show_error(app, L10N(UiIncorrectKeyFormat));
                         // error
                     }
                 }
                 break;
 
             default:
-                fuzzer_scene_main_show_error(app, "Unsuported attack");
+                fuzzer_scene_main_show_error(app, L10N(UiUnsupportedAttack));
                 break;
             }
 

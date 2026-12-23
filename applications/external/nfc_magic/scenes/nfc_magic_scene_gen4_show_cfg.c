@@ -27,7 +27,7 @@ void nfc_magic_scene_gen4_show_cfg_on_enter(void* context) {
 
     widget_add_string_element_ref(widget, 3, 4, AlignLeft, AlignTop, FontPrimary, L10N_REF(UiGen4Config));
 
-    widget_add_text_scroll_element(widget, 3, 17, 124, 50, furi_string_get_cstr(output));
+    widget_add_text_scroll_element(widget, 3, 17, 124, 47, furi_string_get_cstr(output));
 
     furi_string_free(output);
     view_dispatcher_switch_to_view(instance->view_dispatcher, NfcMagicAppViewWidget);

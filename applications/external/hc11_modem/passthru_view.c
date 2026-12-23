@@ -730,7 +730,7 @@ void passthru_view_draw_callback(Canvas *canvas, void *model) {
         /* Draw a dividing line between the serial traffic stats and the
            bottom line that's slightly lower than normal to accommodate as many
            hex values as possible */
-        canvas_draw_line(canvas, 0, 50, 128, 50);
+        canvas_draw_line(canvas, 0, 50, 76, 50);
 
         /* Draw a left arrow at the top left */
         canvas_draw_icon(canvas, 0, 0, &I_arrow_left);

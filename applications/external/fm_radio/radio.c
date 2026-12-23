@@ -255,11 +255,11 @@ void my_app_view_draw_callback(Canvas* canvas, void* model) {
             L10N(Signal),
             locale_resource_text(signal_quality[quality]),
             info.signalLevel);
-        elements_draw_fitted_text(canvas, 2, 39, AlignLeft, AlignTop, 60, text);
+        elements_draw_fitted_text(canvas, 2, 37, AlignLeft, AlignTop, 60, text);
         const char* muted = info.muted ? L10N(Muted) : L10N(Playing);
         const char* output = info.stereo ? L10N(Mono) : L10N(Stereo);
         snprintf(text, sizeof(text), "%s %s", muted, output);
-        elements_draw_fitted_text(canvas, 126, 39, AlignRight, AlignTop, 60, text);
+        elements_draw_fitted_text(canvas, 126, 37, AlignRight, AlignTop, 60, text);
     } else {
         elements_draw_fitted_text(canvas, 64, 19, AlignCenter, AlignTop, 124, L10N(Missing));
         elements_draw_fitted_text(canvas, 64, 34, AlignCenter, AlignTop, 124, L10N(Wiring));

@@ -206,7 +206,7 @@ static void sentry_safe_render_callback(Canvas* const canvas, void* ctx) {
 
     // Bottom instructions
     elements_draw_fitted_text(canvas, 64, 46, AlignCenter, AlignBottom, 124, L10N(UiHoldOKHelp));
-    elements_draw_fitted_text(canvas, 64, 60, AlignCenter, AlignBottom, 124, L10N(UiPressOKSend));
+    elements_draw_fitted_text(canvas, 64, 59, AlignCenter, AlignBottom, 124, L10N(UiPressOKSend));
 
     furi_mutex_release(state->mutex);
 }

@@ -363,6 +363,29 @@ class LocaleToolsTest(unittest.TestCase):
             self.assertTrue(any("btn-btn" in e for e in btn_errors), btn_errors)
             self.assertTrue(any("elements_button_" in e and "中文" in e for e in btn_errors), btn_errors)
 
+            # Verify cross-if/else unconditional frame vs header text (mfkey.c regression)
+            cross_bad = root / "applications/external/demo/cross_bad.c"
+            cross_bad.write_text(
+                'static void draw_cross(Canvas* canvas, int mode) {\n'
+                '    canvas_draw_frame(canvas, 0, 15, 128, 49);\n'
+                '    if(mode == 0) {\n'
+                '        canvas_draw_str_aligned(canvas, 64, 30, AlignCenter, AlignTop, "OK");\n'
+                '    } else {\n'
+                '        canvas_draw_str_aligned(canvas, 64, 30, AlignCenter, AlignTop, "ERR");\n'
+                '    }\n'
+                '    canvas_set_font(canvas, FontPrimary);\n'
+                '    elements_draw_fitted_text(canvas, 5, 4, AlignLeft, AlignTop, 41, "MFKey");\n'
+                '}\n',
+                encoding="utf-8",
+            )
+            cross_errors = []
+            check_ui_integrity.check_pixel_zero_touch(
+                [(cross_bad, "applications/external/demo/cross_bad.c")], {}, {}, cross_errors, REPO_ROOT
+            )
+            self.assertTrue(
+                any("MFKey" in e and "canvas_draw_frame" in e for e in cross_errors), cross_errors
+            )
+
             # Verify check_locale catches case-label assignment and single-file wrapper calls
             i18n_file = root / "applications/external/demo/wrap.c"
             i18n_file.write_text(

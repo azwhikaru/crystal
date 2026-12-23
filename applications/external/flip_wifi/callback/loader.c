@@ -328,19 +328,19 @@ void loader_draw_callback(Canvas *canvas, void *model)
 
     if (http_state == RECEIVING || data_state == DataStateRequested)
     {
-        elements_draw_fitted_text(canvas, 0, 27, AlignLeft, AlignBottom, 128, L10N(UiReceiving));
+        elements_draw_fitted_text(canvas, 0, 34, AlignLeft, AlignBottom, 128, L10N(UiReceiving));
         return;
     }
 
     if (http_state == IDLE && data_state == DataStateReceived)
     {
-        elements_draw_fitted_text(canvas, 0, 27, AlignLeft, AlignBottom, 128, L10N(UiProcessing));
+        elements_draw_fitted_text(canvas, 0, 34, AlignLeft, AlignBottom, 128, L10N(UiProcessing));
         return;
     }
 
     if (http_state == IDLE && data_state == DataStateParsed)
     {
-        elements_draw_fitted_text(canvas, 0, 27, AlignLeft, AlignBottom, 128, L10N(UiProcessed));
+        elements_draw_fitted_text(canvas, 0, 34, AlignLeft, AlignBottom, 128, L10N(UiProcessed));
         return;
     }
 }

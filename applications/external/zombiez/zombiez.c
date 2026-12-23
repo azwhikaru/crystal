@@ -143,9 +143,9 @@ static void render_callback(Canvas* const canvas, void* ctx) {
 
         char value[8];
         snprintf(value, sizeof(value), "%u", (unsigned)plugin_state->player.hp);
-        canvas_draw_str_aligned(canvas, 118, 62, AlignRight, AlignBottom, value);
+        canvas_draw_str_aligned(canvas, 118, 60, AlignRight, AlignBottom, value);
         snprintf(value, sizeof(value), "%u", (unsigned)plugin_state->score);
-        canvas_draw_str_aligned(canvas, 126, 2, AlignRight, AlignTop, value);
+        canvas_draw_str_aligned(canvas, 124, 3, AlignRight, AlignTop, value);
     } else {
         canvas_set_color(canvas, ColorWhite);
         canvas_draw_rbox(canvas, 10, 8, 108, 48, 3);

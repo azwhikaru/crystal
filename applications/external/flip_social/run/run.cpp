@@ -413,7 +413,7 @@ void FlipSocialRun::drawExploreView(Canvas *canvas)
         if (!app || !app->loadChar("explore", messagesUserList, 1024))
         {
             FURI_LOG_E(TAG, "drawExploreView: Failed to load explore data from storage");
-            elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiFailedToLoadExploreData));
+            elements_draw_fitted_text(canvas, 0, 38, AlignLeft, AlignBottom, 128, L10N(UiFailedToLoadExploreData));
             free(messagesUserList);
             return;
         }
@@ -433,7 +433,7 @@ void FlipSocialRun::drawExploreView(Canvas *canvas)
 
         if (usersList.empty())
         {
-            elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiNoUsersFound));
+            elements_draw_fitted_text(canvas, 0, 38, AlignLeft, AlignBottom, 128, L10N(UiNoUsersFound));
         }
         else
         {
@@ -1187,7 +1187,7 @@ void FlipSocialRun::drawMessagesView(Canvas *canvas)
         if (!app || !app->loadChar("messages_with_user", messagesUserList, 1024))
         {
             FURI_LOG_E(TAG, "drawMessageUsersView: Failed to load messages user list from storage");
-            elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiFailedToLoadMessages));
+            elements_draw_fitted_text(canvas, 0, 38, AlignLeft, AlignBottom, 128, L10N(UiFailedToLoadMessages));
             free(messagesUserList);
             return;
         }
@@ -1429,7 +1429,7 @@ void FlipSocialRun::drawMessageUsersView(Canvas *canvas)
         if (!app || !app->loadChar("messages_user_list", messagesUserList, 1024))
         {
             FURI_LOG_E(TAG, "drawMessageUsersView: Failed to load messages user list from storage");
-            elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiFailedToLoadMessages));
+            elements_draw_fitted_text(canvas, 0, 38, AlignLeft, AlignBottom, 128, L10N(UiFailedToLoadMessages));
             free(messagesUserList);
             return;
         }
@@ -1449,7 +1449,7 @@ void FlipSocialRun::drawMessageUsersView(Canvas *canvas)
 
         if (usersList.empty())
         {
-            elements_draw_fitted_text(canvas, 0, 30, AlignLeft, AlignBottom, 128, L10N(UiNoMessagesFound));
+            elements_draw_fitted_text(canvas, 0, 38, AlignLeft, AlignBottom, 128, L10N(UiNoMessagesFound));
         }
         else
         {

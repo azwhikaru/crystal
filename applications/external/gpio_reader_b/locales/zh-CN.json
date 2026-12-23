@@ -22,7 +22,7 @@
     "Off": "关",
     "On": "开",
     "OutputTest": "GPIO 输出测试",
-    "Pin": "引脚 %u",
+    "Pin": "P%u",
     "Port": "端口 %u",
     "PullUp": "上拉",
     "Rate": "波特率：%lu",

@@ -452,19 +452,19 @@ void flip_trader_loader_draw_callback(Canvas *canvas, void *model)
 
     if (http_state == RECEIVING || asset_state == AssetStateRequested)
     {
-        elements_draw_fitted_text(canvas, 0, 27, AlignLeft, AlignBottom, 128, L10N(UiReceiving));
+        elements_draw_fitted_text(canvas, 0, 34, AlignLeft, AlignBottom, 128, L10N(UiReceiving));
         return;
     }
 
     if (http_state == IDLE && asset_state == AssetStateReceived)
     {
-        elements_draw_fitted_text(canvas, 0, 27, AlignLeft, AlignBottom, 128, L10N(UiProcessing));
+        elements_draw_fitted_text(canvas, 0, 34, AlignLeft, AlignBottom, 128, L10N(UiProcessing));
         return;
     }
 
     if (http_state == IDLE && asset_state == AssetStateParsed)
     {
-        elements_draw_fitted_text(canvas, 0, 27, AlignLeft, AlignBottom, 128, L10N(UiProcessed));
+        elements_draw_fitted_text(canvas, 0, 34, AlignLeft, AlignBottom, 128, L10N(UiProcessed));
         return;
     }
 }

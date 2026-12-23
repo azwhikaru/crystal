@@ -46,7 +46,7 @@ void picopass_scene_emulate_update_ui(void* context) {
     Widget* widget = picopass->widget;
     widget_reset(widget);
     widget_add_icon_element(widget, 0, 3, &I_RFIDDolphinSend_97x61);
-    widget_add_string_element_ref(widget, 92, 30, AlignCenter, AlignTop, FontPrimary, L10N_REF(UiEmulating));
+    widget_add_string_element_ref(widget, 92, 26, AlignCenter, AlignTop, FontPrimary, L10N_REF(UiEmulating));
 
     // Reload credential data
     picopass_device_parse_credential(dev_data->card_data, pacs);
@@ -67,8 +67,8 @@ void picopass_scene_emulate_update_ui(void* context) {
     }
 
     if(format == WiegandFormat_None) {
-        widget_add_string_element_ref(widget, 92, 40, AlignCenter, AlignTop, FontPrimary, L10N_REF(UiPicoPass));
-        widget_add_string_element_ref(widget, 34, 52, AlignLeft, AlignTop, FontSecondary, L10N_REF(UiTouchFlipperToReader));
+        widget_add_string_element_ref(widget, 92, 38, AlignCenter, AlignTop, FontPrimary, L10N_REF(UiPicoPass));
+        widget_add_string_element_ref(widget, 126, 50, AlignRight, AlignTop, FontSecondary, L10N_REF(UiTouchFlipperToReader));
     } else {
         FuriString* desc = furi_string_alloc();
         furi_string_printf(desc, L10N(UiFCCN), card.FacilityCode, card.CardNumber);

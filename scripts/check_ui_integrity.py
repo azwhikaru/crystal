@@ -739,18 +739,145 @@ def check_pixel_zero_touch(sources, zh_global, zh_by_app, errors, root=ROOT, bdf
         for base_ln, chunk in split_functions(code):
             chunk_lines = chunk.splitlines()
 
-            def same_branch(l1, l2):
-                lo, hi = min(l1, l2) - base_ln, max(l1, l2) - base_ln
-                mid = "\n".join(chunk_lines[lo:hi])
-                return (
-                    "else" not in mid
-                    and "case " not in mid
-                    and "default:" not in mid
-                    and "return" not in mid
-                    and "break;" not in mid
-                    and "furi_thread_flags_wait" not in mid
-                    and "furi_delay" not in mid
+            _pp_paths = []
+            _pp_stack = []  # [pp_id, pp_branch]
+            _pp_next = 1
+            _branch_paths = []
+            _stack = []  # [chain_id, branch_idx, kind, start_li]
+            _next_id = 1
+            _last_popped = None
+            _pending_kw = None
+            _ret_at_prefix = {}  # path -> first line index with return/wait at that exact path
+            _block_exits = set()  # (chain_id, branch_idx) that contain an unconditional return/wait
+            _block_span = {}  # (chain_id, branch_idx) -> (start_li, end_li)
+            _open_li = {}
+
+            for _li, _line in enumerate(chunk_lines):
+                _s = _line.strip()
+                # Track preprocessor #if/#ifdef/#ifndef / #elif / #else / #endif
+                if _s.startswith("#"):
+                    _pp_tok = _s[1:].strip().split(None, 1)[0] if len(_s) > 1 else ""
+                    if _pp_tok in ("if", "ifdef", "ifndef"):
+                        _pp_stack.append([_pp_next, 0])
+                        _pp_next += 1
+                    elif _pp_tok in ("elif", "else") and _pp_stack:
+                        _pp_stack[-1][1] += 1
+                    elif _pp_tok == "endif" and _pp_stack:
+                        _pp_stack.pop()
+                    _pp_paths.append(tuple((_a, _b) for _a, _b in _pp_stack))
+                    _branch_paths.append(tuple((_x[0], _x[1]) for _x in _stack))
+                    continue
+
+                _pp_paths.append(tuple((_a, _b) for _a, _b in _pp_stack))
+                if _s.startswith("case ") or _s.startswith("default:"):
+                    for _si in range(len(_stack) - 1, -1, -1):
+                        if _stack[_si][2] == "switch":
+                            _stack[_si][1] += 1
+                            _ret_at_prefix.pop(tuple((_x[0], _x[1]) for _x in _stack[: _si + 1]), None)
+                            break
+
+                _i = 0
+                while _i < len(_s) and _s[_i] == "}":
+                    if _stack:
+                        _last_popped = _stack.pop()
+                        _key = (_last_popped[0], _last_popped[1])
+                        _block_span[_key] = (_last_popped[3], _li)
+                    _i += 1
+                _rest = _s[_i:].strip()
+                if _rest.startswith("else"):
+                    _pending_kw = "else"
+                elif _rest.startswith("switch"):
+                    _pending_kw = "switch"
+                elif _rest.startswith("if"):
+                    _pending_kw = "if"
+
+                _cur_path = tuple((_x[0], _x[1]) for _x in _stack)
+                _branch_paths.append(_cur_path)
+
+                _is_exit = (
+                    _rest.startswith("return")
+                    or _rest.startswith("break;")
+                    or "furi_thread_flags_wait" in _rest
+                    or "furi_delay" in _rest
                 )
+                if _is_exit:
+                    _ret_at_prefix.setdefault(_cur_path, _li)
+                    if _stack and _stack[-1][2] in ("if", "block"):
+                        _block_exits.add((_stack[-1][0], _stack[-1][1]))
+
+                _j = _i
+                while _j < len(_s):
+                    _ch = _s[_j]
+                    if _ch == "{":
+                        if (
+                            _pending_kw == "else"
+                            and _last_popped is not None
+                            and _last_popped[2] == "if"
+                        ):
+                            _stack.append([_last_popped[0], _last_popped[1] + 1, "if", _li])
+                            _last_popped = None
+                        else:
+                            _kind = _pending_kw if _pending_kw in ("switch", "if") else "block"
+                            _stack.append([_next_id, 0, _kind, _li])
+                            _next_id += 1
+                            _last_popped = None
+                        _pending_kw = None
+                    elif _ch == "}":
+                        if _stack:
+                            _last_popped = _stack.pop()
+                            _key = (_last_popped[0], _last_popped[1])
+                            _block_span[_key] = (_last_popped[3], _li)
+                        _pending_kw = None
+                    elif _ch == ";" and _pending_kw in ("if", "else"):
+                        _pending_kw = None
+                    _j += 1
+
+            def same_branch(l1, l2):
+                i1, i2 = l1 - base_ln, l2 - base_ln
+                if i1 < 0 or i2 < 0 or i1 >= len(_branch_paths) or i2 >= len(_branch_paths):
+                    return False
+                # Mutually exclusive preprocessor branches (#if/#ifdef/#elif/#else)
+                pm1 = dict(_pp_paths[i1])
+                for _pid, _pb in _pp_paths[i2]:
+                    if _pid in pm1 and pm1[_pid] != _pb:
+                        return False
+                p1, p2 = _branch_paths[i1], _branch_paths[i2]
+                m1 = dict(p1)
+                for _cid, _bidx in p2:
+                    if _cid in m1 and m1[_cid] != _bidx:
+                        return False
+                # Prefix requirement: both unconditional, or one is ancestor of the other
+                if not (p1[: len(p2)] == p2 or p2[: len(p1)] == p1):
+                    return False
+                lo, hi = min(i1, i2), max(i1, i2)
+                common = p1 if len(p1) <= len(p2) else p2
+                # Direct return/wait at a shared prefix between lo and hi
+                for _k in range(len(common) + 1):
+                    _pref = common[:_k]
+                    if _pref in _ret_at_prefix and lo <= _ret_at_prefix[_pref] < hi:
+                        return False
+                # Check if an earlier-closed early-exit child block sits strictly between
+                # lo and hi at the exact common prefix (i.e. `if(err) { draw(); return; } draw2();`)
+                #Wait: if `l1` or `l2` is INSIDE an early-exit block, it ONLY conflicts with
+                #ancestor lines drawn BEFORE that block started (not after it returned!).
+                for (_key, (_bs, _be)) in _block_span.items():
+                    if _key not in _block_exits:
+                        continue
+                    # Only matters when one line is inside this exiting block and the other is strictly after it
+                    in1 = _key in p1
+                    in2 = _key in p2
+                    if in1 and not in2 and i2 > _be:
+                        return False
+                    if in2 and not in1 and i1 > _be:
+                        return False
+                # Handle adjacent braceless single-statement `if(cond) stmt1; else stmt2;`
+                if 0 < hi - lo <= 3:
+                    _mid_s = " ".join(chunk_lines[lo + 1 : hi]).strip()
+                    if _mid_s.startswith("else") and "{" not in _mid_s and "}" not in _mid_s:
+                        _prev_s = chunk_lines[lo - 1].strip() if lo > 0 else ""
+                        if _prev_s.startswith("if(") or _prev_s.startswith("if ("):
+                            return False
+                return True
 
             for kind, prefix in (("DialogEx", "dialog_ex_set_"), ("Popup", "popup_set_")):
                 if prefix not in chunk:
@@ -891,6 +1018,7 @@ def check_pixel_zero_touch(sources, zh_global, zh_by_app, errors, root=ROOT, bdf
                         "widget_add_string_multiline_element_ref",
                         "widget_add_icon_element",
                         "widget_add_frame_element",
+                        "widget_reset",
                         "widget_add_button_element",
                         "widget_add_button_element_ref",
                     ],
@@ -898,6 +1026,12 @@ def check_pixel_zero_touch(sources, zh_global, zh_by_app, errors, root=ROOT, bdf
                 texts, icons, frames, btns = [], [], [], []
                 for ln, fn, args in calls:
                     al = base_ln + ln - 1
+                    if fn == "widget_reset":
+                        texts.clear()
+                        icons.clear()
+                        frames.clear()
+                        btns.clear()
+                        continue
                     if "string" in fn and len(args) >= 7:
                         xs, ys = to_ints(args[1]), to_ints(args[2])
                         ahs, avs = to_aligns(args[3]), to_aligns(args[4])
@@ -1089,6 +1223,28 @@ def check_pixel_zero_touch(sources, zh_global, zh_by_app, errors, root=ROOT, bdf
                             "elements_frame",
                             "elements_bold_rounded_frame",
                         ) and len(args) >= 5:
+                            if fn == "elements_bold_rounded_frame":
+                                _xs, _ys, _ws, _hs = to_ints(args[1]), to_ints(args[2]), to_ints(args[3]), to_ints(args[4])
+                                if _xs and _ys and _ws and _hs:
+                                    _rx0, _ry0, _rx1, _ry1 = _xs[0], _ys[0], _xs[0] + _ws[0], _ys[0] + _hs[0]
+                                    _nt = []
+                                    for tal, tfn, tink, ttxt in texts:
+                                        if same_branch(tal, al):
+                                            rem = {(px, py) for px, py in tink if not (_rx0 - 1 <= px <= _rx1 and _ry0 - 1 <= py <= _ry1)}
+                                            if rem:
+                                                _nt.append((tal, tfn, rem, ttxt))
+                                        else:
+                                            _nt.append((tal, tfn, tink, ttxt))
+                                    texts = _nt
+                                    _no = []
+                                    for oal, olbl, opts in others:
+                                        if same_branch(oal, al):
+                                            rem = {(px, py) for px, py in opts if not (_rx0 - 1 <= px <= _rx1 and _ry0 - 1 <= py <= _ry1)}
+                                            if rem:
+                                                _no.append((oal, olbl, rem))
+                                        else:
+                                            _no.append((oal, olbl, opts))
+                                    others = _no
                             xs, ys, ws, hs = (
                                 to_ints(args[1]),
                                 to_ints(args[2]),

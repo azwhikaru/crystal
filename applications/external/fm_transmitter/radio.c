@@ -111,14 +111,14 @@ void fmtx_draw_callback(Canvas* canvas, void* ctx) {
     switch(app->state.current_screen) {
         case SCREEN_MAIN:
             canvas_set_font(canvas, FontPrimary);
-            elements_draw_fitted_text(canvas, 64, 10, AlignCenter, AlignTop, 128, L10N(UiKT0803Init));
+            elements_draw_fitted_text(canvas, 64, 6, AlignCenter, AlignTop, 118, L10N(UiKT0803Init));
             
             canvas_set_font(canvas, FontSecondary);
-            elements_draw_fitted_text(canvas, 64, 23, AlignCenter, AlignTop, 124, L10N(UiSetFrequencyOnModuleTo));
-            elements_draw_fitted_text(canvas, 64, 36, AlignCenter, AlignTop, 124, L10N(UiTransmitAUXSignal));
+            elements_draw_fitted_text(canvas, 64, 21, AlignCenter, AlignTop, 118, L10N(UiSetFrequencyOnModuleTo));
+            elements_draw_fitted_text(canvas, 64, 34, AlignCenter, AlignTop, 118, L10N(UiTransmitAUXSignal));
             
             // Кнопка "Configure"
-            elements_draw_fitted_text(canvas, 64, 50, AlignCenter, AlignTop, 128, L10N(UiConfigure));
+            elements_draw_fitted_text(canvas, 64, 47, AlignCenter, AlignTop, 118, L10N(UiConfigure));
             break;
             
         case SCREEN_REGION:
@@ -139,24 +139,24 @@ void fmtx_draw_callback(Canvas* canvas, void* ctx) {
             
         case SCREEN_FREQUENCY:
             canvas_set_font(canvas, FontPrimary);
-            elements_draw_fitted_text(canvas, 64, 10, AlignCenter, AlignTop, 128, L10N(UiSetFrequency));
+            elements_draw_fitted_text(canvas, 64, 6, AlignCenter, AlignTop, 118, L10N(UiSetFrequency));
             
             canvas_set_font(canvas, FontSecondary);
             const RegionConfig* region = &regions[app->state.region_index];
             char freq_text[32];
             snprintf(freq_text, sizeof(freq_text), L10N(UiFreqMHz), (double)app->state.frequency);
             // Информация о частоте сдвинута вверх
-            canvas_draw_str_aligned(canvas, 64, 25, AlignCenter, AlignTop, freq_text);
+            elements_draw_fitted_text(canvas, 64, 21, AlignCenter, AlignTop, 118, freq_text);
             
             snprintf(freq_text, sizeof(freq_text), L10N(UiMHz),
                     region->name, (double)region->min_freq, (double)region->max_freq);
             // Информация о регионе сдвинута вверх
-            canvas_draw_str_aligned(canvas, 64, 38, AlignCenter, AlignTop, freq_text);
+            elements_draw_fitted_text(canvas, 64, 35, AlignCenter, AlignTop, 118, freq_text);
             
             // Кнопки управления
-            elements_draw_fitted_text(canvas, 5, 62, AlignLeft, AlignBottom, 43, L10N(UiLBack));
-            elements_draw_fitted_text(canvas, 50, 62, AlignLeft, AlignBottom, 43, L10N(UiUDSet));
-            elements_draw_fitted_text(canvas, 95, 62, AlignLeft, AlignBottom, 33, L10N(UiOKNext));
+            elements_draw_fitted_text(canvas, 5, 57, AlignLeft, AlignBottom, 38, L10N(UiLBack));
+            elements_draw_fitted_text(canvas, 45, 57, AlignLeft, AlignBottom, 40, L10N(UiUDSet));
+            elements_draw_fitted_text(canvas, 87, 57, AlignLeft, AlignBottom, 36, L10N(UiOKNext));
             break;
             
         case SCREEN_INIT:
@@ -183,7 +183,7 @@ void fmtx_draw_callback(Canvas* canvas, void* ctx) {
             }
             
             // Кнопка "Start Init"
-            elements_draw_fitted_text(canvas, 64, 50, AlignCenter, AlignTop, 128, L10N(UiStartInit));
+            elements_draw_fitted_text(canvas, 64, 47, AlignCenter, AlignTop, 118, L10N(UiStartInit));
             break;
     }
     

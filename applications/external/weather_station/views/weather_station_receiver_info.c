@@ -103,7 +103,7 @@ void ws_view_receiver_info_draw(Canvas* canvas, WSReceiverInfoModel* model) {
         } else {
             furi_string_printf(text, "%d", elapsed);
         }
-        elements_scrollable_text_line(canvas, 98, 55, 28, text, ELEMENTS_TEXT_SCROLL_AUTO, false);
+        elements_scrollable_text_line(canvas, 99, 55, 27, text, ELEMENTS_TEXT_SCROLL_AUTO, false);
     }
 }
 

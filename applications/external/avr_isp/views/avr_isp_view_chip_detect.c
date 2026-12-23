@@ -57,13 +57,13 @@ void avr_isp_chip_detect_view_draw(Canvas* canvas, AvrIspChipDetectViewModel* mo
         elements_draw_fitted_text(canvas, 64, 5, AlignCenter, AlignCenter, 128, L10N(UiErrorOccuredTryAgain));
         canvas_draw_icon(canvas, 29, 14, &I_chip_error_70x22);
         canvas_set_font(canvas, FontSecondary);
-        elements_draw_fitted_text(canvas, 64, 45, AlignCenter, AlignCenter, 128, L10N(UiCheckTheWiringAndRetry));
+        elements_draw_fitted_text(canvas, 64, 43, AlignCenter, AlignCenter, 128, L10N(UiCheckTheWiringAndRetry));
         break;
     case AvrIspChipDetectViewStateErrorVerification:
         elements_draw_fitted_text(canvas, 64, 5, AlignCenter, AlignCenter, 128, L10N(UiDataVerificationFailed));
         canvas_draw_icon(canvas, 29, 14, &I_chip_error_70x22);
         canvas_set_font(canvas, FontSecondary);
-        elements_draw_fitted_text(canvas, 64, 45, AlignCenter, AlignCenter, 128, L10N(UiTryToRestartTheProcess));
+        elements_draw_fitted_text(canvas, 64, 43, AlignCenter, AlignCenter, 128, L10N(UiTryToRestartTheProcess));
         break;
 
     default:

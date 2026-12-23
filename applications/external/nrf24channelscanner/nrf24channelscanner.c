@@ -54,7 +54,7 @@ static void draw_callback(Canvas* canvas, void* ctx) {
     } else {
         elements_draw_fitted_text(canvas, 12, MAX(8, (int32_t)canvas_current_font_ascent(canvas)), AlignLeft, AlignBottom, 116, L10N(UiScan));
     }
-    canvas_draw_line(canvas, 0, 11, 127, 11);
+    canvas_draw_line(canvas, 0, 12, 127, 12);
 
     if(ifNotFoundNrf) {
         canvas_set_font(canvas, FontPrimary);
@@ -62,7 +62,7 @@ static void draw_callback(Canvas* canvas, void* ctx) {
         return;
     }
 
-    canvas_draw_line(canvas, currCh, 12, currCh, 13); //draw the current channel
+    canvas_draw_line(canvas, currCh, 13, currCh, 14); //draw the current channel
 
     //draw hello mesage
     if(szuz) {
@@ -98,7 +98,7 @@ static void draw_callback(Canvas* canvas, void* ctx) {
     //draw the chart
     for(int i = 0; i < num_channels; ++i) {
         int h = 64 - nrf24values[i];
-        if(h < 11) h = 12;
+        if(h < 13) h = 14;
         canvas_draw_line(canvas, i, h, i, 64);
     }
 }

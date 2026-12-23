@@ -1135,19 +1135,19 @@ void flip_library_loader_draw_callback(Canvas *canvas, void *model)
 
     if (http_state == RECEIVING || fact_state == FactStateRequested)
     {
-        elements_draw_fitted_text(canvas, 0, 22, AlignLeft, AlignBottom, 128, L10N(UiReceiving));
+        elements_draw_fitted_text(canvas, 0, 34, AlignLeft, AlignBottom, 128, L10N(UiReceiving));
         return;
     }
 
     if (http_state == IDLE && fact_state == FactStateReceived)
     {
-        elements_draw_fitted_text(canvas, 0, 22, AlignLeft, AlignBottom, 128, L10N(UiProcessing));
+        elements_draw_fitted_text(canvas, 0, 34, AlignLeft, AlignBottom, 128, L10N(UiProcessing));
         return;
     }
 
     if (http_state == IDLE && fact_state == FactStateParsed)
     {
-        elements_draw_fitted_text(canvas, 0, 22, AlignLeft, AlignBottom, 128, L10N(UiProcessed));
+        elements_draw_fitted_text(canvas, 0, 34, AlignLeft, AlignBottom, 128, L10N(UiProcessed));
         return;
     }
 }

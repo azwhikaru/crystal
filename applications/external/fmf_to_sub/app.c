@@ -232,11 +232,11 @@ static void fmf2sub_view_convert_draw_callback(Canvas* canvas, void* model) {
     Fmf2SubConvertModel* my_model = (Fmf2SubConvertModel*)model;
     canvas_set_font(canvas, FontSecondary);
     elements_draw_fitted_text(canvas, 1, 10, AlignLeft, AlignBottom, 127, L10N(UiPressOKToSelectFlipper));
-    elements_draw_fitted_text(canvas, 1, 23, AlignLeft, AlignBottom, 127, L10N(UiMusicFileFMFToConvert));
-    elements_draw_fitted_text(canvas, 1, 36, AlignLeft, AlignBottom, 127, L10N(UiToSubGHzFormatSUB));
-    elements_draw_fitted_text(canvas, 1, 49, AlignLeft, AlignBottom, 86, L10N(UiFlipBoardButtons));
+    elements_draw_fitted_text(canvas, 1, 22, AlignLeft, AlignBottom, 127, L10N(UiMusicFileFMFToConvert));
+    elements_draw_fitted_text(canvas, 1, 34, AlignLeft, AlignBottom, 127, L10N(UiToSubGHzFormatSUB));
+    elements_draw_fitted_text(canvas, 1, 46, AlignLeft, AlignBottom, 86, L10N(UiFlipBoardButtons));
     canvas_set_font(canvas, FontPrimary);
-    canvas_draw_str(canvas, 90, 49, locale_resource_text(setting_button_names[my_model->setting_button_index]));
+    canvas_draw_str(canvas, 90, 46, locale_resource_text(setting_button_names[my_model->setting_button_index]));
 
     if(my_model->data.notes && my_model->state == Fmf2SubStateConverting) {
         canvas_draw_str(canvas, 1, 50, furi_string_get_cstr(my_model->data.notes));

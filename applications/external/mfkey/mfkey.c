@@ -1171,7 +1171,7 @@ static void render_callback(Canvas *const canvas, void *ctx)
 	// FontSecondary by default, title is drawn at the end
 	snprintf(draw_str, sizeof(draw_str), L10N(UiRAMB), memmgr_get_free_heap());
 	elements_draw_fitted_text(canvas, 111, 1, AlignRight, AlignTop, 68, draw_str);
-	canvas_draw_icon(canvas, 114, 4, &I_mfkey);
+	canvas_draw_icon(canvas, 114, 3, &I_mfkey);
 	if (program_state->mfkey_state == MFKeyAttack)
 	{
 		float eta_round = (float)1 - ((float)program_state->eta_round / (float)eta_round_time);
@@ -1218,14 +1218,14 @@ static void render_callback(Canvas *const canvas, void *ctx)
 	else if (program_state->mfkey_state == Complete)
 	{
 		// TODO: Scrollable list view to see cracked keys if user presses down
-		elements_progress_bar(canvas, 5, 18, 118, 1);
-		elements_draw_fitted_text(canvas, 64, 26, AlignCenter, AlignTop, 120, L10N(UiComplete));
+		elements_progress_bar(canvas, 5, 17, 118, 1);
+		elements_draw_fitted_text(canvas, 64, 24, AlignCenter, AlignTop, 120, L10N(UiComplete));
 		snprintf(
 			draw_str,
 			sizeof(draw_str),
 			L10N(UiKeysAddedToUserDict),
 			program_state->unique_cracked);
-		canvas_draw_str_aligned(canvas, 64, 38, AlignCenter, AlignTop, draw_str);
+		canvas_draw_str_aligned(canvas, 64, 36, AlignCenter, AlignTop, draw_str);
 		if (program_state->num_candidates > 0)
 		{
 			snprintf(
@@ -1233,7 +1233,7 @@ static void render_callback(Canvas *const canvas, void *ctx)
 				sizeof(draw_str),
 				L10N(UiSENKeyCandidates),
 				program_state->num_candidates);
-			canvas_draw_str_aligned(canvas, 64, 50, AlignCenter, AlignTop, draw_str);
+			canvas_draw_str_aligned(canvas, 64, 48, AlignCenter, AlignTop, draw_str);
 		}
 	}
 	else if (program_state->mfkey_state == Ready)
@@ -1274,7 +1274,7 @@ static void render_callback(Canvas *const canvas, void *ctx)
 	}
 	// Title
 	canvas_set_font(canvas, FontPrimary);
-	elements_draw_fitted_text(canvas, 5, 4, AlignLeft, AlignTop, 41, L10N(UiMFKey));
+	elements_draw_fitted_text(canvas, 5, 1, AlignLeft, AlignTop, 41, L10N(UiMFKey));
 	furi_mutex_release(program_state->mutex);
 }
 

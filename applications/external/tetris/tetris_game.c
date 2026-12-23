@@ -209,9 +209,9 @@ static void tetris_game_render_callback(Canvas* const canvas, void* ctx) {
     if(tetris_state->gameState != GameStatePlaying) {
         const bool lost = tetris_state->gameState == GameStateGameOver;
         canvas_set_color(canvas, ColorWhite);
-        canvas_draw_rbox(canvas, 1, 43, 62, 43, 3);
+        canvas_draw_rbox(canvas, 1, 43, 62, 45, 3);
         canvas_set_color(canvas, ColorBlack);
-        canvas_draw_rframe(canvas, 1, 43, 62, 43, 3);
+        canvas_draw_rframe(canvas, 1, 43, 62, 45, 3);
 
         canvas_set_font(canvas, FontPrimary);
         canvas_draw_str_aligned(

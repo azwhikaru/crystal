@@ -10,33 +10,33 @@ void story_draw_tutorial(Canvas *canvas, GameManager *manager)
     GameContext *game_context = game_manager_game_context_get(manager);
     furi_check(game_context);
     canvas_set_font(canvas, FontPrimary);
-    elements_draw_fitted_text(canvas, 45, 12, AlignLeft, AlignBottom, 83, L10N(UiTutorial));
+    elements_draw_fitted_text(canvas, 45, 10, AlignLeft, AlignBottom, 83, L10N(UiTutorial));
     canvas_set_font_custom(canvas, FONT_SIZE_SMALL);
     switch (game_context->story_step)
     {
     case 0:
-        elements_draw_fitted_text(canvas, 15, 20, AlignLeft, AlignBottom, 113, L10N(UiPressLEFTToMoveLeft));
+        elements_draw_fitted_text(canvas, 15, 24, AlignLeft, AlignBottom, 113, L10N(UiPressLEFTToMoveLeft));
         break;
     case 1:
-        elements_draw_fitted_text(canvas, 15, 20, AlignLeft, AlignBottom, 113, L10N(UiPressRIGHTToMoveRight));
+        elements_draw_fitted_text(canvas, 15, 24, AlignLeft, AlignBottom, 113, L10N(UiPressRIGHTToMoveRight));
         break;
     case 2:
-        elements_draw_fitted_text(canvas, 15, 20, AlignLeft, AlignBottom, 113, L10N(UiPressUPToMoveUp));
+        elements_draw_fitted_text(canvas, 15, 24, AlignLeft, AlignBottom, 113, L10N(UiPressUPToMoveUp));
         break;
     case 3:
-        elements_draw_fitted_text(canvas, 15, 20, AlignLeft, AlignBottom, 113, L10N(UiPressDOWNToMoveDown));
+        elements_draw_fitted_text(canvas, 15, 24, AlignLeft, AlignBottom, 113, L10N(UiPressDOWNToMoveDown));
         break;
     case 4:
-        elements_draw_fitted_text(canvas, 0, 20, AlignLeft, AlignBottom, 128, L10N(UiPressOKCollideWithAnEnemyTo));
+        elements_draw_fitted_text(canvas, 0, 24, AlignLeft, AlignBottom, 128, L10N(UiPressOKCollideWithAnEnemyTo));
         break;
     case 5:
-        elements_draw_fitted_text(canvas, 15, 20, AlignLeft, AlignBottom, 113, L10N(UiHoldOKToOpenTheMenu));
+        elements_draw_fitted_text(canvas, 15, 24, AlignLeft, AlignBottom, 113, L10N(UiHoldOKToOpenTheMenu));
         break;
     case 6:
-        elements_draw_fitted_text(canvas, 15, 20, AlignLeft, AlignBottom, 113, L10N(UiPressBACKToEscapeTheMenu));
+        elements_draw_fitted_text(canvas, 15, 24, AlignLeft, AlignBottom, 113, L10N(UiPressBACKToEscapeTheMenu));
         break;
     case 7:
-        elements_draw_fitted_text(canvas, 15, 20, AlignLeft, AlignBottom, 113, L10N(UiHoldBACKToSaveAndExit));
+        elements_draw_fitted_text(canvas, 15, 24, AlignLeft, AlignBottom, 113, L10N(UiHoldBACKToSaveAndExit));
         break;
     case 8:
         save_char("tutorial_done", "J You BLANKED on this one");
